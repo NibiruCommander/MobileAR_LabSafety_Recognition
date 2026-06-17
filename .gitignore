@@ -1,0 +1,55 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+QCAR/
+
+# Visual Studio / Rider / VS Code generated files
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity generated solution metadata
+ExportedObj/
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity crash and memory captures
+sysinfo.txt
+*.stackdump
+MemoryCaptures/
+Recordings/
+
+# Build artifacts
+*.apk
+*.aab
+*.unitypackage
+
+# macOS / Windows system files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Xcode generated output. Keep source project settings in Unity, not generated builds.
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
