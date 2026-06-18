@@ -133,7 +133,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         statusText = CreateText(statusCard.transform, "StatusText", 22, new Vector2(0.05f, 0.14f), new Vector2(0.95f, 0.86f), TextAlignmentOptions.Center, Color.white);
         navigationManager.statusText = statusText;
 
-        Button backButton = CreateButton(panel.transform, "BackHomeButton", "Home", 24, new Vector2(0.78f, 0.91f), new Vector2(0.94f, 0.975f), Gold, TextDark);
+        Button backButton = CreateButton(panel.transform, "BackHomeButton", "Home", 22, new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), Gold, TextDark);
         backButton.onClick.AddListener(() => Hide(true));
 
         miniMapController.Build(panel.transform, CreatePanel, CreateText);
@@ -147,19 +147,19 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
     private void BuildPrimaryRail(Transform parent)
     {
-        GameObject rail = CreatePanel(parent, "RightPrimaryRail", new Vector2(0.76f, 0.50f), new Vector2(0.96f, 0.76f), Navy);
+        GameObject rail = CreatePanel(parent, "RightPrimaryRail", new Vector2(0.80f, 0.50f), new Vector2(0.96f, 0.72f), Navy);
 
-        Button emergencyButton = CreateButton(rail.transform, "EmergencyButton", "Emergency", 20, new Vector2(0.10f, 0.56f), new Vector2(0.90f, 0.88f), EmergencyRed, Color.white);
+        Button emergencyButton = CreateButton(rail.transform, "EmergencyButton", "Emergency", 18, new Vector2(0.12f, 0.58f), new Vector2(0.88f, 0.84f), EmergencyRed, Color.white);
         emergencyButton.onClick.AddListener(EnterDemoNavigationMode);
 
-        Button facilitiesButton = CreateButton(rail.transform, "FacilitiesButton", "Facilities", 20, new Vector2(0.10f, 0.14f), new Vector2(0.90f, 0.46f), ToolBlue, Color.white);
+        Button facilitiesButton = CreateButton(rail.transform, "FacilitiesButton", "Facilities", 18, new Vector2(0.12f, 0.18f), new Vector2(0.88f, 0.44f), ToolBlue, Color.white);
         facilitiesButton.onClick.AddListener(ToggleFacilitiesDrawer);
     }
 
     private void BuildFacilityDrawer(Transform parent)
     {
-        drawerPanel = CreatePanel(parent, "FacilitiesDrawer", new Vector2(0.58f, 0.24f), new Vector2(0.96f, 0.50f), DeepBlue);
-        CreateText(drawerPanel.transform, "DrawerTitle", 20, new Vector2(0.06f, 0.84f), new Vector2(0.94f, 0.96f), TextAlignmentOptions.Left, Gold).text = "Facilities";
+        drawerPanel = CreatePanel(parent, "FacilitiesDrawer", new Vector2(0.68f, 0.16f), new Vector2(0.96f, 0.50f), DeepBlue);
+        CreateText(drawerPanel.transform, "DrawerTitle", 20, new Vector2(0.10f, 0.86f), new Vector2(0.90f, 0.96f), TextAlignmentOptions.Left, Gold).text = "Facilities";
 
         CreateFacilityButton(FacilityType.FireExtinguisher, 0);
         CreateFacilityButton(FacilityType.FirstAidKit, 1);
@@ -188,6 +188,12 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         arrowRect.offsetMax = Vector2.zero;
         CreateArrow(navigationManager.arrowLayer.transform, "DemoArrowNear", new Vector2(0.34f, 0.34f), new Vector2(0.60f, 0.40f));
         CreateArrow(navigationManager.arrowLayer.transform, "DemoArrowFar", new Vector2(0.40f, 0.48f), new Vector2(0.66f, 0.54f));
+
+        Button exitMarker = CreateButton(parent, "DirectionalExitMarker", "Exit", 22, new Vector2(0.38f, 0.62f), new Vector2(0.62f, 0.70f), EmergencyRed, Color.white);
+        navigationManager.exitMarkerRoot = exitMarker.gameObject;
+        navigationManager.exitMarkerRect = exitMarker.GetComponent<RectTransform>();
+        navigationManager.exitMarkerText = exitMarker.GetComponentInChildren<TMP_Text>();
+        navigationManager.exitMarkerRoot.SetActive(false);
     }
 
     private void BuildDetailCard(Transform parent)
@@ -199,8 +205,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
     private void CreateFacilityButton(FacilityType type, int index)
     {
-        float top = 0.78f - index * 0.12f;
-        Button button = CreateButton(drawerPanel.transform, type.ToString() + "Button", facilityManager.GetDisplayName(type), 16, new Vector2(0.06f, top - 0.08f), new Vector2(0.94f, top), CardWhite, TextDark);
+        float top = 0.78f - index * 0.115f;
+        Button button = CreateButton(drawerPanel.transform, type.ToString() + "Button", facilityManager.GetDisplayName(type), 14, new Vector2(0.12f, top - 0.075f), new Vector2(0.88f, top), CardWhite, TextDark);
         button.onClick.AddListener(() => SelectFacility(type));
     }
 
@@ -214,15 +220,11 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         FacilityData facility = facilityManager.GetFirstFacility(type);
         drawerPanel.SetActive(false);
         detailCard.SetActive(false);
-        navigationManager.SetNavigationMode(false);
         arMarkerController.ShowFacility(facility, ShowFacilityDetail);
     }
 
     private void EnterDemoNavigationMode()
     {
-        drawerPanel.SetActive(false);
-        detailCard.SetActive(false);
-        arMarkerController.HideMarker();
         navigationManager.SetNavigationMode(true);
     }
 

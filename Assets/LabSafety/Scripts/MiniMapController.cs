@@ -9,7 +9,7 @@ public class MiniMapController : MonoBehaviour
 
     public void Build(Transform parent, System.Func<Transform, string, Vector2, Vector2, Color, GameObject> createPanel, System.Func<Transform, string, int, Vector2, Vector2, TextAlignmentOptions, Color, TMP_Text> createText)
     {
-        mapRoot = createPanel(parent, "MiniMapPlaceholder", new Vector2(0.04f, 0.74f), new Vector2(0.34f, 0.93f), new Color(0.02f, 0.16f, 0.32f, 0.94f));
+        mapRoot = createPanel(parent, "MiniMapPlaceholder", new Vector2(0.04f, 0.69f), new Vector2(0.32f, 0.89f), new Color(0.02f, 0.16f, 0.32f, 0.94f));
         titleText = createText(mapRoot.transform, "MiniMapTitle", 20, new Vector2(0.08f, 0.72f), new Vector2(0.92f, 0.94f), TextAlignmentOptions.Center, Color.white);
         titleText.text = "Map Placeholder";
 

@@ -28,6 +28,13 @@ public class RecognitionManager : MonoBehaviour
 
     private void Awake()
     {
+        if (ShouldRedirectStartupToHomeScene())
+        {
+            LabSafetySceneFlow.LoadHome();
+            enabled = false;
+            return;
+        }
+
         EnsureReferences();
     }
 
@@ -313,6 +320,15 @@ public class RecognitionManager : MonoBehaviour
         {
             EnterARTrainingMode();
         }
+    }
+
+    private bool ShouldRedirectStartupToHomeScene()
+    {
+        return showHomeDashboardOnStart
+            && currentMode == LabSafetyAppMode.Home
+            && LabSafetySceneFlow.PendingMode == LabSafetyAppMode.Home
+            && LabSafetySceneFlow.IsHomeSceneAvailable()
+            && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != LabSafetySceneFlow.HomeSceneName;
     }
 
     public void HideAllTargetInfoCards()
