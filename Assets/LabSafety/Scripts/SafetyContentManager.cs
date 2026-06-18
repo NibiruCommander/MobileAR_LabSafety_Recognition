@@ -4,10 +4,23 @@ using UnityEngine;
 
 public class SafetyContentManager : MonoBehaviour
 {
-    public List<EquipmentData> equipments = CreateDefaultEquipments();
+    public TextAsset equipmentCatalogJson;
+    public string resourcesCatalogPath = "LabSafetyEquipmentCatalog";
+    public bool loadCatalogOnAwake = true;
+    public bool preferCatalogOverSerializedData = true;
+    public string laboratoryId = "lab_safety_demo";
+    public string laboratoryName = "Demo Lab Safety Training";
+    public string studentDisplayName = "Demo Student";
+    public string studentIdentifier = "Not linked to real login";
+    public List<EquipmentData> equipments = new List<EquipmentData>();
 
     private void Awake()
     {
+        if (loadCatalogOnAwake)
+        {
+            LoadCatalog();
+        }
+
         EnsureDataIntegrity();
     }
 
@@ -188,6 +201,53 @@ public class SafetyContentManager : MonoBehaviour
 
         EnsureMinimumQuizQuestions("centrifuge_01", CreateCentrifugeBookData());
         EnsureMinimumQuizQuestions("bottle_01", CreateBottleData());
+    }
+
+    [ContextMenu("Reload Equipment Catalog")]
+    public void LoadCatalog()
+    {
+        TextAsset catalogAsset = equipmentCatalogJson;
+        if (catalogAsset == null && !string.IsNullOrWhiteSpace(resourcesCatalogPath))
+        {
+            catalogAsset = Resources.Load<TextAsset>(resourcesCatalogPath);
+        }
+
+        if (catalogAsset == null || string.IsNullOrWhiteSpace(catalogAsset.text))
+        {
+            return;
+        }
+
+        LabSafetyCatalog catalog = JsonUtility.FromJson<LabSafetyCatalog>(catalogAsset.text);
+        if (catalog == null || catalog.equipments == null || catalog.equipments.Count == 0)
+        {
+            Debug.LogWarning("Lab safety equipment catalog is empty or invalid.");
+            return;
+        }
+
+        if (preferCatalogOverSerializedData || equipments == null || equipments.Count == 0)
+        {
+            equipments = catalog.equipments;
+        }
+
+        if (!string.IsNullOrWhiteSpace(catalog.laboratoryId))
+        {
+            laboratoryId = catalog.laboratoryId;
+        }
+
+        if (!string.IsNullOrWhiteSpace(catalog.laboratoryName))
+        {
+            laboratoryName = catalog.laboratoryName;
+        }
+
+        if (!string.IsNullOrWhiteSpace(catalog.studentDisplayName))
+        {
+            studentDisplayName = catalog.studentDisplayName;
+        }
+
+        if (!string.IsNullOrWhiteSpace(catalog.studentIdentifier))
+        {
+            studentIdentifier = catalog.studentIdentifier;
+        }
     }
 
     private void EnsureEquipmentExists(string equipmentId, EquipmentData defaultData)

@@ -7,7 +7,10 @@ public class RecognitionManager : MonoBehaviour
     public InfoOverlayUI infoOverlayUI;
     public SafetyDetailPanelUI detailPanelUI;
     public LabTrainingProgressHUD labTrainingProgressHUD;
+    public LabHomeDashboardUI homeDashboardUI;
+    public EmergencyNavigationDemoUI emergencyNavigationUI;
     public bool showScreenDebugOverlay;
+    public bool showHomeDashboardOnStart = true;
     public bool recognitionPaused;
     public bool targetInfoCardsSuppressed;
     public string mockDeviceId = "centrifuge_01";
@@ -227,6 +230,33 @@ public class RecognitionManager : MonoBehaviour
         {
             labTrainingProgressHUD.safetyContentManager = safetyContentManager;
             labTrainingProgressHUD.recognitionManager = this;
+        }
+
+        if (showHomeDashboardOnStart && homeDashboardUI == null)
+        {
+            homeDashboardUI = FindObjectOfType<LabHomeDashboardUI>();
+        }
+
+        if (showHomeDashboardOnStart && homeDashboardUI == null)
+        {
+            homeDashboardUI = LabHomeDashboardUI.CreateDefaultDashboard();
+        }
+
+        if (homeDashboardUI != null)
+        {
+            homeDashboardUI.safetyContentManager = safetyContentManager;
+            homeDashboardUI.progressManager = TrainingProgressManager.EnsureInstance();
+            homeDashboardUI.recognitionManager = this;
+        }
+
+        if (emergencyNavigationUI == null)
+        {
+            emergencyNavigationUI = FindObjectOfType<EmergencyNavigationDemoUI>();
+        }
+
+        if (emergencyNavigationUI != null)
+        {
+            emergencyNavigationUI.recognitionManager = this;
         }
     }
 

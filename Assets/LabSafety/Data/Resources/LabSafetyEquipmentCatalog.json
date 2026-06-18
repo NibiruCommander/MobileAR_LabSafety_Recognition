@@ -1,0 +1,144 @@
+{
+  "laboratoryId": "lab_safety_demo",
+  "laboratoryName": "AR Lab Safety Demo Room",
+  "studentDisplayName": "Demo Student",
+  "studentIdentifier": "Login not connected",
+  "equipments": [
+    {
+      "deviceId": "centrifuge_01",
+      "equipmentId": "centrifuge_01",
+      "deviceName": "Centrifuge",
+      "name": "Centrifuge",
+      "riskLevel": "High",
+      "risk": "High-speed rotation, tube imbalance, aerosol exposure, and sample leakage.",
+      "riskDescription": "High-speed rotation can cause rotor vibration, tube breakage, sample leakage, and aerosol exposure. The lid must stay closed until the rotor fully stops.",
+      "operationRule": "Balance tubes before running, inspect the rotor, close the lid securely, and use only approved tubes and speed settings.",
+      "operationGuide": "Before operation: confirm tube symmetry, inspect tube condition, verify rotor placement, and close the lid. During operation: do not open the lid or move the device. After operation: wait until rotation fully stops before removing samples.",
+      "precautions": "Do not run unbalanced tubes. Do not exceed rated speed. Do not open the lid while spinning. Wear appropriate PPE and clean spills according to laboratory SOP.",
+      "emergencyAction": "Stop immediately if abnormal vibration, noise, odor, or leakage occurs.",
+      "emergencyResponse": "Press stop, keep the lid closed until rotation fully stops, notify the supervisor, isolate suspected spills, and follow the biological or chemical spill procedure for the sample type.",
+      "trainingTip": "The most important first check is tube balance. A balanced load reduces vibration and leakage risk.",
+      "assessmentPlaceholder": "What should be checked before starting the centrifuge?",
+      "aiContextNote": "Answer as a safety tutor. Keep advice within the reviewed centrifuge safety content and remind users to follow local SOP.",
+      "isDemoPlaceholder": false,
+      "targetNames": [
+        "book_face",
+        "book_back"
+      ],
+      "quizQuestions": [
+        {
+          "question": "What should be checked before starting the centrifuge?",
+          "options": [
+            "Tube balance and rotor condition",
+            "Only the room temperature",
+            "The color of the bench"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Centrifuge tubes must be balanced and the rotor must be inspected before operation."
+        },
+        {
+          "question": "What should you do if abnormal vibration occurs?",
+          "options": [
+            "Stop immediately and keep the lid closed until rotation stops",
+            "Open the lid at once",
+            "Increase the speed to stabilize the rotor"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Abnormal vibration can indicate imbalance or rotor problems. Stop the run and wait until the rotor fully stops."
+        }
+      ]
+    },
+    {
+      "deviceId": "bottle_01",
+      "equipmentId": "bottle_01",
+      "deviceName": "Bottle Test Target",
+      "name": "Bottle Test Target",
+      "riskLevel": "Medium",
+      "risk": "Stand-in target for recognition testing on a small labeled object.",
+      "riskDescription": "This is a demo target used to test recognition on a small object. In a real lab, this entry can be replaced with a reagent bottle, sample bottle, or chemical container.",
+      "operationRule": "Use the printed label area as the Image Target and keep lighting even.",
+      "operationGuide": "Place the label toward the camera, avoid glare, and keep the bottle stable. For a real reagent bottle, verify label, hazard class, storage rule, and disposal rule before handling.",
+      "precautions": "Avoid glare and reflections. Do not treat this demo bottle as a real chemical SOP until verified content is provided.",
+      "emergencyAction": "Move the bottle back into view if tracking is lost.",
+      "emergencyResponse": "For demo tracking loss, move the bottle back into view. For a real reagent spill, follow the lab spill response procedure and notify the supervisor.",
+      "trainingTip": "Labels with text, logos, and varied colors track better than plain reflective surfaces.",
+      "assessmentPlaceholder": "Which bottle area should be used for stable recognition?",
+      "aiContextNote": "Make clear that this bottle is a demo placeholder unless real reagent data has been provided.",
+      "isDemoPlaceholder": false,
+      "targetNames": [
+        "bottle_face",
+        "bottle_back"
+      ],
+      "quizQuestions": [
+        {
+          "question": "Which bottle area is best for Image Target recognition?",
+          "options": [
+            "Detailed printed label",
+            "Transparent side",
+            "Plain cap"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "A detailed printed label provides stable natural feature points for image tracking."
+        },
+        {
+          "question": "What should you reduce when tracking a bottle label?",
+          "options": [
+            "Glare and reflection",
+            "Printed text",
+            "Camera distance only"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Glare and reflection reduce visible feature points, making tracking less stable."
+        }
+      ]
+    },
+    {
+      "deviceId": "umbrella_01",
+      "equipmentId": "umbrella_01",
+      "deviceName": "Umbrella Test Target",
+      "name": "Umbrella Test Target",
+      "riskLevel": "Low",
+      "risk": "Demo placeholder for testing recognition under curved shapes and varied textures.",
+      "riskDescription": "This target is not a real lab asset. It is used to test whether the AR flow can handle additional targets before the real equipment list is confirmed.",
+      "operationRule": "Use a textured label, tag, or package image rather than a plain curved surface.",
+      "operationGuide": "Keep the visible feature area flat, detailed, and well lit. Replace this content with real equipment SOP after the lab asset list is confirmed.",
+      "precautions": "Avoid plain, curved, reflective, or repetitive surfaces.",
+      "emergencyAction": "Move the target back into view if tracking is lost.",
+      "emergencyResponse": "This is a demo placeholder. Real emergency content must be provided by the laboratory before deployment.",
+      "trainingTip": "Prefer flat, detailed areas for Image Target testing.",
+      "assessmentPlaceholder": "Which part of the object is best for Image Target recognition?",
+      "aiContextNote": "Tell users this is placeholder recognition content and should be replaced with reviewed laboratory material.",
+      "isDemoPlaceholder": true,
+      "targetNames": [
+        "umbrella_face",
+        "umbrella_back",
+        "umbrella_top",
+        "umbrella_bottom"
+      ],
+      "quizQuestions": []
+    },
+    {
+      "deviceId": "cup_01",
+      "equipmentId": "cup_01",
+      "deviceName": "Cup Test Target",
+      "name": "Cup Test Target",
+      "riskLevel": "Low",
+      "risk": "Demo placeholder for small-object recognition and tracking stability.",
+      "riskDescription": "This target is used only for recognition testing. It should be replaced with a real equipment or hazard object when the laboratory list is finalized.",
+      "operationRule": "Use the cup label or a textured printed area as the Image Target.",
+      "operationGuide": "Use printed texture, avoid transparent or reflective surfaces, and test distance and lighting on iPhone.",
+      "precautions": "Avoid plain, reflective, or transparent cup surfaces.",
+      "emergencyAction": "Improve lighting or reduce reflection if recognition is unstable.",
+      "emergencyResponse": "This is a demo placeholder and has no real emergency procedure.",
+      "trainingTip": "Small objects need clear feature points and stable camera distance.",
+      "assessmentPlaceholder": "What surface is most suitable for recognition?",
+      "aiContextNote": "Explain that this is placeholder tracking content, not formal safety training material.",
+      "isDemoPlaceholder": true,
+      "targetNames": [
+        "cup_face",
+        "cup_back"
+      ],
+      "quizQuestions": []
+    }
+  ]
+}

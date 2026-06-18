@@ -25,21 +25,38 @@ public class AIChatService : MonoBehaviour
             ? string.Empty
             : question.ToLowerInvariant();
 
-        if (normalizedQuestion.Contains("risk"))
+        string scopeNote = string.IsNullOrWhiteSpace(equipmentData.aiContextNote)
+            ? "This is a mock tutor answer based only on the reviewed local equipment data."
+            : equipmentData.aiContextNote;
+
+        if (equipmentData.isDemoPlaceholder)
         {
-            return $"Main risk for {equipmentData.DisplayName}: {equipmentData.RiskDescription}";
+            scopeNote += " This entry is marked as a demo placeholder and must be replaced before formal deployment.";
         }
 
-        if (normalizedQuestion.Contains("emergency"))
+        if (normalizedQuestion.Contains("risk") || normalizedQuestion.Contains("danger") || normalizedQuestion.Contains("hazard"))
         {
-            return $"Emergency response: {equipmentData.EmergencyResponse}";
+            return $"Mock AI tutor - {equipmentData.DisplayName}\nMain risk: {equipmentData.RiskDescription}\n\nScope: {scopeNote}";
         }
 
-        if (normalizedQuestion.Contains("safe") || normalizedQuestion.Contains("use") || normalizedQuestion.Contains("operation"))
+        if (normalizedQuestion.Contains("emergency") || normalizedQuestion.Contains("spill") || normalizedQuestion.Contains("accident"))
         {
-            return $"Safe use guidance: {equipmentData.OperationGuide}";
+            return $"Mock AI tutor - {equipmentData.DisplayName}\nEmergency response: {equipmentData.EmergencyResponse}\n\nScope: {scopeNote}";
         }
 
-        return $"Mock AI tutor answer for {equipmentData.DisplayName}: review the risk, follow the operation guide, and complete the quiz before training is marked complete.";
+        if (normalizedQuestion.Contains("safe") || normalizedQuestion.Contains("use") || normalizedQuestion.Contains("operation") || normalizedQuestion.Contains("operate"))
+        {
+            return $"Mock AI tutor - {equipmentData.DisplayName}\nSafe use guidance: {equipmentData.OperationGuide}\n\nPrecautions: {equipmentData.precautions}\n\nScope: {scopeNote}";
+        }
+
+        int quizCount = equipmentData.quizQuestions == null ? 0 : equipmentData.quizQuestions.Count;
+        return
+            $"Mock AI tutor - {equipmentData.DisplayName}\n" +
+            $"Risk level: {equipmentData.riskLevel}\n" +
+            $"Risk: {equipmentData.RiskDescription}\n" +
+            $"Operation: {equipmentData.OperationGuide}\n" +
+            $"Emergency: {equipmentData.EmergencyResponse}\n" +
+            $"Quiz items available: {quizCount}\n\n" +
+            $"Scope: {scopeNote}";
     }
 }

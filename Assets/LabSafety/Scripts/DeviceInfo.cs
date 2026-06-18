@@ -27,6 +27,8 @@ public class EquipmentData
     public string emergencyResponse;
     public string trainingTip;
     public string assessmentPlaceholder;
+    public string aiContextNote;
+    public bool isDemoPlaceholder;
     public List<string> targetNames = new List<string>();
     public List<QuizQuestion> quizQuestions = new List<QuizQuestion>();
 
@@ -42,4 +44,14 @@ public class EquipmentData
 [Serializable]
 public class DeviceInfo : EquipmentData
 {
+}
+
+[Serializable]
+public class LabSafetyCatalog
+{
+    public string laboratoryId;
+    public string laboratoryName;
+    public string studentDisplayName;
+    public string studentIdentifier;
+    public List<EquipmentData> equipments = new List<EquipmentData>();
 }

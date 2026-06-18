@@ -696,11 +696,17 @@ public class SafetyDetailPanelUI : MonoBehaviour
         switch (moduleType)
         {
             case ModuleType.Overview:
-                return $"Equipment: {currentEquipment.DisplayName}\nRisk Level: {currentEquipment.riskLevel}\n\nTraining Tip:\n{currentEquipment.SafetyTraining}";
+                return
+                    $"Equipment: {currentEquipment.DisplayName}\n" +
+                    $"Risk Level: {currentEquipment.riskLevel}\n" +
+                    $"Demo Placeholder: {(currentEquipment.isDemoPlaceholder ? "Yes - replace before formal deployment" : "No")}\n\n" +
+                    $"Training Tip:\n{currentEquipment.SafetyTraining}";
             case ModuleType.Risk:
                 return currentEquipment.RiskDescription;
             case ModuleType.Operation:
-                return currentEquipment.OperationGuide;
+                return
+                    $"Operation Guide:\n{currentEquipment.OperationGuide}\n\n" +
+                    $"Precautions:\n{currentEquipment.precautions}";
             case ModuleType.Emergency:
                 return currentEquipment.EmergencyResponse;
             default:
