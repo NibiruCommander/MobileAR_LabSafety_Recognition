@@ -16,8 +16,13 @@ public class TrainingProgressManager : MonoBehaviour
     public static event Action ProgressChanged;
 
     public bool persistToPlayerPrefs = true;
-    public bool resetProgressOnPlayInEditor = true;
+    public bool resetProgressOnPlayInEditor;
     public List<EquipmentProgressRecord> progressRecords = new List<EquipmentProgressRecord>();
+
+    private static TrainingProgressManager instance;
+#if UNITY_EDITOR
+    private static bool editorResetPerformedThisPlay;
+#endif
 
     public static readonly string[] RequiredItems =
     {
@@ -30,9 +35,19 @@ public class TrainingProgressManager : MonoBehaviour
 
     private void Awake()
     {
-#if UNITY_EDITOR
-        if (resetProgressOnPlayInEditor)
+        if (instance != null && instance != this)
         {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+
+#if UNITY_EDITOR
+        if (resetProgressOnPlayInEditor && !editorResetPerformedThisPlay)
+        {
+            editorResetPerformedThisPlay = true;
             ResetProgress();
             return;
         }
@@ -46,14 +61,21 @@ public class TrainingProgressManager : MonoBehaviour
 
     public static TrainingProgressManager EnsureInstance()
     {
+        if (instance != null)
+        {
+            return instance;
+        }
+
         TrainingProgressManager manager = FindObjectOfType<TrainingProgressManager>();
         if (manager != null)
         {
-            return manager;
+            instance = manager;
+            return instance;
         }
 
         GameObject managerObject = new GameObject("TrainingProgressManager");
-        return managerObject.AddComponent<TrainingProgressManager>();
+        instance = managerObject.AddComponent<TrainingProgressManager>();
+        return instance;
     }
 
     public void MarkLearningItemCompleted(string equipmentId, string itemId)
