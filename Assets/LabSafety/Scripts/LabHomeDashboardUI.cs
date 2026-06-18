@@ -96,32 +96,26 @@ public class LabHomeDashboardUI : MonoBehaviour
 
     private void StartARTraining()
     {
-        HideHome();
-
         if (recognitionManager != null)
         {
-            recognitionManager.SetRecognitionPaused(false);
-            recognitionManager.SetTargetInfoCardsSuppressed(false);
+            recognitionManager.EnterARTrainingMode();
+            return;
         }
+
+        HideHome();
     }
 
     private void OpenEmergencyNavigation()
     {
         EnsureReferences();
+
+        if (recognitionManager != null)
+        {
+            recognitionManager.EnterEmergencyNavigationMode(this);
+            return;
+        }
+
         HideHome();
-
-        if (emergencyNavigationUI == null)
-        {
-            emergencyNavigationUI = FindObjectOfType<EmergencyNavigationDemoUI>();
-        }
-
-        if (emergencyNavigationUI == null)
-        {
-            emergencyNavigationUI = EmergencyNavigationDemoUI.CreateDefaultNavigation();
-        }
-
-        emergencyNavigationUI.recognitionManager = recognitionManager;
-        emergencyNavigationUI.Show(this);
     }
 
     private void RefreshTutorPrompt()
@@ -203,7 +197,7 @@ public class LabHomeDashboardUI : MonoBehaviour
         CreateText(panel.transform, "Title", 54, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.96f), TextAlignmentOptions.Left, Color.white)
             .text = "AR Lab Safety Training";
         CreateText(panel.transform, "Subtitle", 27, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, CardWhite)
-            .text = "Demo prototype: local data, mock login, mock AI tutor, and fixed emergency route.";
+            .text = "App home prototype: local data, mock login, AR training, and AR emergency guidance.";
 
         GameObject labCard = CreatePanel(panel.transform, "LabCard", new Vector2(0.06f, 0.69f), new Vector2(0.94f, 0.80f), DeepBlue);
         CreateText(labCard.transform, "LabLabel", 22, new Vector2(0.04f, 0.58f), new Vector2(0.42f, 0.90f), TextAlignmentOptions.Left, Gold)
@@ -236,7 +230,7 @@ public class LabHomeDashboardUI : MonoBehaviour
 
         GameObject noteCard = CreatePanel(panel.transform, "ScopeNote", new Vector2(0.62f, 0.06f), new Vector2(0.94f, 0.22f), CardWhite);
         CreateText(noteCard.transform, "ScopeNoteText", 21, new Vector2(0.07f, 0.12f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.TopLeft, TextDark)
-            .text = "Login, database, school navigation, and real AI API are intentionally mocked until mentor requirements are confirmed.";
+            .text = "Normal app pages stay outside AR mode. Login, database, school navigation, and real AI API remain mocked until requirements are confirmed.";
 
         Refresh();
     }

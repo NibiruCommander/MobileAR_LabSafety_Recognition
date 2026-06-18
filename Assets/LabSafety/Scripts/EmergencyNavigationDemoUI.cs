@@ -12,11 +12,28 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public TMP_Text pointText;
 
     private LabHomeDashboardUI returnDashboard;
-    private bool fireScenarioActive = true;
+    private GameObject exitMarker;
+    private GameObject toolMarker;
+    private GameObject directionHint;
+    private GameObject routeArrowLayer;
+    private GameObject detailCard;
+    private TMP_Text detailText;
+    private TMP_Text exitToggleText;
+    private TMP_Text toolToggleText;
+    private TMP_Text routeToggleText;
 
-    private static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.98f);
-    private static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 1f);
+    private bool showExit = true;
+    private bool showTools = true;
+    private bool routeActive;
+    private float simulatedBearing;
+
+    private static readonly Color Overlay = new Color(0.015f, 0.055f, 0.13f, 0.12f);
+    private static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.90f);
+    private static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 0.94f);
     private static readonly Color Gold = new Color(0.86f, 0.66f, 0.24f, 1f);
+    private static readonly Color SafetyGreen = new Color(0.12f, 0.60f, 0.34f, 1f);
+    private static readonly Color EmergencyRed = new Color(0.72f, 0.18f, 0.18f, 1f);
+    private static readonly Color ToolBlue = new Color(0.02f, 0.36f, 0.68f, 1f);
     private static readonly Color TextDark = new Color(0.04f, 0.08f, 0.13f, 1f);
     private static readonly Color CardWhite = new Color(0.94f, 0.97f, 1f, 1f);
     private static Sprite roundedSprite;
@@ -75,88 +92,223 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             panel.SetActive(false);
         }
 
-        if (returnHome && returnDashboard != null)
+        if (returnHome)
         {
-            returnDashboard.ShowHome();
+            if (recognitionManager != null)
+            {
+                recognitionManager.EnterHomeMode();
+            }
+            else if (returnDashboard != null)
+            {
+                returnDashboard.ShowHome();
+            }
         }
     }
 
-    private void ToggleScenario()
+    private void Update()
     {
-        fireScenarioActive = !fireScenarioActive;
+        if (panel == null || !panel.activeSelf)
+        {
+            return;
+        }
+
+        simulatedBearing += Time.unscaledDeltaTime * 0.32f;
+        float exitDirection = Mathf.Sin(simulatedBearing);
+        bool exitInView = exitDirection > -0.28f;
+
+        SetMarkerVisible(exitMarker, showExit && exitInView);
+        SetMarkerVisible(directionHint, showExit && !exitInView);
+        SetMarkerVisible(toolMarker, showTools);
+        SetMarkerVisible(routeArrowLayer, routeActive && exitInView);
+
+        if (exitMarker != null)
+        {
+            RectTransform rect = exitMarker.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(Mathf.Lerp(0.26f, 0.52f, (exitDirection + 1f) * 0.5f), 0.58f);
+            rect.anchorMax = new Vector2(rect.anchorMin.x + 0.24f, 0.67f);
+        }
+
+        if (directionHint != null)
+        {
+            TMP_Text hint = directionHint.GetComponentInChildren<TMP_Text>();
+            if (hint != null)
+            {
+                hint.text = exitDirection <= -0.28f ? "Safe exit is left - turn camera" : "Safe exit ahead";
+            }
+        }
+    }
+
+    private void ToggleExit()
+    {
+        showExit = !showExit;
         Refresh();
+    }
+
+    private void ToggleTools()
+    {
+        showTools = !showTools;
+        Refresh();
+    }
+
+    private void ToggleRoute()
+    {
+        routeActive = !routeActive;
+        Refresh();
+    }
+
+    private void ShowExitDetail()
+    {
+        routeActive = true;
+        SetDetail("Nearest Safe Exit", "Follow the overlaid route arrows to the north corridor exit. This is demo guidance based on fixed mock points.");
+        Refresh();
+    }
+
+    private void ShowToolDetail()
+    {
+        SetDetail("Emergency Tool", "Wall extinguisher cabinet. Use only if trained and the fire is small. Evacuation remains the priority.");
+    }
+
+    private void SetDetail(string title, string body)
+    {
+        if (detailCard != null)
+        {
+            detailCard.SetActive(true);
+        }
+
+        if (detailText != null)
+        {
+            detailText.text = $"{title}\n{body}";
+        }
     }
 
     private void Refresh()
     {
         if (statusText != null)
         {
-            statusText.text = fireScenarioActive
-                ? "Scenario: Fire near chemical bench"
-                : "Scenario: Normal evacuation drill";
+            statusText.text = "Emergency AR Navigation - demo fixed route";
         }
 
         if (pointText != null)
         {
-            pointText.text =
-                "Fixed AR Points (demo data)\n\n" +
-                "Fire source: Chemical bench A\n" +
-                "Extinguisher: Wall cabinet near door\n" +
-                "Safe exit: North corridor exit\n" +
-                "Assembly point: Outdoor open area";
+            pointText.text = "Mock Map\nYou -> Exit\nTool near door";
         }
 
         if (routeText != null)
         {
-            routeText.text =
-                "Recommended Route\n\n" +
-                "1. Move away from the hazard source.\n" +
-                "2. Follow the virtual route marker to the nearest safe exit.\n" +
-                "3. If trained and safe, note the extinguisher location; do not delay evacuation.\n" +
-                "4. Exit through the marked door and report to the assembly point.\n\n" +
-                "Prototype boundary: this is not connected to a real map, school navigation, or dynamic path planning.";
+            routeText.text = routeActive
+                ? "Route active: follow the AR arrows toward the nearest safe exit."
+                : "Tap the EXIT marker or Route to show evacuation arrows.";
+        }
+
+        if (exitToggleText != null)
+        {
+            exitToggleText.text = showExit ? "Hide Exit" : "Show Exit";
+        }
+
+        if (toolToggleText != null)
+        {
+            toolToggleText.text = showTools ? "Hide Tools" : "Show Tools";
+        }
+
+        if (routeToggleText != null)
+        {
+            routeToggleText.text = routeActive ? "Hide Route" : "Show Route";
         }
     }
 
     private void BuildUI(Transform canvasTransform)
     {
-        panel = CreatePanel(canvasTransform, "EmergencyNavigationPanel", Vector2.zero, Vector2.one, Navy);
+        panel = CreatePanel(canvasTransform, "EmergencyNavigationPanel", Vector2.zero, Vector2.one, Overlay);
 
-        CreateText(panel.transform, "Title", 50, new Vector2(0.06f, 0.90f), new Vector2(0.94f, 0.97f), TextAlignmentOptions.Left, Color.white)
-            .text = "Emergency AR Navigation";
-        CreateText(panel.transform, "Subtitle", 25, new Vector2(0.06f, 0.84f), new Vector2(0.94f, 0.90f), TextAlignmentOptions.Left, CardWhite)
-            .text = "Fixed-route prototype for fire source, extinguisher, safe exit, and evacuation path.";
+        GameObject topStatus = CreatePanel(panel.transform, "TopStatus", new Vector2(0.24f, 0.91f), new Vector2(0.76f, 0.975f), Navy);
+        statusText = CreateText(topStatus.transform, "StatusText", 24, new Vector2(0.05f, 0.15f), new Vector2(0.95f, 0.85f), TextAlignmentOptions.Center, Color.white);
 
-        GameObject statusCard = CreatePanel(panel.transform, "StatusCard", new Vector2(0.06f, 0.73f), new Vector2(0.94f, 0.82f), DeepBlue);
-        statusText = CreateText(statusCard.transform, "StatusText", 28, new Vector2(0.05f, 0.15f), new Vector2(0.62f, 0.85f), TextAlignmentOptions.Left, Color.white);
-        Button toggleButton = CreateButton(statusCard.transform, "ToggleScenarioButton", "Switch Scenario", 23, new Vector2(0.66f, 0.22f), new Vector2(0.94f, 0.78f), Gold, TextDark);
-        toggleButton.onClick.AddListener(ToggleScenario);
-
-        GameObject pointsCard = CreatePanel(panel.transform, "PointsCard", new Vector2(0.06f, 0.45f), new Vector2(0.46f, 0.68f), CardWhite);
-        pointText = CreateText(pointsCard.transform, "PointText", 24, new Vector2(0.07f, 0.08f), new Vector2(0.93f, 0.92f), TextAlignmentOptions.TopLeft, TextDark);
-
-        GameObject routeCard = CreatePanel(panel.transform, "RouteCard", new Vector2(0.54f, 0.30f), new Vector2(0.94f, 0.68f), CardWhite);
-        routeText = CreateText(routeCard.transform, "RouteText", 24, new Vector2(0.07f, 0.06f), new Vector2(0.93f, 0.94f), TextAlignmentOptions.TopLeft, TextDark);
-
-        GameObject mapCard = CreatePanel(panel.transform, "MockMapCard", new Vector2(0.06f, 0.18f), new Vector2(0.46f, 0.40f), DeepBlue);
-        CreateText(mapCard.transform, "MockMap", 23, new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, CardWhite)
-            .text = "Mock Lab Route\n\n[Bench A] -> [Door] -> [Exit]\n\nReplace with real floor plan after confirmation.";
-
-        Button backButton = CreateButton(panel.transform, "BackHomeButton", "Back to Home", 30, new Vector2(0.18f, 0.06f), new Vector2(0.48f, 0.13f), Gold, TextDark);
+        Button backButton = CreateButton(panel.transform, "BackHomeButton", "Home", 24, new Vector2(0.78f, 0.91f), new Vector2(0.94f, 0.975f), Gold, TextDark);
         backButton.onClick.AddListener(() => Hide(true));
 
-        Button arButton = CreateButton(panel.transform, "CloseToARButton", "Enter AR Training", 30, new Vector2(0.52f, 0.06f), new Vector2(0.82f, 0.13f), new Color(0.02f, 0.36f, 0.68f, 1f), Color.white);
-        arButton.onClick.AddListener(() =>
-        {
-            Hide(false);
-            if (recognitionManager != null)
-            {
-                recognitionManager.SetRecognitionPaused(false);
-                recognitionManager.SetTargetInfoCardsSuppressed(false);
-            }
-        });
+        BuildMiniMap(panel.transform);
+        BuildRightRail(panel.transform);
+        BuildARMarkers(panel.transform);
+
+        GameObject instruction = CreatePanel(panel.transform, "NavigationInstruction", new Vector2(0.08f, 0.07f), new Vector2(0.72f, 0.15f), Navy);
+        routeText = CreateText(instruction.transform, "RouteText", 23, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.90f), TextAlignmentOptions.Left, Color.white);
+
+        detailCard = CreatePanel(panel.transform, "DetailCard", new Vector2(0.08f, 0.17f), new Vector2(0.72f, 0.30f), CardWhite);
+        detailText = CreateText(detailCard.transform, "DetailText", 23, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft, TextDark);
+        detailCard.SetActive(false);
 
         Refresh();
+    }
+
+    private void BuildMiniMap(Transform parent)
+    {
+        GameObject mapCard = CreatePanel(parent, "MockMapCard", new Vector2(0.04f, 0.74f), new Vector2(0.33f, 0.93f), DeepBlue);
+        pointText = CreateText(mapCard.transform, "MockMapTitle", 20, new Vector2(0.08f, 0.72f), new Vector2(0.92f, 0.94f), TextAlignmentOptions.Center, CardWhite);
+
+        CreatePanel(mapCard.transform, "MapRoom", new Vector2(0.12f, 0.16f), new Vector2(0.88f, 0.68f), new Color(0.04f, 0.10f, 0.18f, 1f));
+        CreateMapPoint(mapCard.transform, "You", new Vector2(0.20f, 0.24f), SafetyGreen, "YOU");
+        CreateMapPoint(mapCard.transform, "Exit", new Vector2(0.66f, 0.52f), Gold, "EXIT");
+        CreateMapPoint(mapCard.transform, "Tool", new Vector2(0.52f, 0.28f), ToolBlue, "TOOL");
+    }
+
+    private void BuildRightRail(Transform parent)
+    {
+        GameObject rail = CreatePanel(parent, "RightToolRail", new Vector2(0.76f, 0.30f), new Vector2(0.96f, 0.78f), Navy);
+        exitToggleText = CreateRailButton(rail.transform, "ExitToggle", "Hide Exit", new Vector2(0.10f, 0.73f), new Vector2(0.90f, 0.91f), SafetyGreen, ToggleExit);
+        toolToggleText = CreateRailButton(rail.transform, "ToolToggle", "Hide Tools", new Vector2(0.10f, 0.50f), new Vector2(0.90f, 0.68f), ToolBlue, ToggleTools);
+        routeToggleText = CreateRailButton(rail.transform, "RouteToggle", "Show Route", new Vector2(0.10f, 0.27f), new Vector2(0.90f, 0.45f), Gold, ToggleRoute);
+        CreateRailButton(rail.transform, "InfoToggle", "Info", new Vector2(0.10f, 0.04f), new Vector2(0.90f, 0.22f), CardWhite, ShowToolDetail);
+    }
+
+    private void BuildARMarkers(Transform parent)
+    {
+        exitMarker = CreateButton(parent, "SafeExitMarker", "EXIT\nTap for route", 24, new Vector2(0.42f, 0.58f), new Vector2(0.66f, 0.67f), Gold, TextDark).gameObject;
+        exitMarker.GetComponent<Button>().onClick.AddListener(ShowExitDetail);
+
+        toolMarker = CreateButton(parent, "ToolMarker", "EXTINGUISHER\nUse guide", 21, new Vector2(0.20f, 0.42f), new Vector2(0.48f, 0.51f), ToolBlue, Color.white).gameObject;
+        toolMarker.GetComponent<Button>().onClick.AddListener(ShowToolDetail);
+
+        directionHint = CreatePanel(parent, "DirectionHint", new Vector2(0.05f, 0.49f), new Vector2(0.35f, 0.57f), EmergencyRed);
+        CreateText(directionHint.transform, "DirectionText", 21, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white);
+
+        routeArrowLayer = new GameObject("RouteArrowLayer");
+        routeArrowLayer.transform.SetParent(parent, false);
+        RectTransform routeRect = routeArrowLayer.AddComponent<RectTransform>();
+        routeRect.anchorMin = Vector2.zero;
+        routeRect.anchorMax = Vector2.one;
+        routeRect.offsetMin = Vector2.zero;
+        routeRect.offsetMax = Vector2.zero;
+
+        CreateArrow(routeArrowLayer.transform, "ArrowNear", new Vector2(0.36f, 0.33f), new Vector2(0.58f, 0.39f));
+        CreateArrow(routeArrowLayer.transform, "ArrowMid", new Vector2(0.40f, 0.43f), new Vector2(0.62f, 0.49f));
+        CreateArrow(routeArrowLayer.transform, "ArrowFar", new Vector2(0.44f, 0.53f), new Vector2(0.66f, 0.59f));
+    }
+
+    private TMP_Text CreateRailButton(Transform parent, string name, string label, Vector2 anchorMin, Vector2 anchorMax, Color background, UnityEngine.Events.UnityAction action)
+    {
+        Button button = CreateButton(parent, name, label, 18, anchorMin, anchorMax, background, background == CardWhite ? TextDark : Color.white);
+        button.onClick.AddListener(action);
+        return button.GetComponentInChildren<TMP_Text>();
+    }
+
+    private void CreateMapPoint(Transform parent, string name, Vector2 center, Color color, string label)
+    {
+        GameObject point = CreatePanel(parent, "MapPoint" + name, center - new Vector2(0.045f, 0.035f), center + new Vector2(0.045f, 0.035f), color);
+        CreateText(point.transform, name + "Label", 11, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white).text = label;
+    }
+
+    private void CreateArrow(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)
+    {
+        GameObject arrow = CreatePanel(parent, name, anchorMin, anchorMax, new Color(0.12f, 0.60f, 0.34f, 0.90f));
+        CreateText(arrow.transform, name + "Text", 24, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white).text = ">>> EXIT";
+    }
+
+    private void SetMarkerVisible(GameObject marker, bool visible)
+    {
+        if (marker != null && marker.activeSelf != visible)
+        {
+            marker.SetActive(visible);
+        }
     }
 
     private void EnsureUIBuilt()
@@ -199,8 +351,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         text.raycastTarget = false;
 
         RectTransform textRect = text.GetComponent<RectTransform>();
-        textRect.offsetMin = new Vector2(12f, 6f);
-        textRect.offsetMax = new Vector2(-12f, -6f);
+        textRect.offsetMin = new Vector2(10f, 6f);
+        textRect.offsetMax = new Vector2(-10f, -6f);
 
         return button;
     }

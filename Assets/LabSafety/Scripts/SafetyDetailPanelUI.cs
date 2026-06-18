@@ -12,6 +12,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     public TMP_Text progressText;
     public Image progressFillImage;
     public Button closeButton;
+    public Button homeButton;
 
     private static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.98f);
     private static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 1f);
@@ -68,6 +69,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private bool quizFinished;
     private bool quizAllCorrect;
     private bool pendingQuizExitClosesPanel;
+    private bool pendingQuizExitReturnsHome;
     private bool moduleScrolledToBottom;
     private int submittedQuizCount;
 
@@ -125,6 +127,19 @@ public class SafetyDetailPanelUI : MonoBehaviour
         recognitionManager?.OnDetailPanelClosed();
     }
 
+    public bool IsVisible()
+    {
+        return panel != null && panel.activeSelf;
+    }
+
+    public void HideForModeChange()
+    {
+        if (panel != null)
+        {
+            panel.SetActive(false);
+        }
+    }
+
     private void BuildUI(Transform canvasTransform)
     {
         panel = CreatePanel(canvasTransform, "SafetyDetailPanel", new Vector2(0.10f, 0.10f), new Vector2(0.90f, 0.90f), Navy);
@@ -169,7 +184,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private void BuildFirstLevelPage()
     {
-        titleText = CreateText(firstLevelPage.transform, "DeviceTitle", 46, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.97f), TextAlignmentOptions.Left, Color.white);
+        titleText = CreateText(firstLevelPage.transform, "DeviceTitle", 46, new Vector2(0.06f, 0.88f), new Vector2(0.70f, 0.97f), TextAlignmentOptions.Left, Color.white);
+        homeButton = CreateButton(firstLevelPage.transform, "HomeButton", "Home", 26, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), Gold, TextDark);
+        homeButton.onClick.AddListener(HandleHomeButton);
         subtitleText = CreateText(firstLevelPage.transform, "DeviceSubtitle", 26, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, CardWhite);
         progressText = CreateText(firstLevelPage.transform, "ProgressText", 26, new Vector2(0.06f, 0.75f), new Vector2(0.94f, 0.80f), TextAlignmentOptions.Left, CardWhite);
 
@@ -185,7 +202,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         BuildAIBar(firstLevelPage.transform, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.36f), out firstAiInput, out firstAiResponseText);
 
-        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Close", 28, new Vector2(0.34f, 0.03f), new Vector2(0.66f, 0.09f), Gold, TextDark);
+        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 28, new Vector2(0.30f, 0.03f), new Vector2(0.70f, 0.09f), Gold, TextDark);
         closeButton.onClick.AddListener(Hide);
     }
 
@@ -194,8 +211,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
         Button backButton = CreateButton(secondLevelPage.transform, "BackButton", "Back", 26, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), Gold, TextDark);
         backButton.onClick.AddListener(HandleBackButton);
 
-        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondCloseButton", "Close", 26, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), Gold, TextDark);
-        secondCloseButton.onClick.AddListener(HandleSecondCloseButton);
+        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondHomeButton", "Home", 26, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), Gold, TextDark);
+        secondCloseButton.onClick.AddListener(HandleHomeButton);
 
         secondTitleText = CreateText(secondLevelPage.transform, "SecondTitle", 40, new Vector2(0.26f, 0.90f), new Vector2(0.74f, 0.98f), TextAlignmentOptions.Center, Color.white);
 
@@ -282,12 +299,12 @@ public class SafetyDetailPanelUI : MonoBehaviour
             quizOptionTexts.Add(optionButton.GetComponentInChildren<TMP_Text>());
         }
 
-        quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 24, new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.25f), TextAlignmentOptions.TopLeft, TextDark);
+        quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 24, new Vector2(0.06f, 0.04f), new Vector2(0.58f, 0.25f), TextAlignmentOptions.TopLeft, TextDark);
 
-        quizSubmitButton = CreateButton(quizQuestionsRoot.transform, "QuizSubmit", "Submit", 26, new Vector2(0.08f, 0.04f), new Vector2(0.42f, 0.11f), TechBlue, Color.white);
+        quizSubmitButton = CreateButton(quizQuestionsRoot.transform, "QuizSubmit", "Submit", 26, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.11f), TechBlue, Color.white);
         quizSubmitButton.onClick.AddListener(SubmitQuizAnswer);
 
-        quizNextButton = CreateButton(quizQuestionsRoot.transform, "QuizNext", "Next Question", 26, new Vector2(0.58f, 0.04f), new Vector2(0.92f, 0.11f), Gold, TextDark);
+        quizNextButton = CreateButton(quizQuestionsRoot.transform, "QuizNext", "Next Question", 26, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.11f), Gold, TextDark);
         quizNextButton.onClick.AddListener(GoToNextQuizQuestion);
 
         quizCompleteText = CreateText(quizCompleteRoot.transform, "QuizCompleteText", 34, new Vector2(0.07f, 0.32f), new Vector2(0.93f, 0.78f), TextAlignmentOptions.Center, TextDark);
@@ -446,6 +463,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
         currentQuizIndex = 0;
         selectedQuizOptionIndex = -1;
         currentQuizSubmitted = false;
+        pendingQuizExitReturnsHome = false;
+        pendingQuizExitClosesPanel = false;
     }
 
     private void ShowQuizQuestion()
@@ -594,6 +613,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (ShouldConfirmQuizExit())
         {
             pendingQuizExitClosesPanel = false;
+            pendingQuizExitReturnsHome = false;
             quizLeaveConfirmRoot.SetActive(true);
             return;
         }
@@ -606,11 +626,25 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (ShouldConfirmQuizExit())
         {
             pendingQuizExitClosesPanel = true;
+            pendingQuizExitReturnsHome = false;
             quizLeaveConfirmRoot.SetActive(true);
             return;
         }
 
         Hide();
+    }
+
+    private void HandleHomeButton()
+    {
+        if (ShouldConfirmQuizExit())
+        {
+            pendingQuizExitClosesPanel = false;
+            pendingQuizExitReturnsHome = true;
+            quizLeaveConfirmRoot.SetActive(true);
+            return;
+        }
+
+        recognitionManager?.EnterHomeMode();
     }
 
     private void ConfirmLeaveQuiz()
@@ -621,6 +655,10 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (pendingQuizExitClosesPanel)
         {
             Hide();
+        }
+        else if (pendingQuizExitReturnsHome)
+        {
+            recognitionManager?.EnterHomeMode();
         }
         else
         {

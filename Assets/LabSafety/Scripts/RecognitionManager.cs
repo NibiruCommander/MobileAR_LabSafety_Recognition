@@ -1,6 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum LabSafetyAppMode
+{
+    Home,
+    ARTraining,
+    EmergencyNavigation
+}
+
 public class RecognitionManager : MonoBehaviour
 {
     public SafetyContentManager safetyContentManager;
@@ -14,6 +21,7 @@ public class RecognitionManager : MonoBehaviour
     public bool recognitionPaused;
     public bool targetInfoCardsSuppressed;
     public string mockDeviceId = "centrifuge_01";
+    public LabSafetyAppMode currentMode = LabSafetyAppMode.Home;
 
     private readonly HashSet<string> visibleTargets = new HashSet<string>();
     private EquipmentData currentDeviceInfo;
@@ -131,7 +139,7 @@ public class RecognitionManager : MonoBehaviour
     {
         EnsureReferences();
 
-        if (deviceInfo == null)
+        if (deviceInfo == null || currentMode != LabSafetyAppMode.ARTraining)
         {
             return;
         }
@@ -150,7 +158,7 @@ public class RecognitionManager : MonoBehaviour
 
     public bool CanHandleNewRecognition()
     {
-        return !recognitionPaused;
+        return currentMode == LabSafetyAppMode.ARTraining && !recognitionPaused;
     }
 
     public void SetRecognitionPaused(bool paused)
@@ -160,8 +168,16 @@ public class RecognitionManager : MonoBehaviour
 
     public void OnDetailPanelClosed()
     {
-        SetRecognitionPaused(false);
-        SetTargetInfoCardsSuppressed(false);
+        if (currentMode == LabSafetyAppMode.ARTraining)
+        {
+            SetRecognitionPaused(false);
+            SetTargetInfoCardsSuppressed(false);
+        }
+        else
+        {
+            SetRecognitionPaused(true);
+            SetTargetInfoCardsSuppressed(true);
+        }
     }
 
     public void SetTargetInfoCardsSuppressed(bool suppressed)
@@ -177,7 +193,99 @@ public class RecognitionManager : MonoBehaviour
 
     public bool CanShowTargetInfoCards()
     {
-        return !targetInfoCardsSuppressed && !ARTargetInfoCard.GlobalSuppressed;
+        return currentMode == LabSafetyAppMode.ARTraining && !targetInfoCardsSuppressed && !ARTargetInfoCard.GlobalSuppressed;
+    }
+
+    public void EnterHomeMode()
+    {
+        EnsureReferences();
+        currentMode = LabSafetyAppMode.Home;
+
+        if (detailPanelUI != null)
+        {
+            detailPanelUI.HideForModeChange();
+        }
+
+        if (emergencyNavigationUI != null)
+        {
+            emergencyNavigationUI.Hide(false);
+        }
+
+        SetTrainingHudVisible(false);
+        SetRecognitionPaused(true);
+        SetTargetInfoCardsSuppressed(true);
+
+        if (showScreenDebugOverlay && infoOverlayUI != null)
+        {
+            infoOverlayUI.Hide();
+        }
+
+        if (homeDashboardUI != null)
+        {
+            homeDashboardUI.ShowHome();
+        }
+    }
+
+    public void EnterARTrainingMode()
+    {
+        EnsureReferences();
+        currentMode = LabSafetyAppMode.ARTraining;
+
+        if (homeDashboardUI != null)
+        {
+            homeDashboardUI.HideHome();
+        }
+
+        if (emergencyNavigationUI != null)
+        {
+            emergencyNavigationUI.Hide(false);
+        }
+
+        SetTrainingHudVisible(true);
+        SetRecognitionPaused(false);
+        SetTargetInfoCardsSuppressed(false);
+
+        if (labTrainingProgressHUD != null)
+        {
+            labTrainingProgressHUD.Refresh();
+        }
+    }
+
+    public void EnterEmergencyNavigationMode(LabHomeDashboardUI dashboard)
+    {
+        EnsureReferences();
+        currentMode = LabSafetyAppMode.EmergencyNavigation;
+
+        if (homeDashboardUI != null)
+        {
+            homeDashboardUI.HideHome();
+        }
+
+        if (detailPanelUI != null)
+        {
+            detailPanelUI.HideForModeChange();
+        }
+
+        if (emergencyNavigationUI == null)
+        {
+            emergencyNavigationUI = EmergencyNavigationDemoUI.CreateDefaultNavigation();
+        }
+
+        SetTrainingHudVisible(false);
+        SetRecognitionPaused(true);
+        SetTargetInfoCardsSuppressed(true);
+        emergencyNavigationUI.recognitionManager = this;
+        emergencyNavigationUI.Show(dashboard);
+    }
+
+    private void SetTrainingHudVisible(bool visible)
+    {
+        if (labTrainingProgressHUD == null)
+        {
+            return;
+        }
+
+        labTrainingProgressHUD.gameObject.SetActive(visible);
     }
 
     public void HideAllTargetInfoCards()
@@ -230,6 +338,7 @@ public class RecognitionManager : MonoBehaviour
         {
             labTrainingProgressHUD.safetyContentManager = safetyContentManager;
             labTrainingProgressHUD.recognitionManager = this;
+            labTrainingProgressHUD.gameObject.SetActive(currentMode == LabSafetyAppMode.ARTraining);
         }
 
         if (showHomeDashboardOnStart && homeDashboardUI == null)
