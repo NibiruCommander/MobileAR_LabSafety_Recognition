@@ -102,7 +102,7 @@ public class LabHomeDashboardUI : MonoBehaviour
             return;
         }
 
-        HideHome();
+        LabSafetySceneFlow.LoadARTraining();
     }
 
     private void OpenEmergencyNavigation()
@@ -115,7 +115,7 @@ public class LabHomeDashboardUI : MonoBehaviour
             return;
         }
 
-        HideHome();
+        LabSafetySceneFlow.LoadEmergencyNavigation();
     }
 
     private void RefreshTutorPrompt()

@@ -6,34 +6,24 @@ using UnityEngine.UI;
 public class EmergencyNavigationDemoUI : MonoBehaviour
 {
     public RecognitionManager recognitionManager;
+    public FacilityManager facilityManager;
+    public MiniMapController miniMapController;
+    public NavigationManager navigationManager;
+    public ARMarkerController arMarkerController;
     public GameObject panel;
+    public GameObject drawerPanel;
+    public GameObject detailCard;
     public TMP_Text statusText;
-    public TMP_Text routeText;
-    public TMP_Text pointText;
+    public TMP_Text detailText;
 
     private LabHomeDashboardUI returnDashboard;
-    private GameObject exitMarker;
-    private GameObject toolMarker;
-    private GameObject directionHint;
-    private GameObject routeArrowLayer;
-    private GameObject detailCard;
-    private TMP_Text detailText;
-    private TMP_Text exitToggleText;
-    private TMP_Text toolToggleText;
-    private TMP_Text routeToggleText;
 
-    private bool showExit = true;
-    private bool showTools = true;
-    private bool routeActive;
-    private float simulatedBearing;
-
-    private static readonly Color Overlay = new Color(0.015f, 0.055f, 0.13f, 0.12f);
+    private static readonly Color Overlay = new Color(0.015f, 0.055f, 0.13f, 0.10f);
     private static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.90f);
     private static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 0.94f);
     private static readonly Color Gold = new Color(0.86f, 0.66f, 0.24f, 1f);
-    private static readonly Color SafetyGreen = new Color(0.12f, 0.60f, 0.34f, 1f);
-    private static readonly Color EmergencyRed = new Color(0.72f, 0.18f, 0.18f, 1f);
     private static readonly Color ToolBlue = new Color(0.02f, 0.36f, 0.68f, 1f);
+    private static readonly Color EmergencyRed = new Color(0.72f, 0.18f, 0.18f, 1f);
     private static readonly Color TextDark = new Color(0.04f, 0.08f, 0.13f, 1f);
     private static readonly Color CardWhite = new Color(0.94f, 0.97f, 1f, 1f);
     private static Sprite roundedSprite;
@@ -42,7 +32,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     {
         EnsureEventSystem();
 
-        GameObject canvasObject = new GameObject("EmergencyNavigationDemoCanvas");
+        GameObject canvasObject = new GameObject("EmergencyNavigationScaffoldCanvas");
         Canvas canvas = canvasObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 260;
@@ -56,6 +46,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         canvasObject.AddComponent<GraphicRaycaster>();
 
         EmergencyNavigationDemoUI navigationUI = canvasObject.AddComponent<EmergencyNavigationDemoUI>();
+        navigationUI.EnsureControllers();
         navigationUI.BuildUI(canvasObject.transform);
         navigationUI.Hide(false);
         return navigationUI;
@@ -64,6 +55,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public void Show(LabHomeDashboardUI dashboard)
     {
         returnDashboard = dashboard;
+        EnsureControllers();
         EnsureUIBuilt();
 
         if (panel != null)
@@ -82,7 +74,10 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             recognitionManager.SetTargetInfoCardsSuppressed(true);
         }
 
-        Refresh();
+        drawerPanel.SetActive(false);
+        detailCard.SetActive(false);
+        arMarkerController.HideMarker();
+        navigationManager.SetNavigationMode(false);
     }
 
     public void Hide(bool returnHome)
@@ -105,210 +100,152 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void EnsureControllers()
     {
-        if (panel == null || !panel.activeSelf)
+        if (facilityManager == null)
         {
-            return;
+            facilityManager = GetComponent<FacilityManager>() ?? gameObject.AddComponent<FacilityManager>();
         }
 
-        simulatedBearing += Time.unscaledDeltaTime * 0.32f;
-        float exitDirection = Mathf.Sin(simulatedBearing);
-        bool exitInView = exitDirection > -0.28f;
-
-        SetMarkerVisible(exitMarker, showExit && exitInView);
-        SetMarkerVisible(directionHint, showExit && !exitInView);
-        SetMarkerVisible(toolMarker, showTools);
-        SetMarkerVisible(routeArrowLayer, routeActive && exitInView);
-
-        if (exitMarker != null)
+        if (miniMapController == null)
         {
-            RectTransform rect = exitMarker.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(Mathf.Lerp(0.26f, 0.52f, (exitDirection + 1f) * 0.5f), 0.58f);
-            rect.anchorMax = new Vector2(rect.anchorMin.x + 0.24f, 0.67f);
+            miniMapController = GetComponent<MiniMapController>() ?? gameObject.AddComponent<MiniMapController>();
         }
 
-        if (directionHint != null)
+        if (navigationManager == null)
         {
-            TMP_Text hint = directionHint.GetComponentInChildren<TMP_Text>();
-            if (hint != null)
-            {
-                hint.text = exitDirection <= -0.28f ? "Safe exit is left - turn camera" : "Safe exit ahead";
-            }
-        }
-    }
-
-    private void ToggleExit()
-    {
-        showExit = !showExit;
-        Refresh();
-    }
-
-    private void ToggleTools()
-    {
-        showTools = !showTools;
-        Refresh();
-    }
-
-    private void ToggleRoute()
-    {
-        routeActive = !routeActive;
-        Refresh();
-    }
-
-    private void ShowExitDetail()
-    {
-        routeActive = true;
-        SetDetail("Nearest Safe Exit", "Follow the overlaid route arrows to the north corridor exit. This is demo guidance based on fixed mock points.");
-        Refresh();
-    }
-
-    private void ShowToolDetail()
-    {
-        SetDetail("Emergency Tool", "Wall extinguisher cabinet. Use only if trained and the fire is small. Evacuation remains the priority.");
-    }
-
-    private void SetDetail(string title, string body)
-    {
-        if (detailCard != null)
-        {
-            detailCard.SetActive(true);
+            navigationManager = GetComponent<NavigationManager>() ?? gameObject.AddComponent<NavigationManager>();
         }
 
-        if (detailText != null)
+        if (arMarkerController == null)
         {
-            detailText.text = $"{title}\n{body}";
-        }
-    }
-
-    private void Refresh()
-    {
-        if (statusText != null)
-        {
-            statusText.text = "Emergency AR Navigation - demo fixed route";
+            arMarkerController = GetComponent<ARMarkerController>() ?? gameObject.AddComponent<ARMarkerController>();
         }
 
-        if (pointText != null)
-        {
-            pointText.text = "Mock Map\nYou -> Exit\nTool near door";
-        }
-
-        if (routeText != null)
-        {
-            routeText.text = routeActive
-                ? "Route active: follow the AR arrows toward the nearest safe exit."
-                : "Tap the EXIT marker or Route to show evacuation arrows.";
-        }
-
-        if (exitToggleText != null)
-        {
-            exitToggleText.text = showExit ? "Hide Exit" : "Show Exit";
-        }
-
-        if (toolToggleText != null)
-        {
-            toolToggleText.text = showTools ? "Hide Tools" : "Show Tools";
-        }
-
-        if (routeToggleText != null)
-        {
-            routeToggleText.text = routeActive ? "Hide Route" : "Show Route";
-        }
+        arMarkerController.facilityManager = facilityManager;
     }
 
     private void BuildUI(Transform canvasTransform)
     {
-        panel = CreatePanel(canvasTransform, "EmergencyNavigationPanel", Vector2.zero, Vector2.one, Overlay);
+        panel = CreatePanel(canvasTransform, "EmergencyNavigationScaffoldPanel", Vector2.zero, Vector2.one, Overlay);
 
-        GameObject topStatus = CreatePanel(panel.transform, "TopStatus", new Vector2(0.24f, 0.91f), new Vector2(0.76f, 0.975f), Navy);
-        statusText = CreateText(topStatus.transform, "StatusText", 24, new Vector2(0.05f, 0.15f), new Vector2(0.95f, 0.85f), TextAlignmentOptions.Center, Color.white);
+        GameObject statusCard = CreatePanel(panel.transform, "StatusCard", new Vector2(0.24f, 0.91f), new Vector2(0.76f, 0.975f), Navy);
+        statusText = CreateText(statusCard.transform, "StatusText", 22, new Vector2(0.05f, 0.14f), new Vector2(0.95f, 0.86f), TextAlignmentOptions.Center, Color.white);
+        navigationManager.statusText = statusText;
 
         Button backButton = CreateButton(panel.transform, "BackHomeButton", "Home", 24, new Vector2(0.78f, 0.91f), new Vector2(0.94f, 0.975f), Gold, TextDark);
         backButton.onClick.AddListener(() => Hide(true));
 
-        BuildMiniMap(panel.transform);
-        BuildRightRail(panel.transform);
-        BuildARMarkers(panel.transform);
+        miniMapController.Build(panel.transform, CreatePanel, CreateText);
+        BuildPrimaryRail(panel.transform);
+        BuildFacilityDrawer(panel.transform);
+        BuildARScaffold(panel.transform);
+        BuildDetailCard(panel.transform);
 
-        GameObject instruction = CreatePanel(panel.transform, "NavigationInstruction", new Vector2(0.08f, 0.07f), new Vector2(0.72f, 0.15f), Navy);
-        routeText = CreateText(instruction.transform, "RouteText", 23, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.90f), TextAlignmentOptions.Left, Color.white);
+        navigationManager.SetNavigationMode(false);
+    }
 
-        detailCard = CreatePanel(panel.transform, "DetailCard", new Vector2(0.08f, 0.17f), new Vector2(0.72f, 0.30f), CardWhite);
-        detailText = CreateText(detailCard.transform, "DetailText", 23, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft, TextDark);
+    private void BuildPrimaryRail(Transform parent)
+    {
+        GameObject rail = CreatePanel(parent, "RightPrimaryRail", new Vector2(0.76f, 0.50f), new Vector2(0.96f, 0.76f), Navy);
+
+        Button emergencyButton = CreateButton(rail.transform, "EmergencyButton", "Emergency", 20, new Vector2(0.10f, 0.56f), new Vector2(0.90f, 0.88f), EmergencyRed, Color.white);
+        emergencyButton.onClick.AddListener(EnterDemoNavigationMode);
+
+        Button facilitiesButton = CreateButton(rail.transform, "FacilitiesButton", "Facilities", 20, new Vector2(0.10f, 0.14f), new Vector2(0.90f, 0.46f), ToolBlue, Color.white);
+        facilitiesButton.onClick.AddListener(ToggleFacilitiesDrawer);
+    }
+
+    private void BuildFacilityDrawer(Transform parent)
+    {
+        drawerPanel = CreatePanel(parent, "FacilitiesDrawer", new Vector2(0.58f, 0.24f), new Vector2(0.96f, 0.50f), DeepBlue);
+        CreateText(drawerPanel.transform, "DrawerTitle", 20, new Vector2(0.06f, 0.84f), new Vector2(0.94f, 0.96f), TextAlignmentOptions.Left, Gold).text = "Facilities";
+
+        CreateFacilityButton(FacilityType.FireExtinguisher, 0);
+        CreateFacilityButton(FacilityType.FirstAidKit, 1);
+        CreateFacilityButton(FacilityType.EyewashStation, 2);
+        CreateFacilityButton(FacilityType.EmergencyShower, 3);
+        CreateFacilityButton(FacilityType.EmergencyStop, 4);
+        CreateFacilityButton(FacilityType.HazardSource, 5);
+
+        drawerPanel.SetActive(false);
+    }
+
+    private void BuildARScaffold(Transform parent)
+    {
+        arMarkerController.Build(parent, CreateButton);
+
+        GameObject hint = CreatePanel(parent, "ARScaffoldHint", new Vector2(0.10f, 0.07f), new Vector2(0.70f, 0.15f), Navy);
+        CreateText(hint.transform, "HintText", 22, new Vector2(0.05f, 0.12f), new Vector2(0.95f, 0.88f), TextAlignmentOptions.Left, Color.white)
+            .text = "Scaffold mode: AR markers appear after selecting a facility. Real visibility will use lab coordinates and tracking data.";
+
+        navigationManager.arrowLayer = new GameObject("DemoNavigationArrowLayer");
+        navigationManager.arrowLayer.transform.SetParent(parent, false);
+        RectTransform arrowRect = navigationManager.arrowLayer.AddComponent<RectTransform>();
+        arrowRect.anchorMin = Vector2.zero;
+        arrowRect.anchorMax = Vector2.one;
+        arrowRect.offsetMin = Vector2.zero;
+        arrowRect.offsetMax = Vector2.zero;
+        CreateArrow(navigationManager.arrowLayer.transform, "DemoArrowNear", new Vector2(0.34f, 0.34f), new Vector2(0.60f, 0.40f));
+        CreateArrow(navigationManager.arrowLayer.transform, "DemoArrowFar", new Vector2(0.40f, 0.48f), new Vector2(0.66f, 0.54f));
+    }
+
+    private void BuildDetailCard(Transform parent)
+    {
+        detailCard = CreatePanel(parent, "FacilityDetailCard", new Vector2(0.08f, 0.17f), new Vector2(0.72f, 0.34f), CardWhite);
+        detailText = CreateText(detailCard.transform, "DetailText", 22, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft, TextDark);
         detailCard.SetActive(false);
-
-        Refresh();
     }
 
-    private void BuildMiniMap(Transform parent)
+    private void CreateFacilityButton(FacilityType type, int index)
     {
-        GameObject mapCard = CreatePanel(parent, "MockMapCard", new Vector2(0.04f, 0.74f), new Vector2(0.33f, 0.93f), DeepBlue);
-        pointText = CreateText(mapCard.transform, "MockMapTitle", 20, new Vector2(0.08f, 0.72f), new Vector2(0.92f, 0.94f), TextAlignmentOptions.Center, CardWhite);
-
-        CreatePanel(mapCard.transform, "MapRoom", new Vector2(0.12f, 0.16f), new Vector2(0.88f, 0.68f), new Color(0.04f, 0.10f, 0.18f, 1f));
-        CreateMapPoint(mapCard.transform, "You", new Vector2(0.20f, 0.24f), SafetyGreen, "YOU");
-        CreateMapPoint(mapCard.transform, "Exit", new Vector2(0.66f, 0.52f), Gold, "EXIT");
-        CreateMapPoint(mapCard.transform, "Tool", new Vector2(0.52f, 0.28f), ToolBlue, "TOOL");
+        float top = 0.78f - index * 0.12f;
+        Button button = CreateButton(drawerPanel.transform, type.ToString() + "Button", facilityManager.GetDisplayName(type), 16, new Vector2(0.06f, top - 0.08f), new Vector2(0.94f, top), CardWhite, TextDark);
+        button.onClick.AddListener(() => SelectFacility(type));
     }
 
-    private void BuildRightRail(Transform parent)
+    private void ToggleFacilitiesDrawer()
     {
-        GameObject rail = CreatePanel(parent, "RightToolRail", new Vector2(0.76f, 0.30f), new Vector2(0.96f, 0.78f), Navy);
-        exitToggleText = CreateRailButton(rail.transform, "ExitToggle", "Hide Exit", new Vector2(0.10f, 0.73f), new Vector2(0.90f, 0.91f), SafetyGreen, ToggleExit);
-        toolToggleText = CreateRailButton(rail.transform, "ToolToggle", "Hide Tools", new Vector2(0.10f, 0.50f), new Vector2(0.90f, 0.68f), ToolBlue, ToggleTools);
-        routeToggleText = CreateRailButton(rail.transform, "RouteToggle", "Show Route", new Vector2(0.10f, 0.27f), new Vector2(0.90f, 0.45f), Gold, ToggleRoute);
-        CreateRailButton(rail.transform, "InfoToggle", "Info", new Vector2(0.10f, 0.04f), new Vector2(0.90f, 0.22f), CardWhite, ShowToolDetail);
+        drawerPanel.SetActive(!drawerPanel.activeSelf);
     }
 
-    private void BuildARMarkers(Transform parent)
+    private void SelectFacility(FacilityType type)
     {
-        exitMarker = CreateButton(parent, "SafeExitMarker", "EXIT\nTap for route", 24, new Vector2(0.42f, 0.58f), new Vector2(0.66f, 0.67f), Gold, TextDark).gameObject;
-        exitMarker.GetComponent<Button>().onClick.AddListener(ShowExitDetail);
-
-        toolMarker = CreateButton(parent, "ToolMarker", "EXTINGUISHER\nUse guide", 21, new Vector2(0.20f, 0.42f), new Vector2(0.48f, 0.51f), ToolBlue, Color.white).gameObject;
-        toolMarker.GetComponent<Button>().onClick.AddListener(ShowToolDetail);
-
-        directionHint = CreatePanel(parent, "DirectionHint", new Vector2(0.05f, 0.49f), new Vector2(0.35f, 0.57f), EmergencyRed);
-        CreateText(directionHint.transform, "DirectionText", 21, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white);
-
-        routeArrowLayer = new GameObject("RouteArrowLayer");
-        routeArrowLayer.transform.SetParent(parent, false);
-        RectTransform routeRect = routeArrowLayer.AddComponent<RectTransform>();
-        routeRect.anchorMin = Vector2.zero;
-        routeRect.anchorMax = Vector2.one;
-        routeRect.offsetMin = Vector2.zero;
-        routeRect.offsetMax = Vector2.zero;
-
-        CreateArrow(routeArrowLayer.transform, "ArrowNear", new Vector2(0.36f, 0.33f), new Vector2(0.58f, 0.39f));
-        CreateArrow(routeArrowLayer.transform, "ArrowMid", new Vector2(0.40f, 0.43f), new Vector2(0.62f, 0.49f));
-        CreateArrow(routeArrowLayer.transform, "ArrowFar", new Vector2(0.44f, 0.53f), new Vector2(0.66f, 0.59f));
+        FacilityData facility = facilityManager.GetFirstFacility(type);
+        drawerPanel.SetActive(false);
+        detailCard.SetActive(false);
+        navigationManager.SetNavigationMode(false);
+        arMarkerController.ShowFacility(facility, ShowFacilityDetail);
     }
 
-    private TMP_Text CreateRailButton(Transform parent, string name, string label, Vector2 anchorMin, Vector2 anchorMax, Color background, UnityEngine.Events.UnityAction action)
+    private void EnterDemoNavigationMode()
     {
-        Button button = CreateButton(parent, name, label, 18, anchorMin, anchorMax, background, background == CardWhite ? TextDark : Color.white);
-        button.onClick.AddListener(action);
-        return button.GetComponentInChildren<TMP_Text>();
+        drawerPanel.SetActive(false);
+        detailCard.SetActive(false);
+        arMarkerController.HideMarker();
+        navigationManager.SetNavigationMode(true);
     }
 
-    private void CreateMapPoint(Transform parent, string name, Vector2 center, Color color, string label)
+    private void ShowFacilityDetail(FacilityData facility)
     {
-        GameObject point = CreatePanel(parent, "MapPoint" + name, center - new Vector2(0.045f, 0.035f), center + new Vector2(0.045f, 0.035f), color);
-        CreateText(point.transform, name + "Label", 11, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white).text = label;
+        if (facility == null)
+        {
+            return;
+        }
+
+        detailCard.SetActive(true);
+        detailText.text =
+            $"{facility.title}\n" +
+            $"Description: {facility.description}\n" +
+            $"Location: {facility.location}\n" +
+            $"Usage Guide: {facility.usageGuide}";
     }
 
     private void CreateArrow(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)
     {
-        GameObject arrow = CreatePanel(parent, name, anchorMin, anchorMax, new Color(0.12f, 0.60f, 0.34f, 0.90f));
-        CreateText(arrow.transform, name + "Text", 24, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white).text = ">>> EXIT";
-    }
-
-    private void SetMarkerVisible(GameObject marker, bool visible)
-    {
-        if (marker != null && marker.activeSelf != visible)
-        {
-            marker.SetActive(visible);
-        }
+        GameObject arrow = CreatePanel(parent, name, anchorMin, anchorMax, new Color(0.12f, 0.60f, 0.34f, 0.88f));
+        CreateText(arrow.transform, name + "Text", 22, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white)
+            .text = "Demo Navigation Mode  >>>";
     }
 
     private void EnsureUIBuilt()

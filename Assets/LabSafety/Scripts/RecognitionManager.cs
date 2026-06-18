@@ -31,6 +31,11 @@ public class RecognitionManager : MonoBehaviour
         EnsureReferences();
     }
 
+    private void Start()
+    {
+        ApplyPendingSceneMode();
+    }
+
     public void OnTargetRecognized(string deviceId)
     {
         OnTargetRecognized(deviceId, deviceId);
@@ -198,6 +203,12 @@ public class RecognitionManager : MonoBehaviour
 
     public void EnterHomeMode()
     {
+        if (LabSafetySceneFlow.IsHomeSceneAvailable() && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != LabSafetySceneFlow.HomeSceneName)
+        {
+            LabSafetySceneFlow.LoadHome();
+            return;
+        }
+
         EnsureReferences();
         currentMode = LabSafetyAppMode.Home;
 
@@ -230,6 +241,7 @@ public class RecognitionManager : MonoBehaviour
     {
         EnsureReferences();
         currentMode = LabSafetyAppMode.ARTraining;
+        LabSafetySceneFlow.ClearPendingMode();
 
         if (homeDashboardUI != null)
         {
@@ -255,6 +267,7 @@ public class RecognitionManager : MonoBehaviour
     {
         EnsureReferences();
         currentMode = LabSafetyAppMode.EmergencyNavigation;
+        LabSafetySceneFlow.ClearPendingMode();
 
         if (homeDashboardUI != null)
         {
@@ -286,6 +299,20 @@ public class RecognitionManager : MonoBehaviour
         }
 
         labTrainingProgressHUD.gameObject.SetActive(visible);
+    }
+
+    private void ApplyPendingSceneMode()
+    {
+        if (LabSafetySceneFlow.PendingMode == LabSafetyAppMode.EmergencyNavigation)
+        {
+            EnterEmergencyNavigationMode(homeDashboardUI);
+            return;
+        }
+
+        if (LabSafetySceneFlow.PendingMode == LabSafetyAppMode.ARTraining)
+        {
+            EnterARTrainingMode();
+        }
     }
 
     public void HideAllTargetInfoCards()

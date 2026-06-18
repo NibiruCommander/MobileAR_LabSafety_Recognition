@@ -117,12 +117,14 @@ public class LabTrainingProgressHUD : MonoBehaviour
 
     private void BuildUI(Transform canvasTransform)
     {
-        GameObject root = CreatePanel(canvasTransform, "ProgressHUDPanel", new Vector2(0.03f, 0.90f), new Vector2(0.45f, 0.985f), new Color(0.015f, 0.055f, 0.13f, 0.94f));
-
-        titleText = CreateText(root.transform, "Title", 26, new Vector2(0.06f, 0.52f), new Vector2(0.48f, 0.92f), TextAnchor.MiddleLeft, Color.white);
-        progressText = CreateText(root.transform, "Progress", 24, new Vector2(0.50f, 0.52f), new Vector2(0.70f, 0.92f), TextAnchor.MiddleRight, new Color(1f, 0.88f, 0.48f, 1f));
-        homeButton = CreateButton(root.transform, "HomeButton", "Home", 22, new Vector2(0.74f, 0.48f), new Vector2(0.96f, 0.92f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
+        GameObject homeRoot = CreatePanel(canvasTransform, "HomeHUDPanel", new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), new Color(0.015f, 0.055f, 0.13f, 0.94f));
+        homeButton = CreateButton(homeRoot.transform, "HomeButton", "Home", 22, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.84f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
         homeButton.onClick.AddListener(ReturnHome);
+
+        GameObject root = CreatePanel(canvasTransform, "ProgressHUDPanel", new Vector2(0.62f, 0.90f), new Vector2(0.97f, 0.985f), new Color(0.015f, 0.055f, 0.13f, 0.94f));
+
+        titleText = CreateText(root.transform, "Title", 24, new Vector2(0.06f, 0.52f), new Vector2(0.62f, 0.92f), TextAnchor.MiddleLeft, Color.white);
+        progressText = CreateText(root.transform, "Progress", 24, new Vector2(0.64f, 0.52f), new Vector2(0.94f, 0.92f), TextAnchor.MiddleRight, new Color(1f, 0.88f, 0.48f, 1f));
 
         GameObject barBack = CreatePanel(root.transform, "BarBack", new Vector2(0.06f, 0.18f), new Vector2(0.94f, 0.36f), new Color(0.02f, 0.16f, 0.32f, 1f));
         GameObject barFill = CreatePanel(barBack.transform, "BarFill", Vector2.zero, new Vector2(0.01f, 1f), new Color(0.12f, 0.68f, 0.42f, 1f));

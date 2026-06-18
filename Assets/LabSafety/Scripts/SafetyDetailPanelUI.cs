@@ -12,7 +12,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
     public TMP_Text progressText;
     public Image progressFillImage;
     public Button closeButton;
-    public Button homeButton;
 
     private static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.98f);
     private static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 1f);
@@ -69,7 +68,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private bool quizFinished;
     private bool quizAllCorrect;
     private bool pendingQuizExitClosesPanel;
-    private bool pendingQuizExitReturnsHome;
     private bool moduleScrolledToBottom;
     private int submittedQuizCount;
 
@@ -184,9 +182,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private void BuildFirstLevelPage()
     {
-        titleText = CreateText(firstLevelPage.transform, "DeviceTitle", 46, new Vector2(0.06f, 0.88f), new Vector2(0.70f, 0.97f), TextAlignmentOptions.Left, Color.white);
-        homeButton = CreateButton(firstLevelPage.transform, "HomeButton", "Home", 26, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), Gold, TextDark);
-        homeButton.onClick.AddListener(HandleHomeButton);
+        titleText = CreateText(firstLevelPage.transform, "DeviceTitle", 46, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.97f), TextAlignmentOptions.Left, Color.white);
         subtitleText = CreateText(firstLevelPage.transform, "DeviceSubtitle", 26, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, CardWhite);
         progressText = CreateText(firstLevelPage.transform, "ProgressText", 26, new Vector2(0.06f, 0.75f), new Vector2(0.94f, 0.80f), TextAlignmentOptions.Left, CardWhite);
 
@@ -211,8 +207,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
         Button backButton = CreateButton(secondLevelPage.transform, "BackButton", "Back", 26, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), Gold, TextDark);
         backButton.onClick.AddListener(HandleBackButton);
 
-        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondHomeButton", "Home", 26, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), Gold, TextDark);
-        secondCloseButton.onClick.AddListener(HandleHomeButton);
+        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondCloseButton", "Close", 26, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), Gold, TextDark);
+        secondCloseButton.onClick.AddListener(HandleSecondCloseButton);
 
         secondTitleText = CreateText(secondLevelPage.transform, "SecondTitle", 40, new Vector2(0.26f, 0.90f), new Vector2(0.74f, 0.98f), TextAlignmentOptions.Center, Color.white);
 
@@ -463,7 +459,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
         currentQuizIndex = 0;
         selectedQuizOptionIndex = -1;
         currentQuizSubmitted = false;
-        pendingQuizExitReturnsHome = false;
         pendingQuizExitClosesPanel = false;
     }
 
@@ -613,7 +608,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (ShouldConfirmQuizExit())
         {
             pendingQuizExitClosesPanel = false;
-            pendingQuizExitReturnsHome = false;
             quizLeaveConfirmRoot.SetActive(true);
             return;
         }
@@ -626,25 +620,11 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (ShouldConfirmQuizExit())
         {
             pendingQuizExitClosesPanel = true;
-            pendingQuizExitReturnsHome = false;
             quizLeaveConfirmRoot.SetActive(true);
             return;
         }
 
         Hide();
-    }
-
-    private void HandleHomeButton()
-    {
-        if (ShouldConfirmQuizExit())
-        {
-            pendingQuizExitClosesPanel = false;
-            pendingQuizExitReturnsHome = true;
-            quizLeaveConfirmRoot.SetActive(true);
-            return;
-        }
-
-        recognitionManager?.EnterHomeMode();
     }
 
     private void ConfirmLeaveQuiz()
@@ -655,10 +635,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (pendingQuizExitClosesPanel)
         {
             Hide();
-        }
-        else if (pendingQuizExitReturnsHome)
-        {
-            recognitionManager?.EnterHomeMode();
         }
         else
         {
