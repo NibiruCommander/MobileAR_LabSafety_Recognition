@@ -41,7 +41,7 @@ public class InfoOverlayUI : MonoBehaviour
         return overlay;
     }
 
-    public void Show(DeviceInfo deviceInfo)
+    public void Show(EquipmentData deviceInfo)
     {
         if (panel != null)
         {
@@ -49,10 +49,10 @@ public class InfoOverlayUI : MonoBehaviour
         }
 
         string fullInfo =
-            $"{deviceInfo.deviceName}\n\n" +
-            $"Risk: {deviceInfo.risk}\n\n" +
-            $"Operation: {deviceInfo.operationRule}\n\n" +
-            $"Emergency: {deviceInfo.emergencyAction}";
+            $"{deviceInfo.DisplayName}\n\n" +
+            $"Risk: {deviceInfo.RiskDescription}\n\n" +
+            $"Operation: {deviceInfo.OperationGuide}\n\n" +
+            $"Emergency: {deviceInfo.EmergencyResponse}";
 
         if (fullInfoText != null)
         {
@@ -61,22 +61,22 @@ public class InfoOverlayUI : MonoBehaviour
 
         if (deviceNameText != null)
         {
-            deviceNameText.text = deviceInfo.deviceName;
+            deviceNameText.text = deviceInfo.DisplayName;
         }
 
         if (riskText != null)
         {
-            riskText.text = $"Risk: {deviceInfo.risk}";
+            riskText.text = $"Risk: {deviceInfo.RiskDescription}";
         }
 
         if (operationRuleText != null)
         {
-            operationRuleText.text = $"Operation: {deviceInfo.operationRule}";
+            operationRuleText.text = $"Operation: {deviceInfo.OperationGuide}";
         }
 
         if (emergencyActionText != null)
         {
-            emergencyActionText.text = $"Emergency: {deviceInfo.emergencyAction}";
+            emergencyActionText.text = $"Emergency: {deviceInfo.EmergencyResponse}";
         }
     }
 

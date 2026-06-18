@@ -6,11 +6,14 @@ public class RecognitionManager : MonoBehaviour
     public SafetyContentManager safetyContentManager;
     public InfoOverlayUI infoOverlayUI;
     public SafetyDetailPanelUI detailPanelUI;
+    public LabTrainingProgressHUD labTrainingProgressHUD;
     public bool showScreenDebugOverlay;
+    public bool recognitionPaused;
+    public bool targetInfoCardsSuppressed;
     public string mockDeviceId = "centrifuge_01";
 
     private readonly HashSet<string> visibleTargets = new HashSet<string>();
-    private DeviceInfo currentDeviceInfo;
+    private EquipmentData currentDeviceInfo;
 
     private void Awake()
     {
@@ -26,13 +29,18 @@ public class RecognitionManager : MonoBehaviour
     {
         EnsureReferences();
 
+        if (recognitionPaused)
+        {
+            return;
+        }
+
         if (safetyContentManager == null)
         {
             Debug.LogWarning("RecognitionManager is missing SafetyContentManager.");
             return;
         }
 
-        DeviceInfo deviceInfo = GetDeviceInfo(deviceId);
+        EquipmentData deviceInfo = GetDeviceInfo(deviceId);
 
         if (deviceInfo == null)
         {
@@ -92,7 +100,31 @@ public class RecognitionManager : MonoBehaviour
         OnTargetLost();
     }
 
-    public void ShowDeviceDetails(DeviceInfo deviceInfo)
+    public void OnTargetRecognizedByTargetName(string targetName)
+    {
+        OnTargetRecognizedByTargetName(targetName, targetName);
+    }
+
+    public void OnTargetRecognizedByTargetName(string targetName, string sourceTargetId)
+    {
+        EnsureReferences();
+
+        if (recognitionPaused)
+        {
+            return;
+        }
+
+        EquipmentData equipmentData = GetEquipmentByTargetName(targetName);
+        if (equipmentData == null)
+        {
+            Debug.LogWarning($"No equipment mapping found for Vuforia target: {targetName}");
+            return;
+        }
+
+        OnTargetRecognized(equipmentData.Id, sourceTargetId);
+    }
+
+    public void ShowDeviceDetails(EquipmentData deviceInfo)
     {
         EnsureReferences();
 
@@ -106,7 +138,52 @@ public class RecognitionManager : MonoBehaviour
             detailPanelUI = SafetyDetailPanelUI.CreateDefaultPanel();
         }
 
+        currentDeviceInfo = deviceInfo;
+        SetRecognitionPaused(true);
+        SetTargetInfoCardsSuppressed(true);
+        detailPanelUI.SetRecognitionManager(this);
         detailPanelUI.Show(deviceInfo);
+    }
+
+    public bool CanHandleNewRecognition()
+    {
+        return !recognitionPaused;
+    }
+
+    public void SetRecognitionPaused(bool paused)
+    {
+        recognitionPaused = paused;
+    }
+
+    public void OnDetailPanelClosed()
+    {
+        SetRecognitionPaused(false);
+        SetTargetInfoCardsSuppressed(false);
+    }
+
+    public void SetTargetInfoCardsSuppressed(bool suppressed)
+    {
+        targetInfoCardsSuppressed = suppressed;
+        ARTargetInfoCard.SetGlobalSuppressed(suppressed);
+
+        if (suppressed)
+        {
+            HideAllTargetInfoCards();
+        }
+    }
+
+    public bool CanShowTargetInfoCards()
+    {
+        return !targetInfoCardsSuppressed && !ARTargetInfoCard.GlobalSuppressed;
+    }
+
+    public void HideAllTargetInfoCards()
+    {
+        ARTargetInfoCard[] cards = FindObjectsOfType<ARTargetInfoCard>();
+        foreach (ARTargetInfoCard card in cards)
+        {
+            card.Hide();
+        }
     }
 
     private void EnsureReferences()
@@ -135,9 +212,25 @@ public class RecognitionManager : MonoBehaviour
         {
             detailPanelUI = FindObjectOfType<SafetyDetailPanelUI>();
         }
+
+        if (labTrainingProgressHUD == null)
+        {
+            labTrainingProgressHUD = FindObjectOfType<LabTrainingProgressHUD>();
+        }
+
+        if (labTrainingProgressHUD == null)
+        {
+            labTrainingProgressHUD = LabTrainingProgressHUD.CreateDefaultHUD();
+        }
+
+        if (labTrainingProgressHUD != null)
+        {
+            labTrainingProgressHUD.safetyContentManager = safetyContentManager;
+            labTrainingProgressHUD.recognitionManager = this;
+        }
     }
 
-    public DeviceInfo GetDeviceInfo(string deviceId)
+    public EquipmentData GetDeviceInfo(string deviceId)
     {
         EnsureReferences();
 
@@ -147,5 +240,17 @@ public class RecognitionManager : MonoBehaviour
         }
 
         return safetyContentManager.GetDeviceInfo(deviceId);
+    }
+
+    public EquipmentData GetEquipmentByTargetName(string targetName)
+    {
+        EnsureReferences();
+
+        if (safetyContentManager == null)
+        {
+            return null;
+        }
+
+        return safetyContentManager.GetEquipmentByTargetName(targetName);
     }
 }

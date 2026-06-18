@@ -1,0 +1,244 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class TrainingProgressManager : MonoBehaviour
+{
+    public const string OverviewItem = "Overview";
+    public const string RiskItem = "Risk";
+    public const string OperationItem = "Operation";
+    public const string EmergencyItem = "Emergency";
+    public const string QuizItem = "Quiz";
+
+    private const string PlayerPrefsKey = "LabSafety.RequiredLearningProgress";
+
+    public static event Action ProgressChanged;
+
+    public bool persistToPlayerPrefs = true;
+    public bool resetProgressOnPlayInEditor = true;
+    public List<EquipmentProgressRecord> progressRecords = new List<EquipmentProgressRecord>();
+
+    public static readonly string[] RequiredItems =
+    {
+        OverviewItem,
+        RiskItem,
+        OperationItem,
+        EmergencyItem,
+        QuizItem
+    };
+
+    private void Awake()
+    {
+#if UNITY_EDITOR
+        if (resetProgressOnPlayInEditor)
+        {
+            ResetProgress();
+            return;
+        }
+#endif
+
+        if (persistToPlayerPrefs)
+        {
+            LoadProgress();
+        }
+    }
+
+    public static TrainingProgressManager EnsureInstance()
+    {
+        TrainingProgressManager manager = FindObjectOfType<TrainingProgressManager>();
+        if (manager != null)
+        {
+            return manager;
+        }
+
+        GameObject managerObject = new GameObject("TrainingProgressManager");
+        return managerObject.AddComponent<TrainingProgressManager>();
+    }
+
+    public void MarkLearningItemCompleted(string equipmentId, string itemId)
+    {
+        if (string.IsNullOrWhiteSpace(equipmentId) || string.IsNullOrWhiteSpace(itemId))
+        {
+            return;
+        }
+
+        EquipmentProgressRecord record = GetOrCreateRecord(equipmentId);
+        if (!record.completedItems.Contains(itemId))
+        {
+            record.completedItems.Add(itemId);
+            SaveProgress();
+            ProgressChanged?.Invoke();
+        }
+    }
+
+    public void MarkQuizPassed(string equipmentId)
+    {
+        MarkLearningItemCompleted(equipmentId, QuizItem);
+    }
+
+    public bool IsLearningItemCompleted(string equipmentId, string itemId)
+    {
+        EquipmentProgressRecord record = progressRecords.FirstOrDefault(item => item.equipmentId == equipmentId);
+        return record != null && record.completedItems.Contains(itemId);
+    }
+
+    public float GetEquipmentProgress(string equipmentId)
+    {
+        if (string.IsNullOrWhiteSpace(equipmentId))
+        {
+            return 0f;
+        }
+
+        EquipmentProgressRecord record = progressRecords.FirstOrDefault(item => item.equipmentId == equipmentId);
+        if (record == null)
+        {
+            return 0f;
+        }
+
+        int completedRequiredCount = RequiredItems.Count(record.completedItems.Contains);
+        return completedRequiredCount / (float)RequiredItems.Length;
+    }
+
+    public int GetCompletedRequiredCount(string equipmentId)
+    {
+        EquipmentProgressRecord record = progressRecords.FirstOrDefault(item => item.equipmentId == equipmentId);
+        if (record == null)
+        {
+            return 0;
+        }
+
+        return RequiredItems.Count(record.completedItems.Contains);
+    }
+
+    public void MarkEquipmentCompleted(string equipmentId)
+    {
+        foreach (string itemId in RequiredItems)
+        {
+            MarkLearningItemCompleted(equipmentId, itemId);
+        }
+    }
+
+    public bool IsEquipmentCompleted(string equipmentId)
+    {
+        return GetCompletedRequiredCount(equipmentId) >= RequiredItems.Length;
+    }
+
+    public float GetCompletionPercent(List<EquipmentData> equipments)
+    {
+        List<EquipmentData> trackedEquipments = GetTrackedEquipments(equipments);
+        if (trackedEquipments.Count == 0)
+        {
+            return 0f;
+        }
+
+        float totalProgress = trackedEquipments.Sum(equipment => GetEquipmentProgress(equipment.Id));
+        return totalProgress / trackedEquipments.Count;
+    }
+
+    public int GetOverallCompletedRequiredCount(List<EquipmentData> equipments)
+    {
+        return GetTrackedEquipments(equipments).Sum(equipment => GetCompletedRequiredCount(equipment.Id));
+    }
+
+    public int GetOverallRequiredCount(List<EquipmentData> equipments)
+    {
+        return GetTrackedEquipments(equipments).Count * RequiredItems.Length;
+    }
+
+    [ContextMenu("Reset Training Progress")]
+    public void ResetProgress()
+    {
+        progressRecords.Clear();
+        PlayerPrefs.DeleteKey(PlayerPrefsKey);
+        PlayerPrefs.Save();
+        ProgressChanged?.Invoke();
+    }
+
+    private EquipmentProgressRecord GetOrCreateRecord(string equipmentId)
+    {
+        EquipmentProgressRecord record = progressRecords.FirstOrDefault(item => item.equipmentId == equipmentId);
+        if (record != null)
+        {
+            return record;
+        }
+
+        record = new EquipmentProgressRecord
+        {
+            equipmentId = equipmentId,
+            completedItems = new List<string>()
+        };
+        progressRecords.Add(record);
+        return record;
+    }
+
+    private static List<EquipmentData> GetTrackedEquipments(List<EquipmentData> equipments)
+    {
+        if (equipments == null)
+        {
+            return new List<EquipmentData>();
+        }
+
+        return equipments
+            .Where(equipment => equipment != null && equipment.quizQuestions != null && equipment.quizQuestions.Count > 0)
+            .ToList();
+    }
+
+    private void SaveProgress()
+    {
+        if (!persistToPlayerPrefs)
+        {
+            return;
+        }
+
+        List<string> serializedRecords = new List<string>();
+        foreach (EquipmentProgressRecord record in progressRecords)
+        {
+            serializedRecords.Add(record.equipmentId + ":" + string.Join(",", record.completedItems));
+        }
+
+        PlayerPrefs.SetString(PlayerPrefsKey, string.Join("|", serializedRecords));
+        PlayerPrefs.Save();
+    }
+
+    private void LoadProgress()
+    {
+        progressRecords.Clear();
+
+        string savedValue = PlayerPrefs.GetString(PlayerPrefsKey, string.Empty);
+        if (string.IsNullOrWhiteSpace(savedValue))
+        {
+            return;
+        }
+
+        string[] serializedRecords = savedValue.Split('|');
+        foreach (string serializedRecord in serializedRecords)
+        {
+            string[] parts = serializedRecord.Split(':');
+            if (parts.Length == 0 || string.IsNullOrWhiteSpace(parts[0]))
+            {
+                continue;
+            }
+
+            EquipmentProgressRecord record = new EquipmentProgressRecord
+            {
+                equipmentId = parts[0],
+                completedItems = new List<string>()
+            };
+
+            if (parts.Length > 1 && !string.IsNullOrWhiteSpace(parts[1]))
+            {
+                record.completedItems.AddRange(parts[1].Split(',').Where(item => !string.IsNullOrWhiteSpace(item)));
+            }
+
+            progressRecords.Add(record);
+        }
+    }
+}
+
+[Serializable]
+public class EquipmentProgressRecord
+{
+    public string equipmentId;
+    public List<string> completedItems = new List<string>();
+}

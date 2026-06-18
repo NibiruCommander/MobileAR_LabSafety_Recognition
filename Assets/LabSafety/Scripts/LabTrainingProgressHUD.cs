@@ -1,0 +1,247 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class LabTrainingProgressHUD : MonoBehaviour
+{
+    public SafetyContentManager safetyContentManager;
+    public TrainingProgressManager progressManager;
+    public RecognitionManager recognitionManager;
+    public Text titleText;
+    public Text progressText;
+    public Image progressFillImage;
+    public GameObject completionPopup;
+
+    private RectTransform completionPopupRect;
+    private bool completionPopupShown;
+
+    public static LabTrainingProgressHUD CreateDefaultHUD()
+    {
+        GameObject canvasObject = new GameObject("LabTrainingProgressHUD");
+        Canvas canvas = canvasObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 120;
+
+        CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1440f, 2560f);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 0.5f;
+
+        canvasObject.AddComponent<GraphicRaycaster>();
+
+        LabTrainingProgressHUD hud = canvasObject.AddComponent<LabTrainingProgressHUD>();
+        hud.BuildUI(canvasObject.transform);
+        hud.Refresh();
+        return hud;
+    }
+
+    private void OnEnable()
+    {
+        TrainingProgressManager.ProgressChanged += Refresh;
+        Refresh();
+    }
+
+    private void OnDisable()
+    {
+        TrainingProgressManager.ProgressChanged -= Refresh;
+    }
+
+    private void Start()
+    {
+        Refresh();
+    }
+
+    private void Update()
+    {
+        if (completionPopup != null && completionPopup.activeSelf && completionPopupRect != null)
+        {
+            ARTargetInfoCard.SetGlobalSuppressed(true);
+            float pulse = 1f + Mathf.Sin(Time.unscaledTime * 5f) * 0.025f;
+            completionPopupRect.localScale = Vector3.one * pulse;
+        }
+    }
+
+    public void Refresh()
+    {
+        if (safetyContentManager == null)
+        {
+            safetyContentManager = FindObjectOfType<SafetyContentManager>();
+        }
+
+        if (progressManager == null)
+        {
+            progressManager = TrainingProgressManager.EnsureInstance();
+        }
+
+        if (recognitionManager == null)
+        {
+            recognitionManager = FindObjectOfType<RecognitionManager>();
+        }
+
+        if (safetyContentManager == null || progressManager == null)
+        {
+            return;
+        }
+
+        int completedCount = progressManager.GetOverallCompletedRequiredCount(safetyContentManager.equipments);
+        int requiredCount = progressManager.GetOverallRequiredCount(safetyContentManager.equipments);
+        float progress = requiredCount <= 0 ? 0f : completedCount / (float)requiredCount;
+
+        if (titleText != null)
+        {
+            titleText.text = "Lab Training";
+        }
+
+        if (progressText != null)
+        {
+            progressText.text = $"{Mathf.RoundToInt(progress * 100f)}%";
+        }
+
+        if (progressFillImage != null)
+        {
+            RectTransform fillRect = progressFillImage.GetComponent<RectTransform>();
+            fillRect.anchorMax = new Vector2(Mathf.Clamp01(progress), 1f);
+            fillRect.offsetMax = Vector2.zero;
+        }
+
+        if (progress >= 1f && requiredCount > 0)
+        {
+            ShowCompletionPopup();
+        }
+        else
+        {
+            completionPopupShown = false;
+        }
+    }
+
+    private void BuildUI(Transform canvasTransform)
+    {
+        GameObject root = CreatePanel(canvasTransform, "ProgressHUDPanel", new Vector2(0.03f, 0.90f), new Vector2(0.36f, 0.985f), new Color(0.015f, 0.055f, 0.13f, 0.94f));
+
+        titleText = CreateText(root.transform, "Title", 26, new Vector2(0.06f, 0.52f), new Vector2(0.58f, 0.92f), TextAnchor.MiddleLeft, Color.white);
+        progressText = CreateText(root.transform, "Progress", 24, new Vector2(0.60f, 0.52f), new Vector2(0.94f, 0.92f), TextAnchor.MiddleRight, new Color(1f, 0.88f, 0.48f, 1f));
+
+        GameObject barBack = CreatePanel(root.transform, "BarBack", new Vector2(0.06f, 0.18f), new Vector2(0.94f, 0.36f), new Color(0.02f, 0.16f, 0.32f, 1f));
+        GameObject barFill = CreatePanel(barBack.transform, "BarFill", Vector2.zero, new Vector2(0.01f, 1f), new Color(0.12f, 0.68f, 0.42f, 1f));
+        progressFillImage = barFill.GetComponent<Image>();
+
+        BuildCompletionPopup(canvasTransform);
+    }
+
+    private void BuildCompletionPopup(Transform canvasTransform)
+    {
+        completionPopup = CreatePanel(canvasTransform, "TrainingCompletePopup", new Vector2(0.16f, 0.34f), new Vector2(0.84f, 0.66f), new Color(0.015f, 0.055f, 0.13f, 1f));
+        completionPopupRect = completionPopup.GetComponent<RectTransform>();
+
+        Text title = CreateText(completionPopup.transform, "CompleteTitle", 46, new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.86f), TextAnchor.MiddleCenter, new Color(1f, 0.88f, 0.48f, 1f));
+        title.text = "Congratulations!";
+
+        Text body = CreateText(completionPopup.transform, "CompleteBody", 30, new Vector2(0.10f, 0.34f), new Vector2(0.90f, 0.60f), TextAnchor.MiddleCenter, Color.white);
+        body.text = "All lab safety training targets are complete.\nYou can now continue to the next training step.";
+
+        Button okButton = CreateButton(completionPopup.transform, "CompleteOKButton", "OK", 30, new Vector2(0.34f, 0.12f), new Vector2(0.66f, 0.26f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
+        okButton.onClick.AddListener(CloseCompletionPopup);
+
+        completionPopup.SetActive(false);
+    }
+
+    private void ShowCompletionPopup()
+    {
+        if (completionPopupShown || completionPopup == null)
+        {
+            return;
+        }
+
+        completionPopupShown = true;
+        completionPopup.SetActive(true);
+
+        if (recognitionManager == null)
+        {
+            recognitionManager = FindObjectOfType<RecognitionManager>();
+        }
+
+        if (recognitionManager != null)
+        {
+            recognitionManager.SetRecognitionPaused(true);
+            recognitionManager.SetTargetInfoCardsSuppressed(true);
+        }
+        else
+        {
+            ARTargetInfoCard.SetGlobalSuppressed(true);
+        }
+    }
+
+    private void CloseCompletionPopup()
+    {
+        if (completionPopup != null)
+        {
+            completionPopup.SetActive(false);
+        }
+
+        if (recognitionManager != null)
+        {
+            recognitionManager.SetRecognitionPaused(false);
+            recognitionManager.SetTargetInfoCardsSuppressed(false);
+        }
+        else
+        {
+            ARTargetInfoCard.SetGlobalSuppressed(false);
+        }
+    }
+
+    private static GameObject CreatePanel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
+    {
+        GameObject panelObject = new GameObject(name);
+        panelObject.transform.SetParent(parent, false);
+
+        Image image = panelObject.AddComponent<Image>();
+        image.color = color;
+
+        RectTransform rect = panelObject.GetComponent<RectTransform>();
+        rect.anchorMin = anchorMin;
+        rect.anchorMax = anchorMax;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        return panelObject;
+    }
+
+    private static Text CreateText(Transform parent, string name, int fontSize, Vector2 anchorMin, Vector2 anchorMax, TextAnchor alignment, Color color)
+    {
+        GameObject textObject = new GameObject(name);
+        textObject.transform.SetParent(parent, false);
+
+        Text text = textObject.AddComponent<Text>();
+        text.font = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Helvetica", "Verdana" }, fontSize);
+        if (text.font == null)
+        {
+            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        }
+
+        text.fontSize = fontSize;
+        text.color = color;
+        text.alignment = alignment;
+        text.raycastTarget = false;
+
+        RectTransform rect = textObject.GetComponent<RectTransform>();
+        rect.anchorMin = anchorMin;
+        rect.anchorMax = anchorMax;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        return text;
+    }
+
+    private static Button CreateButton(Transform parent, string name, string label, int fontSize, Vector2 anchorMin, Vector2 anchorMax, Color backgroundColor, Color textColor)
+    {
+        GameObject buttonObject = CreatePanel(parent, name, anchorMin, anchorMax, backgroundColor);
+        Button button = buttonObject.AddComponent<Button>();
+        button.targetGraphic = buttonObject.GetComponent<Image>();
+
+        Text text = CreateText(buttonObject.transform, name + "Text", fontSize, Vector2.zero, Vector2.one, TextAnchor.MiddleCenter, textColor);
+        text.text = label;
+        text.raycastTarget = false;
+
+        return button;
+    }
+}

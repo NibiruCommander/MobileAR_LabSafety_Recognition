@@ -4,11 +4,13 @@ using Vuforia;
 public class VuforiaRecognitionHandler : MonoBehaviour
 {
     public string deviceId = "centrifuge_01";
+    public string targetNameOverride;
     public RecognitionManager recognitionManager;
     public ARTargetInfoCard targetInfoCard;
 
     private ObserverBehaviour observerBehaviour;
     private bool isCurrentlyVisible;
+    private bool wasRecognitionPaused;
 
     private void Awake()
     {
@@ -49,6 +51,33 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         UpdateVisibility(targetStatus);
     }
 
+    private void Update()
+    {
+        if (observerBehaviour == null || recognitionManager == null)
+        {
+            return;
+        }
+
+        bool canHandleRecognition = recognitionManager.CanHandleNewRecognition();
+        if ((!recognitionManager.CanShowTargetInfoCards() || ARTargetInfoCard.GlobalSuppressed) && targetInfoCard != null)
+        {
+            targetInfoCard.Hide();
+        }
+
+        if (wasRecognitionPaused && canHandleRecognition && observerBehaviour.TargetStatus.Status == Status.TRACKED)
+        {
+            isCurrentlyVisible = false;
+            HandleTargetFound();
+        }
+
+        wasRecognitionPaused = !canHandleRecognition;
+
+        if (!isCurrentlyVisible && canHandleRecognition && observerBehaviour.TargetStatus.Status == Status.TRACKED)
+        {
+            HandleTargetFound();
+        }
+    }
+
     private void UpdateVisibility(TargetStatus targetStatus)
     {
         if (targetStatus.Status == Status.TRACKED)
@@ -68,18 +97,33 @@ public class VuforiaRecognitionHandler : MonoBehaviour
             return;
         }
 
-        isCurrentlyVisible = true;
-
         if (recognitionManager == null)
         {
             Debug.LogWarning("VuforiaRecognitionHandler is missing RecognitionManager.");
             return;
         }
 
-        recognitionManager.OnTargetRecognized(deviceId, gameObject.name);
+        if (!recognitionManager.CanHandleNewRecognition())
+        {
+            return;
+        }
 
-        DeviceInfo deviceInfo = recognitionManager.GetDeviceInfo(deviceId);
+        isCurrentlyVisible = true;
+
+        string targetName = GetTargetName();
+        EquipmentData deviceInfo = recognitionManager.GetEquipmentByTargetName(targetName);
+
         if (deviceInfo != null)
+        {
+            recognitionManager.OnTargetRecognized(deviceInfo.Id, gameObject.name);
+        }
+        else
+        {
+            deviceInfo = recognitionManager.GetDeviceInfo(deviceId);
+            recognitionManager.OnTargetRecognized(deviceId, gameObject.name);
+        }
+
+        if (deviceInfo != null && recognitionManager.CanShowTargetInfoCards() && !ARTargetInfoCard.GlobalSuppressed)
         {
             if (targetInfoCard == null)
             {
@@ -114,5 +158,20 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         {
             targetInfoCard.Hide();
         }
+    }
+
+    private string GetTargetName()
+    {
+        if (!string.IsNullOrWhiteSpace(targetNameOverride))
+        {
+            return targetNameOverride;
+        }
+
+        if (observerBehaviour != null && !string.IsNullOrWhiteSpace(observerBehaviour.TargetName))
+        {
+            return observerBehaviour.TargetName;
+        }
+
+        return gameObject.name;
     }
 }

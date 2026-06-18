@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class ARTargetInfoCard : MonoBehaviour
 {
+    public static bool GlobalSuppressed { get; private set; }
+
     public Vector3 localOffset = new Vector3(0f, 0.025f, 0.05f);
     public float cardScale = 0.00025f;
     public bool faceCamera = true;
@@ -13,7 +15,7 @@ public class ARTargetInfoCard : MonoBehaviour
     private Image panelImage;
     private Text labelText;
     private Button button;
-    private DeviceInfo currentDeviceInfo;
+    private EquipmentData currentDeviceInfo;
     private RecognitionManager recognitionManager;
 
     private void Awake()
@@ -23,8 +25,24 @@ public class ARTargetInfoCard : MonoBehaviour
         Hide();
     }
 
+    private void OnEnable()
+    {
+        TrainingProgressManager.ProgressChanged += RefreshLabel;
+    }
+
+    private void OnDisable()
+    {
+        TrainingProgressManager.ProgressChanged -= RefreshLabel;
+    }
+
     private void LateUpdate()
     {
+        if (GlobalSuppressed || (recognitionManager != null && !recognitionManager.CanShowTargetInfoCards()))
+        {
+            Hide();
+            return;
+        }
+
         if (!faceCamera || cardRoot == null || Camera.main == null)
         {
             return;
@@ -42,7 +60,7 @@ public class ARTargetInfoCard : MonoBehaviour
         );
     }
 
-    public void Show(DeviceInfo deviceInfo, RecognitionManager manager)
+    public void Show(EquipmentData deviceInfo, RecognitionManager manager)
     {
         EnsureCardCreated();
         ApplyLayout();
@@ -50,17 +68,48 @@ public class ARTargetInfoCard : MonoBehaviour
         currentDeviceInfo = deviceInfo;
         recognitionManager = manager;
 
-        if (labelText != null)
+        if (GlobalSuppressed || (recognitionManager != null && !recognitionManager.CanShowTargetInfoCards()))
         {
-            string riskLevel = string.IsNullOrWhiteSpace(deviceInfo.riskLevel)
-                ? "Unknown"
-                : deviceInfo.riskLevel;
-
-            labelText.text = $"{deviceInfo.deviceName}\nRisk Level: {riskLevel}";
+            Hide();
+            return;
         }
+
+        RefreshLabel();
 
         cardRoot.SetActive(true);
         SetCardComponentsEnabled(true);
+    }
+
+    private void RefreshLabel()
+    {
+        if (labelText != null && currentDeviceInfo != null)
+        {
+            string riskLevel = string.IsNullOrWhiteSpace(currentDeviceInfo.riskLevel)
+                ? "Unknown"
+                : currentDeviceInfo.riskLevel;
+
+            TrainingProgressManager progressManager = TrainingProgressManager.EnsureInstance();
+            bool completed = progressManager.IsEquipmentCompleted(currentDeviceInfo.Id);
+            int progressPercent = Mathf.RoundToInt(progressManager.GetEquipmentProgress(currentDeviceInfo.Id) * 100f);
+            if (completed)
+            {
+                labelText.text = $"{currentDeviceInfo.DisplayName}  [DONE]\nProgress: 100%  |  Risk: {riskLevel}";
+                labelText.color = Color.white;
+                if (panelImage != null)
+                {
+                    panelImage.color = new Color(0.05f, 0.44f, 0.25f, 0.94f);
+                }
+            }
+            else
+            {
+                labelText.text = $"{currentDeviceInfo.DisplayName}\nProgress: {progressPercent}%  |  Risk: {riskLevel}";
+                labelText.color = new Color(1f, 0.88f, 0.48f, 1f);
+                if (panelImage != null)
+                {
+                    panelImage.color = new Color(0.02f, 0.12f, 0.26f, 0.92f);
+                }
+            }
+        }
     }
 
     public void Hide()
@@ -68,6 +117,22 @@ public class ARTargetInfoCard : MonoBehaviour
         if (cardRoot != null)
         {
             cardRoot.SetActive(false);
+        }
+    }
+
+    public static void SetGlobalSuppressed(bool suppressed)
+    {
+        GlobalSuppressed = suppressed;
+
+        if (!suppressed)
+        {
+            return;
+        }
+
+        ARTargetInfoCard[] cards = FindObjectsOfType<ARTargetInfoCard>();
+        foreach (ARTargetInfoCard card in cards)
+        {
+            card.Hide();
         }
     }
 
@@ -98,12 +163,12 @@ public class ARTargetInfoCard : MonoBehaviour
         raycaster.ignoreReversedGraphics = true;
 
         RectTransform canvasRect = cardRoot.GetComponent<RectTransform>();
-        canvasRect.sizeDelta = new Vector2(360f, 110f);
+        canvasRect.sizeDelta = new Vector2(460f, 125f);
 
         GameObject buttonObject = new GameObject("Label Button");
         buttonObject.transform.SetParent(cardRoot.transform, false);
         panelImage = buttonObject.AddComponent<Image>();
-        panelImage.color = new Color(0f, 0f, 0f, 0.78f);
+        panelImage.color = new Color(0.02f, 0.12f, 0.26f, 0.92f);
         button = buttonObject.AddComponent<Button>();
         button.targetGraphic = panelImage;
         button.onClick.AddListener(OpenDetails);
@@ -123,8 +188,8 @@ public class ARTargetInfoCard : MonoBehaviour
             labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         }
 
-        labelText.fontSize = 24;
-        labelText.color = Color.white;
+        labelText.fontSize = 21;
+        labelText.color = new Color(1f, 0.88f, 0.48f, 1f);
         labelText.alignment = TextAnchor.MiddleCenter;
         labelText.horizontalOverflow = HorizontalWrapMode.Wrap;
         labelText.verticalOverflow = VerticalWrapMode.Truncate;
