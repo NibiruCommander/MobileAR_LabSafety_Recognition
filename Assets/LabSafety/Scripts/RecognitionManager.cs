@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public enum LabSafetyAppMode
 {
@@ -384,12 +385,12 @@ public class RecognitionManager : MonoBehaviour
             labTrainingProgressHUD.gameObject.SetActive(currentMode == LabSafetyAppMode.ARTraining);
         }
 
-        if (showHomeDashboardOnStart && homeDashboardUI == null)
+        if (ShouldCreateHomeDashboard() && homeDashboardUI == null)
         {
             homeDashboardUI = FindObjectOfType<LabHomeDashboardUI>();
         }
 
-        if (showHomeDashboardOnStart && homeDashboardUI == null)
+        if (ShouldCreateHomeDashboard() && homeDashboardUI == null)
         {
             homeDashboardUI = LabHomeDashboardUI.CreateDefaultDashboard();
         }
@@ -410,6 +411,12 @@ public class RecognitionManager : MonoBehaviour
         {
             emergencyNavigationUI.recognitionManager = this;
         }
+    }
+
+    private bool ShouldCreateHomeDashboard()
+    {
+        return showHomeDashboardOnStart
+            && SceneManager.GetActiveScene().name == LabSafetySceneFlow.HomeSceneName;
     }
 
     public EquipmentData GetDeviceInfo(string deviceId)

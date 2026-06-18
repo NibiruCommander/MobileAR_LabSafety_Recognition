@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class LabHomeDashboardUI : MonoBehaviour
@@ -64,6 +65,12 @@ public class LabHomeDashboardUI : MonoBehaviour
 
     private void Start()
     {
+        if (SceneManager.GetActiveScene().name != LabSafetySceneFlow.HomeSceneName)
+        {
+            HideHome();
+            return;
+        }
+
         ShowHome();
     }
 
