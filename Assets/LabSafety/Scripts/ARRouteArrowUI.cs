@@ -40,7 +40,7 @@ public class ARRouteArrowUI : MonoBehaviour
         GameObject graphicObject = new GameObject("PerspectiveGroundRoute");
         graphicObject.transform.SetParent(root.transform, false);
         routeGraphic = graphicObject.AddComponent<PerspectiveRouteGraphic>();
-        routeGraphic.color = new Color(0.02f, 0.48f, 1f, 0.62f);
+        routeGraphic.color = new Color(0.02f, 0.55f, 1f, 0.86f);
         routeGraphic.raycastTarget = false;
         RectTransform routeRect = routeGraphic.rectTransform;
         routeRect.anchorMin = new Vector2(0.08f, 0f);

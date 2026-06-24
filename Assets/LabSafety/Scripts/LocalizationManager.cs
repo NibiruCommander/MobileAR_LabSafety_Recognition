@@ -72,6 +72,8 @@ public class LocalizationManager : MonoBehaviour
         { "navigation.title", E("Emergency Navigation", "应急导航") },
         { "navigation.escape", E("Start Escape Route", "开始逃生导航") },
         { "navigation.tool", E("Navigate to Emergency Tool", "导航至应急工具") },
+        { "navigation.extinguisherRoute", E("Fire Extinguisher", "导航至灭火器") },
+        { "navigation.emergencyKitRoute", E("Emergency Kit", "导航至应急工具箱") },
         { "navigation.ready", E("Navigation ready. Select a route or tap the map.", "导航已就绪，请选择路线或点击地图。") },
         { "navigation.noRoute", E("No safe route available.", "当前无安全路线。") },
         { "navigation.routeUpdated", E("Safe route updated.", "安全路线已更新。") },

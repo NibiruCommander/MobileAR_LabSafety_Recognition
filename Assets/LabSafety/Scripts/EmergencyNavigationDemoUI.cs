@@ -178,11 +178,13 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         miniMapController.ExpandedMapVisibilityChanged += HandleExpandedMapVisibilityChanged;
         miniMapController.Build(navigationChromeRoot.transform, panel.transform);
 
-        navigationActionsRoot = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.76f, 0.53f), new Vector2(0.97f, 0.73f), LabSafetyUIFactory.Navy);
-        Button escape = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 18, new Vector2(0.08f, 0.56f), new Vector2(0.92f, 0.88f), LabSafetyUIFactory.Red, Color.white);
+        navigationActionsRoot = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.76f, 0.43f), new Vector2(0.97f, 0.73f), LabSafetyUIFactory.Navy);
+        Button escape = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 17, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.92f), LabSafetyUIFactory.Red, Color.white);
         escape.onClick.AddListener(navigationManager.StartEscapeRoute);
-        Button tool = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ToolRouteButton", "navigation.tool", 17, new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.44f), LabSafetyUIFactory.TechBlue, Color.white);
-        tool.onClick.AddListener(navigationManager.StartEmergencyToolRoute);
+        Button extinguisher = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ExtinguisherRouteButton", "navigation.extinguisherRoute", 16, new Vector2(0.08f, 0.39f), new Vector2(0.92f, 0.62f), new Color(0.82f, 0.28f, 0.12f, 1f), Color.white);
+        extinguisher.onClick.AddListener(navigationManager.StartFireExtinguisherRoute);
+        Button emergencyKit = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EmergencyKitRouteButton", "navigation.emergencyKitRoute", 16, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.31f), LabSafetyUIFactory.TechBlue, Color.white);
+        emergencyKit.onClick.AddListener(navigationManager.StartEmergencyKitRoute);
 
         facilityInfoPanel.Build(navigationChromeRoot.transform);
         directionMarkerUI.Initialize(mapData, userPoseProvider, navigationManager, facilityInfoPanel);
