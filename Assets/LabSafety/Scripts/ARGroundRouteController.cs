@@ -43,6 +43,8 @@ public class ARGroundRouteController : MonoBehaviour
     private AnchorBehaviour anchorStage;
     private PlaneFinderBehaviour planeFinder;
     private ContentPositioningBehaviour contentPositioning;
+    private GameObject planeIndicator;
+    private MeshRenderer planeIndicatorRenderer;
     private GameObject routeRoot;
     private MeshFilter ribbonFilter;
     private MeshFilter chevronFilter;
@@ -92,6 +94,12 @@ public class ARGroundRouteController : MonoBehaviour
 
     private void Update()
     {
+        // Vuforia still needs an indicator object for automatic hit testing, but the app uses status text instead of a large world-space preview.
+        if (planeIndicatorRenderer != null && planeIndicatorRenderer.enabled)
+        {
+            planeIndicatorRenderer.enabled = false;
+        }
+
         if (!sessionActive || groundAnchored || userPose == null || !userPose.isHeadingCalibrated)
         {
             return;
@@ -118,6 +126,10 @@ public class ARGroundRouteController : MonoBehaviour
             {
                 Debug.LogWarning("Ground anchor reset was deferred: " + exception.Message);
             }
+        }
+        if (planeFinder != null)
+        {
+            planeFinder.enabled = true;
         }
         userPose?.ResetHeadingCalibration();
         SetState(ARGroundRouteState.WaitingForCalibration, true);
@@ -195,7 +207,7 @@ public class ARGroundRouteController : MonoBehaviour
         anchorStageObject.transform.SetParent(groundPlaneRoot.transform, false);
         anchorStage = anchorStageObject.AddComponent<AnchorBehaviour>();
 
-        GameObject planeIndicator = CreatePlaneIndicator(groundPlaneRoot.transform);
+        planeIndicator = CreatePlaneIndicator(groundPlaneRoot.transform);
 
         contentPositioning = groundPlaneRoot.AddComponent<ContentPositioningBehaviour>();
         contentPositioning.AnchorStage = anchorStage;
@@ -245,6 +257,8 @@ public class ARGroundRouteController : MonoBehaviour
         {
             contentPositioning.PositionContentAtPlaneAnchor(hitTestResult);
             groundAnchored = true;
+            if (planeIndicator != null) planeIndicator.SetActive(false);
+            if (planeFinder != null) planeFinder.enabled = false;
             SetState(ARGroundRouteState.GroundAnchored, true);
             RefreshRoute();
         }
@@ -302,7 +316,9 @@ public class ARGroundRouteController : MonoBehaviour
         if (collider != null) Destroy(collider);
 
         planeIndicatorMaterial = CreateTransparentMaterial("Ground Plane Indicator", new Color(0.15f, 0.85f, 1f, 0.38f));
-        indicator.GetComponent<MeshRenderer>().sharedMaterial = planeIndicatorMaterial;
+        planeIndicatorRenderer = indicator.GetComponent<MeshRenderer>();
+        planeIndicatorRenderer.sharedMaterial = planeIndicatorMaterial;
+        planeIndicatorRenderer.enabled = false;
         return indicator;
     }
 
