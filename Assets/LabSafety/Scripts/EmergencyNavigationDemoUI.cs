@@ -15,6 +15,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public ARDirectionMarkerUI directionMarkerUI;
     public ARRouteArrowUI routeArrowUI;
     public FacilityInfoPanel facilityInfoPanel;
+    public GameObject navigationChromeRoot;
 
     private LabHomeDashboardUI returnDashboard;
     private int debugNodeIndex;
@@ -62,6 +63,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
 
         panel.SetActive(true);
+        miniMapController.CloseExpandedMap();
         if (recognitionManager == null)
         {
             recognitionManager = FindObjectOfType<RecognitionManager>();
@@ -129,32 +131,54 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         panel = LabSafetyUIFactory.Panel(canvasTransform, "EmergencyNavigationPanel", Vector2.zero, Vector2.one, Color.clear);
         panel.GetComponent<Image>().raycastTarget = false;
 
-        Button home = LabSafetyUIFactory.LocalizedButton(panel.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
-        home.onClick.AddListener(() => Hide(true));
-        LabSafetyUIFactory.LocalizedTextElement(panel.transform, "NavigationTitle", "navigation.title", 28, new Vector2(0.23f, 0.92f), new Vector2(0.60f, 0.97f), TextAlignmentOptions.Left, Color.white);
+        navigationChromeRoot = new GameObject("NavigationChrome");
+        navigationChromeRoot.transform.SetParent(panel.transform, false);
+        RectTransform chromeRect = navigationChromeRoot.AddComponent<RectTransform>();
+        chromeRect.anchorMin = Vector2.zero;
+        chromeRect.anchorMax = Vector2.one;
+        chromeRect.offsetMin = Vector2.zero;
+        chromeRect.offsetMax = Vector2.zero;
 
-        GameObject statusCard = LabSafetyUIFactory.Panel(panel.transform, "StatusCard", new Vector2(0.30f, 0.82f), new Vector2(0.78f, 0.90f), LabSafetyUIFactory.Navy);
+        Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        home.onClick.AddListener(() => Hide(true));
+        LabSafetyUIFactory.LocalizedTextElement(navigationChromeRoot.transform, "NavigationTitle", "navigation.title", 28, new Vector2(0.23f, 0.92f), new Vector2(0.60f, 0.97f), TextAlignmentOptions.Left, Color.white);
+
+        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.30f, 0.82f), new Vector2(0.78f, 0.90f), LabSafetyUIFactory.Navy);
         statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 20, new Vector2(0.04f, 0.12f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.Center, Color.white);
 
         miniMapController.Initialize(mapData, userPoseProvider, navigationManager);
         miniMapController.HazardsChanged += navigationManager.SetDynamicHazards;
-        miniMapController.Build(panel.transform);
+        miniMapController.ExpandedMapVisibilityChanged += HandleExpandedMapVisibilityChanged;
+        miniMapController.Build(navigationChromeRoot.transform, panel.transform);
 
-        GameObject rail = LabSafetyUIFactory.Panel(panel.transform, "NavigationActions", new Vector2(0.76f, 0.53f), new Vector2(0.97f, 0.73f), LabSafetyUIFactory.Navy);
+        GameObject rail = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.76f, 0.53f), new Vector2(0.97f, 0.73f), LabSafetyUIFactory.Navy);
         Button escape = LabSafetyUIFactory.LocalizedButton(rail.transform, "EscapeRouteButton", "navigation.escape", 18, new Vector2(0.08f, 0.56f), new Vector2(0.92f, 0.88f), LabSafetyUIFactory.Red, Color.white);
         escape.onClick.AddListener(navigationManager.StartEscapeRoute);
         Button tool = LabSafetyUIFactory.LocalizedButton(rail.transform, "ToolRouteButton", "navigation.tool", 17, new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.44f), LabSafetyUIFactory.TechBlue, Color.white);
         tool.onClick.AddListener(navigationManager.StartEmergencyToolRoute);
 
-        facilityInfoPanel.Build(panel.transform);
+        facilityInfoPanel.Build(navigationChromeRoot.transform);
         directionMarkerUI.Initialize(mapData, userPoseProvider, navigationManager, facilityInfoPanel);
-        directionMarkerUI.Build(panel.transform);
+        directionMarkerUI.Build(navigationChromeRoot.transform);
         routeArrowUI.Initialize(navigationManager, userPoseProvider);
-        routeArrowUI.Build(panel.transform);
+        routeArrowUI.Build(navigationChromeRoot.transform);
 
-        BuildDebugControls(panel.transform);
+        BuildDebugControls(navigationChromeRoot.transform);
         navigationManager.NavigationChanged += RefreshStatus;
         RefreshStatus();
+    }
+
+    private void HandleExpandedMapVisibilityChanged(bool expanded)
+    {
+        if (navigationChromeRoot != null)
+        {
+            navigationChromeRoot.SetActive(!expanded);
+        }
+
+        if (expanded)
+        {
+            facilityInfoPanel?.Hide();
+        }
     }
 
     private void BuildDebugControls(Transform parent)

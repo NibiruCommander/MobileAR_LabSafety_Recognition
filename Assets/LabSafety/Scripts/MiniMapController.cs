@@ -14,6 +14,7 @@ public class MiniMapController : MonoBehaviour
     public float routeWidth = 8f;
 
     public event Action<IReadOnlyList<HazardPoint>> HazardsChanged;
+    public event Action<bool> ExpandedMapVisibilityChanged;
 
     public IReadOnlyList<HazardPoint> DynamicHazards => dynamicHazards;
 
@@ -54,9 +55,9 @@ public class MiniMapController : MonoBehaviour
         }
     }
 
-    public void Build(Transform parent)
+    public void Build(Transform chromeParent, Transform overlayParent)
     {
-        miniMapRoot = LabSafetyUIFactory.Panel(parent, "MiniMap", new Vector2(0.03f, 0.67f), new Vector2(0.31f, 0.89f), LabSafetyUIFactory.Navy);
+        miniMapRoot = LabSafetyUIFactory.Panel(chromeParent, "MiniMap", new Vector2(0.03f, 0.67f), new Vector2(0.31f, 0.89f), LabSafetyUIFactory.Navy);
         LabSafetyUIFactory.LocalizedTextElement(miniMapRoot.transform, "MiniMapTitle", "map.title", 20, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.96f), TextAlignmentOptions.Center, Color.white);
         miniSurface = CreateSurface(miniMapRoot.transform, "MiniMapSurface", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.80f));
         Button openButton = miniSurface.gameObject.AddComponent<Button>();
@@ -64,7 +65,7 @@ public class MiniMapController : MonoBehaviour
         openButton.transition = Selectable.Transition.None;
         openButton.onClick.AddListener(OpenExpandedMap);
 
-        expandedMapRoot = LabSafetyUIFactory.Panel(parent, "ExpandedMapOverlay", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.90f), new Color(0.015f, 0.055f, 0.13f, 0.99f));
+        expandedMapRoot = LabSafetyUIFactory.Panel(overlayParent, "ExpandedMapOverlay", Vector2.zero, Vector2.one, new Color(0.015f, 0.055f, 0.13f, 0.995f));
         LabSafetyUIFactory.LocalizedTextElement(expandedMapRoot.transform, "ExpandedTitle", "map.title", 34, new Vector2(0.05f, 0.90f), new Vector2(0.56f, 0.98f), TextAlignmentOptions.Left, Color.white);
         expandedSurface = CreateSurface(expandedMapRoot.transform, "ExpandedMapSurface", new Vector2(0.05f, 0.16f), new Vector2(0.95f, 0.88f));
         MapClickHandler clickHandler = expandedSurface.gameObject.AddComponent<MapClickHandler>();
@@ -107,18 +108,21 @@ public class MiniMapController : MonoBehaviour
         return surface.GetComponent<RectTransform>();
     }
 
-    private void OpenExpandedMap()
+    public void OpenExpandedMap()
     {
         expandedMapRoot.SetActive(true);
+        expandedMapRoot.transform.SetAsLastSibling();
         markHazardMode = false;
         expandedHint.text = string.Empty;
+        ExpandedMapVisibilityChanged?.Invoke(true);
         Refresh();
     }
 
-    private void CloseExpandedMap()
+    public void CloseExpandedMap()
     {
         markHazardMode = false;
         expandedMapRoot.SetActive(false);
+        ExpandedMapVisibilityChanged?.Invoke(false);
     }
 
     private void BeginMarkHazard()

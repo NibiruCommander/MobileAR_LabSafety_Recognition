@@ -58,6 +58,11 @@ public static class LabSafetyFeatureVerification
             Require(navigationUI.miniMapController != null && navigationUI.miniMapController.miniMapRoot != null, "Emergency navigation must create the Mini Map.");
             Require(navigationUI.directionMarkerUI != null, "Emergency navigation must create AR direction markers.");
             Require(navigationUI.routeArrowUI != null && navigationUI.routeArrowUI.root != null, "Emergency navigation must create the route arrow layer.");
+            navigationUI.miniMapController.OpenExpandedMap();
+            Require(!navigationUI.navigationChromeRoot.activeSelf, "Opening the expanded map must hide all navigation chrome.");
+            Require(navigationUI.miniMapController.expandedMapRoot.activeSelf, "The expanded map must remain visible in exclusive mode.");
+            navigationUI.miniMapController.CloseExpandedMap();
+            Require(navigationUI.navigationChromeRoot.activeSelf, "Closing the expanded map must restore navigation chrome.");
         }
         finally
         {
