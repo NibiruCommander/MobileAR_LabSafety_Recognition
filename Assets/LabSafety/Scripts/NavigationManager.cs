@@ -12,6 +12,14 @@ public enum EmergencyNavigationState
     NoSafeRoute
 }
 
+public enum NavigationRouteKind
+{
+    None,
+    Escape,
+    FireExtinguisher,
+    EmergencyKit
+}
+
 public class NavigationManager : MonoBehaviour
 {
     public EmergencyNavigationState state = EmergencyNavigationState.Idle;
@@ -26,6 +34,7 @@ public class NavigationManager : MonoBehaviour
     public EmergencyPoint CurrentTarget => MapData != null ? MapData.GetEmergencyPoint(targetPointId) : null;
     public LabNode NextNode => currentPath.Count > 1 ? currentPath[1] : currentPath.FirstOrDefault();
     public string StatusMessage { get; private set; }
+    public NavigationRouteKind ActiveRouteKind { get; private set; }
 
     private readonly List<LabNode> currentPath = new List<LabNode>();
     private readonly List<HazardPoint> hazards = new List<HazardPoint>();
@@ -60,6 +69,7 @@ public class NavigationManager : MonoBehaviour
 
     public void StartEscapeRoute()
     {
+        ActiveRouteKind = NavigationRouteKind.Escape;
         PlanNearest(EmergencyNavigationState.NavigatingToExit, new[] { EmergencyPointType.Exit });
     }
 
@@ -70,12 +80,32 @@ public class NavigationManager : MonoBehaviour
 
     public void StartFireExtinguisherRoute()
     {
+        ActiveRouteKind = NavigationRouteKind.FireExtinguisher;
         PlanNearest(EmergencyNavigationState.NavigatingToTool, new[] { EmergencyPointType.FireExtinguisher });
     }
 
     public void StartEmergencyKitRoute()
     {
+        ActiveRouteKind = NavigationRouteKind.EmergencyKit;
         PlanNearest(EmergencyNavigationState.NavigatingToTool, new[] { EmergencyPointType.FirstAidKit });
+    }
+
+    public void ToggleEscapeRoute()
+    {
+        if (ActiveRouteKind == NavigationRouteKind.Escape) SetIdle();
+        else StartEscapeRoute();
+    }
+
+    public void ToggleFireExtinguisherRoute()
+    {
+        if (ActiveRouteKind == NavigationRouteKind.FireExtinguisher) SetIdle();
+        else StartFireExtinguisherRoute();
+    }
+
+    public void ToggleEmergencyKitRoute()
+    {
+        if (ActiveRouteKind == NavigationRouteKind.EmergencyKit) SetIdle();
+        else StartEmergencyKitRoute();
     }
 
     public void SetDynamicHazards(IReadOnlyList<HazardPoint> updatedHazards)
@@ -101,6 +131,7 @@ public class NavigationManager : MonoBehaviour
     public void SetIdle()
     {
         state = EmergencyNavigationState.Idle;
+        ActiveRouteKind = NavigationRouteKind.None;
         targetPointId = string.Empty;
         currentPath.Clear();
         requestedNavigationState = EmergencyNavigationState.Idle;

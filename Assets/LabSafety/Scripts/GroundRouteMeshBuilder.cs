@@ -3,6 +3,19 @@ using UnityEngine;
 
 public static class GroundRouteMeshBuilder
 {
+    public static float GetRelativeTurnDegrees(float currentHeadingDegrees, float targetBearingDegrees)
+    {
+        return Mathf.DeltaAngle(currentHeadingDegrees, targetBearingDegrees);
+    }
+
+    public static float GetVisualTurnAmount(float relativeTurnDegrees)
+    {
+        float absolute = Mathf.Abs(relativeTurnDegrees);
+        return absolute >= 145f
+            ? Mathf.Sign(Mathf.Approximately(relativeTurnDegrees, 0f) ? 1f : relativeTurnDegrees)
+            : Mathf.Clamp(relativeTurnDegrees / 55f, -1f, 1f);
+    }
+
     public static Mesh BuildRibbon(float turnDegrees, float length, float width, int segmentCount)
     {
         segmentCount = Mathf.Max(4, segmentCount);

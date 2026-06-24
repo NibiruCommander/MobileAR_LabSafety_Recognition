@@ -18,6 +18,9 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public FacilityInfoPanel facilityInfoPanel;
     public GameObject navigationChromeRoot;
     public GameObject navigationActionsRoot;
+    public Button escapeRouteButton;
+    public Button extinguisherRouteButton;
+    public Button emergencyKitRouteButton;
 
     private LabHomeDashboardUI returnDashboard;
     private int debugNodeIndex;
@@ -179,12 +182,12 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         miniMapController.Build(navigationChromeRoot.transform, panel.transform);
 
         navigationActionsRoot = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.76f, 0.43f), new Vector2(0.97f, 0.73f), LabSafetyUIFactory.Navy);
-        Button escape = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 17, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.92f), LabSafetyUIFactory.Red, Color.white);
-        escape.onClick.AddListener(navigationManager.StartEscapeRoute);
-        Button extinguisher = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ExtinguisherRouteButton", "navigation.extinguisherRoute", 16, new Vector2(0.08f, 0.39f), new Vector2(0.92f, 0.62f), new Color(0.82f, 0.28f, 0.12f, 1f), Color.white);
-        extinguisher.onClick.AddListener(navigationManager.StartFireExtinguisherRoute);
-        Button emergencyKit = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EmergencyKitRouteButton", "navigation.emergencyKitRoute", 16, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.31f), LabSafetyUIFactory.TechBlue, Color.white);
-        emergencyKit.onClick.AddListener(navigationManager.StartEmergencyKitRoute);
+        escapeRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 17, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.92f), LabSafetyUIFactory.Red, Color.white);
+        escapeRouteButton.onClick.AddListener(navigationManager.ToggleEscapeRoute);
+        extinguisherRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ExtinguisherRouteButton", "navigation.extinguisherRoute", 16, new Vector2(0.08f, 0.39f), new Vector2(0.92f, 0.62f), new Color(0.82f, 0.28f, 0.12f, 1f), Color.white);
+        extinguisherRouteButton.onClick.AddListener(navigationManager.ToggleFireExtinguisherRoute);
+        emergencyKitRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EmergencyKitRouteButton", "navigation.emergencyKitRoute", 16, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.31f), LabSafetyUIFactory.TechBlue, Color.white);
+        emergencyKitRouteButton.onClick.AddListener(navigationManager.ToggleEmergencyKitRoute);
 
         facilityInfoPanel.Build(navigationChromeRoot.transform);
         directionMarkerUI.Initialize(mapData, userPoseProvider, navigationManager, facilityInfoPanel);
@@ -263,6 +266,34 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         routeArrowUI?.Refresh();
         groundRouteController?.RefreshRoute();
         miniMapController?.Refresh();
+        RefreshNavigationActionButtons();
+    }
+
+    private void RefreshNavigationActionButtons()
+    {
+        SetNavigationButtonLabel(escapeRouteButton,
+            navigationManager.ActiveRouteKind == NavigationRouteKind.Escape ? "navigation.stopEscape" : "navigation.escape");
+        SetNavigationButtonLabel(extinguisherRouteButton,
+            navigationManager.ActiveRouteKind == NavigationRouteKind.FireExtinguisher ? "navigation.stopExtinguisher" : "navigation.extinguisherRoute");
+        SetNavigationButtonLabel(emergencyKitRouteButton,
+            navigationManager.ActiveRouteKind == NavigationRouteKind.EmergencyKit ? "navigation.stopEmergencyKit" : "navigation.emergencyKitRoute");
+    }
+
+    private static void SetNavigationButtonLabel(Button button, string localizationKey)
+    {
+        if (button == null) return;
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+        if (label == null) return;
+        LocalizedText localizedLabel = label.GetComponent<LocalizedText>();
+        if (localizedLabel != null)
+        {
+            localizedLabel.localizationKey = localizationKey;
+            localizedLabel.Refresh();
+        }
+        else
+        {
+            label.text = LocalizationManager.T(localizationKey);
+        }
     }
 
     private static void EnsureEventSystem()

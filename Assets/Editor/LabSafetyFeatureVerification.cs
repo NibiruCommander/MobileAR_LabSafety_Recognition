@@ -77,6 +77,11 @@ public static class LabSafetyFeatureVerification
             pose.CalibrateHeadingToMapDirection(Vector2.right);
             Require(Mathf.Abs(Mathf.DeltaAngle(pose.GetCurrentHeadingDegrees(), 90f)) < 0.01f, "Direction calibration must align with the selected map bearing.");
 
+            Require(Mathf.Abs(GroundRouteMeshBuilder.GetRelativeTurnDegrees(0f, 0f)) < 0.01f, "Matching heading and target must render a straight route.");
+            Require(Mathf.Abs(GroundRouteMeshBuilder.GetRelativeTurnDegrees(90f, 0f) + 90f) < 0.01f, "Facing east toward a north target must render a left turn.");
+            Require(Mathf.Abs(GroundRouteMeshBuilder.GetRelativeTurnDegrees(270f, 0f) - 90f) < 0.01f, "Facing west toward a north target must render a right turn.");
+            Require(Mathf.Abs(GroundRouteMeshBuilder.GetRelativeTurnDegrees(180f, 0f)) >= 179f, "Facing away from the target must render a turn-around route.");
+
             Mesh straight = GroundRouteMeshBuilder.BuildRibbon(0f, 3f, 0.55f, 10);
             Mesh left = GroundRouteMeshBuilder.BuildRibbon(-90f, 3f, 0.55f, 10);
             Mesh right = GroundRouteMeshBuilder.BuildRibbon(90f, 3f, 0.55f, 10);
@@ -108,6 +113,15 @@ public static class LabSafetyFeatureVerification
             Require(navigationUI.transform.Find("EmergencyNavigationPanel/NavigationChrome/CalibrateDirectionButton") != null, "Emergency navigation must create the heading calibration action.");
             Require(navigationUI.navigationActionsRoot.transform.Find("ExtinguisherRouteButton") != null, "Emergency navigation must expose a dedicated extinguisher route.");
             Require(navigationUI.navigationActionsRoot.transform.Find("EmergencyKitRouteButton") != null, "Emergency navigation must expose a dedicated emergency-kit route.");
+            navigationUI.navigationManager.ToggleEscapeRoute();
+            Require(navigationUI.navigationManager.ActiveRouteKind == NavigationRouteKind.Escape && navigationUI.navigationManager.CurrentPath.Count > 0, "The first escape-button tap must start route planning.");
+            navigationUI.navigationManager.ToggleEscapeRoute();
+            Require(navigationUI.navigationManager.ActiveRouteKind == NavigationRouteKind.None && navigationUI.navigationManager.CurrentPath.Count == 0, "The second escape-button tap must stop navigation and clear the path.");
+            navigationUI.navigationManager.ToggleFireExtinguisherRoute();
+            Require(navigationUI.navigationManager.CurrentTarget != null && navigationUI.navigationManager.CurrentTarget.pointType == EmergencyPointType.FireExtinguisher, "The extinguisher toggle must only select extinguisher targets.");
+            navigationUI.navigationManager.ToggleEmergencyKitRoute();
+            Require(navigationUI.navigationManager.CurrentTarget != null && navigationUI.navigationManager.CurrentTarget.pointType == EmergencyPointType.FirstAidKit, "Switching toggles must replace the active target category.");
+            navigationUI.navigationManager.SetIdle();
             Transform exitMarker = navigationUI.navigationChromeRoot.transform.Find("ExitDirectionMarker");
             Require(exitMarker != null, "Emergency navigation must create the exit direction marker.");
             Require(navigationUI.navigationActionsRoot.transform.GetSiblingIndex() > exitMarker.GetSiblingIndex(), "Primary navigation actions must render above AR direction markers.");

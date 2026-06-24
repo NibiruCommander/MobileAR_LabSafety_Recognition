@@ -160,7 +160,7 @@ public class ARGroundRouteController : MonoBehaviour
         EnsureRouteVisual();
         Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentNode.mapPosition;
         float targetMapBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
-        float relativeAngle = Mathf.DeltaAngle(userPose.GetCurrentHeadingDegrees(), targetMapBearing);
+        float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPose.GetCurrentHeadingDegrees(), targetMapBearing);
         routeRoot.transform.localPosition = Vector3.up * routeHeightOffset;
         routeRoot.transform.rotation = Quaternion.Euler(0f, userPose.rawDeviceYawDegrees, 0f);
         ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(relativeAngle, routeLength, routeWidth, routeSegments));
