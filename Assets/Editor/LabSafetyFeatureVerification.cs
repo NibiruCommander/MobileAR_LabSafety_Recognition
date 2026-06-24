@@ -122,7 +122,11 @@ public static class LabSafetyFeatureVerification
             Require(navigationUI.routeArrowUI.root.transform.Find("FallbackInstructionCard") == null, "Fallback guidance must not add a blocking black instruction card.");
             Require(navigationUI.groundRouteController != null, "Emergency navigation must create the Vuforia Ground Plane route controller.");
             Require(navigationUI.groundRouteController.fallbackActivationDelay > 0f, "Fallback activation must use a finite delay.");
+            Require(navigationUI.groundRouteController.routeLength >= 4f && navigationUI.groundRouteController.routeStartDistance > 0f, "The ground route must regenerate ahead of the moving camera.");
             Require(navigationUI.transform.Find("EmergencyNavigationPanel/NavigationChrome/CalibrateDirectionButton") != null, "Emergency navigation must create the heading calibration action.");
+            RectTransform navigationHomeRect = navigationUI.navigationChromeRoot.transform.Find("BackHomeButton").GetComponent<RectTransform>();
+            RectTransform calibrationRect = navigationUI.navigationChromeRoot.transform.Find("CalibrateDirectionButton").GetComponent<RectTransform>();
+            Require(navigationHomeRect.anchorMin.y == calibrationRect.anchorMin.y && navigationHomeRect.anchorMax.y == calibrationRect.anchorMax.y, "Home and calibration actions must align vertically.");
             Require(navigationUI.navigationActionsRoot.transform.Find("ExtinguisherRouteButton") != null, "Emergency navigation must expose a dedicated extinguisher route.");
             Require(navigationUI.navigationActionsRoot.transform.Find("EmergencyKitRouteButton") != null, "Emergency navigation must expose a dedicated emergency-kit route.");
             navigationUI.navigationManager.ToggleEscapeRoute();
@@ -162,6 +166,17 @@ public static class LabSafetyFeatureVerification
         finally
         {
             UnityEngine.Object.DestroyImmediate(dashboard.gameObject);
+        }
+
+        LabTrainingProgressHUD trainingHud = LabTrainingProgressHUD.CreateDefaultHUD();
+        try
+        {
+            Require(trainingHud.homeButtonText != null, "AR Training Home must use TMP so the complete Chinese label renders on iOS.");
+            Require(trainingHud.homeButtonText.GetComponent<LocalizedText>() != null, "AR Training Home must remain localized.");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(trainingHud.gameObject);
         }
     }
 

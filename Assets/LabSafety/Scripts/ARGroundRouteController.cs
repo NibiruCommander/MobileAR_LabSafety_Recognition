@@ -14,9 +14,10 @@ public class ARGroundRouteController : MonoBehaviour
 {
     public float fallbackActivationDelay = 6f;
     public float estimatedDeviceHeight = 1.4f;
-    public float routeLength = 3f;
+    public float routeLength = 4f;
     public float routeWidth = 0.55f;
     public float routeHeightOffset = 0.015f;
+    public float routeStartDistance = 0.45f;
     public int routeSegments = 10;
     public ARGroundRouteState state = ARGroundRouteState.WaitingForCalibration;
 
@@ -187,10 +188,18 @@ public class ARGroundRouteController : MonoBehaviour
         Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentMapPosition;
         float targetMapBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPose.GetCurrentHeadingDegrees(), targetMapBearing);
-        routeRoot.transform.localPosition = Vector3.up * routeHeightOffset;
+        if (arCamera == null) arCamera = Camera.main;
+        Vector3 cameraForward = arCamera != null ? Vector3.ProjectOnPlane(arCamera.transform.forward, Vector3.up).normalized : Vector3.forward;
+        Vector3 cameraPosition = arCamera != null ? arCamera.transform.position : anchorStage.transform.position;
+        float groundHeight = anchorStage != null ? anchorStage.transform.position.y : cameraPosition.y - estimatedDeviceHeight;
+        Vector3 routeOrigin = cameraPosition + cameraForward * routeStartDistance;
+        routeOrigin.y = groundHeight + routeHeightOffset;
+        routeRoot.transform.position = routeOrigin;
         routeRoot.transform.rotation = Quaternion.Euler(0f, userPose.rawDeviceYawDegrees, 0f);
-        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(relativeAngle, routeLength, routeWidth, routeSegments));
-        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(relativeAngle, routeLength, routeWidth, routeSegments));
+        float remainingDistanceMetres = delta.magnitude / Mathf.Max(0.01f, userPose.mapUnitsPerMeter);
+        float visualLength = Mathf.Clamp(remainingDistanceMetres, 1.5f, routeLength);
+        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(relativeAngle, visualLength, routeWidth, routeSegments));
+        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(relativeAngle, visualLength, routeWidth, routeSegments));
         SetRouteVisible(true);
     }
 

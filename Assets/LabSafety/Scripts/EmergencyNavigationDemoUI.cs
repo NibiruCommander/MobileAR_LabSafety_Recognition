@@ -168,12 +168,12 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         chromeRect.offsetMin = Vector2.zero;
         chromeRect.offsetMax = Vector2.zero;
 
-        Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.89f), new Vector2(0.20f, 0.955f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         home.onClick.AddListener(() => Hide(true));
-        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 18, new Vector2(0.62f, 0.91f), new Vector2(0.97f, 0.975f), LabSafetyUIFactory.Green, Color.white);
+        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 18, new Vector2(0.62f, 0.89f), new Vector2(0.97f, 0.955f), LabSafetyUIFactory.Green, Color.white);
         calibrate.onClick.AddListener(groundRouteController.CalibrateAndStartPlacement);
 
-        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.34f, 0.82f), new Vector2(0.73f, 0.895f), LabSafetyUIFactory.Navy);
+        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.34f, 0.80f), new Vector2(0.73f, 0.88f), LabSafetyUIFactory.Navy);
         statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 18, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, Color.white);
 
         miniMapController.Initialize(mapData, userPoseProvider, navigationManager);

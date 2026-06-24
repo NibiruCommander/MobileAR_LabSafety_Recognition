@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,7 @@ public class LabTrainingProgressHUD : MonoBehaviour
     public Text progressText;
     public Image progressFillImage;
     public Button homeButton;
+    public TMP_Text homeButtonText;
     public GameObject completionPopup;
 
     private RectTransform completionPopupRect;
@@ -103,13 +105,9 @@ public class LabTrainingProgressHUD : MonoBehaviour
             progressText.text = $"{Mathf.RoundToInt(progress * 100f)}%";
         }
 
-        if (homeButton != null)
+        if (homeButtonText != null)
         {
-            Text homeText = homeButton.GetComponentInChildren<Text>();
-            if (homeText != null)
-            {
-                homeText.text = LocalizationManager.T("common.home");
-            }
+            homeButtonText.text = LocalizationManager.T("common.home");
         }
 
         if (completionTitleText != null)
@@ -146,7 +144,12 @@ public class LabTrainingProgressHUD : MonoBehaviour
 
     private void BuildUI(Transform canvasTransform)
     {
-        homeButton = CreateButton(canvasTransform, "HomeButton", "Home", 22, new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
+        GameObject homeButtonObject = CreatePanel(canvasTransform, "HomeButton", new Vector2(0.03f, 0.89f), new Vector2(0.20f, 0.955f), new Color(0.86f, 0.66f, 0.24f, 1f));
+        homeButton = homeButtonObject.AddComponent<Button>();
+        homeButton.targetGraphic = homeButtonObject.GetComponent<Image>();
+        homeButtonText = LabSafetyUIFactory.LocalizedTextElement(homeButtonObject.transform, "HomeButtonText", "common.home", 22, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, new Color(0.04f, 0.08f, 0.13f, 1f));
+        homeButtonText.rectTransform.offsetMin = new Vector2(10f, 6f);
+        homeButtonText.rectTransform.offsetMax = new Vector2(-10f, -6f);
         homeButton.onClick.AddListener(ReturnHome);
 
         GameObject root = CreatePanel(canvasTransform, "ProgressHUDPanel", new Vector2(0.62f, 0.90f), new Vector2(0.97f, 0.985f), new Color(0.015f, 0.055f, 0.13f, 0.94f));
