@@ -75,7 +75,7 @@ public class ARRouteArrowUI : MonoBehaviour
             return;
         }
 
-        Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentNode.mapPosition;
+        Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentMapPosition;
         float targetBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPose.GetCurrentHeadingDegrees(), targetBearing);
         float absolute = Mathf.Abs(relativeAngle);

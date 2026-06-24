@@ -64,6 +64,9 @@ public static class LabSafetyFeatureVerification
     private static void VerifyHeadingCalibrationAndRouteMesh(LabMapData map)
     {
         GameObject poseObject = new GameObject("HeadingCalibrationVerification");
+        GameObject cameraObject = new GameObject("RelativePositionCamera");
+        cameraObject.tag = "MainCamera";
+        Camera trackingCamera = cameraObject.AddComponent<Camera>();
         try
         {
             UserPoseProvider pose = poseObject.AddComponent<UserPoseProvider>();
@@ -82,6 +85,14 @@ public static class LabSafetyFeatureVerification
             Require(Mathf.Abs(GroundRouteMeshBuilder.GetRelativeTurnDegrees(270f, 0f) - 90f) < 0.01f, "Facing west toward a north target must render a right turn.");
             Require(Mathf.Abs(GroundRouteMeshBuilder.GetRelativeTurnDegrees(180f, 0f)) >= 179f, "Facing away from the target must render a turn-around route.");
 
+            pose.SetDebugHeading(0f);
+            pose.CalibrateHeadingToMapNorth();
+            trackingCamera.transform.position = Vector3.zero;
+            pose.BeginRelativePositionTracking();
+            trackingCamera.transform.position = new Vector3(1f, 0f, 1f);
+            pose.RefreshRelativePosition();
+            Require(Vector2.Distance(pose.CurrentMapPosition, new Vector2(2f, 2f)) < 0.01f, "One metre of ARCamera motion must map to one map unit from the entrance origin.");
+
             Mesh straight = GroundRouteMeshBuilder.BuildRibbon(0f, 3f, 0.55f, 10);
             Mesh left = GroundRouteMeshBuilder.BuildRibbon(-90f, 3f, 0.55f, 10);
             Mesh right = GroundRouteMeshBuilder.BuildRibbon(90f, 3f, 0.55f, 10);
@@ -95,6 +106,7 @@ public static class LabSafetyFeatureVerification
         finally
         {
             UnityEngine.Object.DestroyImmediate(poseObject);
+            UnityEngine.Object.DestroyImmediate(cameraObject);
         }
     }
 
@@ -109,7 +121,7 @@ public static class LabSafetyFeatureVerification
             Require(navigationUI.routeArrowUI != null && navigationUI.routeArrowUI.root != null, "Emergency navigation must create the route arrow layer.");
             Require(navigationUI.routeArrowUI.root.transform.Find("FallbackInstructionCard") == null, "Fallback guidance must not add a blocking black instruction card.");
             Require(navigationUI.groundRouteController != null, "Emergency navigation must create the Vuforia Ground Plane route controller.");
-            Require(navigationUI.groundRouteController.groundDetectionTimeout >= 10f, "Ground Plane detection must allow enough time for a real device scan.");
+            Require(navigationUI.groundRouteController.fallbackActivationDelay > 0f, "Fallback activation must use a finite delay.");
             Require(navigationUI.transform.Find("EmergencyNavigationPanel/NavigationChrome/CalibrateDirectionButton") != null, "Emergency navigation must create the heading calibration action.");
             Require(navigationUI.navigationActionsRoot.transform.Find("ExtinguisherRouteButton") != null, "Emergency navigation must expose a dedicated extinguisher route.");
             Require(navigationUI.navigationActionsRoot.transform.Find("EmergencyKitRouteButton") != null, "Emergency navigation must expose a dedicated emergency-kit route.");

@@ -14,6 +14,11 @@ public class UserPoseProvider : MonoBehaviour
     public float headingOffsetDegrees;
     public bool isHeadingCalibrated;
 
+    [Header("Relative position tracking")]
+    public bool isRelativePositionTracking;
+    [Min(0.01f)] public float mapUnitsPerMeter = 1f;
+    [Min(0.1f)] public float nodeArrivalRadius = 0.7f;
+
     public event Action PoseChanged;
     public event Action LocationChanged;
     public event Action HeadingCalibrationChanged;
@@ -21,9 +26,13 @@ public class UserPoseProvider : MonoBehaviour
     public LabMapData MapData { get; private set; }
     public float HeadingDegrees => GetCurrentHeadingDegrees();
     public LabNode CurrentNode => MapData != null ? MapData.GetNode(currentNodeId) : null;
+    public Vector2 CurrentMapPosition { get; private set; }
 
     private Camera trackingCamera;
     private float lastNotifiedHeading = float.NaN;
+    private Vector3 trackingOriginWorldPosition;
+    private Vector2 trackingOriginMapPosition;
+    private Vector2 lastNotifiedMapPosition;
 
     public void Initialize(LabMapData mapData)
     {
@@ -34,29 +43,102 @@ public class UserPoseProvider : MonoBehaviour
             currentNodeId = mapData.nodes[0].id;
         }
 
+        if (!isRelativePositionTracking && CurrentNode != null)
+        {
+            CurrentMapPosition = CurrentNode.mapPosition;
+            lastNotifiedMapPosition = CurrentMapPosition;
+        }
+
         RefreshHeading(true);
     }
 
     private void Update()
     {
         RefreshHeading(false);
+        RefreshRelativePosition();
     }
 
     public void SetCurrentNode(string nodeId)
     {
-        if (MapData == null || MapData.GetNode(nodeId) == null || currentNodeId == nodeId)
+        LabNode node = MapData != null ? MapData.GetNode(nodeId) : null;
+        if (node == null)
         {
             return;
         }
 
+        bool nodeChanged = currentNodeId != nodeId;
         currentNodeId = nodeId;
-        LocationChanged?.Invoke();
+        CurrentMapPosition = node.mapPosition;
+        RebaseRelativeTracking();
+        if (nodeChanged)
+        {
+            LocationChanged?.Invoke();
+        }
         PoseChanged?.Invoke();
     }
 
     public void OnLocationAnchorDetected(string nodeId)
     {
         SetCurrentNode(nodeId);
+    }
+
+    public void BeginRelativePositionTracking()
+    {
+        EnsureTrackingCamera();
+        if (trackingCamera == null)
+        {
+            isRelativePositionTracking = false;
+            return;
+        }
+
+        if (!isRelativePositionTracking && CurrentNode != null)
+        {
+            CurrentMapPosition = CurrentNode.mapPosition;
+        }
+
+        trackingOriginWorldPosition = trackingCamera.transform.position;
+        trackingOriginMapPosition = CurrentMapPosition;
+        lastNotifiedMapPosition = CurrentMapPosition;
+        isRelativePositionTracking = true;
+        PoseChanged?.Invoke();
+    }
+
+    public void StopRelativePositionTracking()
+    {
+        isRelativePositionTracking = false;
+    }
+
+    public void RefreshRelativePosition()
+    {
+        if (!isRelativePositionTracking || MapData == null)
+        {
+            return;
+        }
+
+        EnsureTrackingCamera();
+        if (trackingCamera == null)
+        {
+            return;
+        }
+
+        Vector3 worldDelta = trackingCamera.transform.position - trackingOriginWorldPosition;
+        float radians = headingOffsetDegrees * Mathf.Deg2Rad;
+        float cos = Mathf.Cos(radians);
+        float sin = Mathf.Sin(radians);
+        Vector2 mapDelta = new Vector2(
+            worldDelta.x * cos + worldDelta.z * sin,
+            -worldDelta.x * sin + worldDelta.z * cos) * mapUnitsPerMeter;
+        Vector2 nextPosition = trackingOriginMapPosition + mapDelta;
+        CurrentMapPosition = new Vector2(
+            Mathf.Clamp(nextPosition.x, 0f, MapData.mapSize.x),
+            Mathf.Clamp(nextPosition.y, 0f, MapData.mapSize.y));
+
+        TryAdvanceNearestNode();
+        if (Vector2.Distance(lastNotifiedMapPosition, CurrentMapPosition) >= 0.04f)
+        {
+            lastNotifiedMapPosition = CurrentMapPosition;
+            PoseChanged?.Invoke();
+        }
     }
 
     public void SetDebugHeading(float degrees)
@@ -143,6 +225,55 @@ public class UserPoseProvider : MonoBehaviour
         {
             lastNotifiedHeading = calibratedHeadingDegrees;
             PoseChanged?.Invoke();
+        }
+    }
+
+    private void EnsureTrackingCamera()
+    {
+        if (trackingCamera == null)
+        {
+            trackingCamera = Camera.main;
+        }
+    }
+
+    private void RebaseRelativeTracking()
+    {
+        lastNotifiedMapPosition = CurrentMapPosition;
+        if (!isRelativePositionTracking)
+        {
+            return;
+        }
+
+        EnsureTrackingCamera();
+        if (trackingCamera != null)
+        {
+            trackingOriginWorldPosition = trackingCamera.transform.position;
+            trackingOriginMapPosition = CurrentMapPosition;
+        }
+    }
+
+    private void TryAdvanceNearestNode()
+    {
+        LabNode nearest = null;
+        float nearestDistance = nodeArrivalRadius;
+        foreach (LabNode node in MapData.nodes)
+        {
+            if (node == null || !node.isWalkable || node.id == currentNodeId)
+            {
+                continue;
+            }
+
+            float distance = Vector2.Distance(CurrentMapPosition, node.mapPosition);
+            if (distance <= nearestDistance)
+            {
+                nearest = node;
+                nearestDistance = distance;
+            }
+        }
+
+        if (nearest != null)
+        {
+            SetCurrentNode(nearest.id);
         }
     }
 }

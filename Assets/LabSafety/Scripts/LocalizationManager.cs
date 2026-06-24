@@ -90,7 +90,7 @@ public class LocalizationManager : MonoBehaviour
         { "navigation.calibrated", E("Direction calibrated.", "朝向已校准。") },
         { "navigation.detectingGround", E("Move phone to detect floor.", "请移动手机以检测地面。") },
         { "navigation.groundReady", E("Ground route ready.", "地面路径已就绪。") },
-        { "navigation.fallback", E("Ground tracking unavailable. Using visual guidance.", "地面跟踪暂不可用，正在使用视觉指引。") },
+        { "navigation.fallback", E("Using visual guidance while continuing to search for the floor.", "正在使用视觉指引，并继续搜索地面。") },
         { "navigation.nextStep", E("Next step", "下一步") },
         { "map.title", E("Lab Map", "实验室地图") },
         { "map.expand", E("Open Map", "展开地图") },

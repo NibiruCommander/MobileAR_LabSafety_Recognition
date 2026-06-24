@@ -190,7 +190,12 @@ public class MiniMapController : MonoBehaviour
 
         if (navigation != null && navigation.CurrentPath != null)
         {
-            for (int i = 1; i < navigation.CurrentPath.Count; i++)
+            if (userPose != null && navigation.CurrentPath.Count > 1)
+            {
+                LabSafetyUIFactory.Line(surface, "RouteFromUser", MapToUIPosition(userPose.CurrentMapPosition, surface), MapToUIPosition(navigation.CurrentPath[1].mapPosition, surface), routeWidth, LabSafetyUIFactory.Green);
+            }
+
+            for (int i = 2; i < navigation.CurrentPath.Count; i++)
             {
                 LabSafetyUIFactory.Line(surface, "RouteSegment", MapToUIPosition(navigation.CurrentPath[i - 1].mapPosition, surface), MapToUIPosition(navigation.CurrentPath[i].mapPosition, surface), routeWidth, LabSafetyUIFactory.Green);
             }
@@ -216,7 +221,7 @@ public class MiniMapController : MonoBehaviour
         if (userPose != null && userPose.CurrentNode != null)
         {
             Color userColor = userPose.isHeadingCalibrated ? LabSafetyUIFactory.Green : new Color(0.55f, 0.60f, 0.66f, 1f);
-            GameObject userIcon = CreateIcon(surface, "UserPosition", userPose.CurrentNode.mapPosition, "▲", userColor, showLabels ? LocalizationManager.T("map.user") : string.Empty, 30f);
+            GameObject userIcon = CreateIcon(surface, "UserPosition", userPose.CurrentMapPosition, "▲", userColor, showLabels ? LocalizationManager.T("map.user") : string.Empty, 30f);
             float heading = userPose.isHeadingCalibrated ? userPose.GetCurrentHeadingDegrees() : 0f;
             userIcon.GetComponent<RectTransform>().localRotation = Quaternion.Euler(0f, 0f, -heading);
         }

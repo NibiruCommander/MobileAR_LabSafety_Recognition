@@ -12,7 +12,7 @@ public enum ARGroundRouteState
 
 public class ARGroundRouteController : MonoBehaviour
 {
-    public float groundDetectionTimeout = 15f;
+    public float fallbackActivationDelay = 6f;
     public float estimatedDeviceHeight = 1.4f;
     public float routeLength = 3f;
     public float routeWidth = 0.55f;
@@ -24,6 +24,7 @@ public class ARGroundRouteController : MonoBehaviour
 
     public bool IsGroundReady => state == ARGroundRouteState.GroundAnchored;
     public bool IsFallbackActive => state == ARGroundRouteState.Fallback;
+    public bool IsContinuouslySearchingForGround => sessionActive && !groundAnchored && userPose != null && userPose.isHeadingCalibrated;
     public string StatusLocalizationKey
     {
         get
@@ -96,7 +97,7 @@ public class ARGroundRouteController : MonoBehaviour
             return;
         }
 
-        if ((state == ARGroundRouteState.SearchingForGround) && Time.unscaledTime - searchStartedAt >= groundDetectionTimeout)
+        if (state == ARGroundRouteState.SearchingForGround && Time.unscaledTime - searchStartedAt >= fallbackActivationDelay)
         {
             SetState(ARGroundRouteState.Fallback);
         }
@@ -107,6 +108,17 @@ public class ARGroundRouteController : MonoBehaviour
         sessionActive = true;
         groundAnchored = false;
         modalSuppressed = false;
+        if (anchorStage != null)
+        {
+            try
+            {
+                anchorStage.UnconfigureAnchor();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("Ground anchor reset was deferred: " + exception.Message);
+            }
+        }
         userPose?.ResetHeadingCalibration();
         SetState(ARGroundRouteState.WaitingForCalibration, true);
         SetRouteVisible(false);
@@ -116,6 +128,7 @@ public class ARGroundRouteController : MonoBehaviour
     public void EndSession()
     {
         sessionActive = false;
+        userPose?.StopRelativePositionTracking();
         SetRouteVisible(false);
     }
 
@@ -127,6 +140,7 @@ public class ARGroundRouteController : MonoBehaviour
         }
 
         userPose.CalibrateHeadingToMapNorth();
+        userPose.BeginRelativePositionTracking();
         if (groundAnchored)
         {
             SetState(ARGroundRouteState.GroundAnchored, true);
@@ -158,7 +172,7 @@ public class ARGroundRouteController : MonoBehaviour
         }
 
         EnsureRouteVisual();
-        Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentNode.mapPosition;
+        Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentMapPosition;
         float targetMapBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPose.GetCurrentHeadingDegrees(), targetMapBearing);
         routeRoot.transform.localPosition = Vector3.up * routeHeightOffset;

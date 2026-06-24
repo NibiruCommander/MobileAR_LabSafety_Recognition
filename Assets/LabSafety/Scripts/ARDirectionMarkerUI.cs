@@ -106,7 +106,7 @@ public class ARDirectionMarkerUI : MonoBehaviour
             return;
         }
 
-        Vector2 delta = node.mapPosition - userPose.CurrentNode.mapPosition;
+        Vector2 delta = node.mapPosition - userPose.CurrentMapPosition;
         float targetBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float relativeAngle = Mathf.DeltaAngle(userPose.GetCurrentHeadingDegrees(), targetBearing);
         float halfFov = Mathf.Max(20f, horizontalFovDegrees * 0.5f);
