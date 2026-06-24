@@ -1,0 +1,214 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+public enum AppLanguage
+{
+    English,
+    Chinese
+}
+
+public class LocalizationManager : MonoBehaviour
+{
+    private const string PlayerPrefsKey = "LabSafety.Language";
+    private static LocalizationManager instance;
+    private static TMP_FontAsset cjkFallbackFont;
+
+    public static event Action LanguageChanged;
+    public AppLanguage currentLanguage = AppLanguage.English;
+
+    public static bool IsChinese => EnsureInstance().currentLanguage == AppLanguage.Chinese;
+    public static AppLanguage CurrentLanguage => EnsureInstance().currentLanguage;
+
+    private static readonly Dictionary<string, LocalizedEntry> Entries = new Dictionary<string, LocalizedEntry>
+    {
+        { "app.title", E("AR Lab Safety Training", "AR 实验室安全培训") },
+        { "app.subtitle", E("Mobile AR training, emergency guidance and progress tracking.", "移动 AR 培训、应急指引与进度管理") },
+        { "common.home", E("Home", "主页") },
+        { "common.close", E("Close", "关闭") },
+        { "common.back", E("Back", "返回") },
+        { "common.cancel", E("Cancel", "取消") },
+        { "common.completed", E("Completed", "已完成") },
+        { "common.location", E("Location", "位置") },
+        { "common.description", E("Description", "说明") },
+        { "common.usageGuide", E("Usage Guide", "使用指南") },
+        { "home.currentLab", E("Current Laboratory", "当前实验室") },
+        { "home.onlyLab", E("Only One Lab", "当前仅一个实验室") },
+        { "home.mockUser", E("Mock User", "模拟用户") },
+        { "home.arTraining", E("Enter AR Training", "进入 AR 培训") },
+        { "home.emergency", E("Emergency AR Navigation", "应急 AR 导航") },
+        { "home.aiTutor", E("AI Safety Tutor", "AI 安全导师") },
+        { "home.tutorHint", E("Tutor Hint", "导师提示") },
+        { "home.progress", E("Training Progress", "培训进度") },
+        { "home.certificate", E("View Certificate", "查看证书") },
+        { "training.title", E("Lab Training", "实验室培训") },
+        { "training.riskLevel", E("Risk Level", "风险等级") },
+        { "training.scanBack", E("Back to Scan", "返回扫描") },
+        { "module.overview", E("Overview", "概览") },
+        { "module.risk", E("Risk", "风险") },
+        { "module.operation", E("Operation", "操作") },
+        { "module.precautions", E("Precautions", "注意事项") },
+        { "module.emergency", E("Emergency", "应急处理") },
+        { "module.quiz", E("Quiz", "安全考核") },
+        { "module.aiTutor", E("AI Tutor", "AI 导师") },
+        { "ai.mainRisk", E("What is the main risk?", "主要风险是什么？") },
+        { "ai.emergency", E("Emergency?", "如何应急？") },
+        { "ai.safeUse", E("Use safely?", "如何安全使用？") },
+        { "ai.ask", E("Ask the AI tutor about this equipment.", "向 AI 导师询问当前设备。") },
+        { "ai.send", E("Send", "发送") },
+        { "module.scroll", E("Scroll to the bottom to unlock completion.", "滑动到内容底部后可完成本项。") },
+        { "module.scrollFirst", E("Scroll to Bottom First", "请先滑动到底部") },
+        { "module.complete", E("Complete This Item", "完成本项") },
+        { "quiz.start", E("I Understand - Start Quiz", "我已了解，开始答题") },
+        { "quiz.submit", E("Submit", "提交") },
+        { "quiz.next", E("Next Question", "下一题") },
+        { "quiz.retry", E("Retry Quiz", "重新答题") },
+        { "quiz.backModules", E("Back to Modules", "返回模块") },
+        { "quiz.leave", E("Leave", "离开") },
+        { "quiz.continue", E("Continue", "继续答题") },
+        { "quiz.selectFirst", E("Please select an answer first.", "请先选择一个答案。") },
+        { "quiz.noQuiz", E("No quiz available for this equipment yet.", "该设备暂未配置考核题目。") },
+        { "navigation.title", E("Emergency Navigation", "应急导航") },
+        { "navigation.escape", E("Start Escape Route", "开始逃生导航") },
+        { "navigation.tool", E("Navigate to Emergency Tool", "导航至应急工具") },
+        { "navigation.ready", E("Navigation ready. Select a route or tap the map.", "导航已就绪，请选择路线或点击地图。") },
+        { "navigation.noRoute", E("No safe route available.", "当前无安全路线。") },
+        { "navigation.routeUpdated", E("Safe route updated.", "安全路线已更新。") },
+        { "navigation.arrived", E("Arrived", "已到达") },
+        { "navigation.forward", E("Forward", "向前") },
+        { "navigation.left", E("Turn Left", "左转") },
+        { "navigation.right", E("Turn Right", "右转") },
+        { "navigation.around", E("Turn Around", "掉头") },
+        { "map.title", E("Lab Map", "实验室地图") },
+        { "map.expand", E("Open Map", "展开地图") },
+        { "map.markHazard", E("Mark Hazard", "标注危险源") },
+        { "map.tapHazard", E("Tap the map to place one hazard.", "请点击地图放置一个危险源。") },
+        { "map.clearHazards", E("Clear Hazards", "清除危险源") },
+        { "map.user", E("User", "用户") },
+        { "map.exit", E("Exit", "出口") },
+        { "map.extinguisher", E("Fire Extinguisher", "灭火器") },
+        { "map.firstAid", E("First Aid Kit", "急救箱") },
+        { "debug.location", E("Debug Location", "调试位置") },
+        { "debug.nextNode", E("Next Node", "下一节点") },
+        { "debug.heading", E("Rotate 45 degrees", "旋转 45 度") },
+        { "certificate.title", E("Training Completion Certificate", "培训完成证书") },
+        { "certificate.completion", E("Completion: 100%", "完成度：100%") },
+        { "certificate.placeholder", E("QR Code Placeholder\nNot scannable", "二维码占位图\n不可扫描") },
+        { "certificate.locked", E("Complete all required training to unlock the certificate.", "完成全部必修培训后可查看证书。") }
+    };
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Bootstrap()
+    {
+        EnsureInstance();
+    }
+
+    public static LocalizationManager EnsureInstance()
+    {
+        if (instance != null)
+        {
+            return instance;
+        }
+
+        instance = FindObjectOfType<LocalizationManager>();
+        if (instance == null)
+        {
+            GameObject managerObject = new GameObject("LocalizationManager");
+            instance = managerObject.AddComponent<LocalizationManager>();
+        }
+
+        return instance;
+    }
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        currentLanguage = (AppLanguage)PlayerPrefs.GetInt(PlayerPrefsKey, (int)AppLanguage.English);
+        EnsureCjkFontFallback();
+    }
+
+    public void ToggleLanguage()
+    {
+        SetLanguage(currentLanguage == AppLanguage.English ? AppLanguage.Chinese : AppLanguage.English);
+    }
+
+    public void SetLanguage(AppLanguage language)
+    {
+        if (currentLanguage == language)
+        {
+            return;
+        }
+
+        currentLanguage = language;
+        PlayerPrefs.SetInt(PlayerPrefsKey, (int)language);
+        PlayerPrefs.Save();
+        EnsureCjkFontFallback();
+        LanguageChanged?.Invoke();
+    }
+
+    public static string T(string key)
+    {
+        if (!Entries.TryGetValue(key, out LocalizedEntry entry))
+        {
+            return key;
+        }
+
+        return IsChinese ? entry.chinese : entry.english;
+    }
+
+    public static string Choose(string english, string chinese)
+    {
+        if (IsChinese && !string.IsNullOrWhiteSpace(chinese))
+        {
+            return chinese;
+        }
+
+        return !string.IsNullOrWhiteSpace(english) ? english : chinese ?? string.Empty;
+    }
+
+    private static void EnsureCjkFontFallback()
+    {
+        if (cjkFallbackFont != null)
+        {
+            return;
+        }
+
+        Font font = Resources.Load<Font>("Fonts/NotoSansSC-Variable");
+        if (font == null)
+        {
+            font = Font.CreateDynamicFontFromOSFont(
+                new[] { "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Arial Unicode MS" }, 32);
+        }
+
+        if (font == null)
+        {
+            return;
+        }
+
+        cjkFallbackFont = TMP_FontAsset.CreateFontAsset(font);
+        cjkFallbackFont.name = "LabSafety Runtime CJK Fallback";
+        if (TMP_Settings.fallbackFontAssets != null && !TMP_Settings.fallbackFontAssets.Contains(cjkFallbackFont))
+        {
+            TMP_Settings.fallbackFontAssets.Add(cjkFallbackFont);
+        }
+    }
+
+    private static LocalizedEntry E(string english, string chinese)
+    {
+        return new LocalizedEntry { english = english, chinese = chinese };
+    }
+
+    private struct LocalizedEntry
+    {
+        public string english;
+        public string chinese;
+    }
+}

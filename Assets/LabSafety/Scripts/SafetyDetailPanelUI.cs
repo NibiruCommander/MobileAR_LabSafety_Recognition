@@ -71,6 +71,16 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private bool moduleScrolledToBottom;
     private int submittedQuizCount;
 
+    private void OnEnable()
+    {
+        LocalizationManager.LanguageChanged += RefreshLocalizedView;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationManager.LanguageChanged -= RefreshLocalizedView;
+    }
+
     public static SafetyDetailPanelUI CreateDefaultPanel()
     {
         EnsureEventSystem();
@@ -138,6 +148,42 @@ public class SafetyDetailPanelUI : MonoBehaviour
         }
     }
 
+    private void RefreshLocalizedView()
+    {
+        if (currentEquipment == null || panel == null || !panel.activeSelf)
+        {
+            return;
+        }
+
+        if (firstLevelPage != null && firstLevelPage.activeSelf)
+        {
+            ShowFirstLevelPage();
+            return;
+        }
+
+        if (quizContentRoot != null && quizContentRoot.activeSelf)
+        {
+            secondTitleText.text = LocalizationManager.T("module.quiz");
+            if (quizRulesRoot.activeSelf)
+            {
+                ShowQuizRules();
+            }
+            else if (quizQuestionsRoot.activeSelf)
+            {
+                RefreshQuizDisplayPreservingState();
+            }
+            else if (quizCompleteRoot.activeSelf)
+            {
+                RefreshQuizCompleteText();
+            }
+            return;
+        }
+
+        secondTitleText.text = GetModuleTitle(currentModuleType);
+        moduleContentText.text = GetScrollableModuleContent(currentModuleType);
+        RefreshModuleCompleteButton();
+    }
+
     private void BuildUI(Transform canvasTransform)
     {
         panel = CreatePanel(canvasTransform, "SafetyDetailPanel", new Vector2(0.10f, 0.10f), new Vector2(0.90f, 0.90f), Navy);
@@ -190,24 +236,27 @@ public class SafetyDetailPanelUI : MonoBehaviour
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressBarFill", Vector2.zero, new Vector2(0.01f, 1f), Gold);
         progressFillImage = progressFill.GetComponent<Image>();
 
-        CreateModuleButton(ModuleType.Overview, "Overview", new Vector2(0.06f, 0.60f), new Vector2(0.46f, 0.68f), () => OpenModule(ModuleType.Overview));
-        CreateModuleButton(ModuleType.Risk, "Risk", new Vector2(0.54f, 0.60f), new Vector2(0.94f, 0.68f), () => OpenModule(ModuleType.Risk));
-        CreateModuleButton(ModuleType.Operation, "Operation", new Vector2(0.06f, 0.50f), new Vector2(0.46f, 0.58f), () => OpenModule(ModuleType.Operation));
-        CreateModuleButton(ModuleType.Emergency, "Emergency", new Vector2(0.54f, 0.50f), new Vector2(0.94f, 0.58f), () => OpenModule(ModuleType.Emergency));
-        CreateModuleButton(ModuleType.Quiz, "Quiz", new Vector2(0.06f, 0.40f), new Vector2(0.94f, 0.48f), () => OpenModule(ModuleType.Quiz));
+        CreateModuleButton(ModuleType.Overview, "module.overview", new Vector2(0.06f, 0.60f), new Vector2(0.46f, 0.68f), () => OpenModule(ModuleType.Overview));
+        CreateModuleButton(ModuleType.Risk, "module.risk", new Vector2(0.54f, 0.60f), new Vector2(0.94f, 0.68f), () => OpenModule(ModuleType.Risk));
+        CreateModuleButton(ModuleType.Operation, "module.operation", new Vector2(0.06f, 0.50f), new Vector2(0.46f, 0.58f), () => OpenModule(ModuleType.Operation));
+        CreateModuleButton(ModuleType.Emergency, "module.emergency", new Vector2(0.54f, 0.50f), new Vector2(0.94f, 0.58f), () => OpenModule(ModuleType.Emergency));
+        CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.06f, 0.40f), new Vector2(0.94f, 0.48f), () => OpenModule(ModuleType.Quiz));
 
         BuildAIBar(firstLevelPage.transform, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.36f), out firstAiInput, out firstAiResponseText);
 
         closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 28, new Vector2(0.30f, 0.03f), new Vector2(0.70f, 0.09f), Gold, TextDark);
+        LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "training.scanBack");
         closeButton.onClick.AddListener(Hide);
     }
 
     private void BuildSecondLevelPage()
     {
         Button backButton = CreateButton(secondLevelPage.transform, "BackButton", "Back", 26, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), Gold, TextDark);
+        LocalizedText.Bind(backButton.GetComponentInChildren<TMP_Text>(), "common.back");
         backButton.onClick.AddListener(HandleBackButton);
 
         Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondCloseButton", "Close", 26, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), Gold, TextDark);
+        LocalizedText.Bind(secondCloseButton.GetComponentInChildren<TMP_Text>(), "common.close");
         secondCloseButton.onClick.AddListener(HandleSecondCloseButton);
 
         secondTitleText = CreateText(secondLevelPage.transform, "SecondTitle", 40, new Vector2(0.26f, 0.90f), new Vector2(0.74f, 0.98f), TextAlignmentOptions.Center, Color.white);
@@ -273,6 +322,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         quizRulesText = CreateText(quizRulesRoot.transform, "QuizRulesText", 30, new Vector2(0.07f, 0.36f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.TopLeft, TextDark);
         Button startQuizButton = CreateButton(quizRulesRoot.transform, "StartQuizButton", "I Understand - Start Quiz", 28, new Vector2(0.16f, 0.18f), new Vector2(0.84f, 0.28f), TechBlue, Color.white);
+        LocalizedText.Bind(startQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.start");
         startQuizButton.onClick.AddListener(BeginQuiz);
 
         quizQuestionText = CreateText(quizQuestionsRoot.transform, "QuizQuestion", 30, new Vector2(0.06f, 0.76f), new Vector2(0.94f, 0.94f), TextAlignmentOptions.TopLeft, TextDark);
@@ -298,22 +348,28 @@ public class SafetyDetailPanelUI : MonoBehaviour
         quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 24, new Vector2(0.06f, 0.04f), new Vector2(0.58f, 0.25f), TextAlignmentOptions.TopLeft, TextDark);
 
         quizSubmitButton = CreateButton(quizQuestionsRoot.transform, "QuizSubmit", "Submit", 26, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.11f), TechBlue, Color.white);
+        LocalizedText.Bind(quizSubmitButton.GetComponentInChildren<TMP_Text>(), "quiz.submit");
         quizSubmitButton.onClick.AddListener(SubmitQuizAnswer);
 
         quizNextButton = CreateButton(quizQuestionsRoot.transform, "QuizNext", "Next Question", 26, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.11f), Gold, TextDark);
+        LocalizedText.Bind(quizNextButton.GetComponentInChildren<TMP_Text>(), "quiz.next");
         quizNextButton.onClick.AddListener(GoToNextQuizQuestion);
 
         quizCompleteText = CreateText(quizCompleteRoot.transform, "QuizCompleteText", 34, new Vector2(0.07f, 0.32f), new Vector2(0.93f, 0.78f), TextAlignmentOptions.Center, TextDark);
         Button retryQuizButton = CreateButton(quizCompleteRoot.transform, "RetryQuizButton", "Retry Quiz", 28, new Vector2(0.18f, 0.16f), new Vector2(0.46f, 0.26f), TechBlue, Color.white);
+        LocalizedText.Bind(retryQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.retry");
         retryQuizButton.onClick.AddListener(BeginQuiz);
         Button doneQuizButton = CreateButton(quizCompleteRoot.transform, "DoneQuizButton", "Back to Modules", 28, new Vector2(0.54f, 0.16f), new Vector2(0.86f, 0.26f), Gold, TextDark);
+        LocalizedText.Bind(doneQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.backModules");
         doneQuizButton.onClick.AddListener(ShowFirstLevelPage);
 
         TMP_Text confirmText = CreateText(quizLeaveConfirmRoot.transform, "QuizLeaveConfirmText", 28, new Vector2(0.08f, 0.38f), new Vector2(0.92f, 0.84f), TextAlignmentOptions.Center, Color.white);
-        confirmText.text = "Quiz is not complete.\nIf you leave now, quiz progress will not be saved and next time will restart from question 1.";
+        confirmText.text = LocalizationManager.Choose("Quiz is not complete.\nIf you leave now, quiz progress will not be saved and next time will restart from question 1.", "考核尚未完成。\n现在离开将不保存本次进度，下次会从第 1 题重新开始。");
         Button leaveButton = CreateButton(quizLeaveConfirmRoot.transform, "LeaveQuizButton", "Leave", 26, new Vector2(0.12f, 0.12f), new Vector2(0.42f, 0.28f), Error, Color.white);
+        LocalizedText.Bind(leaveButton.GetComponentInChildren<TMP_Text>(), "quiz.leave");
         leaveButton.onClick.AddListener(ConfirmLeaveQuiz);
         Button continueButton = CreateButton(quizLeaveConfirmRoot.transform, "ContinueQuizButton", "Continue", 26, new Vector2(0.58f, 0.12f), new Vector2(0.88f, 0.28f), Gold, TextDark);
+        LocalizedText.Bind(continueButton.GetComponentInChildren<TMP_Text>(), "quiz.continue");
         continueButton.onClick.AddListener(() => quizLeaveConfirmRoot.SetActive(false));
     }
 
@@ -321,18 +377,19 @@ public class SafetyDetailPanelUI : MonoBehaviour
     {
         GameObject aiRoot = CreatePanel(parent, "AIQA", anchorMin, anchorMax, DeepBlue);
 
-        CreateChip(aiRoot.transform, "What is the main risk?", new Vector2(0.03f, 0.72f), new Vector2(0.34f, 0.94f), "What is the main risk?");
-        CreateChip(aiRoot.transform, "Emergency?", new Vector2(0.36f, 0.72f), new Vector2(0.67f, 0.94f), "What should I do in an emergency?");
-        CreateChip(aiRoot.transform, "Use safely?", new Vector2(0.69f, 0.72f), new Vector2(0.97f, 0.94f), "How do I use this safely?");
+        CreateChip(aiRoot.transform, "MainRiskChip", "ai.mainRisk", new Vector2(0.03f, 0.72f), new Vector2(0.34f, 0.94f), "What is the main risk?", "主要风险是什么？");
+        CreateChip(aiRoot.transform, "EmergencyChip", "ai.emergency", new Vector2(0.36f, 0.72f), new Vector2(0.67f, 0.94f), "What should I do in an emergency?", "发生紧急情况时应该怎么做？");
+        CreateChip(aiRoot.transform, "SafeUseChip", "ai.safeUse", new Vector2(0.69f, 0.72f), new Vector2(0.97f, 0.94f), "How do I use this safely?", "如何安全使用这个设备？");
 
         responseText = CreateText(aiRoot.transform, "AIResponse", 21, new Vector2(0.04f, 0.44f), new Vector2(0.96f, 0.68f), TextAlignmentOptions.TopLeft, CardWhite);
-        responseText.text = "Ask the AI tutor about this equipment.";
+        LocalizedText.Bind(responseText, "ai.ask");
 
         inputField = CreateInputField(aiRoot.transform, "AIInput", "Ask a safety question...", new Vector2(0.04f, 0.10f), new Vector2(0.76f, 0.38f));
         TMP_InputField capturedInput = inputField;
         TMP_Text capturedResponse = responseText;
 
         Button sendButton = CreateButton(aiRoot.transform, "AISend", "Send", 23, new Vector2(0.79f, 0.10f), new Vector2(0.96f, 0.38f), Gold, TextDark);
+        LocalizedText.Bind(sendButton.GetComponentInChildren<TMP_Text>(), "ai.send");
         sendButton.onClick.AddListener(() => SendAIQuestion(capturedInput, capturedResponse));
 
         if (parent == secondLevelPage.transform)
@@ -341,26 +398,28 @@ public class SafetyDetailPanelUI : MonoBehaviour
         }
     }
 
-    private void CreateChip(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, string question)
+    private void CreateChip(Transform parent, string name, string localizationKey, Vector2 anchorMin, Vector2 anchorMax, string englishQuestion, string chineseQuestion)
     {
-        Button chip = CreateButton(parent, name, question, 17, anchorMin, anchorMax, Gold, TextDark);
+        Button chip = CreateButton(parent, name, LocalizationManager.T(localizationKey), 17, anchorMin, anchorMax, Gold, TextDark);
+        LocalizedText.Bind(chip.GetComponentInChildren<TMP_Text>(), localizationKey);
         chip.onClick.AddListener(() =>
         {
             TMP_InputField input = secondLevelPage.activeSelf ? secondAiInput : firstAiInput;
             TMP_Text response = secondLevelPage.activeSelf ? secondAiResponseText : firstAiResponseText;
-            input.text = question;
+            input.text = LocalizationManager.Choose(englishQuestion, chineseQuestion);
             SendAIQuestion(input, response);
         });
     }
 
-    private void CreateModuleButton(ModuleType moduleType, string label, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Events.UnityAction action)
+    private void CreateModuleButton(ModuleType moduleType, string localizationKey, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Events.UnityAction action)
     {
-        Button button = CreateButton(firstLevelPage.transform, label + "Button", label, 28, anchorMin, anchorMax, TechBlue, Color.white);
+        string label = LocalizationManager.T(localizationKey);
+        Button button = CreateButton(firstLevelPage.transform, moduleType + "Button", label, 28, anchorMin, anchorMax, TechBlue, Color.white);
         button.onClick.AddListener(action);
         moduleButtonBindings.Add(new ModuleButtonBinding
         {
             moduleType = moduleType,
-            label = label,
+            localizationKey = localizationKey,
             button = button,
             text = button.GetComponentInChildren<TMP_Text>()
         });
@@ -376,8 +435,10 @@ public class SafetyDetailPanelUI : MonoBehaviour
             return;
         }
 
-        titleText.text = currentEquipment.DisplayName;
-        subtitleText.text = $"Risk Level: {currentEquipment.riskLevel}  |  Tap a module to continue training.";
+        titleText.text = currentEquipment.LocalizedDisplayName;
+        subtitleText.text = LocalizationManager.IsChinese
+            ? $"风险等级：{currentEquipment.LocalizedRiskLevel}  |  点击模块继续培训。"
+            : $"Risk Level: {currentEquipment.LocalizedRiskLevel}  |  Tap a module to continue training.";
         UpdateProgressUI();
         RefreshModuleButtons();
     }
@@ -417,7 +478,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private void OpenQuizPage()
     {
-        secondTitleText.text = "Quiz";
+        secondTitleText.text = LocalizationManager.T("module.quiz");
         ResetQuizSession();
         ShowQuizRules();
     }
@@ -430,12 +491,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
         quizLeaveConfirmRoot.SetActive(false);
 
         int questionCount = GetQuizQuestionCount();
-        quizRulesText.text =
-            "Quiz Rules\n\n" +
-            $"- This quiz has {questionCount} questions.\n" +
-            "- You must answer all questions correctly to pass.\n" +
-            "- Quiz progress is saved only after the whole quiz is complete and passed.\n" +
-            "- If you go Back or Close before completion, this attempt will not be saved and next time starts from question 1.";
+        quizRulesText.text = LocalizationManager.IsChinese
+            ? $"考核规则\n\n- 本次考核共 {questionCount} 题。\n- 必须全部答对才算通过。\n- 只有完成并通过整个考核后才保存进度。\n- 完成前返回或关闭，本次进度不保存，下次从第 1 题开始。"
+            : $"Quiz Rules\n\n- This quiz has {questionCount} questions.\n- You must answer all questions correctly to pass.\n- Quiz progress is saved only after the whole quiz is complete and passed.\n- If you go Back or Close before completion, this attempt will not be saved and next time starts from question 1.";
     }
 
     private void BeginQuiz()
@@ -473,7 +531,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         QuizQuestion question = GetQuizQuestion(currentQuizIndex);
         if (question == null)
         {
-            quizQuestionText.text = "No quiz available for this equipment yet.";
+            quizQuestionText.text = LocalizationManager.T("quiz.noQuiz");
             foreach (Button optionButton in quizOptionButtons)
             {
                 optionButton.gameObject.SetActive(false);
@@ -482,20 +540,101 @@ public class SafetyDetailPanelUI : MonoBehaviour
             return;
         }
 
-        quizQuestionText.text = $"Question {currentQuizIndex + 1}/{GetQuizQuestionCount()}\n{question.question}";
+        RefreshQuizQuestionText();
 
         for (int i = 0; i < quizOptionButtons.Count; i++)
         {
-            bool hasOption = question.options != null && i < question.options.Count;
+            IReadOnlyList<string> displayOptions = question.DisplayOptions;
+            bool hasOption = displayOptions != null && i < displayOptions.Count;
             quizOptionButtons[i].gameObject.SetActive(hasOption);
             quizOptionButtons[i].interactable = true;
             SetButtonColor(quizOptionButtons[i], Color.white);
 
             if (hasOption)
             {
-                quizOptionTexts[i].text = question.options[i];
+                quizOptionTexts[i].text = displayOptions[i];
             }
         }
+    }
+
+    private void RefreshQuizQuestionText()
+    {
+        QuizQuestion question = GetQuizQuestion(currentQuizIndex);
+        if (question == null)
+        {
+            quizQuestionText.text = LocalizationManager.T("quiz.noQuiz");
+            return;
+        }
+
+        quizQuestionText.text = LocalizationManager.IsChinese
+            ? $"第 {currentQuizIndex + 1}/{GetQuizQuestionCount()} 题\n{question.DisplayQuestion}"
+            : $"Question {currentQuizIndex + 1}/{GetQuizQuestionCount()}\n{question.DisplayQuestion}";
+    }
+
+    private void RefreshQuizDisplayPreservingState()
+    {
+        QuizQuestion question = GetQuizQuestion(currentQuizIndex);
+        if (question == null)
+        {
+            RefreshQuizQuestionText();
+            return;
+        }
+
+        RefreshQuizQuestionText();
+        IReadOnlyList<string> options = question.DisplayOptions;
+        for (int i = 0; i < quizOptionButtons.Count; i++)
+        {
+            bool hasOption = options != null && i < options.Count;
+            quizOptionButtons[i].gameObject.SetActive(hasOption);
+            if (!hasOption)
+            {
+                continue;
+            }
+
+            quizOptionTexts[i].text = options[i];
+            if (!currentQuizSubmitted)
+            {
+                SetButtonColor(quizOptionButtons[i], i == selectedQuizOptionIndex ? Gold : Color.white);
+                continue;
+            }
+
+            if (i == question.correctOptionIndex)
+            {
+                SetButtonColor(quizOptionButtons[i], Success);
+                quizOptionTexts[i].text += LocalizationManager.IsChinese
+                    ? i == selectedQuizOptionIndex ? "  （你的答案，正确）" : "  （正确答案）"
+                    : i == selectedQuizOptionIndex ? "  (Your answer - Correct)" : "  (Correct answer)";
+            }
+            else if (i == selectedQuizOptionIndex)
+            {
+                SetButtonColor(quizOptionButtons[i], Error);
+                quizOptionTexts[i].text += LocalizationManager.IsChinese ? "  （你的答案）" : "  (Your answer)";
+            }
+        }
+
+        if (currentQuizSubmitted)
+        {
+            bool isCorrect = selectedQuizOptionIndex == question.correctOptionIndex;
+            string correctAnswer = options != null && question.correctOptionIndex < options.Count ? options[question.correctOptionIndex] : "Unknown";
+            string status = LocalizationManager.IsChinese
+                ? isCorrect ? "回答正确。" : $"回答错误。正确答案：{correctAnswer}。"
+                : isCorrect ? "Correct." : $"Incorrect. Correct answer: {correctAnswer}.";
+            quizFeedbackText.text = LocalizationManager.IsChinese
+                ? $"{status}\n解释：{question.DisplayExplanation}"
+                : $"{status}\nExplanation: {question.DisplayExplanation}";
+        }
+    }
+
+    private void RefreshQuizCompleteText()
+    {
+        bool passed = quizAllCorrect && submittedQuizCount >= GetQuizQuestionCount();
+        quizCompleteText.text = LocalizationManager.IsChinese
+            ? passed
+                ? "考核完成\n\n已通过，全部回答正确。\n考核进度已保存。"
+                : "考核完成\n\n未通过。必须全部答对才能将考核计为完成。\n请准备好后重新答题。"
+            : passed
+                ? "Quiz Complete\n\nPassed. All answers are correct.\nQuiz progress has been saved."
+                : "Quiz Complete\n\nNot passed. You must answer all questions correctly to count Quiz as completed.\nPlease retry when ready.";
     }
 
     private void SelectQuizOption(int optionIndex)
@@ -522,7 +661,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         if (selectedQuizOptionIndex < 0)
         {
-            quizFeedbackText.text = "Please select an answer first.";
+            quizFeedbackText.text = LocalizationManager.T("quiz.selectFirst");
             return;
         }
 
@@ -535,21 +674,28 @@ public class SafetyDetailPanelUI : MonoBehaviour
             if (i == question.correctOptionIndex)
             {
                 SetButtonColor(quizOptionButtons[i], Success);
-                quizOptionTexts[i].text += i == selectedQuizOptionIndex ? "  (Your answer - Correct)" : "  (Correct answer)";
+                quizOptionTexts[i].text += LocalizationManager.IsChinese
+                    ? i == selectedQuizOptionIndex ? "  （你的答案，正确）" : "  （正确答案）"
+                    : i == selectedQuizOptionIndex ? "  (Your answer - Correct)" : "  (Correct answer)";
             }
             else if (i == selectedQuizOptionIndex)
             {
                 SetButtonColor(quizOptionButtons[i], Error);
-                quizOptionTexts[i].text += "  (Your answer)";
+                quizOptionTexts[i].text += LocalizationManager.IsChinese ? "  （你的答案）" : "  (Your answer)";
             }
         }
 
-        string correctAnswer = question.options != null && question.correctOptionIndex < question.options.Count
-            ? question.options[question.correctOptionIndex]
+        IReadOnlyList<string> localizedOptions = question.DisplayOptions;
+        string correctAnswer = localizedOptions != null && question.correctOptionIndex < localizedOptions.Count
+            ? localizedOptions[question.correctOptionIndex]
             : "Unknown";
 
-        string status = isCorrect ? "Correct." : $"Incorrect. Correct answer: {correctAnswer}.";
-        quizFeedbackText.text = $"{status}\nExplanation: {question.explanation}";
+        string status = LocalizationManager.IsChinese
+            ? isCorrect ? "回答正确。" : $"回答错误。正确答案：{correctAnswer}。"
+            : isCorrect ? "Correct." : $"Incorrect. Correct answer: {correctAnswer}.";
+        quizFeedbackText.text = LocalizationManager.IsChinese
+            ? $"{status}\n解释：{question.DisplayExplanation}"
+            : $"{status}\nExplanation: {question.DisplayExplanation}";
 
         submittedQuizCount++;
         if (!isCorrect)
@@ -566,7 +712,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         else
         {
             quizNextButton.gameObject.SetActive(true);
-            quizNextButton.GetComponentInChildren<TMP_Text>().text = "Next Question";
+            quizNextButton.GetComponentInChildren<TMP_Text>().text = LocalizationManager.T("quiz.next");
         }
     }
 
@@ -593,11 +739,15 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (passed)
         {
             progressManager.MarkQuizPassed(currentEquipment.Id);
-            quizCompleteText.text = "Quiz Complete\n\nPassed. All answers are correct.\nQuiz progress has been saved.";
+            quizCompleteText.text = LocalizationManager.IsChinese
+                ? "考核完成\n\n已通过，全部回答正确。\n考核进度已保存。"
+                : "Quiz Complete\n\nPassed. All answers are correct.\nQuiz progress has been saved.";
         }
         else
         {
-            quizCompleteText.text = "Quiz Complete\n\nNot passed. You must answer all questions correctly to count Quiz as completed.\nPlease retry when ready.";
+            quizCompleteText.text = LocalizationManager.IsChinese
+                ? "考核完成\n\n未通过。必须全部答对才能将考核计为完成。\n请准备好后重新答题。"
+                : "Quiz Complete\n\nNot passed. You must answer all questions correctly to count Quiz as completed.\nPlease retry when ready.";
         }
 
         UpdateProgressUI();
@@ -683,7 +833,15 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private string GetModuleTitle(ModuleType moduleType)
     {
-        return moduleType.ToString();
+        switch (moduleType)
+        {
+            case ModuleType.Overview: return LocalizationManager.T("module.overview");
+            case ModuleType.Risk: return LocalizationManager.T("module.risk");
+            case ModuleType.Operation: return LocalizationManager.T("module.operation");
+            case ModuleType.Emergency: return LocalizationManager.T("module.emergency");
+            case ModuleType.Quiz: return LocalizationManager.T("module.quiz");
+            default: return moduleType.ToString();
+        }
     }
 
     private string GetProgressItemId(ModuleType moduleType)
@@ -710,19 +868,17 @@ public class SafetyDetailPanelUI : MonoBehaviour
         switch (moduleType)
         {
             case ModuleType.Overview:
-                return
-                    $"Equipment: {currentEquipment.DisplayName}\n" +
-                    $"Risk Level: {currentEquipment.riskLevel}\n" +
-                    $"Demo Placeholder: {(currentEquipment.isDemoPlaceholder ? "Yes - replace before formal deployment" : "No")}\n\n" +
-                    $"Training Tip:\n{currentEquipment.SafetyTraining}";
+                return LocalizationManager.IsChinese
+                    ? $"设备：{currentEquipment.LocalizedDisplayName}\n风险等级：{currentEquipment.LocalizedRiskLevel}\n演示占位：{(currentEquipment.isDemoPlaceholder ? "是，正式部署前需替换" : "否")}\n\n培训提示：\n{currentEquipment.LocalizedTrainingTip}"
+                    : $"Equipment: {currentEquipment.LocalizedDisplayName}\nRisk Level: {currentEquipment.LocalizedRiskLevel}\nDemo Placeholder: {(currentEquipment.isDemoPlaceholder ? "Yes - replace before formal deployment" : "No")}\n\nTraining Tip:\n{currentEquipment.LocalizedTrainingTip}";
             case ModuleType.Risk:
-                return currentEquipment.RiskDescription;
+                return currentEquipment.LocalizedRiskDescription;
             case ModuleType.Operation:
-                return
-                    $"Operation Guide:\n{currentEquipment.OperationGuide}\n\n" +
-                    $"Precautions:\n{currentEquipment.precautions}";
+                return LocalizationManager.IsChinese
+                    ? $"操作指南：\n{currentEquipment.LocalizedOperationGuide}\n\n注意事项：\n{currentEquipment.LocalizedPrecautions}"
+                    : $"Operation Guide:\n{currentEquipment.LocalizedOperationGuide}\n\nPrecautions:\n{currentEquipment.LocalizedPrecautions}";
             case ModuleType.Emergency:
-                return currentEquipment.EmergencyResponse;
+                return currentEquipment.LocalizedEmergencyResponse;
             default:
                 return string.Empty;
         }
@@ -731,14 +887,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private string GetScrollableModuleContent(ModuleType moduleType)
     {
         string baseContent = GetModuleContent(moduleType);
-        return
-            baseContent +
-            "\n\n" +
-            "Read-through checkpoint:\n" +
-            "- Review the equipment information above.\n" +
-            "- Confirm the risk and the correct response before marking this item complete.\n" +
-            "- The completion button is intentionally placed at the bottom so students must review the page instead of tapping through immediately.\n\n" +
-            "Continue scrolling to finish this learning item.";
+        return LocalizationManager.IsChinese
+            ? baseContent + "\n\n阅读确认：\n- 阅读上方设备信息。\n- 标记完成前确认风险和正确处置方式。\n- 完成按钮位于内容底部，需阅读后才能解锁。\n\n继续向下滑动以完成本学习项。"
+            : baseContent + "\n\nRead-through checkpoint:\n- Review the equipment information above.\n- Confirm the risk and the correct response before marking this item complete.\n- The completion button is intentionally placed at the bottom so students must review the page instead of tapping through immediately.\n\nContinue scrolling to finish this learning item.";
     }
 
     private void HandleModuleScrollChanged(Vector2 normalizedPosition)
@@ -787,7 +938,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         TMP_Text buttonText = moduleCompleteButton.GetComponentInChildren<TMP_Text>();
         if (buttonText != null)
         {
-            buttonText.text = completed ? "Completed" : moduleScrolledToBottom ? "Complete This Item" : "Scroll to Bottom First";
+            buttonText.text = completed ? LocalizationManager.T("common.completed") : moduleScrolledToBottom ? LocalizationManager.T("module.complete") : LocalizationManager.T("module.scrollFirst");
             buttonText.color = completed || moduleScrolledToBottom ? TextDark : Color.white;
         }
 
@@ -796,11 +947,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         if (moduleScrollHintText != null)
         {
-            moduleScrollHintText.text = completed
-                ? "This learning item has been completed."
-                : moduleScrolledToBottom
-                    ? "You reached the bottom. Tap Complete to save this learning item."
-                    : "Scroll to the bottom to unlock completion.";
+            moduleScrollHintText.text = LocalizationManager.IsChinese
+                ? completed ? "本学习项已完成。" : moduleScrolledToBottom ? "已到达底部，点击完成以保存。" : "滑动到内容底部后可完成本项。"
+                : completed ? "This learning item has been completed." : moduleScrolledToBottom ? "You reached the bottom. Tap Complete to save this learning item." : "Scroll to the bottom to unlock completion.";
             moduleScrollHintText.color = completed ? Success : moduleScrolledToBottom ? TextDark : Disabled;
         }
     }
@@ -814,7 +963,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         float progress = progressManager.GetEquipmentProgress(currentEquipment.Id);
         int completedCount = progressManager.GetCompletedRequiredCount(currentEquipment.Id);
-        progressText.text = $"Training Progress: {Mathf.RoundToInt(progress * 100f)}%  ({completedCount}/{TrainingProgressManager.RequiredItems.Length})";
+        progressText.text = LocalizationManager.IsChinese
+            ? $"培训进度：{Mathf.RoundToInt(progress * 100f)}%  ({completedCount}/{TrainingProgressManager.RequiredItems.Length})"
+            : $"Training Progress: {Mathf.RoundToInt(progress * 100f)}%  ({completedCount}/{TrainingProgressManager.RequiredItems.Length})";
 
         if (progressFillImage != null)
         {
@@ -840,7 +991,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
             SetButtonColor(binding.button, completed ? Success : TechBlue);
             if (binding.text != null)
             {
-                binding.text.text = completed ? binding.label + " [DONE]" : binding.label;
+                string label = LocalizationManager.T(binding.localizationKey);
+                binding.text.text = completed ? label + (LocalizationManager.IsChinese ? " [已完成]" : " [DONE]") : label;
                 binding.text.color = Color.white;
             }
         }
@@ -1016,7 +1168,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private class ModuleButtonBinding
     {
         public ModuleType moduleType;
-        public string label;
+        public string localizationKey;
         public Button button;
         public TMP_Text text;
     }

@@ -49,10 +49,10 @@ public class InfoOverlayUI : MonoBehaviour
         }
 
         string fullInfo =
-            $"{deviceInfo.DisplayName}\n\n" +
-            $"Risk: {deviceInfo.RiskDescription}\n\n" +
-            $"Operation: {deviceInfo.OperationGuide}\n\n" +
-            $"Emergency: {deviceInfo.EmergencyResponse}";
+            $"{deviceInfo.LocalizedDisplayName}\n\n" +
+            (LocalizationManager.IsChinese
+                ? $"风险：{deviceInfo.LocalizedRiskDescription}\n\n操作：{deviceInfo.LocalizedOperationGuide}\n\n应急：{deviceInfo.LocalizedEmergencyResponse}"
+                : $"Risk: {deviceInfo.LocalizedRiskDescription}\n\nOperation: {deviceInfo.LocalizedOperationGuide}\n\nEmergency: {deviceInfo.LocalizedEmergencyResponse}");
 
         if (fullInfoText != null)
         {
@@ -61,22 +61,22 @@ public class InfoOverlayUI : MonoBehaviour
 
         if (deviceNameText != null)
         {
-            deviceNameText.text = deviceInfo.DisplayName;
+            deviceNameText.text = deviceInfo.LocalizedDisplayName;
         }
 
         if (riskText != null)
         {
-            riskText.text = $"Risk: {deviceInfo.RiskDescription}";
+            riskText.text = LocalizationManager.IsChinese ? $"风险：{deviceInfo.LocalizedRiskDescription}" : $"Risk: {deviceInfo.LocalizedRiskDescription}";
         }
 
         if (operationRuleText != null)
         {
-            operationRuleText.text = $"Operation: {deviceInfo.OperationGuide}";
+            operationRuleText.text = LocalizationManager.IsChinese ? $"操作：{deviceInfo.LocalizedOperationGuide}" : $"Operation: {deviceInfo.LocalizedOperationGuide}";
         }
 
         if (emergencyActionText != null)
         {
-            emergencyActionText.text = $"Emergency: {deviceInfo.EmergencyResponse}";
+            emergencyActionText.text = LocalizationManager.IsChinese ? $"应急：{deviceInfo.LocalizedEmergencyResponse}" : $"Emergency: {deviceInfo.LocalizedEmergencyResponse}";
         }
     }
 

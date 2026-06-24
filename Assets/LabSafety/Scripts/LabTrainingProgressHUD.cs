@@ -14,6 +14,9 @@ public class LabTrainingProgressHUD : MonoBehaviour
 
     private RectTransform completionPopupRect;
     private bool completionPopupShown;
+    private Text completionTitleText;
+    private Text completionBodyText;
+    private Text completionOkText;
 
     public static LabTrainingProgressHUD CreateDefaultHUD()
     {
@@ -39,12 +42,14 @@ public class LabTrainingProgressHUD : MonoBehaviour
     private void OnEnable()
     {
         TrainingProgressManager.ProgressChanged += Refresh;
+        LocalizationManager.LanguageChanged += Refresh;
         Refresh();
     }
 
     private void OnDisable()
     {
         TrainingProgressManager.ProgressChanged -= Refresh;
+        LocalizationManager.LanguageChanged -= Refresh;
     }
 
     private void Start()
@@ -90,12 +95,36 @@ public class LabTrainingProgressHUD : MonoBehaviour
 
         if (titleText != null)
         {
-            titleText.text = "Lab Training";
+            titleText.text = LocalizationManager.T("training.title");
         }
 
         if (progressText != null)
         {
             progressText.text = $"{Mathf.RoundToInt(progress * 100f)}%";
+        }
+
+        if (homeButton != null)
+        {
+            Text homeText = homeButton.GetComponentInChildren<Text>();
+            if (homeText != null)
+            {
+                homeText.text = LocalizationManager.T("common.home");
+            }
+        }
+
+        if (completionTitleText != null)
+        {
+            completionTitleText.text = LocalizationManager.IsChinese ? "恭喜完成！" : "Congratulations!";
+        }
+        if (completionBodyText != null)
+        {
+            completionBodyText.text = LocalizationManager.IsChinese
+                ? "全部实验室安全培训目标已完成。\n现在可以继续下一阶段培训。"
+                : "All lab safety training targets are complete.\nYou can now continue to the next training step.";
+        }
+        if (completionOkText != null)
+        {
+            completionOkText.text = LocalizationManager.IsChinese ? "确定" : "OK";
         }
 
         if (progressFillImage != null)
@@ -138,13 +167,16 @@ public class LabTrainingProgressHUD : MonoBehaviour
         completionPopup = CreatePanel(canvasTransform, "TrainingCompletePopup", new Vector2(0.16f, 0.34f), new Vector2(0.84f, 0.66f), new Color(0.015f, 0.055f, 0.13f, 1f));
         completionPopupRect = completionPopup.GetComponent<RectTransform>();
 
-        Text title = CreateText(completionPopup.transform, "CompleteTitle", 46, new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.86f), TextAnchor.MiddleCenter, new Color(1f, 0.88f, 0.48f, 1f));
-        title.text = "Congratulations!";
+        completionTitleText = CreateText(completionPopup.transform, "CompleteTitle", 46, new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.86f), TextAnchor.MiddleCenter, new Color(1f, 0.88f, 0.48f, 1f));
+        completionTitleText.text = LocalizationManager.IsChinese ? "恭喜完成！" : "Congratulations!";
 
-        Text body = CreateText(completionPopup.transform, "CompleteBody", 30, new Vector2(0.10f, 0.34f), new Vector2(0.90f, 0.60f), TextAnchor.MiddleCenter, Color.white);
-        body.text = "All lab safety training targets are complete.\nYou can now continue to the next training step.";
+        completionBodyText = CreateText(completionPopup.transform, "CompleteBody", 30, new Vector2(0.10f, 0.34f), new Vector2(0.90f, 0.60f), TextAnchor.MiddleCenter, Color.white);
+        completionBodyText.text = LocalizationManager.IsChinese
+            ? "全部实验室安全培训目标已完成。\n现在可以继续下一阶段培训。"
+            : "All lab safety training targets are complete.\nYou can now continue to the next training step.";
 
-        Button okButton = CreateButton(completionPopup.transform, "CompleteOKButton", "OK", 30, new Vector2(0.34f, 0.12f), new Vector2(0.66f, 0.26f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
+        Button okButton = CreateButton(completionPopup.transform, "CompleteOKButton", LocalizationManager.IsChinese ? "确定" : "OK", 30, new Vector2(0.34f, 0.12f), new Vector2(0.66f, 0.26f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
+        completionOkText = okButton.GetComponentInChildren<Text>();
         okButton.onClick.AddListener(CloseCompletionPopup);
 
         completionPopup.SetActive(false);

@@ -28,11 +28,13 @@ public class ARTargetInfoCard : MonoBehaviour
     private void OnEnable()
     {
         TrainingProgressManager.ProgressChanged += RefreshLabel;
+        LocalizationManager.LanguageChanged += RefreshLabel;
     }
 
     private void OnDisable()
     {
         TrainingProgressManager.ProgressChanged -= RefreshLabel;
+        LocalizationManager.LanguageChanged -= RefreshLabel;
     }
 
     private void LateUpdate()
@@ -86,14 +88,16 @@ public class ARTargetInfoCard : MonoBehaviour
         {
             string riskLevel = string.IsNullOrWhiteSpace(currentDeviceInfo.riskLevel)
                 ? "Unknown"
-                : currentDeviceInfo.riskLevel;
+                : currentDeviceInfo.LocalizedRiskLevel;
 
             TrainingProgressManager progressManager = TrainingProgressManager.EnsureInstance();
             bool completed = progressManager.IsEquipmentCompleted(currentDeviceInfo.Id);
             int progressPercent = Mathf.RoundToInt(progressManager.GetEquipmentProgress(currentDeviceInfo.Id) * 100f);
             if (completed)
             {
-                labelText.text = $"{currentDeviceInfo.DisplayName}  [DONE]\nProgress: 100%  |  Risk: {riskLevel}";
+                labelText.text = LocalizationManager.IsChinese
+                    ? $"{currentDeviceInfo.LocalizedDisplayName}  [已完成]\n进度：100%  |  风险：{riskLevel}"
+                    : $"{currentDeviceInfo.LocalizedDisplayName}  [DONE]\nProgress: 100%  |  Risk: {riskLevel}";
                 labelText.color = Color.white;
                 if (panelImage != null)
                 {
@@ -102,7 +106,9 @@ public class ARTargetInfoCard : MonoBehaviour
             }
             else
             {
-                labelText.text = $"{currentDeviceInfo.DisplayName}\nProgress: {progressPercent}%  |  Risk: {riskLevel}";
+                labelText.text = LocalizationManager.IsChinese
+                    ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度：{progressPercent}%  |  风险：{riskLevel}"
+                    : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress: {progressPercent}%  |  Risk: {riskLevel}";
                 labelText.color = new Color(1f, 0.88f, 0.48f, 1f);
                 if (panelImage != null)
                 {

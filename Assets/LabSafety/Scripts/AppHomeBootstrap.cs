@@ -5,6 +5,7 @@ public class AppHomeBootstrap : MonoBehaviour
     private void Awake()
     {
         EnsureHomeCamera();
+        LocalizationManager.EnsureInstance();
 
         if (FindObjectOfType<SafetyContentManager>() == null)
         {

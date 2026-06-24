@@ -29,6 +29,7 @@ public class RecognitionManager : MonoBehaviour
 
     private void Awake()
     {
+        LocalizationManager.EnsureInstance();
         if (ShouldRedirectStartupToHomeScene())
         {
             LabSafetySceneFlow.LoadHome();

@@ -16,6 +16,9 @@ public class LabHomeDashboardUI : MonoBehaviour
     public TMP_Text progressText;
     public Image progressFillImage;
     public TMP_Text tutorText;
+    public TMP_Text languageButtonText;
+    public CertificateButtonController certificateButtonController;
+    public CertificatePanelUI certificatePanelUI;
 
     private static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.97f);
     private static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 1f);
@@ -55,12 +58,14 @@ public class LabHomeDashboardUI : MonoBehaviour
     private void OnEnable()
     {
         TrainingProgressManager.ProgressChanged += Refresh;
+        LocalizationManager.LanguageChanged += Refresh;
         Refresh();
     }
 
     private void OnDisable()
     {
         TrainingProgressManager.ProgressChanged -= Refresh;
+        LocalizationManager.LanguageChanged -= Refresh;
     }
 
     private void Start()
@@ -133,9 +138,8 @@ public class LabHomeDashboardUI : MonoBehaviour
         }
 
         tutorText.text =
-            "AI Safety Tutor\n" +
-            "Current mode: mock guidance.\n" +
-            "Enter AR Training, select a recognized equipment, then ask context questions in the detail panel.";
+            LocalizationManager.T("home.aiTutor") + "\n" +
+            LocalizationManager.Choose("Current mode: mock guidance. Select equipment in AR Training to ask context questions.", "当前为模拟指导模式。进入 AR 培训并选择设备后，可在详情中提问。");
     }
 
     public void Refresh()
@@ -164,9 +168,9 @@ public class LabHomeDashboardUI : MonoBehaviour
 
         if (progressText != null)
         {
-            progressText.text =
-                $"Training Progress: {Mathf.RoundToInt(progress * 100f)}%\n" +
-                $"{completedCount}/{requiredCount} required items completed across {trackedEquipmentCount} active equipment records.";
+            progressText.text = LocalizationManager.IsChinese
+                ? $"培训进度：{Mathf.RoundToInt(progress * 100f)}%\n已完成 {completedCount}/{requiredCount} 个必修项目，共 {trackedEquipmentCount} 个有效设备。"
+                : $"Training Progress: {Mathf.RoundToInt(progress * 100f)}%\n{completedCount}/{requiredCount} required items completed across {trackedEquipmentCount} active equipment records.";
         }
 
         if (progressFillImage != null)
@@ -177,6 +181,11 @@ public class LabHomeDashboardUI : MonoBehaviour
         }
 
         RefreshTutorPrompt();
+        if (languageButtonText != null)
+        {
+            languageButtonText.text = LocalizationManager.IsChinese ? "EN" : "CN";
+        }
+        certificateButtonController?.Refresh();
     }
 
     private void EnsureReferences()
@@ -201,21 +210,23 @@ public class LabHomeDashboardUI : MonoBehaviour
     {
         panel = CreatePanel(canvasTransform, "HomeDashboardPanel", Vector2.zero, Vector2.one, Navy);
 
-        CreateText(panel.transform, "Title", 54, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.96f), TextAlignmentOptions.Left, Color.white)
-            .text = "AR Lab Safety Training";
-        CreateText(panel.transform, "Subtitle", 27, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, CardWhite)
-            .text = "App home prototype: local data, mock login, AR training, and AR emergency guidance.";
+        TMP_Text title = CreateText(panel.transform, "Title", 54, new Vector2(0.06f, 0.88f), new Vector2(0.80f, 0.96f), TextAlignmentOptions.Left, Color.white);
+        LocalizedText.Bind(title, "app.title");
+        TMP_Text subtitle = CreateText(panel.transform, "Subtitle", 27, new Vector2(0.06f, 0.82f), new Vector2(0.80f, 0.88f), TextAlignmentOptions.Left, CardWhite);
+        LocalizedText.Bind(subtitle, "app.subtitle");
+        Button languageButton = CreateButton(panel.transform, "LanguageButton", "CN", 24, new Vector2(0.83f, 0.89f), new Vector2(0.94f, 0.95f), Gold, TextDark);
+        languageButtonText = languageButton.GetComponentInChildren<TMP_Text>();
+        languageButton.onClick.AddListener(() => LocalizationManager.EnsureInstance().ToggleLanguage());
 
         GameObject labCard = CreatePanel(panel.transform, "LabCard", new Vector2(0.06f, 0.69f), new Vector2(0.94f, 0.80f), DeepBlue);
-        CreateText(labCard.transform, "LabLabel", 22, new Vector2(0.04f, 0.58f), new Vector2(0.42f, 0.90f), TextAlignmentOptions.Left, Gold)
-            .text = "Current Laboratory";
+        LocalizedText.Bind(CreateText(labCard.transform, "LabLabel", 22, new Vector2(0.04f, 0.58f), new Vector2(0.42f, 0.90f), TextAlignmentOptions.Left, Gold), "home.currentLab");
         labText = CreateText(labCard.transform, "LabName", 31, new Vector2(0.04f, 0.14f), new Vector2(0.64f, 0.58f), TextAlignmentOptions.Left, Color.white);
         Button labSelectButton = CreateButton(labCard.transform, "LabSelect", "Only One Lab", 22, new Vector2(0.68f, 0.24f), new Vector2(0.94f, 0.72f), Gold, TextDark);
+        LocalizedText.Bind(labSelectButton.GetComponentInChildren<TMP_Text>(), "home.onlyLab");
         labSelectButton.interactable = false;
 
         GameObject userCard = CreatePanel(panel.transform, "UserCard", new Vector2(0.06f, 0.55f), new Vector2(0.46f, 0.66f), CardWhite);
-        CreateText(userCard.transform, "UserLabel", 22, new Vector2(0.08f, 0.58f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Left, TechBlue)
-            .text = "Mock User";
+        LocalizedText.Bind(CreateText(userCard.transform, "UserLabel", 22, new Vector2(0.08f, 0.58f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Left, TechBlue), "home.mockUser");
         userText = CreateText(userCard.transform, "UserText", 25, new Vector2(0.08f, 0.14f), new Vector2(0.92f, 0.58f), TextAlignmentOptions.Left, TextDark);
 
         GameObject progressCard = CreatePanel(panel.transform, "ProgressCard", new Vector2(0.54f, 0.55f), new Vector2(0.94f, 0.66f), CardWhite);
@@ -225,19 +236,28 @@ public class LabHomeDashboardUI : MonoBehaviour
         progressFillImage = progressFill.GetComponent<Image>();
 
         Button arButton = CreateButton(panel.transform, "ARTrainingButton", "Enter AR Training", 32, new Vector2(0.06f, 0.40f), new Vector2(0.94f, 0.50f), TechBlue, Color.white);
+        LocalizedText.Bind(arButton.GetComponentInChildren<TMP_Text>(), "home.arTraining");
         arButton.onClick.AddListener(StartARTraining);
 
         Button emergencyButton = CreateButton(panel.transform, "EmergencyNavigationButton", "Emergency AR Navigation", 32, new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.38f), new Color(0.72f, 0.18f, 0.18f, 1f), Color.white);
+        LocalizedText.Bind(emergencyButton.GetComponentInChildren<TMP_Text>(), "home.emergency");
         emergencyButton.onClick.AddListener(OpenEmergencyNavigation);
 
         GameObject tutorCard = CreatePanel(panel.transform, "TutorCard", new Vector2(0.06f, 0.06f), new Vector2(0.58f, 0.22f), DeepBlue);
         tutorText = CreateText(tutorCard.transform, "TutorText", 22, new Vector2(0.06f, 0.22f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft, CardWhite);
         Button tutorButton = CreateButton(tutorCard.transform, "TutorPromptButton", "Tutor Hint", 20, new Vector2(0.62f, 0.08f), new Vector2(0.94f, 0.22f), Gold, TextDark);
+        LocalizedText.Bind(tutorButton.GetComponentInChildren<TMP_Text>(), "home.tutorHint");
         tutorButton.onClick.AddListener(RefreshTutorPrompt);
 
-        GameObject noteCard = CreatePanel(panel.transform, "ScopeNote", new Vector2(0.62f, 0.06f), new Vector2(0.94f, 0.22f), CardWhite);
-        CreateText(noteCard.transform, "ScopeNoteText", 21, new Vector2(0.07f, 0.12f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.TopLeft, TextDark)
-            .text = "Normal app pages stay outside AR mode. Login, database, school navigation, and real AI API remain mocked until requirements are confirmed.";
+        GameObject certificateCard = CreatePanel(panel.transform, "CertificateCard", new Vector2(0.62f, 0.06f), new Vector2(0.94f, 0.22f), CardWhite);
+        TMP_Text certificateHint = CreateText(certificateCard.transform, "CertificateHint", 20, new Vector2(0.08f, 0.52f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, TextDark);
+        LocalizedText.Bind(certificateHint, "certificate.locked");
+        Button certificateButton = CreateButton(certificateCard.transform, "CertificateButton", "View Certificate", 22, new Vector2(0.12f, 0.14f), new Vector2(0.88f, 0.45f), Gold, TextDark);
+
+        certificatePanelUI = gameObject.GetComponent<CertificatePanelUI>() ?? gameObject.AddComponent<CertificatePanelUI>();
+        certificatePanelUI.Build(panel.transform);
+        certificateButtonController = gameObject.GetComponent<CertificateButtonController>() ?? gameObject.AddComponent<CertificateButtonController>();
+        certificateButtonController.Initialize(certificateButton, certificatePanelUI, progressManager, safetyContentManager);
 
         Refresh();
     }

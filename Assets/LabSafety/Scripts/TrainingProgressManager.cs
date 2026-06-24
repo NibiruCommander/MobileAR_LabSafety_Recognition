@@ -158,6 +158,11 @@ public class TrainingProgressManager : MonoBehaviour
         return totalProgress / trackedEquipments.Count;
     }
 
+    public float GetProgressPercent(List<EquipmentData> equipments)
+    {
+        return Mathf.Clamp01(GetCompletionPercent(equipments)) * 100f;
+    }
+
     public int GetOverallCompletedRequiredCount(List<EquipmentData> equipments)
     {
         return GetTrackedEquipments(equipments).Sum(equipment => GetCompletedRequiredCount(equipment.Id));

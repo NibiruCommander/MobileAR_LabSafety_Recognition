@@ -9,16 +9,24 @@
       "equipmentId": "centrifuge_01",
       "deviceName": "Centrifuge",
       "name": "Centrifuge",
+      "nameCN": "离心机",
       "riskLevel": "High",
+      "riskLevelCN": "高",
       "risk": "High-speed rotation, tube imbalance, aerosol exposure, and sample leakage.",
       "riskDescription": "High-speed rotation can cause rotor vibration, tube breakage, sample leakage, and aerosol exposure. The lid must stay closed until the rotor fully stops.",
+      "riskDescriptionCN": "高速旋转可能导致转子振动、试管破裂、样品泄漏和气溶胶暴露。转子完全停止前必须保持机盖关闭。",
       "operationRule": "Balance tubes before running, inspect the rotor, close the lid securely, and use only approved tubes and speed settings.",
       "operationGuide": "Before operation: confirm tube symmetry, inspect tube condition, verify rotor placement, and close the lid. During operation: do not open the lid or move the device. After operation: wait until rotation fully stops before removing samples.",
+      "operationGuideCN": "操作前确认试管对称配平、检查试管和转子状态并锁紧机盖；运行中不得开盖或移动设备；转子完全停止后再取出样品。",
       "precautions": "Do not run unbalanced tubes. Do not exceed rated speed. Do not open the lid while spinning. Wear appropriate PPE and clean spills according to laboratory SOP.",
+      "precautionsCN": "不得使用未配平试管，不得超过额定转速，旋转过程中不得开盖；按要求佩戴防护用品并依照实验室规程处理泄漏。",
       "emergencyAction": "Stop immediately if abnormal vibration, noise, odor, or leakage occurs.",
       "emergencyResponse": "Press stop, keep the lid closed until rotation fully stops, notify the supervisor, isolate suspected spills, and follow the biological or chemical spill procedure for the sample type.",
+      "emergencyResponseCN": "按下停止键并保持机盖关闭直至转子完全停止，通知实验室负责人，隔离疑似泄漏区域，并按样品类型执行生物或化学泄漏处置流程。",
       "trainingTip": "The most important first check is tube balance. A balanced load reduces vibration and leakage risk.",
+      "trainingTipCN": "启动前最重要的检查是试管配平，平衡负载可降低振动和泄漏风险。",
       "assessmentPlaceholder": "What should be checked before starting the centrifuge?",
+      "assessmentPlaceholderCN": "启动离心机前应检查什么？",
       "aiContextNote": "Answer as a safety tutor. Keep advice within the reviewed centrifuge safety content and remind users to follow local SOP.",
       "isDemoPlaceholder": false,
       "targetNames": [
@@ -28,23 +36,37 @@
       "quizQuestions": [
         {
           "question": "What should be checked before starting the centrifuge?",
+          "questionCN": "启动离心机前应检查什么？",
           "options": [
             "Tube balance and rotor condition",
             "Only the room temperature",
             "The color of the bench"
           ],
+          "optionsCN": [
+            "试管配平和转子状态",
+            "只检查室温",
+            "检查实验台颜色"
+          ],
           "correctOptionIndex": 0,
-          "explanation": "Centrifuge tubes must be balanced and the rotor must be inspected before operation."
+          "explanation": "Centrifuge tubes must be balanced and the rotor must be inspected before operation.",
+          "explanationCN": "运行前必须配平离心管并检查转子状态。"
         },
         {
           "question": "What should you do if abnormal vibration occurs?",
+          "questionCN": "出现异常振动时应怎么做？",
           "options": [
             "Stop immediately and keep the lid closed until rotation stops",
             "Open the lid at once",
             "Increase the speed to stabilize the rotor"
           ],
+          "optionsCN": [
+            "立即停止并保持机盖关闭直至转子停止",
+            "立刻打开机盖",
+            "提高转速使其稳定"
+          ],
           "correctOptionIndex": 0,
-          "explanation": "Abnormal vibration can indicate imbalance or rotor problems. Stop the run and wait until the rotor fully stops."
+          "explanation": "Abnormal vibration can indicate imbalance or rotor problems. Stop the run and wait until the rotor fully stops.",
+          "explanationCN": "异常振动可能表示配平或转子存在问题，应停止运行并等待转子完全停止。"
         }
       ]
     },
@@ -53,16 +75,24 @@
       "equipmentId": "bottle_01",
       "deviceName": "Bottle Test Target",
       "name": "Bottle Test Target",
+      "nameCN": "瓶体测试目标",
       "riskLevel": "Medium",
+      "riskLevelCN": "中",
       "risk": "Stand-in target for recognition testing on a small labeled object.",
       "riskDescription": "This is a demo target used to test recognition on a small object. In a real lab, this entry can be replaced with a reagent bottle, sample bottle, or chemical container.",
+      "riskDescriptionCN": "这是用于测试小型物体识别的演示目标。进入真实实验室后可替换为试剂瓶、样品瓶或化学品容器。",
       "operationRule": "Use the printed label area as the Image Target and keep lighting even.",
       "operationGuide": "Place the label toward the camera, avoid glare, and keep the bottle stable. For a real reagent bottle, verify label, hazard class, storage rule, and disposal rule before handling.",
+      "operationGuideCN": "将标签朝向摄像头，避免眩光并保持瓶体稳定。真实试剂瓶在操作前还需确认标签、危险类别、储存和废弃规则。",
       "precautions": "Avoid glare and reflections. Do not treat this demo bottle as a real chemical SOP until verified content is provided.",
+      "precautionsCN": "避免眩光和反射。在获得审核后的实验室内容前，不得将本演示信息视为真实化学品操作规程。",
       "emergencyAction": "Move the bottle back into view if tracking is lost.",
       "emergencyResponse": "For demo tracking loss, move the bottle back into view. For a real reagent spill, follow the lab spill response procedure and notify the supervisor.",
+      "emergencyResponseCN": "演示跟踪丢失时将瓶体重新移入画面；真实试剂泄漏时应遵守实验室泄漏处置流程并通知负责人。",
       "trainingTip": "Labels with text, logos, and varied colors track better than plain reflective surfaces.",
+      "trainingTipCN": "包含文字、图案和颜色变化的标签通常比纯色反光表面更容易稳定跟踪。",
       "assessmentPlaceholder": "Which bottle area should be used for stable recognition?",
+      "assessmentPlaceholderCN": "瓶体哪个区域更适合稳定识别？",
       "aiContextNote": "Make clear that this bottle is a demo placeholder unless real reagent data has been provided.",
       "isDemoPlaceholder": false,
       "targetNames": [
@@ -72,23 +102,37 @@
       "quizQuestions": [
         {
           "question": "Which bottle area is best for Image Target recognition?",
+          "questionCN": "瓶体哪个区域最适合作为 Image Target？",
           "options": [
             "Detailed printed label",
             "Transparent side",
             "Plain cap"
           ],
+          "optionsCN": [
+            "细节丰富的印刷标签",
+            "透明侧面",
+            "纯色瓶盖"
+          ],
           "correctOptionIndex": 0,
-          "explanation": "A detailed printed label provides stable natural feature points for image tracking."
+          "explanation": "A detailed printed label provides stable natural feature points for image tracking.",
+          "explanationCN": "细节丰富的印刷标签可为图像跟踪提供稳定的自然特征点。"
         },
         {
           "question": "What should you reduce when tracking a bottle label?",
+          "questionCN": "跟踪瓶身标签时应尽量减少什么？",
           "options": [
             "Glare and reflection",
             "Printed text",
             "Camera distance only"
           ],
+          "optionsCN": [
+            "眩光和反射",
+            "印刷文字",
+            "只减少摄像头距离"
+          ],
           "correctOptionIndex": 0,
-          "explanation": "Glare and reflection reduce visible feature points, making tracking less stable."
+          "explanation": "Glare and reflection reduce visible feature points, making tracking less stable.",
+          "explanationCN": "眩光和反射会减少可见特征点，使跟踪稳定性下降。"
         }
       ]
     },
@@ -97,16 +141,24 @@
       "equipmentId": "umbrella_01",
       "deviceName": "Umbrella Test Target",
       "name": "Umbrella Test Target",
+      "nameCN": "雨伞测试目标",
       "riskLevel": "Low",
+      "riskLevelCN": "低",
       "risk": "Demo placeholder for testing recognition under curved shapes and varied textures.",
       "riskDescription": "This target is not a real lab asset. It is used to test whether the AR flow can handle additional targets before the real equipment list is confirmed.",
+      "riskDescriptionCN": "该目标不是真实实验室设备，仅用于在资产清单确认前测试 AR 流程是否支持更多识别目标。",
       "operationRule": "Use a textured label, tag, or package image rather than a plain curved surface.",
       "operationGuide": "Keep the visible feature area flat, detailed, and well lit. Replace this content with real equipment SOP after the lab asset list is confirmed.",
+      "operationGuideCN": "保持可见特征区域平整、细节丰富且光照良好；实验室设备清单确认后应替换为真实操作规程。",
       "precautions": "Avoid plain, curved, reflective, or repetitive surfaces.",
+      "precautionsCN": "避免纯色、弯曲、反光或重复纹理表面。",
       "emergencyAction": "Move the target back into view if tracking is lost.",
       "emergencyResponse": "This is a demo placeholder. Real emergency content must be provided by the laboratory before deployment.",
+      "emergencyResponseCN": "这是演示占位内容，正式部署前必须由实验室提供真实应急处置要求。",
       "trainingTip": "Prefer flat, detailed areas for Image Target testing.",
+      "trainingTipCN": "Image Target 测试应优先选择平整且细节丰富的区域。",
       "assessmentPlaceholder": "Which part of the object is best for Image Target recognition?",
+      "assessmentPlaceholderCN": "物体哪个区域更适合作为 Image Target？",
       "aiContextNote": "Tell users this is placeholder recognition content and should be replaced with reviewed laboratory material.",
       "isDemoPlaceholder": true,
       "targetNames": [
@@ -122,16 +174,24 @@
       "equipmentId": "cup_01",
       "deviceName": "Cup Test Target",
       "name": "Cup Test Target",
+      "nameCN": "杯子测试目标",
       "riskLevel": "Low",
+      "riskLevelCN": "低",
       "risk": "Demo placeholder for small-object recognition and tracking stability.",
       "riskDescription": "This target is used only for recognition testing. It should be replaced with a real equipment or hazard object when the laboratory list is finalized.",
+      "riskDescriptionCN": "该目标仅用于识别测试，实验室清单确定后应替换为真实设备或危险物。",
       "operationRule": "Use the cup label or a textured printed area as the Image Target.",
       "operationGuide": "Use printed texture, avoid transparent or reflective surfaces, and test distance and lighting on iPhone.",
+      "operationGuideCN": "使用印刷纹理区域，避免透明或反光表面，并在 iPhone 上测试距离和光照。",
       "precautions": "Avoid plain, reflective, or transparent cup surfaces.",
+      "precautionsCN": "避免纯色、反光或透明的杯体表面。",
       "emergencyAction": "Improve lighting or reduce reflection if recognition is unstable.",
       "emergencyResponse": "This is a demo placeholder and has no real emergency procedure.",
+      "emergencyResponseCN": "这是演示占位目标，目前没有真实应急流程。",
       "trainingTip": "Small objects need clear feature points and stable camera distance.",
+      "trainingTipCN": "小物体需要清晰特征点和稳定的摄像头距离。",
       "assessmentPlaceholder": "What surface is most suitable for recognition?",
+      "assessmentPlaceholderCN": "哪种表面最适合识别？",
       "aiContextNote": "Explain that this is placeholder tracking content, not formal safety training material.",
       "isDemoPlaceholder": true,
       "targetNames": [

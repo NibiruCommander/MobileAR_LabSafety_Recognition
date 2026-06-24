@@ -5,9 +5,18 @@ using System.Collections.Generic;
 public class QuizQuestion
 {
     public string question;
+    public string questionCN;
     public List<string> options = new List<string>();
+    public List<string> optionsCN = new List<string>();
     public int correctOptionIndex;
     public string explanation;
+    public string explanationCN;
+
+    public string DisplayQuestion => LocalizationManager.Choose(question, questionCN);
+    public IReadOnlyList<string> DisplayOptions => LocalizationManager.IsChinese && optionsCN != null && optionsCN.Count == options.Count
+        ? optionsCN
+        : options;
+    public string DisplayExplanation => LocalizationManager.Choose(explanation, explanationCN);
 }
 
 [Serializable]
@@ -17,16 +26,24 @@ public class EquipmentData
     public string equipmentId;
     public string deviceName;
     public string name;
+    public string nameCN;
     public string riskLevel;
+    public string riskLevelCN;
     public string risk;
     public string riskDescription;
+    public string riskDescriptionCN;
     public string operationRule;
     public string operationGuide;
+    public string operationGuideCN;
     public string precautions;
+    public string precautionsCN;
     public string emergencyAction;
     public string emergencyResponse;
+    public string emergencyResponseCN;
     public string trainingTip;
+    public string trainingTipCN;
     public string assessmentPlaceholder;
+    public string assessmentPlaceholderCN;
     public string aiContextNote;
     public bool isDemoPlaceholder;
     public List<string> targetNames = new List<string>();
@@ -39,6 +56,15 @@ public class EquipmentData
     public string EmergencyResponse => string.IsNullOrWhiteSpace(emergencyResponse) ? emergencyAction : emergencyResponse;
     public string SafetyTraining => trainingTip;
     public string SafetyQuiz => assessmentPlaceholder;
+
+    public string LocalizedDisplayName => LocalizationManager.Choose(DisplayName, nameCN);
+    public string LocalizedRiskLevel => LocalizationManager.Choose(riskLevel, riskLevelCN);
+    public string LocalizedRiskDescription => LocalizationManager.Choose(RiskDescription, riskDescriptionCN);
+    public string LocalizedOperationGuide => LocalizationManager.Choose(OperationGuide, operationGuideCN);
+    public string LocalizedPrecautions => LocalizationManager.Choose(precautions, precautionsCN);
+    public string LocalizedEmergencyResponse => LocalizationManager.Choose(EmergencyResponse, emergencyResponseCN);
+    public string LocalizedTrainingTip => LocalizationManager.Choose(trainingTip, trainingTipCN);
+    public string LocalizedAssessmentPlaceholder => LocalizationManager.Choose(assessmentPlaceholder, assessmentPlaceholderCN);
 }
 
 [Serializable]

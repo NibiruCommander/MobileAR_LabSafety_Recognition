@@ -1,81 +1,144 @@
-using TMPro;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+
+public enum EmergencyNavigationState
+{
+    Idle,
+    NavigatingToExit,
+    NavigatingToTool,
+    Arrived,
+    NoSafeRoute
+}
 
 public class NavigationManager : MonoBehaviour
 {
-    public bool demoNavigationMode;
-    public GameObject arrowLayer;
-    public GameObject exitMarkerRoot;
-    public RectTransform exitMarkerRect;
-    public TMP_Text exitMarkerText;
-    public TMP_Text statusText;
-    public float exitBearingDegrees;
-    public float horizontalFovDegrees = 70f;
+    public EmergencyNavigationState state = EmergencyNavigationState.Idle;
+    public string targetPointId;
 
-    private Camera trackingCamera;
+    public event Action NavigationChanged;
 
-    private void Update()
+    public LabMapData MapData { get; private set; }
+    public UserPoseProvider UserPose { get; private set; }
+    public PathfindingService Pathfinding { get; private set; }
+    public IReadOnlyList<LabNode> CurrentPath => currentPath;
+    public EmergencyPoint CurrentTarget => MapData != null ? MapData.GetEmergencyPoint(targetPointId) : null;
+    public LabNode NextNode => currentPath.Count > 1 ? currentPath[1] : currentPath.FirstOrDefault();
+    public string StatusMessage { get; private set; }
+
+    private readonly List<LabNode> currentPath = new List<LabNode>();
+    private readonly List<HazardPoint> hazards = new List<HazardPoint>();
+
+    public void Initialize(LabMapData mapData, UserPoseProvider userPose)
     {
-        UpdateDirectionalExitMarker();
+        if (UserPose != null)
+        {
+            UserPose.PoseChanged -= HandlePoseChanged;
+        }
+
+        MapData = mapData;
+        UserPose = userPose;
+        Pathfinding = new PathfindingService(mapData);
+        if (UserPose != null)
+        {
+            UserPose.PoseChanged += HandlePoseChanged;
+        }
+
+        SetIdle();
     }
 
-    public void SetNavigationMode(bool active)
+    private void OnDestroy()
     {
-        demoNavigationMode = active;
-        if (arrowLayer != null)
+        if (UserPose != null)
         {
-            arrowLayer.SetActive(active);
-        }
-
-        if (statusText != null)
-        {
-            statusText.text = active
-                ? "Demo Navigation Mode\nRoute arrows are placeholders and will be driven by future map coordinates."
-                : "Emergency scaffold ready. Add real exits and coordinates before enabling route planning.";
-        }
-
-        if (!active && exitMarkerRoot != null)
-        {
-            exitMarkerRoot.SetActive(false);
+            UserPose.PoseChanged -= HandlePoseChanged;
         }
     }
 
-    private void UpdateDirectionalExitMarker()
+    public void StartEscapeRoute()
     {
-        if (!demoNavigationMode || exitMarkerRoot == null || exitMarkerRect == null)
+        PlanNearest(EmergencyNavigationState.NavigatingToExit, new[] { EmergencyPointType.Exit });
+    }
+
+    public void StartEmergencyToolRoute()
+    {
+        PlanNearest(EmergencyNavigationState.NavigatingToTool, new[] { EmergencyPointType.FireExtinguisher, EmergencyPointType.FirstAidKit });
+    }
+
+    public void SetDynamicHazards(IReadOnlyList<HazardPoint> updatedHazards)
+    {
+        hazards.Clear();
+        if (updatedHazards != null)
         {
+            hazards.AddRange(updatedHazards);
+        }
+
+        Pathfinding?.SetDynamicHazards(hazards);
+        if (state == EmergencyNavigationState.NavigatingToExit)
+        {
+            StartEscapeRoute();
+        }
+        else if (state == EmergencyNavigationState.NavigatingToTool)
+        {
+            StartEmergencyToolRoute();
+        }
+        else
+        {
+            Notify();
+        }
+    }
+
+    public void SetIdle()
+    {
+        state = EmergencyNavigationState.Idle;
+        targetPointId = string.Empty;
+        currentPath.Clear();
+        StatusMessage = LocalizationManager.T("navigation.ready");
+        Notify();
+    }
+
+    private void PlanNearest(EmergencyNavigationState navigationState, EmergencyPointType[] targetTypes)
+    {
+        if (Pathfinding == null || UserPose == null || UserPose.CurrentNode == null ||
+            !Pathfinding.TryGetNearestReachablePath(UserPose.currentNodeId, targetTypes, out List<LabNode> path, out EmergencyPoint target))
+        {
+            state = EmergencyNavigationState.NoSafeRoute;
+            targetPointId = string.Empty;
+            currentPath.Clear();
+            StatusMessage = LocalizationManager.T("navigation.noRoute");
+            Notify();
             return;
         }
 
-        if (trackingCamera == null)
+        state = path.Count <= 1 ? EmergencyNavigationState.Arrived : navigationState;
+        targetPointId = target.id;
+        currentPath.Clear();
+        currentPath.AddRange(path);
+        StatusMessage = state == EmergencyNavigationState.Arrived
+            ? LocalizationManager.T("navigation.arrived")
+            : LocalizationManager.T("navigation.routeUpdated") + " " + target.DisplayName;
+        Notify();
+    }
+
+    private void HandlePoseChanged()
+    {
+        if (state == EmergencyNavigationState.NavigatingToExit)
         {
-            trackingCamera = Camera.main;
+            StartEscapeRoute();
         }
-
-        float cameraYaw = trackingCamera != null ? trackingCamera.transform.eulerAngles.y : 0f;
-        float angleFromViewCenter = Mathf.DeltaAngle(cameraYaw, exitBearingDegrees);
-        float halfFov = Mathf.Max(20f, horizontalFovDegrees * 0.5f);
-
-        if (Mathf.Abs(angleFromViewCenter) > halfFov)
+        else if (state == EmergencyNavigationState.NavigatingToTool)
         {
-            exitMarkerRoot.SetActive(false);
-            return;
+            StartEmergencyToolRoute();
         }
-
-        float normalizedX = Mathf.InverseLerp(-halfFov, halfFov, angleFromViewCenter);
-        float centerX = Mathf.Lerp(0.22f, 0.78f, normalizedX);
-        Vector2 center = new Vector2(centerX, 0.64f);
-
-        exitMarkerRect.anchorMin = center - new Vector2(0.10f, 0.04f);
-        exitMarkerRect.anchorMax = center + new Vector2(0.10f, 0.04f);
-        exitMarkerRect.offsetMin = Vector2.zero;
-        exitMarkerRect.offsetMax = Vector2.zero;
-
-        if (exitMarkerText != null)
+        else
         {
-            exitMarkerText.text = "Exit";
+            Notify();
         }
+    }
 
-        exitMarkerRoot.SetActive(true);
+    private void Notify()
+    {
+        NavigationChanged?.Invoke();
     }
 }
