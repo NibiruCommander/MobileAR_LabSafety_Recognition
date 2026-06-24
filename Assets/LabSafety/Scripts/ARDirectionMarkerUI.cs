@@ -60,6 +60,13 @@ public class ARDirectionMarkerUI : MonoBehaviour
     {
         if (mapData == null || userPose == null || userPose.CurrentNode == null || navigation == null || navigation.Pathfinding == null)
         {
+            SetMarkersVisible(false);
+            return;
+        }
+
+        if (!userPose.isHeadingCalibrated)
+        {
+            SetMarkersVisible(false);
             return;
         }
 
@@ -101,7 +108,7 @@ public class ARDirectionMarkerUI : MonoBehaviour
 
         Vector2 delta = node.mapPosition - userPose.CurrentNode.mapPosition;
         float targetBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
-        float relativeAngle = Mathf.DeltaAngle(userPose.HeadingDegrees, targetBearing);
+        float relativeAngle = Mathf.DeltaAngle(userPose.GetCurrentHeadingDegrees(), targetBearing);
         float halfFov = Mathf.Max(20f, horizontalFovDegrees * 0.5f);
         bool inView = Mathf.Abs(relativeAngle) <= halfFov;
         float centerX = inView
@@ -116,6 +123,17 @@ public class ARDirectionMarkerUI : MonoBehaviour
         marker.rect.offsetMax = Vector2.zero;
         marker.text.text = point.DisplayName + edge;
         marker.button.gameObject.SetActive(true);
+    }
+
+    private void SetMarkersVisible(bool visible)
+    {
+        foreach (MarkerBinding marker in markers.Values)
+        {
+            if (marker.button != null)
+            {
+                marker.button.gameObject.SetActive(visible);
+            }
+        }
     }
 
     private class MarkerBinding

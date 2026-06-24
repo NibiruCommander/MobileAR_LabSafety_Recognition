@@ -14,6 +14,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public MiniMapController miniMapController;
     public ARDirectionMarkerUI directionMarkerUI;
     public ARRouteArrowUI routeArrowUI;
+    public ARGroundRouteController groundRouteController;
     public FacilityInfoPanel facilityInfoPanel;
     public GameObject navigationChromeRoot;
     public GameObject navigationActionsRoot;
@@ -54,6 +55,25 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         LocalizationManager.LanguageChanged -= RefreshStatus;
     }
 
+    private void OnDestroy()
+    {
+        if (navigationManager != null)
+        {
+            navigationManager.NavigationChanged -= RefreshStatus;
+        }
+
+        if (groundRouteController != null)
+        {
+            groundRouteController.StateChanged -= RefreshStatus;
+        }
+
+        if (miniMapController != null)
+        {
+            miniMapController.HazardsChanged -= navigationManager.SetDynamicHazards;
+            miniMapController.ExpandedMapVisibilityChanged -= HandleExpandedMapVisibilityChanged;
+        }
+    }
+
     public void Show(LabHomeDashboardUI dashboard)
     {
         returnDashboard = dashboard;
@@ -65,6 +85,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         panel.SetActive(true);
         miniMapController.CloseExpandedMap();
+        groundRouteController.BeginSession();
         if (recognitionManager == null)
         {
             recognitionManager = FindObjectOfType<RecognitionManager>();
@@ -88,6 +109,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         {
             panel.SetActive(false);
         }
+
+        groundRouteController?.EndSession();
 
         if (!returnHome)
         {
@@ -121,10 +144,12 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         miniMapController = miniMapController != null ? miniMapController : gameObject.GetComponent<MiniMapController>() ?? gameObject.AddComponent<MiniMapController>();
         directionMarkerUI = directionMarkerUI != null ? directionMarkerUI : gameObject.GetComponent<ARDirectionMarkerUI>() ?? gameObject.AddComponent<ARDirectionMarkerUI>();
         routeArrowUI = routeArrowUI != null ? routeArrowUI : gameObject.GetComponent<ARRouteArrowUI>() ?? gameObject.AddComponent<ARRouteArrowUI>();
+        groundRouteController = groundRouteController != null ? groundRouteController : gameObject.GetComponent<ARGroundRouteController>() ?? gameObject.AddComponent<ARGroundRouteController>();
         facilityInfoPanel = facilityInfoPanel != null ? facilityInfoPanel : gameObject.GetComponent<FacilityInfoPanel>() ?? gameObject.AddComponent<FacilityInfoPanel>();
 
         userPoseProvider.Initialize(mapData);
         navigationManager.Initialize(mapData, userPoseProvider);
+        groundRouteController.Initialize(navigationManager, userPoseProvider, Camera.main);
     }
 
     private void BuildUI(Transform canvasTransform)
@@ -143,6 +168,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         home.onClick.AddListener(() => Hide(true));
         LabSafetyUIFactory.LocalizedTextElement(navigationChromeRoot.transform, "NavigationTitle", "navigation.title", 28, new Vector2(0.23f, 0.92f), new Vector2(0.60f, 0.97f), TextAlignmentOptions.Left, Color.white);
+        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 18, new Vector2(0.62f, 0.91f), new Vector2(0.97f, 0.975f), LabSafetyUIFactory.Green, Color.white);
+        calibrate.onClick.AddListener(groundRouteController.CalibrateAndStartPlacement);
 
         GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.30f, 0.82f), new Vector2(0.78f, 0.90f), LabSafetyUIFactory.Navy);
         statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 20, new Vector2(0.04f, 0.12f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.Center, Color.white);
@@ -161,13 +188,14 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         facilityInfoPanel.Build(navigationChromeRoot.transform);
         directionMarkerUI.Initialize(mapData, userPoseProvider, navigationManager, facilityInfoPanel);
         directionMarkerUI.Build(navigationChromeRoot.transform);
-        routeArrowUI.Initialize(navigationManager, userPoseProvider);
+        routeArrowUI.Initialize(navigationManager, userPoseProvider, groundRouteController);
         routeArrowUI.Build(navigationChromeRoot.transform);
 
         BuildDebugControls(navigationChromeRoot.transform);
         // Primary navigation actions must win raycasts when AR direction labels overlap them.
         navigationActionsRoot.transform.SetAsLastSibling();
         navigationManager.NavigationChanged += RefreshStatus;
+        groundRouteController.StateChanged += RefreshStatus;
         RefreshStatus();
     }
 
@@ -177,6 +205,9 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         {
             navigationChromeRoot.SetActive(!expanded);
         }
+
+        groundRouteController?.SetModalSuppressed(expanded);
+        routeArrowUI?.SetModalSuppressed(expanded);
 
         if (expanded)
         {
@@ -191,7 +222,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         Button nextNode = LabSafetyUIFactory.LocalizedButton(debug.transform, "NextNodeButton", "debug.nextNode", 16, new Vector2(0.04f, 0.18f), new Vector2(0.47f, 0.82f), LabSafetyUIFactory.TechBlue, Color.white);
         nextNode.onClick.AddListener(CycleCurrentNode);
         Button heading = LabSafetyUIFactory.LocalizedButton(debug.transform, "HeadingButton", "debug.heading", 15, new Vector2(0.53f, 0.18f), new Vector2(0.96f, 0.82f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
-        heading.onClick.AddListener(() => userPoseProvider.SetDebugHeading(userPoseProvider.HeadingDegrees + 45f));
+        heading.onClick.AddListener(() => userPoseProvider.SetDebugHeading(userPoseProvider.rawDeviceYawDegrees + 45f));
 #endif
     }
 
@@ -209,9 +240,25 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             return;
         }
 
-        statusText.text = navigationManager.StatusMessage + "\n" + (userPoseProvider.CurrentNode != null ? userPoseProvider.CurrentNode.DisplayName : string.Empty);
+        string groundStatus;
+        if (!userPoseProvider.isHeadingCalibrated)
+        {
+            groundStatus = LocalizationManager.T("navigation.calibrationRequired");
+        }
+        else if (groundRouteController.state == ARGroundRouteState.SearchingForGround)
+        {
+            groundStatus = LocalizationManager.T("navigation.calibrated") + " " + LocalizationManager.T("navigation.detectingGround");
+        }
+        else
+        {
+            groundStatus = LocalizationManager.T(groundRouteController.StatusLocalizationKey);
+        }
+
+        string location = userPoseProvider.CurrentNode != null ? userPoseProvider.CurrentNode.DisplayName : string.Empty;
+        statusText.text = navigationManager.StatusMessage + "\n" + groundStatus + (string.IsNullOrEmpty(location) ? string.Empty : "  ·  " + location);
         directionMarkerUI?.Refresh();
         routeArrowUI?.Refresh();
+        groundRouteController?.RefreshRoute();
         miniMapController?.Refresh();
     }
 

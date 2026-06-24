@@ -213,8 +213,10 @@ public class MiniMapController : MonoBehaviour
 
         if (userPose != null && userPose.CurrentNode != null)
         {
-            GameObject userIcon = CreateIcon(surface, "UserPosition", userPose.CurrentNode.mapPosition, "▲", LabSafetyUIFactory.Green, showLabels ? LocalizationManager.T("map.user") : string.Empty, 30f);
-            userIcon.GetComponent<RectTransform>().localRotation = Quaternion.Euler(0f, 0f, -userPose.HeadingDegrees);
+            Color userColor = userPose.isHeadingCalibrated ? LabSafetyUIFactory.Green : new Color(0.55f, 0.60f, 0.66f, 1f);
+            GameObject userIcon = CreateIcon(surface, "UserPosition", userPose.CurrentNode.mapPosition, "▲", userColor, showLabels ? LocalizationManager.T("map.user") : string.Empty, 30f);
+            float heading = userPose.isHeadingCalibrated ? userPose.GetCurrentHeadingDegrees() : 0f;
+            userIcon.GetComponent<RectTransform>().localRotation = Quaternion.Euler(0f, 0f, -heading);
         }
     }
 

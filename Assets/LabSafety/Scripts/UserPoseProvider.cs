@@ -8,10 +8,18 @@ public class UserPoseProvider : MonoBehaviour
     public bool useDebugHeading;
     [Range(0f, 360f)] public float debugHeading;
 
+    [Header("Runtime heading state")]
+    public float rawDeviceYawDegrees;
+    public float calibratedHeadingDegrees;
+    public float headingOffsetDegrees;
+    public bool isHeadingCalibrated;
+
     public event Action PoseChanged;
+    public event Action LocationChanged;
+    public event Action HeadingCalibrationChanged;
 
     public LabMapData MapData { get; private set; }
-    public float HeadingDegrees { get; private set; }
+    public float HeadingDegrees => GetCurrentHeadingDegrees();
     public LabNode CurrentNode => MapData != null ? MapData.GetNode(currentNodeId) : null;
 
     private Camera trackingCamera;
@@ -20,6 +28,7 @@ public class UserPoseProvider : MonoBehaviour
     public void Initialize(LabMapData mapData)
     {
         MapData = mapData;
+        headingOffsetDegrees = mapNorthYawOffset;
         if (CurrentNode == null && mapData != null && mapData.nodes.Count > 0)
         {
             currentNodeId = mapData.nodes[0].id;
@@ -41,6 +50,7 @@ public class UserPoseProvider : MonoBehaviour
         }
 
         currentNodeId = nodeId;
+        LocationChanged?.Invoke();
         PoseChanged?.Invoke();
     }
 
@@ -62,6 +72,48 @@ public class UserPoseProvider : MonoBehaviour
         RefreshHeading(true);
     }
 
+    public void CalibrateHeadingToMapNorth()
+    {
+        CalibrateHeadingToMapDirection(Vector2.up);
+    }
+
+    public void CalibrateHeadingToMapDirection(Vector2 mapDirection)
+    {
+        if (mapDirection.sqrMagnitude < 0.0001f)
+        {
+            mapDirection = Vector2.up;
+        }
+
+        RefreshHeading(false);
+        float mapBearing = Mathf.Atan2(mapDirection.x, mapDirection.y) * Mathf.Rad2Deg;
+        headingOffsetDegrees = Mathf.DeltaAngle(rawDeviceYawDegrees, mapBearing);
+        calibratedHeadingDegrees = Mathf.Repeat(rawDeviceYawDegrees + headingOffsetDegrees, 360f);
+        isHeadingCalibrated = true;
+        lastNotifiedHeading = calibratedHeadingDegrees;
+        HeadingCalibrationChanged?.Invoke();
+        PoseChanged?.Invoke();
+    }
+
+    public void ResetHeadingCalibration()
+    {
+        isHeadingCalibrated = false;
+        headingOffsetDegrees = mapNorthYawOffset;
+        calibratedHeadingDegrees = Mathf.Repeat(rawDeviceYawDegrees + headingOffsetDegrees, 360f);
+        lastNotifiedHeading = float.NaN;
+        HeadingCalibrationChanged?.Invoke();
+        PoseChanged?.Invoke();
+    }
+
+    public float GetCurrentHeadingDegrees()
+    {
+        return calibratedHeadingDegrees;
+    }
+
+    public float GetMapNorthWorldYawDegrees()
+    {
+        return Mathf.Repeat(-headingOffsetDegrees, 360f);
+    }
+
     private void RefreshHeading(bool force)
     {
         if (!useDebugHeading)
@@ -76,18 +128,20 @@ public class UserPoseProvider : MonoBehaviour
                 Vector3 forward = Vector3.ProjectOnPlane(trackingCamera.transform.forward, Vector3.up);
                 if (forward.sqrMagnitude > 0.001f)
                 {
-                    HeadingDegrees = Mathf.Repeat(Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg + mapNorthYawOffset, 360f);
+                    rawDeviceYawDegrees = Mathf.Repeat(Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg, 360f);
                 }
             }
         }
         else
         {
-            HeadingDegrees = Mathf.Repeat(debugHeading, 360f);
+            rawDeviceYawDegrees = Mathf.Repeat(debugHeading, 360f);
         }
 
-        if (force || float.IsNaN(lastNotifiedHeading) || Mathf.Abs(Mathf.DeltaAngle(lastNotifiedHeading, HeadingDegrees)) >= 1f)
+        calibratedHeadingDegrees = Mathf.Repeat(rawDeviceYawDegrees + headingOffsetDegrees, 360f);
+
+        if (force || float.IsNaN(lastNotifiedHeading) || Mathf.Abs(Mathf.DeltaAngle(lastNotifiedHeading, calibratedHeadingDegrees)) >= 1f)
         {
-            lastNotifiedHeading = HeadingDegrees;
+            lastNotifiedHeading = calibratedHeadingDegrees;
             PoseChanged?.Invoke();
         }
     }

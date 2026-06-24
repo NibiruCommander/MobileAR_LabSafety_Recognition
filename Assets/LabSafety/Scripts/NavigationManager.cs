@@ -34,7 +34,7 @@ public class NavigationManager : MonoBehaviour
     {
         if (UserPose != null)
         {
-            UserPose.PoseChanged -= HandlePoseChanged;
+            UserPose.LocationChanged -= HandleLocationChanged;
         }
 
         MapData = mapData;
@@ -42,7 +42,7 @@ public class NavigationManager : MonoBehaviour
         Pathfinding = new PathfindingService(mapData);
         if (UserPose != null)
         {
-            UserPose.PoseChanged += HandlePoseChanged;
+            UserPose.LocationChanged += HandleLocationChanged;
         }
 
         SetIdle();
@@ -52,7 +52,7 @@ public class NavigationManager : MonoBehaviour
     {
         if (UserPose != null)
         {
-            UserPose.PoseChanged -= HandlePoseChanged;
+            UserPose.LocationChanged -= HandleLocationChanged;
         }
     }
 
@@ -121,7 +121,7 @@ public class NavigationManager : MonoBehaviour
         Notify();
     }
 
-    private void HandlePoseChanged()
+    private void HandleLocationChanged()
     {
         if (state == EmergencyNavigationState.NavigatingToExit)
         {

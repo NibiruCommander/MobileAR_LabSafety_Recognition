@@ -1,0 +1,299 @@
+using System;
+using UnityEngine;
+using Vuforia;
+
+public enum ARGroundRouteState
+{
+    WaitingForCalibration,
+    SearchingForGround,
+    GroundAnchored,
+    Fallback
+}
+
+public class ARGroundRouteController : MonoBehaviour
+{
+    public float groundDetectionTimeout = 6f;
+    public float estimatedDeviceHeight = 1.4f;
+    public float routeLength = 3f;
+    public float routeWidth = 0.55f;
+    public float routeHeightOffset = 0.015f;
+    public int routeSegments = 10;
+    public ARGroundRouteState state = ARGroundRouteState.WaitingForCalibration;
+
+    public event Action StateChanged;
+
+    public bool IsGroundReady => state == ARGroundRouteState.GroundAnchored;
+    public bool IsFallbackActive => state == ARGroundRouteState.Fallback;
+    public string StatusLocalizationKey
+    {
+        get
+        {
+            if (state == ARGroundRouteState.SearchingForGround) return "navigation.detectingGround";
+            if (state == ARGroundRouteState.GroundAnchored) return "navigation.groundReady";
+            if (state == ARGroundRouteState.Fallback) return "navigation.fallback";
+            return "navigation.calibrationRequired";
+        }
+    }
+
+    private NavigationManager navigation;
+    private UserPoseProvider userPose;
+    private Camera arCamera;
+    private GameObject groundPlaneRoot;
+    private AnchorBehaviour anchorStage;
+    private PlaneFinderBehaviour planeFinder;
+    private ContentPositioningBehaviour contentPositioning;
+    private GameObject routeRoot;
+    private MeshFilter ribbonFilter;
+    private MeshFilter chevronFilter;
+    private Material ribbonMaterial;
+    private Material chevronMaterial;
+    private float searchStartedAt;
+    private bool groundAnchored;
+    private bool modalSuppressed;
+    private bool sessionActive;
+
+    public void Initialize(NavigationManager navigationManager, UserPoseProvider pose, Camera camera = null)
+    {
+        Unsubscribe();
+        navigation = navigationManager;
+        userPose = pose;
+        arCamera = camera != null ? camera : Camera.main;
+        if (navigation != null) navigation.NavigationChanged += RefreshRoute;
+        if (userPose != null)
+        {
+            userPose.LocationChanged += RefreshRoute;
+            userPose.HeadingCalibrationChanged += HandleHeadingCalibrationChanged;
+        }
+
+        if (Application.isPlaying)
+        {
+            EnsureGroundPlaneRuntime();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        Unsubscribe();
+        if (planeFinder != null && planeFinder.OnAutomaticHitTest != null)
+        {
+            planeFinder.OnAutomaticHitTest.RemoveListener(HandleAutomaticHitTest);
+        }
+
+        DestroyMesh(ribbonFilter);
+        DestroyMesh(chevronFilter);
+        if (ribbonMaterial != null) Destroy(ribbonMaterial);
+        if (chevronMaterial != null) Destroy(chevronMaterial);
+        if (groundPlaneRoot != null) Destroy(groundPlaneRoot);
+    }
+
+    private void Update()
+    {
+        if (!sessionActive || groundAnchored || userPose == null || !userPose.isHeadingCalibrated)
+        {
+            return;
+        }
+
+        if ((state == ARGroundRouteState.SearchingForGround) && Time.unscaledTime - searchStartedAt >= groundDetectionTimeout)
+        {
+            SetState(ARGroundRouteState.Fallback);
+        }
+    }
+
+    public void BeginSession()
+    {
+        sessionActive = true;
+        groundAnchored = false;
+        modalSuppressed = false;
+        userPose?.ResetHeadingCalibration();
+        SetState(ARGroundRouteState.WaitingForCalibration, true);
+        SetRouteVisible(false);
+        if (Application.isPlaying) EnsureGroundPlaneRuntime();
+    }
+
+    public void EndSession()
+    {
+        sessionActive = false;
+        SetRouteVisible(false);
+    }
+
+    public void CalibrateAndStartPlacement()
+    {
+        if (userPose == null)
+        {
+            return;
+        }
+
+        userPose.CalibrateHeadingToMapNorth();
+        if (groundAnchored)
+        {
+            SetState(ARGroundRouteState.GroundAnchored, true);
+            RefreshRoute();
+            return;
+        }
+
+        searchStartedAt = Time.unscaledTime;
+        SetState(ARGroundRouteState.SearchingForGround, true);
+        if (Application.isPlaying) EnsureGroundPlaneRuntime();
+        RefreshRoute();
+    }
+
+    public void SetModalSuppressed(bool suppressed)
+    {
+        modalSuppressed = suppressed;
+        RefreshRoute();
+    }
+
+    public void RefreshRoute()
+    {
+        bool navigating = navigation != null &&
+            (navigation.state == EmergencyNavigationState.NavigatingToExit || navigation.state == EmergencyNavigationState.NavigatingToTool);
+        if (!navigating || !groundAnchored || modalSuppressed || userPose == null || !userPose.isHeadingCalibrated ||
+            navigation.NextNode == null || userPose.CurrentNode == null)
+        {
+            SetRouteVisible(false);
+            return;
+        }
+
+        EnsureRouteVisual();
+        Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentNode.mapPosition;
+        float targetMapBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
+        routeRoot.transform.localPosition = Vector3.up * routeHeightOffset;
+        routeRoot.transform.rotation = Quaternion.Euler(0f, userPose.GetMapNorthWorldYawDegrees(), 0f);
+        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(targetMapBearing, routeLength, routeWidth, routeSegments));
+        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(targetMapBearing, routeLength, routeWidth, routeSegments));
+        SetRouteVisible(true);
+    }
+
+    private void EnsureGroundPlaneRuntime()
+    {
+        if (groundPlaneRoot != null)
+        {
+            return;
+        }
+
+        groundPlaneRoot = new GameObject("GroundPlaneNavigationRoot");
+        anchorStage = new GameObject("GroundPlaneStage").AddComponent<AnchorBehaviour>();
+        anchorStage.transform.SetParent(groundPlaneRoot.transform, false);
+
+        contentPositioning = groundPlaneRoot.AddComponent<ContentPositioningBehaviour>();
+        contentPositioning.AnchorStage = anchorStage;
+        contentPositioning.DuplicateStage = false;
+
+        planeFinder = groundPlaneRoot.AddComponent<PlaneFinderBehaviour>();
+        planeFinder.Height = Mathf.Max(0.5f, estimatedDeviceHeight);
+        planeFinder.HitTestMode = HitTestMode.AUTOMATIC;
+        if (planeFinder.OnAutomaticHitTest == null)
+        {
+            planeFinder.OnAutomaticHitTest = new HitTestEvent();
+        }
+        planeFinder.OnAutomaticHitTest.AddListener(HandleAutomaticHitTest);
+        EnsureRouteVisual();
+        SetRouteVisible(false);
+    }
+
+    private void EnsureRouteVisual()
+    {
+        if (routeRoot != null)
+        {
+            return;
+        }
+
+        Transform parent = anchorStage != null ? anchorStage.transform : transform;
+        routeRoot = new GameObject("ARGroundRouteVisual");
+        routeRoot.transform.SetParent(parent, false);
+
+        ribbonFilter = CreateMeshLayer(routeRoot.transform, "BlueRouteRibbon", out MeshRenderer ribbonRenderer);
+        chevronFilter = CreateMeshLayer(routeRoot.transform, "RouteChevrons", out MeshRenderer chevronRenderer);
+        ribbonMaterial = CreateTransparentMaterial("AR Route Blue", new Color(0.02f, 0.48f, 1f, 0.48f));
+        chevronMaterial = CreateTransparentMaterial("AR Route Chevrons", new Color(0.72f, 0.92f, 1f, 0.95f));
+        ribbonRenderer.sharedMaterial = ribbonMaterial;
+        chevronRenderer.sharedMaterial = chevronMaterial;
+    }
+
+    private void HandleAutomaticHitTest(HitTestResult hitTestResult)
+    {
+        if (!sessionActive || groundAnchored || modalSuppressed || userPose == null || !userPose.isHeadingCalibrated || contentPositioning == null)
+        {
+            return;
+        }
+
+        try
+        {
+            contentPositioning.PositionContentAtPlaneAnchor(hitTestResult);
+            groundAnchored = true;
+            SetState(ARGroundRouteState.GroundAnchored, true);
+            RefreshRoute();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning("Ground Plane placement failed; Canvas guidance remains available. " + exception.Message);
+            SetState(ARGroundRouteState.Fallback, true);
+        }
+    }
+
+    private void HandleHeadingCalibrationChanged()
+    {
+        RefreshRoute();
+        StateChanged?.Invoke();
+    }
+
+    private void SetState(ARGroundRouteState nextState, bool force = false)
+    {
+        if (!force && state == nextState)
+        {
+            return;
+        }
+
+        state = nextState;
+        StateChanged?.Invoke();
+    }
+
+    private void SetRouteVisible(bool visible)
+    {
+        if (routeRoot != null)
+        {
+            routeRoot.SetActive(visible && sessionActive && !modalSuppressed);
+        }
+    }
+
+    private static MeshFilter CreateMeshLayer(Transform parent, string name, out MeshRenderer renderer)
+    {
+        GameObject layer = new GameObject(name);
+        layer.transform.SetParent(parent, false);
+        MeshFilter filter = layer.AddComponent<MeshFilter>();
+        renderer = layer.AddComponent<MeshRenderer>();
+        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        renderer.receiveShadows = false;
+        return filter;
+    }
+
+    private static Material CreateTransparentMaterial(string name, Color color)
+    {
+        Shader shader = Shader.Find("Sprites/Default");
+        Material material = new Material(shader) { name = name, color = color };
+        material.renderQueue = 3100;
+        return material;
+    }
+
+    private static void ReplaceMesh(MeshFilter filter, Mesh mesh)
+    {
+        if (filter == null) return;
+        if (filter.sharedMesh != null) Destroy(filter.sharedMesh);
+        filter.sharedMesh = mesh;
+    }
+
+    private static void DestroyMesh(MeshFilter filter)
+    {
+        if (filter != null && filter.sharedMesh != null) Destroy(filter.sharedMesh);
+    }
+
+    private void Unsubscribe()
+    {
+        if (navigation != null) navigation.NavigationChanged -= RefreshRoute;
+        if (userPose != null)
+        {
+            userPose.LocationChanged -= RefreshRoute;
+            userPose.HeadingCalibrationChanged -= HandleHeadingCalibrationChanged;
+        }
+    }
+}

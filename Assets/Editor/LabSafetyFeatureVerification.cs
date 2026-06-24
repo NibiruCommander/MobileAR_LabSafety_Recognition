@@ -40,12 +40,45 @@ public static class LabSafetyFeatureVerification
                 "Blocking both neighbours of the entrance must report no safe route.");
 
             VerifyRuntimeGeneratedUI();
+            VerifyHeadingCalibrationAndRouteMesh(map);
 
             Debug.Log("LabSafetyFeatureVerification passed: navigation algorithms and runtime-generated UI are valid.");
         }
         finally
         {
             UnityEngine.Object.DestroyImmediate(map);
+        }
+    }
+
+    private static void VerifyHeadingCalibrationAndRouteMesh(LabMapData map)
+    {
+        GameObject poseObject = new GameObject("HeadingCalibrationVerification");
+        try
+        {
+            UserPoseProvider pose = poseObject.AddComponent<UserPoseProvider>();
+            pose.Initialize(map);
+            pose.SetDebugHeading(350f);
+            pose.CalibrateHeadingToMapNorth();
+            Require(pose.isHeadingCalibrated, "Heading calibration must set the calibrated state.");
+            Require(Mathf.Abs(Mathf.DeltaAngle(pose.GetCurrentHeadingDegrees(), 0f)) < 0.01f, "North calibration must handle the 360-degree boundary.");
+            pose.SetDebugHeading(10f);
+            Require(Mathf.Abs(Mathf.DeltaAngle(pose.GetCurrentHeadingDegrees(), 20f)) < 0.01f, "Calibrated heading must track device rotation after calibration.");
+            pose.CalibrateHeadingToMapDirection(Vector2.right);
+            Require(Mathf.Abs(Mathf.DeltaAngle(pose.GetCurrentHeadingDegrees(), 90f)) < 0.01f, "Direction calibration must align with the selected map bearing.");
+
+            Mesh straight = GroundRouteMeshBuilder.BuildRibbon(0f, 3f, 0.55f, 10);
+            Mesh left = GroundRouteMeshBuilder.BuildRibbon(-90f, 3f, 0.55f, 10);
+            Mesh right = GroundRouteMeshBuilder.BuildRibbon(90f, 3f, 0.55f, 10);
+            Require(straight.vertexCount > 0 && straight.triangles.Length > 0, "The ground route ribbon must generate renderable geometry.");
+            Require(left.bounds.center.x < straight.bounds.center.x, "A left route must curve left of the straight route.");
+            Require(right.bounds.center.x > straight.bounds.center.x, "A right route must curve right of the straight route.");
+            UnityEngine.Object.DestroyImmediate(straight);
+            UnityEngine.Object.DestroyImmediate(left);
+            UnityEngine.Object.DestroyImmediate(right);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(poseObject);
         }
     }
 
@@ -58,6 +91,8 @@ public static class LabSafetyFeatureVerification
             Require(navigationUI.miniMapController != null && navigationUI.miniMapController.miniMapRoot != null, "Emergency navigation must create the Mini Map.");
             Require(navigationUI.directionMarkerUI != null, "Emergency navigation must create AR direction markers.");
             Require(navigationUI.routeArrowUI != null && navigationUI.routeArrowUI.root != null, "Emergency navigation must create the route arrow layer.");
+            Require(navigationUI.groundRouteController != null, "Emergency navigation must create the Vuforia Ground Plane route controller.");
+            Require(navigationUI.transform.Find("EmergencyNavigationPanel/NavigationChrome/CalibrateDirectionButton") != null, "Emergency navigation must create the heading calibration action.");
             Transform exitMarker = navigationUI.navigationChromeRoot.transform.Find("ExitDirectionMarker");
             Require(exitMarker != null, "Emergency navigation must create the exit direction marker.");
             Require(navigationUI.navigationActionsRoot.transform.GetSiblingIndex() > exitMarker.GetSiblingIndex(), "Primary navigation actions must render above AR direction markers.");
