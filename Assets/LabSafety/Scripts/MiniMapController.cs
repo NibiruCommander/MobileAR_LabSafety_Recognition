@@ -208,6 +208,7 @@ public class MiniMapController : MonoBehaviour
 
         foreach (HazardPoint hazard in dynamicHazards)
         {
+            CreateHazardZone(surface, hazard);
             CreateIcon(surface, "Hazard_" + hazard.id, hazard.mapPosition, "!", LabSafetyUIFactory.Red, showLabels ? hazard.DisplayName : string.Empty, 34f);
         }
 
@@ -228,6 +229,20 @@ public class MiniMapController : MonoBehaviour
             obstacle.size.y / mapData.mapSize.y * surface.rect.height);
         GameObject block = LabSafetyUIFactory.Panel(surface, "Obstacle_" + obstacle.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.28f, 0.31f, 0.35f, 0.95f));
         RectTransform rect = block.GetComponent<RectTransform>();
+        rect.anchoredPosition = center;
+        rect.sizeDelta = size;
+    }
+
+    private void CreateHazardZone(RectTransform surface, HazardPoint hazard)
+    {
+        Vector2 center = MapToUIPosition(hazard.mapPosition, surface);
+        float diameter = Mathf.Max(0.2f, hazard.radius) * 2f;
+        Vector2 size = new Vector2(
+            diameter / mapData.mapSize.x * surface.rect.width,
+            diameter / mapData.mapSize.y * surface.rect.height);
+        GameObject zone = LabSafetyUIFactory.Panel(surface, "HazardZone_" + hazard.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.86f, 0.12f, 0.12f, 0.28f));
+        zone.GetComponent<Image>().raycastTarget = false;
+        RectTransform rect = zone.GetComponent<RectTransform>();
         rect.anchoredPosition = center;
         rect.sizeDelta = size;
     }

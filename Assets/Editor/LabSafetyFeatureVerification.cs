@@ -39,6 +39,17 @@ public static class LabSafetyFeatureVerification
                 !pathfinding.TryGetNearestReachablePath("entrance", new[] { EmergencyPointType.Exit }, out _, out _),
                 "Blocking both neighbours of the entrance must report no safe route.");
 
+            LabNode extinguisher = map.GetNode("extinguisher_01");
+            LabNode exitA = map.GetNode("exit_a");
+            pathfinding.SetDynamicHazards(new[]
+            {
+                Hazard("block_edge_midpoint", Vector2.Lerp(extinguisher.mapPosition, exitA.mapPosition, 0.5f), 0.4f)
+            });
+            Require(pathfinding.IsEdgeBlockedByHazard(extinguisher, exitA), "A hazard between two nodes must block the intersecting route edge.");
+            List<LabNode> edgeAvoidingPath = pathfinding.GetPathAvoidingHazards("entrance", "exit_a");
+            Require(edgeAvoidingPath.Count > 0, "The mock map must retain an alternative route around an edge hazard.");
+            Require(!ContainsEdge(edgeAvoidingPath, "extinguisher_01", "exit_a"), "The replanned route must not cross the marked hazard.");
+
             VerifyRuntimeGeneratedUI();
             VerifyHeadingCalibrationAndRouteMesh(map);
 
@@ -96,6 +107,8 @@ public static class LabSafetyFeatureVerification
             Transform exitMarker = navigationUI.navigationChromeRoot.transform.Find("ExitDirectionMarker");
             Require(exitMarker != null, "Emergency navigation must create the exit direction marker.");
             Require(navigationUI.navigationActionsRoot.transform.GetSiblingIndex() > exitMarker.GetSiblingIndex(), "Primary navigation actions must render above AR direction markers.");
+            Require(navigationUI.miniMapController.miniMapRoot.transform.GetSiblingIndex() > exitMarker.GetSiblingIndex(), "The Mini Map must render above AR direction markers.");
+            Require(navigationUI.navigationChromeRoot.transform.Find("NavigationTitle") == null, "The emergency page must not render a redundant title.");
             navigationUI.miniMapController.OpenExpandedMap();
             Require(!navigationUI.navigationChromeRoot.activeSelf, "Opening the expanded map must hide all navigation chrome.");
             Require(navigationUI.miniMapController.expandedMapRoot.activeSelf, "The expanded map must remain visible in exclusive mode.");
@@ -123,6 +136,21 @@ public static class LabSafetyFeatureVerification
     private static HazardPoint Hazard(string id, Vector2 position, float radius)
     {
         return new HazardPoint { id = id, mapPosition = position, radius = radius, createdByUser = true };
+    }
+
+    private static bool ContainsEdge(IReadOnlyList<LabNode> path, string firstId, string secondId)
+    {
+        for (int i = 1; i < path.Count; i++)
+        {
+            string from = path[i - 1].id;
+            string to = path[i].id;
+            if ((from == firstId && to == secondId) || (from == secondId && to == firstId))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void Require(bool condition, string message)

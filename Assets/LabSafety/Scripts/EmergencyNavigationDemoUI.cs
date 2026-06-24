@@ -167,12 +167,11 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         home.onClick.AddListener(() => Hide(true));
-        LabSafetyUIFactory.LocalizedTextElement(navigationChromeRoot.transform, "NavigationTitle", "navigation.title", 28, new Vector2(0.23f, 0.92f), new Vector2(0.60f, 0.97f), TextAlignmentOptions.Left, Color.white);
         Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 18, new Vector2(0.62f, 0.91f), new Vector2(0.97f, 0.975f), LabSafetyUIFactory.Green, Color.white);
         calibrate.onClick.AddListener(groundRouteController.CalibrateAndStartPlacement);
 
-        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.30f, 0.82f), new Vector2(0.78f, 0.90f), LabSafetyUIFactory.Navy);
-        statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 20, new Vector2(0.04f, 0.12f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.Center, Color.white);
+        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.34f, 0.82f), new Vector2(0.73f, 0.895f), LabSafetyUIFactory.Navy);
+        statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 18, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, Color.white);
 
         miniMapController.Initialize(mapData, userPoseProvider, navigationManager);
         miniMapController.HazardsChanged += navigationManager.SetDynamicHazards;
@@ -191,6 +190,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         routeArrowUI.Initialize(navigationManager, userPoseProvider, groundRouteController);
         routeArrowUI.Build(navigationChromeRoot.transform);
 
+        // The compact map must remain readable above moving AR labels.
+        miniMapController.miniMapRoot.transform.SetAsLastSibling();
         BuildDebugControls(navigationChromeRoot.transform);
         // Primary navigation actions must win raycasts when AR direction labels overlap them.
         navigationActionsRoot.transform.SetAsLastSibling();

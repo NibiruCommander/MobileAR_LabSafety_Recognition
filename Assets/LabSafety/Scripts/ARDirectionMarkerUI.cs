@@ -50,9 +50,9 @@ public class ARDirectionMarkerUI : MonoBehaviour
 
     public void Build(Transform parent)
     {
-        CreateMarker(parent, EmergencyPointType.Exit, "ExitDirectionMarker", 0.68f, LabSafetyUIFactory.Red);
-        CreateMarker(parent, EmergencyPointType.FireExtinguisher, "ExtinguisherDirectionMarker", 0.57f, new Color(0.82f, 0.28f, 0.12f, 0.96f));
-        CreateMarker(parent, EmergencyPointType.FirstAidKit, "FirstAidDirectionMarker", 0.46f, LabSafetyUIFactory.TechBlue);
+        CreateMarker(parent, EmergencyPointType.Exit, "ExitDirectionMarker", 0.61f, LabSafetyUIFactory.Red);
+        CreateMarker(parent, EmergencyPointType.FireExtinguisher, "ExtinguisherDirectionMarker", 0.49f, new Color(0.82f, 0.28f, 0.12f, 0.96f));
+        CreateMarker(parent, EmergencyPointType.FirstAidKit, "FirstAidDirectionMarker", 0.37f, LabSafetyUIFactory.TechBlue);
         Refresh();
     }
 
@@ -117,8 +117,8 @@ public class ARDirectionMarkerUI : MonoBehaviour
         string edge = inView ? string.Empty : relativeAngle < 0f ? "  ◀" : "  ▶";
 
         marker.point = point;
-        marker.rect.anchorMin = new Vector2(centerX - 0.12f, marker.y - 0.035f);
-        marker.rect.anchorMax = new Vector2(centerX + 0.12f, marker.y + 0.035f);
+        marker.rect.anchorMin = new Vector2(centerX - 0.10f, marker.y - 0.03f);
+        marker.rect.anchorMax = new Vector2(centerX + 0.10f, marker.y + 0.03f);
         marker.rect.offsetMin = Vector2.zero;
         marker.rect.offsetMax = Vector2.zero;
         marker.text.text = point.DisplayName + edge;

@@ -65,6 +65,11 @@ public class PathfindingService
                     continue;
                 }
 
+                if (IsEdgeBlockedByHazard(current, neighbour.node, start))
+                {
+                    continue;
+                }
+
                 float tentative = gScore[current.id] + neighbour.cost + Mathf.Max(0f, neighbour.node.dangerCost);
                 if (tentative >= gScore[neighbour.node.id])
                 {
@@ -108,7 +113,7 @@ public class PathfindingService
                 continue;
             }
 
-            float cost = CalculatePathDistance(path);
+            float cost = CalculatePathCost(path);
             if (cost < bestCost)
             {
                 bestCost = cost;
@@ -136,6 +141,54 @@ public class PathfindingService
         return total;
     }
 
+    public float CalculatePathCost(IReadOnlyList<LabNode> path)
+    {
+        float total = 0f;
+        if (path == null)
+        {
+            return total;
+        }
+
+        for (int i = 1; i < path.Count; i++)
+        {
+            LabNode from = path[i - 1];
+            LabNode to = path[i];
+            LabEdge edge = FindEdge(from.id, to.id);
+            float multiplier = edge != null ? Mathf.Max(0.01f, edge.costMultiplier) : 1f;
+            total += Vector2.Distance(from.mapPosition, to.mapPosition) * multiplier + Mathf.Max(0f, to.dangerCost);
+        }
+
+        return total;
+    }
+
+    public bool IsEdgeBlockedByHazard(LabNode from, LabNode to, LabNode startNode = null)
+    {
+        if (from == null || to == null)
+        {
+            return true;
+        }
+
+        foreach (HazardPoint hazard in dynamicHazards)
+        {
+            float radius = Mathf.Max(0.1f, hazard.radius);
+            bool fromInside = Vector2.Distance(from.mapPosition, hazard.mapPosition) <= radius;
+            bool toInside = Vector2.Distance(to.mapPosition, hazard.mapPosition) <= radius;
+
+            // Do not trap a user whose simulated start node is already inside a newly marked hazard.
+            if (startNode != null && from.id == startNode.id && fromInside && !toInside)
+            {
+                continue;
+            }
+
+            if (DistancePointToSegment(hazard.mapPosition, from.mapPosition, to.mapPosition) <= radius)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private IEnumerable<Neighbour> GetNeighbours(LabNode node)
     {
         foreach (LabEdge edge in mapData.edges)
@@ -160,6 +213,25 @@ public class PathfindingService
                 };
             }
         }
+    }
+
+    private LabEdge FindEdge(string fromId, string toId)
+    {
+        return mapData.edges.FirstOrDefault(edge =>
+            (edge.fromNodeId == fromId && edge.toNodeId == toId) ||
+            (edge.bidirectional && edge.fromNodeId == toId && edge.toNodeId == fromId));
+    }
+
+    private static float DistancePointToSegment(Vector2 point, Vector2 segmentStart, Vector2 segmentEnd)
+    {
+        Vector2 segment = segmentEnd - segmentStart;
+        if (segment.sqrMagnitude < 0.0001f)
+        {
+            return Vector2.Distance(point, segmentStart);
+        }
+
+        float t = Mathf.Clamp01(Vector2.Dot(point - segmentStart, segment) / segment.sqrMagnitude);
+        return Vector2.Distance(point, segmentStart + segment * t);
     }
 
     private List<LabNode> ReconstructPath(Dictionary<string, string> cameFrom, string currentId)
