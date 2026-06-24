@@ -146,8 +146,7 @@ public class LabTrainingProgressHUD : MonoBehaviour
 
     private void BuildUI(Transform canvasTransform)
     {
-        GameObject homeRoot = CreatePanel(canvasTransform, "HomeHUDPanel", new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), new Color(0.015f, 0.055f, 0.13f, 0.94f));
-        homeButton = CreateButton(homeRoot.transform, "HomeButton", "Home", 22, new Vector2(0.08f, 0.16f), new Vector2(0.92f, 0.84f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
+        homeButton = CreateButton(canvasTransform, "HomeButton", "Home", 22, new Vector2(0.03f, 0.91f), new Vector2(0.20f, 0.975f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
         homeButton.onClick.AddListener(ReturnHome);
 
         GameObject root = CreatePanel(canvasTransform, "ProgressHUDPanel", new Vector2(0.62f, 0.90f), new Vector2(0.97f, 0.985f), new Color(0.015f, 0.055f, 0.13f, 0.94f));
@@ -265,7 +264,7 @@ public class LabTrainingProgressHUD : MonoBehaviour
         textObject.transform.SetParent(parent, false);
 
         Text text = textObject.AddComponent<Text>();
-        text.font = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Helvetica", "Verdana" }, fontSize);
+        text.font = Font.CreateDynamicFontFromOSFont(new[] { "PingFang SC", "Noto Sans CJK SC", "Arial Unicode MS", "Helvetica", "Arial" }, fontSize);
         if (text.font == null)
         {
             text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");

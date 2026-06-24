@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MockLabMap
   m_EditorClassIdentifier:
   mapSize: {x: 12, y: 8}
-  hazardAvoidRadius: 1.25
+  hazardAvoidRadius: 0.65
   nodes: []
   edges: []
   emergencyPoints: []

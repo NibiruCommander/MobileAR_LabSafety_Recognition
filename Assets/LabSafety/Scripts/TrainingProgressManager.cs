@@ -12,6 +12,8 @@ public class TrainingProgressManager : MonoBehaviour
     public const string QuizItem = "Quiz";
 
     private const string PlayerPrefsKey = "LabSafety.RequiredLearningProgress";
+    private const string PlayerPrefsVersionKey = "LabSafety.RequiredLearningProgress.Version";
+    private const int CurrentProgressDataVersion = 2;
 
     public static event Action ProgressChanged;
 
@@ -55,6 +57,7 @@ public class TrainingProgressManager : MonoBehaviour
 
         if (persistToPlayerPrefs)
         {
+            EnsureProgressDataVersion();
             LoadProgress();
         }
     }
@@ -260,6 +263,19 @@ public class TrainingProgressManager : MonoBehaviour
 
             progressRecords.Add(record);
         }
+    }
+
+    private void EnsureProgressDataVersion()
+    {
+        if (PlayerPrefs.GetInt(PlayerPrefsVersionKey, 0) >= CurrentProgressDataVersion)
+        {
+            return;
+        }
+
+        progressRecords.Clear();
+        PlayerPrefs.DeleteKey(PlayerPrefsKey);
+        PlayerPrefs.SetInt(PlayerPrefsVersionKey, CurrentProgressDataVersion);
+        PlayerPrefs.Save();
     }
 }
 

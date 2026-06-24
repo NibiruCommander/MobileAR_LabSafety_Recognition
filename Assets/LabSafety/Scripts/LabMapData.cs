@@ -92,7 +92,7 @@ public class HazardPoint
 {
     public string id;
     public Vector2 mapPosition;
-    [Min(0.1f)] public float radius = 1.25f;
+    [Min(0.1f)] public float radius = 0.65f;
     public bool createdByUser = true;
     public string displayNameEN = "Hazard";
     public string displayNameCN = "危险源";
@@ -112,7 +112,7 @@ public class MapObstacle
 public class LabMapData : ScriptableObject
 {
     public Vector2 mapSize = new Vector2(12f, 8f);
-    [Min(0.1f)] public float hazardAvoidRadius = 1.25f;
+    [Min(0.1f)] public float hazardAvoidRadius = 0.65f;
     public List<LabNode> nodes = new List<LabNode>();
     public List<LabEdge> edges = new List<LabEdge>();
     public List<EmergencyPoint> emergencyPoints = new List<EmergencyPoint>();
@@ -148,7 +148,7 @@ public class LabMapData : ScriptableObject
     public void PopulateMockData()
     {
         mapSize = new Vector2(12f, 8f);
-        hazardAvoidRadius = 1.25f;
+        hazardAvoidRadius = 0.65f;
         nodes = new List<LabNode>
         {
             Node("entrance", "Entrance", "入口", LabNodeType.Entrance, 1f, 1f),

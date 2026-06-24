@@ -102,7 +102,9 @@ public static class LabSafetyFeatureVerification
             Require(navigationUI.miniMapController != null && navigationUI.miniMapController.miniMapRoot != null, "Emergency navigation must create the Mini Map.");
             Require(navigationUI.directionMarkerUI != null, "Emergency navigation must create AR direction markers.");
             Require(navigationUI.routeArrowUI != null && navigationUI.routeArrowUI.root != null, "Emergency navigation must create the route arrow layer.");
+            Require(navigationUI.routeArrowUI.root.transform.Find("FallbackInstructionCard") == null, "Fallback guidance must not add a blocking black instruction card.");
             Require(navigationUI.groundRouteController != null, "Emergency navigation must create the Vuforia Ground Plane route controller.");
+            Require(navigationUI.groundRouteController.groundDetectionTimeout >= 10f, "Ground Plane detection must allow enough time for a real device scan.");
             Require(navigationUI.transform.Find("EmergencyNavigationPanel/NavigationChrome/CalibrateDirectionButton") != null, "Emergency navigation must create the heading calibration action.");
             Require(navigationUI.navigationActionsRoot.transform.Find("ExtinguisherRouteButton") != null, "Emergency navigation must expose a dedicated extinguisher route.");
             Require(navigationUI.navigationActionsRoot.transform.Find("EmergencyKitRouteButton") != null, "Emergency navigation must expose a dedicated emergency-kit route.");
@@ -128,6 +130,8 @@ public static class LabSafetyFeatureVerification
             Require(dashboard.panel != null, "Home dashboard must create its root panel.");
             Require(dashboard.languageButtonText != null, "Home dashboard must create the language switch.");
             Require(dashboard.certificatePanelUI != null && dashboard.certificatePanelUI.panelRoot != null, "Home dashboard must create the certificate panel.");
+            RectTransform certificateRect = dashboard.certificatePanelUI.panelRoot.GetComponent<RectTransform>();
+            Require(certificateRect.anchorMin == Vector2.zero && certificateRect.anchorMax == Vector2.one, "The certificate must use a full-screen exclusive overlay.");
         }
         finally
         {

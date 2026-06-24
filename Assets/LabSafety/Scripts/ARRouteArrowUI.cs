@@ -48,9 +48,9 @@ public class ARRouteArrowUI : MonoBehaviour
         routeRect.offsetMin = Vector2.zero;
         routeRect.offsetMax = Vector2.zero;
 
-        GameObject instructionCard = LabSafetyUIFactory.Panel(root.transform, "FallbackInstructionCard", new Vector2(0.20f, 0.78f), new Vector2(0.80f, 1f), new Color(0.015f, 0.055f, 0.13f, 0.88f));
-        instructionCard.GetComponent<Image>().raycastTarget = false;
-        instructionText = LabSafetyUIFactory.Text(instructionCard.transform, "Instruction", 20, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), TextAlignmentOptions.Center, Color.white);
+        instructionText = LabSafetyUIFactory.Text(root.transform, "Instruction", 20, new Vector2(0.18f, 0.82f), new Vector2(0.82f, 0.98f), TextAlignmentOptions.Center, Color.white);
+        instructionText.outlineColor = new Color(0f, 0f, 0f, 0.95f);
+        instructionText.outlineWidth = 0.22f;
         Refresh();
     }
 
@@ -84,7 +84,7 @@ public class ARRouteArrowUI : MonoBehaviour
         else if (absolute >= 145f) directionKey = "navigation.around";
         else directionKey = relativeAngle < 0f ? "navigation.left" : "navigation.right";
 
-        routeGraphic.turnAmount = absolute >= 145f ? Mathf.Sign(relativeAngle == 0f ? 1f : relativeAngle) : Mathf.Clamp(relativeAngle / 90f, -1f, 1f);
+        routeGraphic.turnAmount = absolute >= 145f ? Mathf.Sign(relativeAngle == 0f ? 1f : relativeAngle) : Mathf.Clamp(relativeAngle / 55f, -1f, 1f);
         routeGraphic.SetVerticesDirty();
         instructionText.text = LocalizationManager.T("navigation.nextStep") + ": " + LocalizationManager.T(directionKey) + "\n" + LocalizationManager.T("navigation.fallback");
     }
@@ -105,8 +105,9 @@ public class PerspectiveRouteGraphic : MaskableGraphic
         for (int i = 0; i <= segments; i++)
         {
             float t = i / (float)segments;
-            float curve = t * t * (3f - 2f * t);
-            centers[i] = new Vector2(area.center.x + turnAmount * curve * area.width * 0.28f, Mathf.Lerp(area.yMin, area.yMax, t));
+            float bendT = Mathf.Clamp01((t - 0.04f) / 0.72f);
+            float curve = bendT * bendT * (3f - 2f * bendT);
+            centers[i] = new Vector2(area.center.x + turnAmount * curve * area.width * 0.42f, Mathf.Lerp(area.yMin, area.yMax, t));
             widths[i] = Mathf.Lerp(area.width * 0.30f, area.width * 0.055f, t);
             AddVertex(vertexHelper, centers[i] + Vector2.left * widths[i], color);
             AddVertex(vertexHelper, centers[i] + Vector2.right * widths[i], color);

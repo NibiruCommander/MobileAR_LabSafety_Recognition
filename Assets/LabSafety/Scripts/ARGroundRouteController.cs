@@ -12,7 +12,7 @@ public enum ARGroundRouteState
 
 public class ARGroundRouteController : MonoBehaviour
 {
-    public float groundDetectionTimeout = 6f;
+    public float groundDetectionTimeout = 15f;
     public float estimatedDeviceHeight = 1.4f;
     public float routeLength = 3f;
     public float routeWidth = 0.55f;
@@ -47,6 +47,7 @@ public class ARGroundRouteController : MonoBehaviour
     private MeshFilter chevronFilter;
     private Material ribbonMaterial;
     private Material chevronMaterial;
+    private Material planeIndicatorMaterial;
     private float searchStartedAt;
     private bool groundAnchored;
     private bool modalSuppressed;
@@ -62,6 +63,7 @@ public class ARGroundRouteController : MonoBehaviour
         if (userPose != null)
         {
             userPose.LocationChanged += RefreshRoute;
+            userPose.PoseChanged += RefreshRoute;
             userPose.HeadingCalibrationChanged += HandleHeadingCalibrationChanged;
         }
 
@@ -83,6 +85,7 @@ public class ARGroundRouteController : MonoBehaviour
         DestroyMesh(chevronFilter);
         if (ribbonMaterial != null) Destroy(ribbonMaterial);
         if (chevronMaterial != null) Destroy(chevronMaterial);
+        if (planeIndicatorMaterial != null) Destroy(planeIndicatorMaterial);
         if (groundPlaneRoot != null) Destroy(groundPlaneRoot);
     }
 
@@ -157,10 +160,11 @@ public class ARGroundRouteController : MonoBehaviour
         EnsureRouteVisual();
         Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentNode.mapPosition;
         float targetMapBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
+        float relativeAngle = Mathf.DeltaAngle(userPose.GetCurrentHeadingDegrees(), targetMapBearing);
         routeRoot.transform.localPosition = Vector3.up * routeHeightOffset;
-        routeRoot.transform.rotation = Quaternion.Euler(0f, userPose.GetMapNorthWorldYawDegrees(), 0f);
-        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(targetMapBearing, routeLength, routeWidth, routeSegments));
-        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(targetMapBearing, routeLength, routeWidth, routeSegments));
+        routeRoot.transform.rotation = Quaternion.Euler(0f, userPose.rawDeviceYawDegrees, 0f);
+        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(relativeAngle, routeLength, routeWidth, routeSegments));
+        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(relativeAngle, routeLength, routeWidth, routeSegments));
         SetRouteVisible(true);
     }
 
@@ -172,8 +176,12 @@ public class ARGroundRouteController : MonoBehaviour
         }
 
         groundPlaneRoot = new GameObject("GroundPlaneNavigationRoot");
-        anchorStage = new GameObject("GroundPlaneStage").AddComponent<AnchorBehaviour>();
-        anchorStage.transform.SetParent(groundPlaneRoot.transform, false);
+        groundPlaneRoot.SetActive(false);
+        GameObject anchorStageObject = new GameObject("GroundPlaneStage");
+        anchorStageObject.transform.SetParent(groundPlaneRoot.transform, false);
+        anchorStage = anchorStageObject.AddComponent<AnchorBehaviour>();
+
+        GameObject planeIndicator = CreatePlaneIndicator(groundPlaneRoot.transform);
 
         contentPositioning = groundPlaneRoot.AddComponent<ContentPositioningBehaviour>();
         contentPositioning.AnchorStage = anchorStage;
@@ -182,6 +190,7 @@ public class ARGroundRouteController : MonoBehaviour
         planeFinder = groundPlaneRoot.AddComponent<PlaneFinderBehaviour>();
         planeFinder.Height = Mathf.Max(0.5f, estimatedDeviceHeight);
         planeFinder.HitTestMode = HitTestMode.AUTOMATIC;
+        planeFinder.PlaneIndicator = planeIndicator;
         if (planeFinder.OnAutomaticHitTest == null)
         {
             planeFinder.OnAutomaticHitTest = new HitTestEvent();
@@ -189,6 +198,7 @@ public class ARGroundRouteController : MonoBehaviour
         planeFinder.OnAutomaticHitTest.AddListener(HandleAutomaticHitTest);
         EnsureRouteVisual();
         SetRouteVisible(false);
+        groundPlaneRoot.SetActive(true);
     }
 
     private void EnsureRouteVisual()
@@ -267,6 +277,21 @@ public class ARGroundRouteController : MonoBehaviour
         return filter;
     }
 
+    private GameObject CreatePlaneIndicator(Transform parent)
+    {
+        GameObject indicator = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        indicator.name = "GroundPlaneIndicator";
+        indicator.transform.SetParent(parent, false);
+        indicator.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+        indicator.transform.localScale = Vector3.one * 0.22f;
+        Collider collider = indicator.GetComponent<Collider>();
+        if (collider != null) Destroy(collider);
+
+        planeIndicatorMaterial = CreateTransparentMaterial("Ground Plane Indicator", new Color(0.15f, 0.85f, 1f, 0.38f));
+        indicator.GetComponent<MeshRenderer>().sharedMaterial = planeIndicatorMaterial;
+        return indicator;
+    }
+
     private static Material CreateTransparentMaterial(string name, Color color)
     {
         Shader shader = Shader.Find("Sprites/Default");
@@ -293,6 +318,7 @@ public class ARGroundRouteController : MonoBehaviour
         if (userPose != null)
         {
             userPose.LocationChanged -= RefreshRoute;
+            userPose.PoseChanged -= RefreshRoute;
             userPose.HeadingCalibrationChanged -= HandleHeadingCalibrationChanged;
         }
     }

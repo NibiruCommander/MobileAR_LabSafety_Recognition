@@ -25,6 +25,7 @@ public class MiniMapController : MonoBehaviour
     private bool markHazardMode;
     private TMP_Text expandedHint;
     private int hazardSequence;
+    private static Sprite hazardCircleSprite;
 
     public void Initialize(LabMapData data, UserPoseProvider pose, NavigationManager navigationManager)
     {
@@ -237,14 +238,47 @@ public class MiniMapController : MonoBehaviour
     {
         Vector2 center = MapToUIPosition(hazard.mapPosition, surface);
         float diameter = Mathf.Max(0.2f, hazard.radius) * 2f;
-        Vector2 size = new Vector2(
-            diameter / mapData.mapSize.x * surface.rect.width,
-            diameter / mapData.mapSize.y * surface.rect.height);
+        float pixelsPerMapUnit = Mathf.Min(surface.rect.width / mapData.mapSize.x, surface.rect.height / mapData.mapSize.y);
+        float circleSize = diameter * pixelsPerMapUnit;
         GameObject zone = LabSafetyUIFactory.Panel(surface, "HazardZone_" + hazard.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.86f, 0.12f, 0.12f, 0.28f));
-        zone.GetComponent<Image>().raycastTarget = false;
+        Image zoneImage = zone.GetComponent<Image>();
+        zoneImage.sprite = GetHazardCircleSprite();
+        zoneImage.raycastTarget = false;
         RectTransform rect = zone.GetComponent<RectTransform>();
         rect.anchoredPosition = center;
-        rect.sizeDelta = size;
+        rect.sizeDelta = new Vector2(circleSize, circleSize);
+    }
+
+    private static Sprite GetHazardCircleSprite()
+    {
+        if (hazardCircleSprite != null)
+        {
+            return hazardCircleSprite;
+        }
+
+        const int size = 64;
+        float radius = (size - 2f) * 0.5f;
+        Vector2 center = new Vector2((size - 1f) * 0.5f, (size - 1f) * 0.5f);
+        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        {
+            name = "Hazard Circle",
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp
+        };
+
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float edgeDistance = radius - Vector2.Distance(new Vector2(x, y), center);
+                texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(edgeDistance + 0.5f)));
+            }
+        }
+
+        texture.Apply();
+        hazardCircleSprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), 100f);
+        hazardCircleSprite.name = "Hazard Circle Sprite";
+        return hazardCircleSprite;
     }
 
     private GameObject CreateIcon(RectTransform surface, string name, Vector2 mapPosition, string symbol, Color color, string label, float size = 26f)
