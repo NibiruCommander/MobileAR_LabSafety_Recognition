@@ -16,6 +16,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public ARRouteArrowUI routeArrowUI;
     public FacilityInfoPanel facilityInfoPanel;
     public GameObject navigationChromeRoot;
+    public GameObject navigationActionsRoot;
 
     private LabHomeDashboardUI returnDashboard;
     private int debugNodeIndex;
@@ -151,10 +152,10 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         miniMapController.ExpandedMapVisibilityChanged += HandleExpandedMapVisibilityChanged;
         miniMapController.Build(navigationChromeRoot.transform, panel.transform);
 
-        GameObject rail = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.76f, 0.53f), new Vector2(0.97f, 0.73f), LabSafetyUIFactory.Navy);
-        Button escape = LabSafetyUIFactory.LocalizedButton(rail.transform, "EscapeRouteButton", "navigation.escape", 18, new Vector2(0.08f, 0.56f), new Vector2(0.92f, 0.88f), LabSafetyUIFactory.Red, Color.white);
+        navigationActionsRoot = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.76f, 0.53f), new Vector2(0.97f, 0.73f), LabSafetyUIFactory.Navy);
+        Button escape = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 18, new Vector2(0.08f, 0.56f), new Vector2(0.92f, 0.88f), LabSafetyUIFactory.Red, Color.white);
         escape.onClick.AddListener(navigationManager.StartEscapeRoute);
-        Button tool = LabSafetyUIFactory.LocalizedButton(rail.transform, "ToolRouteButton", "navigation.tool", 17, new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.44f), LabSafetyUIFactory.TechBlue, Color.white);
+        Button tool = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ToolRouteButton", "navigation.tool", 17, new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.44f), LabSafetyUIFactory.TechBlue, Color.white);
         tool.onClick.AddListener(navigationManager.StartEmergencyToolRoute);
 
         facilityInfoPanel.Build(navigationChromeRoot.transform);
@@ -164,6 +165,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         routeArrowUI.Build(navigationChromeRoot.transform);
 
         BuildDebugControls(navigationChromeRoot.transform);
+        // Primary navigation actions must win raycasts when AR direction labels overlap them.
+        navigationActionsRoot.transform.SetAsLastSibling();
         navigationManager.NavigationChanged += RefreshStatus;
         RefreshStatus();
     }
