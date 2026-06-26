@@ -351,6 +351,154 @@ def quiz_question_to_markdown(question: dict[str, Any], index: int) -> list[str]
     return lines
 
 
+def risk_level_cn(risk_level: str) -> str:
+    normalized = risk_level.strip().lower()
+    if normalized == "high":
+        return "高"
+    if normalized == "medium":
+        return "中"
+    if normalized == "low":
+        return "低"
+    return risk_level
+
+
+def runtime_quiz_question(question: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "question": question.get("questionEN") or question.get("question") or "",
+        "questionCN": question.get("questionCN") or question.get("question") or "",
+        "options": question.get("optionsEN") or question.get("options") or [],
+        "optionsCN": question.get("optionsCN") or question.get("options") or [],
+        "correctOptionIndex": get_option_index(question) or 0,
+        "explanation": question.get("explanationEN") or question.get("explanation") or "",
+        "explanationCN": question.get("explanationCN") or question.get("explanation") or "",
+    }
+
+
+def normalize_markdown_body(value: str) -> str:
+    lines: list[str] = []
+    for raw_line in value.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("- "):
+            line = "• " + line[2:].strip()
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def section_map_from_chunks(chunks_path: Path) -> dict[str, str]:
+    if not chunks_path.exists():
+        return {}
+    sections: dict[str, str] = {}
+    for title, body in split_markdown_sections(chunks_path.read_text(encoding="utf-8")):
+        sections[title] = normalize_markdown_body(body)
+    return sections
+
+
+def target_names_from_equipment(equipment: dict[str, Any]) -> list[str]:
+    names: list[str] = []
+    for target in equipment.get("vuforiaTargets", []):
+        if not isinstance(target, dict):
+            continue
+        target_name = target.get("targetName")
+        if target_name and target_name not in names:
+            names.append(target_name)
+    return names
+
+
+def runtime_equipment_record(equipment_dir: Path) -> dict[str, Any]:
+    equipment = read_json(equipment_dir / "equipment.json")
+    sections = equipment.get("sections", {})
+    chunk_sections = section_map_from_chunks(equipment_dir / "knowledge" / "chunks.md")
+    equipment_id = equipment["id"]
+    risk_level = equipment.get("riskLevel", "")
+    quiz_items = load_quiz_items(equipment_dir / "quiz" / "quiz_draft.json")
+    target_names = target_names_from_equipment(equipment)
+    first_quiz = runtime_quiz_question(quiz_items[0]) if quiz_items else None
+
+    risk_cn = chunk_sections.get("Main Risks") or sections.get("risksCN", "")
+    operation_cn = chunk_sections.get("Operation Flow") or sections.get("operationCN", "")
+    precautions_cn = chunk_sections.get("Precautions") or sections.get("precautionsCN", "")
+    emergency_cn = chunk_sections.get("Emergency Response") or sections.get("emergencyCN", "")
+
+    return {
+        "deviceId": equipment_id,
+        "equipmentId": equipment_id,
+        "deviceName": equipment.get("displayNameEN", equipment_id),
+        "name": equipment.get("displayNameEN", equipment_id),
+        "nameCN": equipment.get("displayNameCN", equipment_id),
+        "riskLevel": risk_level.title() if risk_level else "",
+        "riskLevelCN": risk_level_cn(risk_level),
+        "risk": sections.get("risksEN", risk_cn),
+        "riskDescription": sections.get("risksEN", risk_cn),
+        "riskDescriptionCN": risk_cn,
+        "operationRule": sections.get("operationEN", ""),
+        "operationGuide": sections.get("operationEN", ""),
+        "operationGuideCN": operation_cn,
+        "precautions": sections.get("precautionsEN", ""),
+        "precautionsCN": precautions_cn,
+        "emergencyAction": sections.get("emergencyEN", ""),
+        "emergencyResponse": sections.get("emergencyEN", ""),
+        "emergencyResponseCN": emergency_cn,
+        "trainingTip": sections.get("usageGuideEN", ""),
+        "trainingTipCN": sections.get("usageGuideCN", ""),
+        "assessmentPlaceholder": first_quiz["question"] if first_quiz else "",
+        "assessmentPlaceholderCN": first_quiz["questionCN"] if first_quiz else "",
+        "aiContextNote": (
+            f"Use only content for equipmentId {equipment_id}. "
+            "This runtime export is a draft until teacher review is complete."
+        ),
+        "isDemoPlaceholder": equipment.get("status") == "source_incomplete",
+        "targetNames": target_names,
+        "quizQuestions": [runtime_quiz_question(question) for question in quiz_items],
+    }
+
+
+def write_runtime_export(repo_root: Path, lab_id: str, equipment_root: Path) -> None:
+    export_dir = repo_root / "LabSafetyContent" / "runtime_exports"
+    records: list[dict[str, Any]] = []
+    for equipment_dir in iter_equipment_dirs(equipment_root):
+        equipment_path = equipment_dir / "equipment.json"
+        if not equipment_path.exists():
+            continue
+        records.append(runtime_equipment_record(equipment_dir))
+
+    catalog = {
+        "laboratoryId": lab_id,
+        "laboratoryName": "Lab 001 Main Lab Draft",
+        "studentDisplayName": "Demo Student",
+        "studentIdentifier": "Login not connected",
+        "equipments": records,
+    }
+    write_text(
+        export_dir / f"{lab_id}_equipment_catalog_draft.json",
+        json.dumps(catalog, ensure_ascii=False, indent=2) + "\n",
+    )
+    write_text(
+        export_dir / "README.md",
+        "\n".join(
+            [
+                "# Runtime Export Drafts",
+                "",
+                "These files are generated from `LabSafetyContent/labs/` for Unity runtime import testing.",
+                "",
+                "Do not automatically copy this draft over `Assets/LabSafety/Data/Resources/LabSafetyEquipmentCatalog.json`.",
+                "Most equipment records still have no Vuforia target names, so importing the full draft directly would add devices that cannot be scanned yet.",
+                "",
+                "Recommended use:",
+                "",
+                "1. Build or update Vuforia targets for a selected equipment item.",
+                "2. Add the target names to that equipment folder's `equipment.json`.",
+                "3. Run `python3 LabSafetyContent/tools/build_content_indexes.py`.",
+                "4. Copy only the reviewed, target-ready equipment records into the Unity runtime catalog.",
+                "",
+                f"- Draft catalog: `{lab_id}_equipment_catalog_draft.json`",
+                "",
+            ]
+        ),
+    )
+
+
 def write_equipment_review_packets(
     output_dir: Path,
     lab_id: str,
@@ -658,6 +806,7 @@ def main() -> None:
         write_rag_outputs(rag_dir, lab_id, records, summaries)
         write_review_outputs(review_dir, lab_id, summaries)
         write_equipment_review_packets(review_dir, lab_id, equipment_root, summaries)
+        write_runtime_export(repo_root, lab_id, equipment_root)
     validate_outputs(repo_root, lab_id, records, summaries)
     print(f"Built {len(records)} RAG chunks for {len(summaries)} equipment records.")
 

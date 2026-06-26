@@ -1,0 +1,891 @@
+{
+  "laboratoryId": "lab_001_main_lab",
+  "laboratoryName": "Lab 001 Main Lab Draft",
+  "studentDisplayName": "Demo Student",
+  "studentIdentifier": "Login not connected",
+  "equipments": [
+    {
+      "deviceId": "beltsanding_001",
+      "equipmentId": "beltsanding_001",
+      "deviceName": "Belt Sander",
+      "name": "Belt Sander",
+      "nameCN": "砂带机",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "砂带高速运动可能卷入手指、衣物或松散物品。; 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。; 工件未握稳可能被砂带带走或弹出。",
+      "riskDescription": "砂带高速运动可能卷入手指、衣物或松散物品。; 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。; 工件未握稳可能被砂带带走或弹出。",
+      "riskDescriptionCN": "• 砂带高速运动可能卷入手指、衣物或松散物品。\n• 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。\n• 工件未握稳可能被砂带带走或弹出。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 佩戴护目镜。\n2. 将电源开关打到 ON。\n3. 自由打磨时站在设备侧面，双手拿牢工件进行打磨。\n4. 固定打磨时先调整角度调节器到所需角度。\n5. 固定打磨时人员站在设备侧面，将工件放在工作台上实施打磨。\n6. 结束后将开关打到 OFF。",
+      "precautions": "不要正对砂带站立，优先站在设备侧面。; 打磨前确认工件可稳定握持或稳定放置。; 避免手指靠近砂带运动区域。; 长发、宽松袖口和挂绳应收紧。",
+      "precautionsCN": "• 不要正对砂带站立，优先站在设备侧面。\n• 打磨前确认工件可稳定握持或稳定放置。\n• 避免手指靠近砂带运动区域。\n• 长发、宽松袖口和挂绳应收紧。",
+      "emergencyAction": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
+      "emergencyResponse": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
+      "emergencyResponseCN": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "What PPE is required before using the belt sander?",
+      "assessmentPlaceholderCN": "使用砂带机前必须佩戴哪类防护用品？",
+      "aiContextNote": "Use only content for equipmentId beltsanding_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What PPE is required before using the belt sander?",
+          "questionCN": "使用砂带机前必须佩戴哪类防护用品？",
+          "options": [
+            "Safety goggles",
+            "Disposable gloves only",
+            "Headphones"
+          ],
+          "optionsCN": [
+            "护目镜",
+            "一次性手套即可",
+            "耳机"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The SOP requires safety goggles.",
+          "explanationCN": "SOP 明确要求佩戴护目镜。"
+        },
+        {
+          "question": "Where should the operator stand during freehand sanding?",
+          "questionCN": "自由打磨时人员应站在哪里？",
+          "options": [
+            "At the side of the machine",
+            "Directly in front of the belt",
+            "Far behind the machine"
+          ],
+          "optionsCN": [
+            "设备侧面",
+            "砂带正前方",
+            "设备后方越远越好"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The SOP states the operator should stand at the side and hold the workpiece firmly.",
+          "explanationCN": "SOP 写明自由打磨时站在设备侧面并拿牢工件。"
+        },
+        {
+          "question": "How should the machine be shut down after use?",
+          "questionCN": "结束使用后应如何关闭设备？",
+          "options": [
+            "Turn the switch to OFF",
+            "Pull any cable",
+            "Leave the belt running"
+          ],
+          "optionsCN": [
+            "将开关打到 OFF",
+            "拔掉任意线缆",
+            "让砂带自然一直运行"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The final SOP step is switching the machine OFF.",
+          "explanationCN": "SOP 最后一步是将开关打到 OFF。"
+        }
+      ]
+    },
+    {
+      "deviceId": "bench_drill_001",
+      "equipmentId": "bench_drill_001",
+      "deviceName": "Bench Drill",
+      "name": "Bench Drill",
+      "nameCN": "台钻",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "旋转钻头可能卷入头发、衣物或手套。; 钻头未夹紧可能脱落。; 飞屑可能伤眼。",
+      "riskDescription": "旋转钻头可能卷入头发、衣物或手套。; 钻头未夹紧可能脱落。; 飞屑可能伤眼。",
+      "riskDescriptionCN": "• 旋转钻头可能卷入头发、衣物或手套。\n• 钻头未夹紧可能脱落。\n• 飞屑可能伤眼。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 佩戴护目镜。\n2. 将钻夹头套入主轴端部并顺时针转动钻夹头。\n3. 将钻头塞入钻夹头，用钻夹头钥匙顺时针旋紧。\n4. 旋松右侧锁紧盖板后通过旋转刻度线调整下刀行程。\n5. 按绿色按钮启动电源。\n6. 根据需要选择脚踏反转或脚踏反转加定深反转。\n7. 按红色按钮关闭电源。",
+      "precautions": "钻头必须用钻夹头钥匙夹紧。; 钻孔时保持工件稳定，不用手直接扶持危险位置。; 长发、宽松衣物和挂绳应收紧。",
+      "precautionsCN": "• 钻头必须用钻夹头钥匙夹紧。\n• 钻孔时保持工件稳定，不用手直接扶持危险位置。\n• 长发、宽松衣物和挂绳应收紧。",
+      "emergencyAction": "钻头卡滞、工件松动、飞屑伤人或异常声音出现时，立即关闭电源并通知负责人。",
+      "emergencyResponse": "钻头卡滞、工件松动、飞屑伤人或异常声音出现时，立即关闭电源并通知负责人。",
+      "emergencyResponseCN": "钻头卡滞、工件松动、飞屑伤人或异常声音出现时，立即关闭电源并通知负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "What PPE is required before using the bench drill?",
+      "assessmentPlaceholderCN": "台钻操作前需要佩戴什么？",
+      "aiContextNote": "Use only content for equipmentId bench_drill_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What PPE is required before using the bench drill?",
+          "questionCN": "台钻操作前需要佩戴什么？",
+          "options": [
+            "Safety goggles",
+            "Sunglasses",
+            "No PPE"
+          ],
+          "optionsCN": [
+            "护目镜",
+            "墨镜",
+            "无需防护"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Bench drill SOP first requires safety goggles.",
+          "explanationCN": "台钻 SOP 第一项为佩戴护目镜。"
+        },
+        {
+          "question": "How should the drill bit be secured?",
+          "questionCN": "钻头应如何固定？",
+          "options": [
+            "Tighten clockwise with the chuck key",
+            "Insert it lightly by hand only",
+            "Use tape"
+          ],
+          "optionsCN": [
+            "用钻夹头钥匙顺时针旋紧",
+            "用手轻轻插入即可",
+            "用胶带固定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The SOP requires tightening clockwise with the chuck key.",
+          "explanationCN": "SOP 要求用钻夹头钥匙顺时针方向旋紧。"
+        },
+        {
+          "question": "Which button turns off the bench drill?",
+          "questionCN": "关闭台钻电源应按哪个按钮？",
+          "options": [
+            "Red button",
+            "Green button",
+            "Foot pedal"
+          ],
+          "optionsCN": [
+            "红色按钮",
+            "绿色按钮",
+            "脚踏板"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The final SOP step is pressing the red button to turn off power.",
+          "explanationCN": "SOP 最后一步为按红色按钮关闭电源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "cncengraving_001",
+      "equipmentId": "cncengraving_001",
+      "deviceName": "CNC Engraving Machine",
+      "name": "CNC Engraving Machine",
+      "nameCN": "数控雕刻机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。; 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。; 吸盘未清洗或吸附不足可能导致工件松动。",
+      "riskDescription": "主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。; 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。; 吸盘未清洗或吸附不足可能导致工件松动。",
+      "riskDescriptionCN": "• 主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。\n• 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。\n• 吸盘未清洗或吸附不足可能导致工件松动。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 开机：总电源上电，打开控制系统并登录，旋转主机电源钥匙，依次执行回参考点、正压吹气、照明、自动冷却、ALL。\n2. 暖机：进入 MDI 和参数化编程，选择暖机程序并设置参数后启动。\n3. 程序加载：插入 U 盘，在编辑模式打开程序文件，选择 NC 格式，核对 T 与 H 数值后编译。\n4. 换刀：点动模式下按松拉刀按钮装刀，在弹框输入目标刀位，并通过 MDI/F7/E2 执行预设换刀程序。\n5. 对刀/原点设置：按 SOP 进入触碰式对刀或手轮模式，记录刀长和 G54 原点。\n6. 关机：退出系统，关闭电脑，切断设备总电源，确认运行灯熄灭。\n7. 使用后按流程清洗吸盘，否则可能造成设备损失。",
+      "precautions": "程序加载后必须核对刀补和刀长 T/H 数值。; 换刀和对刀流程必须按设备 SOP 执行。; 所有轴回零和加工指示灯状态需确认。; 未经培训不得独立操作。",
+      "precautionsCN": "• 程序加载后必须核对刀补和刀长 T/H 数值。\n• 换刀和对刀流程必须按设备 SOP 执行。\n• 所有轴回零和加工指示灯状态需确认。\n• 未经培训不得独立操作。",
+      "emergencyAction": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
+      "emergencyResponse": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
+      "emergencyResponseCN": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "After loading a program, which two values should be checked for consistency?",
+      "assessmentPlaceholderCN": "程序加载后需要重点确认哪两个数值是否一致？",
+      "aiContextNote": "Use only content for equipmentId cncengraving_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "After loading a program, which two values should be checked for consistency?",
+          "questionCN": "程序加载后需要重点确认哪两个数值是否一致？",
+          "options": [
+            "T and H",
+            "X and Y",
+            "Voltage and temperature"
+          ],
+          "optionsCN": [
+            "T 和 H",
+            "X 和 Y",
+            "电压和温度"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The program loading SOP requires checking the tool compensation and tool length values, T and H.",
+          "explanationCN": "程序加载 SOP 要求确认刀补和刀长，即 T 与 H 后面的数值。"
+        },
+        {
+          "question": "Why must the vacuum table/suction cups be cleaned after use?",
+          "questionCN": "数控雕刻机使用后为什么要清洗吸盘？",
+          "options": [
+            "To ensure later workpieces can be held securely",
+            "To improve the machine color",
+            "To reduce screen brightness"
+          ],
+          "optionsCN": [
+            "保证后续工件能再次吸紧",
+            "让设备颜色更好看",
+            "减少屏幕亮度"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The suction cleaning SOP states cleaning is needed so the workpiece can be held securely again.",
+          "explanationCN": "吸盘清洗 SOP 写明不清洗会影响再次吸紧并造成损失。"
+        },
+        {
+          "question": "What should be confirmed at the end of shutdown?",
+          "questionCN": "关机流程中最后应确认什么？",
+          "options": [
+            "The running indicator is off",
+            "The USB drive remains inserted",
+            "The spindle continues rotating"
+          ],
+          "optionsCN": [
+            "设备运行灯不亮",
+            "U盘还插着",
+            "主轴继续旋转"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The shutdown SOP confirms power-off by checking the running indicator is off.",
+          "explanationCN": "关机 SOP 要求确认设备运行灯不亮即关机成功。"
+        }
+      ]
+    },
+    {
+      "deviceId": "die_cutting_machine_001",
+      "equipmentId": "die_cutting_machine_001",
+      "deviceName": "Packaging Die Cutting Machine",
+      "name": "Packaging Die Cutting Machine",
+      "nameCN": "模切机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "未经培训操作可能造成人身伤害或损坏设备。; 设备复位时会运动，周围人员靠近有碰撞风险。; 刀片安装方向错误或未锁紧可能导致刀具风险。",
+      "riskDescription": "未经培训操作可能造成人身伤害或损坏设备。; 设备复位时会运动，周围人员靠近有碰撞风险。; 刀片安装方向错误或未锁紧可能导致刀具风险。",
+      "riskDescriptionCN": "• 未经培训操作可能造成人身伤害或损坏设备。\n• 设备复位时会运动，周围人员靠近有碰撞风险。\n• 刀片安装方向错误或未锁紧可能导致刀具风险。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 右侧后方总电源顺时针旋转打开，确认绿色指示灯亮。\n2. 前侧操作台红色开关向右旋转弹起，等待屏幕启动。\n3. 点击经纬科技字样，机器复位检查归位。\n4. 复位过程设备会运动，必须观察周围有无人员。\n5. 根据工具类型安装震动刀、拖刀、压轮或开槽工具等。\n6. 安装刀片时确认刀刃方向和锁紧状态。",
+      "precautions": "未经过培训不得操作。; 复位前确认设备周围无人。; 刀片安装到底并拧紧小螺丝，工具锁紧后再运行。",
+      "precautionsCN": "• 未经过培训不得操作。\n• 复位前确认设备周围无人。\n• 刀片安装到底并拧紧小螺丝，工具锁紧后再运行。",
+      "emergencyAction": "设备复位或加工中出现碰撞、异常运动、刀具松动或人员进入危险区域时，立即停止并通知负责人。",
+      "emergencyResponse": "设备复位或加工中出现碰撞、异常运动、刀具松动或人员进入危险区域时，立即停止并通知负责人。",
+      "emergencyResponseCN": "设备复位或加工中出现碰撞、异常运动、刀具松动或人员进入危险区域时，立即停止并通知负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "Who is allowed to operate the die cutting machine according to the material?",
+      "assessmentPlaceholderCN": "模切机资料明确谁可以操作？",
+      "aiContextNote": "Use only content for equipmentId die_cutting_machine_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "Who is allowed to operate the die cutting machine according to the material?",
+          "questionCN": "模切机资料明确谁可以操作？",
+          "options": [
+            "Personnel trained and approved by Jingwei technicians",
+            "Any student",
+            "Anyone who can power it on"
+          ],
+          "optionsCN": [
+            "经纬官方认可技术人员培训后人员",
+            "任何学生",
+            "只要会开机即可"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The manual states operation is only for personnel trained by approved Jingwei technicians.",
+          "explanationCN": "资料写明本教程只针对经纬官方认可技术人员培训后方可操作。"
+        },
+        {
+          "question": "What must be checked during reset/homing?",
+          "questionCN": "机器复位检查归位时需要注意什么？",
+          "options": [
+            "Check whether people are nearby",
+            "Turn off all lights",
+            "Remove all tools"
+          ],
+          "optionsCN": [
+            "观察周围有无人员",
+            "关闭所有灯光",
+            "拔出所有工具"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The material states the machine moves during reset, so check for nearby people.",
+          "explanationCN": "资料说明机器复位时会动，应观察周围有无人员。"
+        },
+        {
+          "question": "What should be done to the small screws after installing the oscillating knife blade?",
+          "questionCN": "震动刀刀片安装后需要怎么处理小螺丝？",
+          "options": [
+            "Tighten them",
+            "Remove all of them",
+            "Leave them loose"
+          ],
+          "optionsCN": [
+            "拧紧",
+            "全部拆除",
+            "保持松动"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The material requires tightening the screws after fully inserting the blade.",
+          "explanationCN": "资料要求刀片装到底后把螺丝拧紧。"
+        }
+      ]
+    },
+    {
+      "deviceId": "dust_collector_001",
+      "equipmentId": "dust_collector_001",
+      "deviceName": "Industrial Dust Collector",
+      "name": "Industrial Dust Collector",
+      "nameCN": "工业集尘器 / 吸尘器",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "粉尘吸入可能危害呼吸系统。; 过滤或管路异常会降低吸尘效果。; 电气故障、过载或漏电存在安全风险。",
+      "riskDescription": "粉尘吸入可能危害呼吸系统。; 过滤或管路异常会降低吸尘效果。; 电气故障、过载或漏电存在安全风险。",
+      "riskDescriptionCN": "• 粉尘吸入可能危害呼吸系统。\n• 过滤或管路异常会降低吸尘效果。\n• 电气故障、过载或漏电存在安全风险。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 首次使用前阅读说明书。\n2. 确认电源、电压和设备状态符合要求。\n3. 连接吸尘/集尘管路并确认集灰抽斗安装到位。\n4. 运行期间观察吸力、噪声和滤芯状态。\n5. 定期清灰或按设备自控反吹机制维护滤芯。\n6. 停机后按要求处理集尘抽斗内粉尘。",
+      "precautions": "不可将包装材料当家庭垃圾处理，应回收。; 按说明书使用设备，不随意改接电源或拆除保护。; 处理集尘粉尘时避免二次扬尘。",
+      "precautionsCN": "• 不可将包装材料当家庭垃圾处理，应回收。\n• 按说明书使用设备，不随意改接电源或拆除保护。\n• 处理集尘粉尘时避免二次扬尘。",
+      "emergencyAction": "出现过载、漏电、异常噪声、吸力骤降或粉尘外泄时，停止设备并通知负责人。",
+      "emergencyResponse": "出现过载、漏电、异常噪声、吸力骤降或粉尘外泄时，停止设备并通知负责人。",
+      "emergencyResponseCN": "出现过载、漏电、异常噪声、吸力骤降或粉尘外泄时，停止设备并通知负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "What is one core feature of the FC dust collector?",
+      "assessmentPlaceholderCN": "FC 系列集尘器的一个核心功能是什么？",
+      "aiContextNote": "Use only content for equipmentId dust_collector_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What is one core feature of the FC dust collector?",
+          "questionCN": "FC 系列集尘器的一个核心功能是什么？",
+          "options": [
+            "Timed automatic back-pulse cleaning",
+            "High-speed cutting",
+            "Laser marking"
+          ],
+          "optionsCN": [
+            "自控定时反吹清灰",
+            "高速切削",
+            "激光标刻"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The manual states the FC series uses timed automatic back-pulse cleaning.",
+          "explanationCN": "说明书介绍 FC 系列采用自控清灰机构定时反吹。"
+        },
+        {
+          "question": "What should be considered when handling collected dust?",
+          "questionCN": "处理集尘粉尘时应注意什么？",
+          "options": [
+            "Avoid secondary dust generation",
+            "Blow it toward people",
+            "Dump it on the bench"
+          ],
+          "optionsCN": [
+            "避免二次扬尘",
+            "直接吹向人员",
+            "随意倒在实验台"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Dust collectors collect dust; handling should avoid releasing it again.",
+          "explanationCN": "集尘器用于收集粉尘，处理粉尘时应避免再次扬尘。"
+        },
+        {
+          "question": "What should be done if leakage or overload risk occurs?",
+          "questionCN": "出现漏电或过载风险时应怎么做？",
+          "options": [
+            "Stop the equipment and notify the responsible person",
+            "Keep running and observe",
+            "Remove the protection"
+          ],
+          "optionsCN": [
+            "停止设备并通知负责人",
+            "继续运行观察",
+            "拆掉保护装置"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The manual mentions phase-loss, overload, and leakage protection; stop and handle safely.",
+          "explanationCN": "说明书提到缺相、过载、漏电等保护，应按安全流程停机处理。"
+        }
+      ]
+    },
+    {
+      "deviceId": "four_axis_001",
+      "equipmentId": "four_axis_001",
+      "deviceName": "Four-Axis Equipment",
+      "name": "Four-Axis Equipment",
+      "nameCN": "四轴设备",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "Placeholder risk content. Replace after teacher review.",
+      "riskDescription": "Placeholder risk content. Replace after teacher review.",
+      "riskDescriptionCN": "风险内容占位，等待教师审核后替换。",
+      "operationRule": "Placeholder operation content. Replace with the official SOP.",
+      "operationGuide": "Placeholder operation content. Replace with the official SOP.",
+      "operationGuideCN": "操作内容占位，后续替换为正式 SOP。",
+      "precautions": "Avoid glare while scanning and confirm official operating requirements before deployment.",
+      "precautionsCN": "扫描时避免反光；正式部署前需确认官方操作要求。",
+      "emergencyAction": "Stop operation if safe and contact the laboratory owner if an abnormal condition occurs.",
+      "emergencyResponse": "Stop operation if safe and contact the laboratory owner if an abnormal condition occurs.",
+      "emergencyResponseCN": "出现异常情况时，在安全前提下停止操作并联系实验室负责人。",
+      "trainingTip": "All eight recognition targets identify this same equipment entry.",
+      "trainingTipCN": "8 个识别 target 都指向同一个设备条目。",
+      "assessmentPlaceholder": "What does it mean when several image targets map to the same equipment?",
+      "assessmentPlaceholderCN": "多个图像目标映射到同一设备是什么意思？",
+      "aiContextNote": "Use only content for equipmentId four_axis_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [
+        "four-axis_001_front",
+        "four-axis_001_back",
+        "four-axis_001_left1",
+        "four-axis_001_left2",
+        "four-axis_001_right",
+        "four-axis_001_right2",
+        "four-axis_001_face1",
+        "four-axis_001_face2"
+      ],
+      "quizQuestions": [
+        {
+          "question": "What does it mean when several image targets map to the same equipment?",
+          "questionCN": "多个图像目标映射到同一设备是什么意思？",
+          "options": [
+            "Different views open the same equipment training module",
+            "Each view is treated as a different device",
+            "The app should show eight labels at once"
+          ],
+          "optionsCN": [
+            "不同角度都会打开同一个设备培训模块",
+            "每个角度都被当成不同设备",
+            "应用应同时显示八个标签"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The targets are recognition anchors. They all identify the same physical equipment.",
+          "explanationCN": "这些 target 是识别锚点，它们共同指向同一台真实设备。"
+        }
+      ]
+    },
+    {
+      "deviceId": "laser_marking_machine_001",
+      "equipmentId": "laser_marking_machine_001",
+      "deviceName": "Laser Marking Machine",
+      "name": "Laser Marking Machine",
+      "nameCN": "激光刻印机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "激光可能伤眼或损伤镜头。; 高反材料如铝和钢可能反射激光，增加镜头风险。; 水冷维护不足可能影响设备稳定。",
+      "riskDescription": "激光可能伤眼或损伤镜头。; 高反材料如铝和钢可能反射激光，增加镜头风险。; 水冷维护不足可能影响设备稳定。",
+      "riskDescriptionCN": "• 激光可能伤眼或损伤镜头。\n• 高反材料如铝和钢可能反射激光，增加镜头风险。\n• 水冷维护不足可能影响设备稳定。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 可使用红光连续模式辅助定位。\n2. 每三个月更换一次纯净水，每六个月用气枪吹一次水冷机过滤网。\n3. 关机最好先从电脑界面关机，再关闭总电源。\n4. 材料烧焦程度由浅到深可表现为白、灰、黑、金。\n5. 频率 1-30，数值越大越容易烧焦；脉冲宽度和速度影响方向相反。\n6. 铝和钢为高反材料，尽量少打，避免伤害镜头。\n7. 旋转轴打标需按工件直径和 X/Y 方向设置。",
+      "precautions": "不要修改电流 1。; 铝和钢尽量少打。; 按周期维护水冷机。; 旋转轴参数需确保红框在圆柱体正中间。",
+      "precautionsCN": "• 不要修改电流 1。\n• 铝和钢尽量少打。\n• 按周期维护水冷机。\n• 旋转轴参数需确保红框在圆柱体正中间。",
+      "emergencyAction": "出现异常反光、焦糊、镜头异常、水冷报警或软件异常时，停止标刻并联系负责人。",
+      "emergencyResponse": "出现异常反光、焦糊、镜头异常、水冷报警或软件异常时，停止标刻并联系负责人。",
+      "emergencyResponseCN": "出现异常反光、焦糊、镜头异常、水冷报警或软件异常时，停止标刻并联系负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "How often should purified water be replaced?",
+      "assessmentPlaceholderCN": "水冷机纯净水建议多久更换一次？",
+      "aiContextNote": "Use only content for equipmentId laser_marking_machine_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "How often should purified water be replaced?",
+          "questionCN": "水冷机纯净水建议多久更换一次？",
+          "options": [
+            "Every three months",
+            "Every day",
+            "Every three years"
+          ],
+          "optionsCN": [
+            "每三个月",
+            "每天",
+            "每三年"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The notes state purified water should be replaced every three months.",
+          "explanationCN": "资料写明每三个月换一次纯净水。"
+        },
+        {
+          "question": "Why should aluminum and steel be marked less often?",
+          "questionCN": "为什么铝和钢应尽量少打？",
+          "options": [
+            "They are highly reflective and may damage the lens",
+            "They are too soft",
+            "They are not conductive"
+          ],
+          "optionsCN": [
+            "它们是高反材料，可能伤害镜头",
+            "它们太软",
+            "它们不会导电"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The notes state aluminum and steel are highly reflective and can damage the lens.",
+          "explanationCN": "资料写明铝和钢是高反材料，会伤害镜头。"
+        },
+        {
+          "question": "What shutdown order is recommended?",
+          "questionCN": "关机顺序建议是什么？",
+          "options": [
+            "Shut down from the computer UI first, then main power",
+            "Pull the power cable directly",
+            "Only turn off the display"
+          ],
+          "optionsCN": [
+            "先从电脑界面关机，再关总电源",
+            "直接拔电源",
+            "只关显示器"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The notes recommend shutting down via the computer UI before main power.",
+          "explanationCN": "资料写明关机最好先从电脑界面关机，再关总电源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "lathe_001",
+      "equipmentId": "lathe_001",
+      "deviceName": "CNC Lathe",
+      "name": "CNC Lathe",
+      "nameCN": "数控车床",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "车床用于金属切削，主轴、卡盘和刀具运动风险高。; 对刀错误、程序错误或工件装夹不当可能造成撞刀或飞出。; 说明书强调只有经过专业培训的人员才可操作。",
+      "riskDescription": "车床用于金属切削，主轴、卡盘和刀具运动风险高。; 对刀错误、程序错误或工件装夹不当可能造成撞刀或飞出。; 说明书强调只有经过专业培训的人员才可操作。",
+      "riskDescriptionCN": "• 车床用于金属切削，主轴、卡盘和刀具运动风险高。\n• 对刀错误、程序错误或工件装夹不当可能造成撞刀或飞出。\n• 说明书强调只有经过专业培训的人员才可操作。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 开机：背面总电源打到 ON，按通电按钮，顺时针旋转急停按钮，切到手动模式并按准备完毕。\n2. X/Z 对刀：切到手轮模式，选择对应轴，通过手轮倍率和手脉移动刀尖到工件表面，并用纸张辅助确认接触。\n3. 程序拷贝：编辑模式下选择 USB 或 CNC MEM，复制目标程序；注意目的地必须命名。\n4. 关机：按急停，按断电按钮，背面总电源打到 OFF，确认运行灯不亮。",
+      "precautions": "开始操作前确保所有安全装置就位并有效。; 拷贝程序目的地必须命名，否则可能出现无名且无法删除的文件。; 对刀时按轴向和纸张接触步骤谨慎操作。; 未培训人员不得操作。",
+      "precautionsCN": "• 开始操作前确保所有安全装置就位并有效。\n• 拷贝程序目的地必须命名，否则可能出现无名且无法删除的文件。\n• 对刀时按轴向和纸张接触步骤谨慎操作。\n• 未培训人员不得操作。",
+      "emergencyAction": "发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。",
+      "emergencyResponse": "发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。",
+      "emergencyResponseCN": "发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "After startup, which mode should the CNC lathe be switched to?",
+      "assessmentPlaceholderCN": "数控车床开机后应将模式切到哪里？",
+      "aiContextNote": "Use only content for equipmentId lathe_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "After startup, which mode should the CNC lathe be switched to?",
+          "questionCN": "数控车床开机后应将模式切到哪里？",
+          "options": [
+            "Manual",
+            "Automatic continuous machining",
+            "Shutdown mode"
+          ],
+          "optionsCN": [
+            "手动",
+            "自动连续加工",
+            "关机模式"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Startup SOP step 4 is switching the mode to Manual.",
+          "explanationCN": "开机 SOP 第 4 步是将模式打到“手动”。"
+        },
+        {
+          "question": "Why must the destination be named when copying a program?",
+          "questionCN": "拷贝程序时目的地为什么必须命名？",
+          "options": [
+            "Otherwise an unnamed undeletable file may appear",
+            "To change machine color",
+            "To make the spindle faster"
+          ],
+          "optionsCN": [
+            "否则可能出现没有名字且无法删除的文件",
+            "为了改变机床颜色",
+            "为了让主轴更快"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The program-copying SOP explicitly notes the destination must be named.",
+          "explanationCN": "程序拷贝 SOP 明确提示目的地必须命名。"
+        },
+        {
+          "question": "How is successful shutdown confirmed?",
+          "questionCN": "关机成功通过什么确认？",
+          "options": [
+            "Running light is off",
+            "Spindle starts rotating",
+            "Program list appears"
+          ],
+          "optionsCN": [
+            "运行灯不亮",
+            "主轴开始转动",
+            "屏幕出现程序列表"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Shutdown SOP requires confirming the running light is off.",
+          "explanationCN": "关机 SOP 要求确认设备运行灯不亮。"
+        }
+      ]
+    },
+    {
+      "deviceId": "machining_center_001",
+      "equipmentId": "machining_center_001",
+      "deviceName": "Machining Center",
+      "name": "Machining Center",
+      "nameCN": "加工中心",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。; 前门未关闭或程序错误可能导致设备和人员风险。; 原点、刀长或坐标系错误可能造成撞刀。",
+      "riskDescription": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。; 前门未关闭或程序错误可能导致设备和人员风险。; 原点、刀长或坐标系错误可能造成撞刀。",
+      "riskDescriptionCN": "• 主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。\n• 前门未关闭或程序错误可能导致设备和人员风险。\n• 原点、刀长或坐标系错误可能造成撞刀。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 开机：背面总电源打到 ON，按设备 ON 键，顺时针旋转急停按钮解除急停并按 Reset。\n2. 原点设置：进入手轮模式，主轴正转并按需要调整速度，摇动手轮到建模原点，进入 OFT/SET 工件坐标系设置 G54 的 X/Y/Z。\n3. 对刀：进入单动，输入对刀程序，关闭前门，程序启动，随后在 OFT/SET 确认刀长信息。\n4. 关机：按紧急停止，点击 OFF，在电柜处总电源打到 OFF，确认运行灯不亮。",
+      "precautions": "对刀程序启动前必须关闭前门。; G54 坐标和刀长信息必须确认。; 急停解除后必须复位报警。; 未经培训不得独立运行程序。",
+      "precautionsCN": "• 对刀程序启动前必须关闭前门。\n• G54 坐标和刀长信息必须确认。\n• 急停解除后必须复位报警。\n• 未经培训不得独立运行程序。",
+      "emergencyAction": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
+      "emergencyResponse": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
+      "emergencyResponseCN": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "Which key resets the emergency-stop alarm after startup?",
+      "assessmentPlaceholderCN": "加工中心开机后解除急停报警需要按哪个键？",
+      "aiContextNote": "Use only content for equipmentId machining_center_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "Which key resets the emergency-stop alarm after startup?",
+          "questionCN": "加工中心开机后解除急停报警需要按哪个键？",
+          "options": [
+            "Reset key",
+            "Start key",
+            "Light key"
+          ],
+          "optionsCN": [
+            "Reset 键",
+            "Start 键",
+            "照明键"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Startup SOP step 4 is pressing Reset to clear the emergency-stop alarm.",
+          "explanationCN": "开机 SOP 第 4 步为按 Reset 复位急停报警。"
+        },
+        {
+          "question": "What must be confirmed before starting the tool-setting program?",
+          "questionCN": "对刀程序启动前必须确认什么？",
+          "options": [
+            "The front door is closed",
+            "The electrical cabinet door is open",
+            "The workpiece is removed"
+          ],
+          "optionsCN": [
+            "前门关闭",
+            "电柜门打开",
+            "工件移出机床"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Tool-setting SOP step 3 is closing the front door.",
+          "explanationCN": "对刀 SOP 第 3 步为关闭前门。"
+        },
+        {
+          "question": "How is successful shutdown confirmed?",
+          "questionCN": "关机成功应通过什么状态确认？",
+          "options": [
+            "Running indicator is off",
+            "Spindle starts rotating",
+            "Screen brightness increases"
+          ],
+          "optionsCN": [
+            "设备运行灯不亮",
+            "主轴开始旋转",
+            "屏幕亮度升高"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Shutdown SOP confirms success when the running indicator is off.",
+          "explanationCN": "关机 SOP 写明运行灯不亮即关机成功。"
+        }
+      ]
+    },
+    {
+      "deviceId": "press_brake_001",
+      "equipmentId": "press_brake_001",
+      "deviceName": "Magnetic Sheet Metal Bending Machine",
+      "name": "Magnetic Sheet Metal Bending Machine",
+      "nameCN": "折弯机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "夹紧和折弯过程可能造成夹伤。; 板材边缘锋利，可能割伤手部。; 磁性夹紧未稳定时工件可能移位。",
+      "riskDescription": "夹紧和折弯过程可能造成夹伤。; 板材边缘锋利，可能割伤手部。; 磁性夹紧未稳定时工件可能移位。",
+      "riskDescriptionCN": "• 夹紧和折弯过程可能造成夹伤。\n• 板材边缘锋利，可能割伤手部。\n• 磁性夹紧未稳定时工件可能移位。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 佩戴护目镜和防割手套。\n2. 使用内六角扳手调整固定停止环到所需折弯角度。\n3. 通过旋转压板上的旋钮调整折弯间隙。\n4. 将板材放置到需要折弯的位置。\n5. 按下 Power 按钮接通电源。\n6. 按下 Bending 按钮接通磁性线圈。\n7. 持续按住 START 按钮或脚踏开关吸稳工件。\n8. 双手抬起把柄完成折弯。",
+      "precautions": "必须持续按住 START 或脚踏开关确保工件吸稳。; 折弯前确认停止环角度和折弯间隙。; 双手抬把柄时保持身体和手指离开夹紧危险区。",
+      "precautionsCN": "• 必须持续按住 START 或脚踏开关确保工件吸稳。\n• 折弯前确认停止环角度和折弯间隙。\n• 双手抬把柄时保持身体和手指离开夹紧危险区。",
+      "emergencyAction": "发生夹伤、工件移位、无法释放或电磁异常时，立即释放操作，断电并通知负责人。",
+      "emergencyResponse": "发生夹伤、工件移位、无法释放或电磁异常时，立即释放操作，断电并通知负责人。",
+      "emergencyResponseCN": "发生夹伤、工件移位、无法释放或电磁异常时，立即释放操作，断电并通知负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "What PPE does the bending machine SOP require?",
+      "assessmentPlaceholderCN": "折弯机 SOP 要求佩戴哪些防护用品？",
+      "aiContextNote": "Use only content for equipmentId press_brake_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What PPE does the bending machine SOP require?",
+          "questionCN": "折弯机 SOP 要求佩戴哪些防护用品？",
+          "options": [
+            "Safety goggles and cut-resistant gloves",
+            "Earplugs only",
+            "No PPE"
+          ],
+          "optionsCN": [
+            "护目镜和防割手套",
+            "只需耳塞",
+            "无需防护"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The SOP requires safety goggles and cut-resistant gloves.",
+          "explanationCN": "SOP 第一项要求佩戴护目镜、防割手套。"
+        },
+        {
+          "question": "What must be held to keep the workpiece clamped?",
+          "questionCN": "吸稳工件时需要持续按住什么？",
+          "options": [
+            "START button or foot pedal",
+            "Power-off button",
+            "Display frame"
+          ],
+          "optionsCN": [
+            "START 按钮或脚踏开关",
+            "关闭按钮",
+            "显示器边框"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The SOP states that START or foot pedal must be held continuously.",
+          "explanationCN": "SOP 写明需持续按住 START 按钮或脚踏开关。"
+        },
+        {
+          "question": "How is the bending action performed?",
+          "questionCN": "折弯动作如何完成？",
+          "options": [
+            "Lift the handle with both hands",
+            "Push the display with one hand",
+            "Press an accelerator pedal"
+          ],
+          "optionsCN": [
+            "双手抬起把柄",
+            "单手推显示屏",
+            "踩油门踏板"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The final SOP step is lifting the handle with both hands.",
+          "explanationCN": "SOP 最后一步是双手抬起把柄实现折弯。"
+        }
+      ]
+    },
+    {
+      "deviceId": "shearing_machine_001",
+      "equipmentId": "shearing_machine_001",
+      "deviceName": "Hydraulic Shearing Machine",
+      "name": "Hydraulic Shearing Machine",
+      "nameCN": "剪板机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "刀口和压料机构可能造成严重夹伤或切割伤。; 刀片间隙与板厚不匹配会影响剪切质量并增加设备风险。; 脚踏误触可能导致非预期剪切。",
+      "riskDescription": "刀口和压料机构可能造成严重夹伤或切割伤。; 刀片间隙与板厚不匹配会影响剪切质量并增加设备风险。; 脚踏误触可能导致非预期剪切。",
+      "riskDescriptionCN": "• 刀口和压料机构可能造成严重夹伤或切割伤。\n• 刀片间隙与板厚不匹配会影响剪切质量并增加设备风险。\n• 脚踏误触可能导致非预期剪切。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 佩戴防割手套。\n2. 根据剪切板厚调整上下刀片间隙，SOP 提示板厚减 0.5 约等于刀片间隙。\n3. 电源钥匙旋转，确认电源指示灯亮起。\n4. 打开数控开关并启动油泵。\n5. 在数控面板输入剪板宽度值，确认 XP 闪烁后输入宽度，再同步到 X 值。\n6. 踩脚踏板执行剪板。\n7. 工作完毕后按急停停止油泵，关闭数控面板和电源。",
+      "precautions": "调整刀片间隙时必须谨慎，避免手进入危险区域。; 确认材料厚度在设备允许范围内：SOP 提到不锈钢 2mm、A3 板 4mm、铝合金和铜 6mm。; 脚踏板区域应避免无关人员靠近。",
+      "precautionsCN": "• 调整刀片间隙时必须谨慎，避免手进入危险区域。\n• 确认材料厚度在设备允许范围内：SOP 提到不锈钢 2mm、A3 板 4mm、铝合金和铜 6mm。\n• 脚踏板区域应避免无关人员靠近。",
+      "emergencyAction": "发生误触、夹伤、异常噪声或剪切卡滞时，立即按急停，停止油泵，通知负责人。",
+      "emergencyResponse": "发生误触、夹伤、异常噪声或剪切卡滞时，立即按急停，停止油泵，通知负责人。",
+      "emergencyResponseCN": "发生误触、夹伤、异常噪声或剪切卡滞时，立即按急停，停止油泵，通知负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "What PPE does the shearing machine SOP require?",
+      "assessmentPlaceholderCN": "剪板机 SOP 要求佩戴什么防护用品？",
+      "aiContextNote": "Use only content for equipmentId shearing_machine_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What PPE does the shearing machine SOP require?",
+          "questionCN": "剪板机 SOP 要求佩戴什么防护用品？",
+          "options": [
+            "Cut-resistant gloves",
+            "Ordinary cotton gloves",
+            "No PPE"
+          ],
+          "optionsCN": [
+            "防割手套",
+            "普通棉手套",
+            "无需防护"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The first SOP item is wearing cut-resistant gloves.",
+          "explanationCN": "SOP 第一项是佩戴防割手套。"
+        },
+        {
+          "question": "After entering the cutting width, which value is synchronized to X?",
+          "questionCN": "输入剪板宽度值后，需要将哪个值同步到 X 值？",
+          "options": [
+            "XP value",
+            "Temperature value",
+            "Oil pressure value"
+          ],
+          "optionsCN": [
+            "XP 值",
+            "温度值",
+            "油压值"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The SOP states that XP is synchronized to X.",
+          "explanationCN": "SOP 写明运行/停止后机器将同步 XP 值到 X 值。"
+        },
+        {
+          "question": "How should the oil pump be stopped after cutting?",
+          "questionCN": "剪板结束后首先应如何停止油泵？",
+          "options": [
+            "Press the emergency stop button",
+            "Keep pressing the foot pedal",
+            "Only turn off the display"
+          ],
+          "optionsCN": [
+            "按下急停按键",
+            "继续踩脚踏板",
+            "只关闭显示器"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The completion step says pressing emergency stop stops the oil pump.",
+          "explanationCN": "工作完毕步骤写明按下急停按键，油泵停止。"
+        }
+      ]
+    },
+    {
+      "deviceId": "tapping_drilling_machine_001",
+      "equipmentId": "tapping_drilling_machine_001",
+      "deviceName": "Tapping and Drilling Machine",
+      "name": "Tapping and Drilling Machine",
+      "nameCN": "攻钻一体机",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "TODO: Add reviewed risk content after SOP is provided.",
+      "riskDescription": "TODO: Add reviewed risk content after SOP is provided.",
+      "riskDescriptionCN": "TODO：补充 SOP 后由教师审核风险内容。",
+      "operationRule": "TODO: Add official operating procedure.",
+      "operationGuide": "TODO: Add official operating procedure.",
+      "operationGuideCN": "TODO：补充正式操作流程。",
+      "precautions": "TODO: Add reviewed precautions.",
+      "precautionsCN": "TODO：补充审核后的注意事项。",
+      "emergencyAction": "TODO: Add reviewed emergency response.",
+      "emergencyResponse": "TODO: Add reviewed emergency response.",
+      "emergencyResponseCN": "TODO：补充审核后的应急处置。",
+      "trainingTip": "Keep this stable equipment ID for future Vuforia targets and source materials.",
+      "trainingTipCN": "保留该稳定设备 ID，后续可直接接入 Vuforia target 和资料。",
+      "assessmentPlaceholder": "",
+      "assessmentPlaceholderCN": "",
+      "aiContextNote": "Use only content for equipmentId tapping_drilling_machine_001. This runtime export is a draft until teacher review is complete.",
+      "isDemoPlaceholder": true,
+      "targetNames": [],
+      "quizQuestions": []
+    }
+  ]
+}

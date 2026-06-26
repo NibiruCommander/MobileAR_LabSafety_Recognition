@@ -27,6 +27,8 @@ It writes:
 - `LabSafetyContent/review/equipment_review_status_2026_06_26.csv`
 - `LabSafetyContent/review/equipment_review_packets_index.md`
 - `LabSafetyContent/review/equipment_packets/*_review_packet.md`
+- `LabSafetyContent/runtime_exports/lab_001_main_lab_equipment_catalog_draft.json`
+- `LabSafetyContent/runtime_exports/README.md`
 
 ## Validation Only
 
@@ -52,6 +54,22 @@ read by a teacher, lab owner, or senior student. Each packet combines:
 Use these packets for review discussion. After approval, move accepted questions
 into each equipment folder's `quiz/quiz_reviewed.json` and change the equipment
 status to `reviewed`.
+
+## Unity Runtime Export Draft
+
+`LabSafetyContent/runtime_exports/lab_001_main_lab_equipment_catalog_draft.json`
+uses the same broad schema as Unity's runtime `LabSafetyEquipmentCatalog.json`.
+It is a staging file, not the active app catalog.
+
+Do not overwrite:
+
+```text
+Assets/LabSafety/Data/Resources/LabSafetyEquipmentCatalog.json
+```
+
+with the full draft until the relevant equipment has reviewed content and
+Vuforia target names. Most current equipment records are content-ready but not
+scan-ready.
 
 ## Workflow
 
