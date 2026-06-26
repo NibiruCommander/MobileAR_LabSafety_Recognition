@@ -7,10 +7,13 @@ public class VuforiaRecognitionHandler : MonoBehaviour
     public string targetNameOverride;
     public RecognitionManager recognitionManager;
     public ARTargetInfoCard targetInfoCard;
+    public float lostDebounceSeconds = 0.6f;
 
     private ObserverBehaviour observerBehaviour;
     private bool isCurrentlyVisible;
     private bool wasRecognitionPaused;
+    private bool pendingLoss;
+    private float loseAtTime;
     private EquipmentData currentDeviceInfo;
 
     private void Awake()
@@ -44,7 +47,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
             observerBehaviour.OnTargetStatusChanged -= OnTargetStatusChanged;
         }
 
-        HandleTargetLost();
+        CompleteTargetLost();
     }
 
     private void OnTargetStatusChanged(ObserverBehaviour behaviour, TargetStatus targetStatus)
@@ -63,6 +66,11 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         if ((!recognitionManager.CanShowTargetInfoCards() || ARTargetInfoCard.GlobalSuppressed) && targetInfoCard != null)
         {
             targetInfoCard.Hide();
+        }
+
+        if (pendingLoss && Time.time >= loseAtTime)
+        {
+            CompleteTargetLost();
         }
 
         RefreshTargetInfoCardVisibility();
@@ -89,7 +97,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         }
         else
         {
-            HandleTargetLost();
+            ScheduleTargetLost();
         }
     }
 
@@ -111,6 +119,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
             return;
         }
 
+        pendingLoss = false;
         isCurrentlyVisible = true;
 
         string targetName = GetTargetName();
@@ -130,14 +139,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
 
         if (deviceInfo != null && recognitionManager.ShouldShowTargetInfoCard(deviceInfo, GetSourceTargetId()))
         {
-            if (recognitionManager.UsesStableScreenTargetLabel())
-            {
-                HideInfoCard();
-            }
-            else
-            {
-                ShowInfoCard(deviceInfo);
-            }
+            ShowInfoCard(deviceInfo);
         }
         else if (targetInfoCard != null)
         {
@@ -147,11 +149,29 @@ public class VuforiaRecognitionHandler : MonoBehaviour
 
     public void HandleTargetLost()
     {
+        ScheduleTargetLost();
+    }
+
+    private void ScheduleTargetLost()
+    {
         if (!isCurrentlyVisible)
         {
             return;
         }
 
+        pendingLoss = true;
+        loseAtTime = Time.time + Mathf.Max(0f, lostDebounceSeconds);
+    }
+
+    private void CompleteTargetLost()
+    {
+        if (!isCurrentlyVisible)
+        {
+            pendingLoss = false;
+            return;
+        }
+
+        pendingLoss = false;
         isCurrentlyVisible = false;
 
         if (recognitionManager != null)
@@ -195,14 +215,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
 
         if (recognitionManager.ShouldShowTargetInfoCard(currentDeviceInfo, GetSourceTargetId()))
         {
-            if (recognitionManager.UsesStableScreenTargetLabel())
-            {
-                HideInfoCard();
-            }
-            else
-            {
-                ShowInfoCard(currentDeviceInfo);
-            }
+            ShowInfoCard(currentDeviceInfo);
         }
         else if (targetInfoCard != null)
         {

@@ -6,8 +6,8 @@ public class ARTargetInfoCard : MonoBehaviour
 {
     public static bool GlobalSuppressed { get; private set; }
 
-    public Vector3 localOffset = new Vector3(0f, 0.025f, 0.05f);
-    public float cardScale = 0.00025f;
+    public Vector3 localOffset = new Vector3(0f, 0.06f, 0.04f);
+    public float cardScale = 0.00034f;
     public bool faceCamera = true;
 
     private GameObject cardRoot;
@@ -171,7 +171,7 @@ public class ARTargetInfoCard : MonoBehaviour
         raycaster.ignoreReversedGraphics = true;
 
         RectTransform canvasRect = cardRoot.GetComponent<RectTransform>();
-        canvasRect.sizeDelta = new Vector2(460f, 125f);
+        canvasRect.sizeDelta = new Vector2(540f, 150f);
 
         GameObject buttonObject = new GameObject("Label Button");
         buttonObject.transform.SetParent(cardRoot.transform, false);
@@ -196,7 +196,7 @@ public class ARTargetInfoCard : MonoBehaviour
             labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         }
 
-        labelText.fontSize = 21;
+        labelText.fontSize = 26;
         labelText.color = new Color(1f, 0.88f, 0.48f, 1f);
         labelText.alignment = TextAnchor.MiddleCenter;
         labelText.horizontalOverflow = HorizontalWrapMode.Wrap;

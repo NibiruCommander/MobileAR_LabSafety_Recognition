@@ -182,18 +182,16 @@ public static class LabSafetyFeatureVerification
             UnityEngine.Object.DestroyImmediate(trainingHud.gameObject);
         }
 
-        StableEquipmentLabelUI stableLabel = StableEquipmentLabelUI.CreateDefaultLabel();
+        GameObject targetLabelObject = new GameObject("TargetLabelVerification");
+        ARTargetInfoCard targetLabel = targetLabelObject.AddComponent<ARTargetInfoCard>();
         try
         {
-            Require(stableLabel.panel != null && stableLabel.labelText != null, "AR Training must create a stable equipment label.");
-            Require(stableLabel.GetComponent<Canvas>().renderMode == RenderMode.ScreenSpaceOverlay, "The stable equipment label must not be attached to a single ImageTarget position.");
-            Require(stableLabel.labelText.fontSize >= 30f, "The stable equipment label must be larger than the old world-space target label.");
-            RectTransform labelRect = stableLabel.panel.GetComponent<RectTransform>();
-            Require(labelRect.anchorMin.x > 0f && labelRect.anchorMax.x < 1f, "The stable equipment label should use a centered fixed screen position.");
+            Require(targetLabel.cardScale >= 0.00034f, "The AR target label must be large enough for iPhone testing.");
+            Require(targetLabel.localOffset.y >= 0.05f, "The AR target label should sit above the tracked target instead of covering the feature image.");
         }
         finally
         {
-            UnityEngine.Object.DestroyImmediate(stableLabel.gameObject);
+            UnityEngine.Object.DestroyImmediate(targetLabelObject);
         }
     }
 
