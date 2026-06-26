@@ -15,6 +15,7 @@ public class RecognitionManager : MonoBehaviour
     public VuforiaDatabaseTargetLoader vuforiaDatabaseTargetLoader;
     public InfoOverlayUI infoOverlayUI;
     public SafetyDetailPanelUI detailPanelUI;
+    public StableEquipmentLabelUI stableEquipmentLabelUI;
     public LabTrainingProgressHUD labTrainingProgressHUD;
     public LabHomeDashboardUI homeDashboardUI;
     public EmergencyNavigationDemoUI emergencyNavigationUI;
@@ -22,6 +23,8 @@ public class RecognitionManager : MonoBehaviour
     public bool showHomeDashboardOnStart = true;
     public bool recognitionPaused;
     public bool targetInfoCardsSuppressed;
+    public bool useStableScreenTargetLabel = true;
+    public float stableLabelHoldSeconds = 3f;
     public string mockDeviceId = "centrifuge_01";
     public LabSafetyAppMode currentMode = LabSafetyAppMode.Home;
 
@@ -29,6 +32,7 @@ public class RecognitionManager : MonoBehaviour
     private readonly Dictionary<string, string> visibleTargetEquipmentBySource = new Dictionary<string, string>();
     private readonly Dictionary<string, string> activeLabelSourceByEquipment = new Dictionary<string, string>();
     private EquipmentData currentDeviceInfo;
+    private float stableLabelHideAt = -1f;
 
     private void Awake()
     {
@@ -46,6 +50,20 @@ public class RecognitionManager : MonoBehaviour
     private void Start()
     {
         ApplyPendingSceneMode();
+    }
+
+    private void Update()
+    {
+        if (!useStableScreenTargetLabel || stableEquipmentLabelUI == null || stableLabelHideAt < 0f)
+        {
+            return;
+        }
+
+        if (visibleTargets.Count == 0 && Time.time >= stableLabelHideAt)
+        {
+            stableEquipmentLabelUI.Hide();
+            stableLabelHideAt = -1f;
+        }
     }
 
     public void OnTargetRecognized(string deviceId)
@@ -95,6 +113,7 @@ public class RecognitionManager : MonoBehaviour
         visibleTargets.Add(sourceTargetId);
         visibleTargetEquipmentBySource[sourceTargetId] = deviceInfo.Id;
         EnsureActiveLabelSource(deviceInfo.Id, sourceTargetId);
+        ShowStableEquipmentLabel(deviceInfo);
     }
 
     public void OnTargetLost()
@@ -132,6 +151,8 @@ public class RecognitionManager : MonoBehaviour
 
             return;
         }
+
+        ScheduleStableEquipmentLabelHide();
 
         if (showScreenDebugOverlay && infoOverlayUI != null)
         {
@@ -192,6 +213,7 @@ public class RecognitionManager : MonoBehaviour
         currentDeviceInfo = deviceInfo;
         SetRecognitionPaused(true);
         SetTargetInfoCardsSuppressed(true);
+        HideStableEquipmentLabel();
         detailPanelUI.SetRecognitionManager(this);
         detailPanelUI.Show(deviceInfo);
     }
@@ -308,6 +330,7 @@ public class RecognitionManager : MonoBehaviour
         SetTrainingHudVisible(true);
         SetRecognitionPaused(false);
         SetTargetInfoCardsSuppressed(false);
+        HideStableEquipmentLabel();
 
         if (labTrainingProgressHUD != null)
         {
@@ -339,6 +362,7 @@ public class RecognitionManager : MonoBehaviour
         SetTrainingHudVisible(false);
         SetRecognitionPaused(true);
         SetTargetInfoCardsSuppressed(true);
+        HideStableEquipmentLabel();
         emergencyNavigationUI.recognitionManager = this;
         emergencyNavigationUI.Show(dashboard);
     }
@@ -383,6 +407,8 @@ public class RecognitionManager : MonoBehaviour
         {
             card.Hide();
         }
+
+        HideStableEquipmentLabel();
     }
 
     private void EnsureReferences()
@@ -410,6 +436,16 @@ public class RecognitionManager : MonoBehaviour
         if (detailPanelUI == null)
         {
             detailPanelUI = FindObjectOfType<SafetyDetailPanelUI>();
+        }
+
+        if (stableEquipmentLabelUI == null)
+        {
+            stableEquipmentLabelUI = FindObjectOfType<StableEquipmentLabelUI>();
+        }
+
+        if (stableEquipmentLabelUI == null)
+        {
+            stableEquipmentLabelUI = StableEquipmentLabelUI.CreateDefaultLabel();
         }
 
         if (labTrainingProgressHUD == null)
@@ -527,5 +563,40 @@ public class RecognitionManager : MonoBehaviour
         }
 
         return null;
+    }
+
+    public bool UsesStableScreenTargetLabel()
+    {
+        return useStableScreenTargetLabel;
+    }
+
+    private void ShowStableEquipmentLabel(EquipmentData deviceInfo)
+    {
+        if (!useStableScreenTargetLabel || stableEquipmentLabelUI == null || !CanShowTargetInfoCards())
+        {
+            return;
+        }
+
+        stableLabelHideAt = -1f;
+        stableEquipmentLabelUI.Show(deviceInfo, this);
+    }
+
+    private void ScheduleStableEquipmentLabelHide()
+    {
+        if (!useStableScreenTargetLabel || stableEquipmentLabelUI == null)
+        {
+            return;
+        }
+
+        stableLabelHideAt = Time.time + Mathf.Max(0f, stableLabelHoldSeconds);
+    }
+
+    private void HideStableEquipmentLabel()
+    {
+        stableLabelHideAt = -1f;
+        if (stableEquipmentLabelUI != null)
+        {
+            stableEquipmentLabelUI.Hide();
+        }
     }
 }

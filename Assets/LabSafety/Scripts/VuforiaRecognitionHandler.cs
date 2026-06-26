@@ -130,11 +130,18 @@ public class VuforiaRecognitionHandler : MonoBehaviour
 
         if (deviceInfo != null && recognitionManager.ShouldShowTargetInfoCard(deviceInfo, GetSourceTargetId()))
         {
-            ShowInfoCard(deviceInfo);
+            if (recognitionManager.UsesStableScreenTargetLabel())
+            {
+                HideInfoCard();
+            }
+            else
+            {
+                ShowInfoCard(deviceInfo);
+            }
         }
         else if (targetInfoCard != null)
         {
-            targetInfoCard.Hide();
+            HideInfoCard();
         }
     }
 
@@ -154,7 +161,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
 
         if (targetInfoCard != null)
         {
-            targetInfoCard.Hide();
+            HideInfoCard();
         }
     }
 
@@ -188,11 +195,18 @@ public class VuforiaRecognitionHandler : MonoBehaviour
 
         if (recognitionManager.ShouldShowTargetInfoCard(currentDeviceInfo, GetSourceTargetId()))
         {
-            ShowInfoCard(currentDeviceInfo);
+            if (recognitionManager.UsesStableScreenTargetLabel())
+            {
+                HideInfoCard();
+            }
+            else
+            {
+                ShowInfoCard(currentDeviceInfo);
+            }
         }
         else if (targetInfoCard != null)
         {
-            targetInfoCard.Hide();
+            HideInfoCard();
         }
     }
 
@@ -210,5 +224,13 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         }
 
         targetInfoCard.Show(deviceInfo, recognitionManager);
+    }
+
+    private void HideInfoCard()
+    {
+        if (targetInfoCard != null)
+        {
+            targetInfoCard.Hide();
+        }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 
@@ -179,6 +180,20 @@ public static class LabSafetyFeatureVerification
         finally
         {
             UnityEngine.Object.DestroyImmediate(trainingHud.gameObject);
+        }
+
+        StableEquipmentLabelUI stableLabel = StableEquipmentLabelUI.CreateDefaultLabel();
+        try
+        {
+            Require(stableLabel.panel != null && stableLabel.labelText != null, "AR Training must create a stable equipment label.");
+            Require(stableLabel.GetComponent<Canvas>().renderMode == RenderMode.ScreenSpaceOverlay, "The stable equipment label must not be attached to a single ImageTarget position.");
+            Require(stableLabel.labelText.fontSize >= 30f, "The stable equipment label must be larger than the old world-space target label.");
+            RectTransform labelRect = stableLabel.panel.GetComponent<RectTransform>();
+            Require(labelRect.anchorMin.x > 0f && labelRect.anchorMax.x < 1f, "The stable equipment label should use a centered fixed screen position.");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(stableLabel.gameObject);
         }
     }
 
