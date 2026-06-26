@@ -1,0 +1,8 @@
+fromId,toId,cost,notes
+entrance,bench_area,1,placeholder
+bench_area,chemical_area,1,placeholder
+bench_area,corridor,1,placeholder
+chemical_area,exit_b,1,placeholder
+corridor,exit_a,1,placeholder
+corridor,exit_b,2,placeholder
+

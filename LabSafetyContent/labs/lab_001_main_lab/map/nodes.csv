@@ -1,0 +1,8 @@
+id,displayNameEN,displayNameCN,nodeType,x,y,isWalkable,notes
+entrance,Entrance,Entrance,entrance,0,0,true,placeholder
+bench_area,Bench Area,Bench Area,area,2,1,true,placeholder
+chemical_area,Chemical Area,Chemical Area,area,4,1,true,placeholder
+corridor,Corridor,Corridor,corridor,2,3,true,placeholder
+exit_a,Exit A,Exit A,exit,0,4,true,placeholder
+exit_b,Exit B,Exit B,exit,5,4,true,placeholder
+

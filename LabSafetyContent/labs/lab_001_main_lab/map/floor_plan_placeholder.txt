@@ -1,0 +1,8 @@
+Put the real lab floor plan here when available.
+
+Recommended names:
+
+- floor_plan_original.pdf
+- floor_plan_clean.png
+- floor_plan_annotated.png
+

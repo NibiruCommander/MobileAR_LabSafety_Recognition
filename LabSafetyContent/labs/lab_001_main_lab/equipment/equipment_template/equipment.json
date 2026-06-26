@@ -1,0 +1,42 @@
+{
+  "id": "equipment_template",
+  "displayNameEN": "Equipment Name",
+  "displayNameCN": "Equipment Name",
+  "category": "large_instrument",
+  "model": "",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "medium",
+  "vuforiaTargets": [
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "equipment_template_front",
+      "equipmentView": "front"
+    }
+  ],
+  "sections": {
+    "overviewEN": "",
+    "overviewCN": "",
+    "risksEN": "",
+    "risksCN": "",
+    "operationEN": "",
+    "operationCN": "",
+    "precautionsEN": "",
+    "precautionsCN": "",
+    "emergencyEN": "",
+    "emergencyCN": "",
+    "usageGuideEN": "",
+    "usageGuideCN": ""
+  },
+  "sourceDocuments": [],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "draft"
+}
+

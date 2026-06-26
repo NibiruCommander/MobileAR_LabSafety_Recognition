@@ -1,0 +1,29 @@
+{
+  "equipmentId": "equipment_template",
+  "reviewStatus": "ai_draft",
+  "questions": [
+    {
+      "id": "equipment_template_q001",
+      "type": "single_choice",
+      "questionEN": "Draft question. Teacher review required.",
+      "questionCN": "Draft question. Teacher review required.",
+      "optionsEN": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "optionsCN": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correctIndex": 0,
+      "explanationEN": "Draft explanation.",
+      "explanationCN": "Draft explanation.",
+      "sourceChunkIds": []
+    }
+  ]
+}
+

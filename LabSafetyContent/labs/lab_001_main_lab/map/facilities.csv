@@ -1,0 +1,7 @@
+id,type,displayNameEN,displayNameCN,x,y,linkedNodeId,notes
+exit_a,exit,Exit A,Exit A,0,4,exit_a,placeholder
+exit_b,exit,Exit B,Exit B,5,4,exit_b,placeholder
+extinguisher_01,fire_extinguisher,Fire Extinguisher 01,Fire Extinguisher 01,3,2,chemical_area,placeholder
+extinguisher_02,fire_extinguisher,Fire Extinguisher 02,Fire Extinguisher 02,1,3,corridor,placeholder
+first_aid_01,first_aid_kit,First Aid Kit 01,First Aid Kit 01,2,3,corridor,placeholder
+
