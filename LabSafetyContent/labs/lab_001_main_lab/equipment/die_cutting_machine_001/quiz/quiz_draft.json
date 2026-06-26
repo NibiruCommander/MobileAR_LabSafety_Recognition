@@ -1,0 +1,62 @@
+[
+  {
+    "id": "die_cutting_machine_001_q1",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "模切机SOP.pdf",
+    "questionCN": "模切机资料明确谁可以操作？",
+    "questionEN": "Who is allowed to operate the die cutting machine according to the material?",
+    "optionsCN": [
+      "经纬官方认可技术人员培训后人员",
+      "任何学生",
+      "只要会开机即可"
+    ],
+    "optionsEN": [
+      "Personnel trained and approved by Jingwei technicians",
+      "Any student",
+      "Anyone who can power it on"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "资料写明本教程只针对经纬官方认可技术人员培训后方可操作。",
+    "explanationEN": "The manual states operation is only for personnel trained by approved Jingwei technicians."
+  },
+  {
+    "id": "die_cutting_machine_001_q2",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "模切机SOP.pdf",
+    "questionCN": "机器复位检查归位时需要注意什么？",
+    "questionEN": "What must be checked during reset/homing?",
+    "optionsCN": [
+      "观察周围有无人员",
+      "关闭所有灯光",
+      "拔出所有工具"
+    ],
+    "optionsEN": [
+      "Check whether people are nearby",
+      "Turn off all lights",
+      "Remove all tools"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "资料说明机器复位时会动，应观察周围有无人员。",
+    "explanationEN": "The material states the machine moves during reset, so check for nearby people."
+  },
+  {
+    "id": "die_cutting_machine_001_q3",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "模切机SOP.pdf",
+    "questionCN": "震动刀刀片安装后需要怎么处理小螺丝？",
+    "questionEN": "What should be done to the small screws after installing the oscillating knife blade?",
+    "optionsCN": [
+      "拧紧",
+      "全部拆除",
+      "保持松动"
+    ],
+    "optionsEN": [
+      "Tighten them",
+      "Remove all of them",
+      "Leave them loose"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "资料要求刀片装到底后把螺丝拧紧。",
+    "explanationEN": "The material requires tightening the screws after fully inserting the blade."
+  }
+]

@@ -1,9 +1,9 @@
 {
   "id": "beltsanding_001",
-  "displayNameEN": "Belt Sanding Equipment",
-  "displayNameCN": "砂带打磨设备",
+  "displayNameEN": "Belt Sander",
+  "displayNameCN": "砂带机",
   "category": "large_instrument",
-  "model": "",
+  "model": "洛克士砂带机",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -15,21 +15,23 @@
   "riskLevel": "medium",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "TODO: Replace with teacher-provided equipment overview.",
-    "overviewCN": "TODO：替换为教师或实验室负责人提供的设备简介。",
-    "risksEN": "TODO: Replace with reviewed risk content.",
-    "risksCN": "TODO：替换为审核后的风险内容。",
-    "operationEN": "TODO: Replace with official SOP.",
-    "operationCN": "TODO：替换为正式 SOP。",
-    "precautionsEN": "TODO: Replace with reviewed precautions.",
-    "precautionsCN": "TODO：替换为审核后的注意事项。",
-    "emergencyEN": "TODO: Replace with reviewed emergency response.",
-    "emergencyCN": "TODO：替换为审核后的应急处置。",
-    "usageGuideEN": "TODO: Add usage guide after source materials are reviewed.",
-    "usageGuideCN": "TODO：资料审核后补充使用说明。"
+    "overviewEN": "Belt sanding equipment for freehand and fixed-angle grinding. Drafted from the provided SOP and pending teacher review.",
+    "overviewCN": "用于工件表面打磨和固定角度打磨的砂带设备。当前内容来自砂带机 SOP，需实验室负责人审核后用于正式培训。",
+    "risksEN": "砂带高速运动可能卷入手指、衣物或松散物品。; 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。; 工件未握稳可能被砂带带走或弹出。",
+    "risksCN": "砂带高速运动可能卷入手指、衣物或松散物品。；打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。；工件未握稳可能被砂带带走或弹出。",
+    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
+    "precautionsEN": "不要正对砂带站立，优先站在设备侧面。; 打磨前确认工件可稳定握持或稳定放置。; 避免手指靠近砂带运动区域。; 长发、宽松袖口和挂绳应收紧。",
+    "precautionsCN": "不要正对砂带站立，优先站在设备侧面。；打磨前确认工件可稳定握持或稳定放置。；避免手指靠近砂带运动区域。；长发、宽松袖口和挂绳应收紧。",
+    "emergencyEN": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
+    "emergencyCN": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
+    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
   },
-  "sourceDocuments": [],
+  "sourceDocuments": [
+    "设备SOP/砂带机/砂带机SOP.pdf"
+  ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "draft"
+  "status": "draft_teacher_review_required"
 }

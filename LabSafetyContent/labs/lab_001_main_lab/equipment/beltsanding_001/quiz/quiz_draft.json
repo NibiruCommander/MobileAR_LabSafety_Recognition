@@ -1,5 +1,62 @@
-{
-  "equipmentId": "beltsanding_001",
-  "reviewStatus": "ai_draft",
-  "questions": []
-}
+[
+  {
+    "id": "beltsanding_001_q1",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "砂带机SOP.pdf",
+    "questionCN": "使用砂带机前必须佩戴哪类防护用品？",
+    "questionEN": "What PPE is required before using the belt sander?",
+    "optionsCN": [
+      "护目镜",
+      "一次性手套即可",
+      "耳机"
+    ],
+    "optionsEN": [
+      "Safety goggles",
+      "Disposable gloves only",
+      "Headphones"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 明确要求佩戴护目镜。",
+    "explanationEN": "The SOP requires safety goggles."
+  },
+  {
+    "id": "beltsanding_001_q2",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "砂带机SOP.pdf",
+    "questionCN": "自由打磨时人员应站在哪里？",
+    "questionEN": "Where should the operator stand during freehand sanding?",
+    "optionsCN": [
+      "设备侧面",
+      "砂带正前方",
+      "设备后方越远越好"
+    ],
+    "optionsEN": [
+      "At the side of the machine",
+      "Directly in front of the belt",
+      "Far behind the machine"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 写明自由打磨时站在设备侧面并拿牢工件。",
+    "explanationEN": "The SOP states the operator should stand at the side and hold the workpiece firmly."
+  },
+  {
+    "id": "beltsanding_001_q3",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "砂带机SOP.pdf",
+    "questionCN": "结束使用后应如何关闭设备？",
+    "questionEN": "How should the machine be shut down after use?",
+    "optionsCN": [
+      "将开关打到 OFF",
+      "拔掉任意线缆",
+      "让砂带自然一直运行"
+    ],
+    "optionsEN": [
+      "Turn the switch to OFF",
+      "Pull any cable",
+      "Leave the belt running"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 最后一步是将开关打到 OFF。",
+    "explanationEN": "The final SOP step is switching the machine OFF."
+  }
+]

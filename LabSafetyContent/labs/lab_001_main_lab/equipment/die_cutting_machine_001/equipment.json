@@ -1,0 +1,39 @@
+{
+  "id": "die_cutting_machine_001",
+  "displayNameEN": "Packaging Die Cutting Machine",
+  "displayNameCN": "模切机",
+  "category": "large_instrument",
+  "model": "经纬包装行业设备",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "high",
+  "vuforiaTargets": [],
+  "sections": {
+    "overviewEN": "Packaging die cutting/cutting-creasing equipment. The provided manual states only officially trained technicians should operate it.",
+    "overviewCN": "用于包装材料模切/开槽等加工，资料强调仅限经纬官方认可技术人员培训后操作。",
+    "risksEN": "未经培训操作可能造成人身伤害或损坏设备。; 设备复位时会运动，周围人员靠近有碰撞风险。; 刀片安装方向错误或未锁紧可能导致刀具风险。",
+    "risksCN": "未经培训操作可能造成人身伤害或损坏设备。；设备复位时会运动，周围人员靠近有碰撞风险。；刀片安装方向错误或未锁紧可能导致刀具风险。",
+    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
+    "precautionsEN": "未经过培训不得操作。; 复位前确认设备周围无人。; 刀片安装到底并拧紧小螺丝，工具锁紧后再运行。",
+    "precautionsCN": "未经过培训不得操作。；复位前确认设备周围无人。；刀片安装到底并拧紧小螺丝，工具锁紧后再运行。",
+    "emergencyEN": "设备复位或加工中出现碰撞、异常运动、刀具松动或人员进入危险区域时，立即停止并通知负责人。",
+    "emergencyCN": "设备复位或加工中出现碰撞、异常运动、刀具松动或人员进入危险区域时，立即停止并通知负责人。",
+    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+  },
+  "sourceDocuments": [
+    "设备SOP/模切机/模切机SOP.pdf",
+    "设备SOP/模切机/Open.xlsx",
+    "设备SOP/模切机/Close.xlsx"
+  ],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "draft_teacher_review_required"
+}

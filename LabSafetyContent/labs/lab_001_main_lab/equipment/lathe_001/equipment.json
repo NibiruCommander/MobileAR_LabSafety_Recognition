@@ -1,0 +1,44 @@
+{
+  "id": "lathe_001",
+  "displayNameEN": "CNC Lathe",
+  "displayNameCN": "数控车床",
+  "category": "large_instrument",
+  "model": "L-25H/35H/45H series, FANUC",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "high",
+  "vuforiaTargets": [],
+  "sections": {
+    "overviewEN": "CNC horizontal lathe for metal cutting. Materials cover startup, shutdown, X/Z tool setting, program copying, and FANUC safety instructions.",
+    "overviewCN": "数控卧式车床，用于金属切削。资料覆盖开机、关机、X/Z 轴对刀、程序拷贝和 FANUC 系统安全说明。",
+    "risksEN": "车床用于金属切削，主轴、卡盘和刀具运动风险高。; 对刀错误、程序错误或工件装夹不当可能造成撞刀或飞出。; 说明书强调只有经过专业培训的人员才可操作。",
+    "risksCN": "车床用于金属切削，主轴、卡盘和刀具运动风险高。；对刀错误、程序错误或工件装夹不当可能造成撞刀或飞出。；说明书强调只有经过专业培训的人员才可操作。",
+    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
+    "precautionsEN": "开始操作前确保所有安全装置就位并有效。; 拷贝程序目的地必须命名，否则可能出现无名且无法删除的文件。; 对刀时按轴向和纸张接触步骤谨慎操作。; 未培训人员不得操作。",
+    "precautionsCN": "开始操作前确保所有安全装置就位并有效。；拷贝程序目的地必须命名，否则可能出现无名且无法删除的文件。；对刀时按轴向和纸张接触步骤谨慎操作。；未培训人员不得操作。",
+    "emergencyEN": "发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。",
+    "emergencyCN": "发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。",
+    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+  },
+  "sourceDocuments": [
+    "设备SOP/车床/开机.pdf",
+    "设备SOP/车床/关机.pdf",
+    "设备SOP/车床/X轴对刀.pdf",
+    "设备SOP/车床/Z轴对刀.pdf",
+    "设备SOP/车床/拷贝程序（U盘到设备）.pdf",
+    "设备SOP/车床/拷贝程序 (设备到U盘).pdf",
+    "设备SOP/车床/L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf",
+    "设备SOP/车床/编程说明书.PDF"
+  ],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "draft_teacher_review_required"
+}

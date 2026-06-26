@@ -1,0 +1,38 @@
+{
+  "id": "bench_drill_001",
+  "displayNameEN": "Bench Drill",
+  "displayNameCN": "台钻",
+  "category": "large_instrument",
+  "model": "西湖台钻 ZS4112C",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "medium",
+  "vuforiaTargets": [],
+  "sections": {
+    "overviewEN": "Bench drill for drilling operations, covering chuck installation, bit clamping, stroke adjustment, foot-pedal/reverse mode, and power control.",
+    "overviewCN": "用于钻孔作业，资料包含钻夹头安装、装刀、行程调整、脚踏/定深反转功能和开关机步骤。",
+    "risksEN": "旋转钻头可能卷入头发、衣物或手套。; 钻头未夹紧可能脱落。; 飞屑可能伤眼。",
+    "risksCN": "旋转钻头可能卷入头发、衣物或手套。；钻头未夹紧可能脱落。；飞屑可能伤眼。",
+    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
+    "precautionsEN": "钻头必须用钻夹头钥匙夹紧。; 钻孔时保持工件稳定，不用手直接扶持危险位置。; 长发、宽松衣物和挂绳应收紧。",
+    "precautionsCN": "钻头必须用钻夹头钥匙夹紧。；钻孔时保持工件稳定，不用手直接扶持危险位置。；长发、宽松衣物和挂绳应收紧。",
+    "emergencyEN": "钻头卡滞、工件松动、飞屑伤人或异常声音出现时，立即关闭电源并通知负责人。",
+    "emergencyCN": "钻头卡滞、工件松动、飞屑伤人或异常声音出现时，立即关闭电源并通知负责人。",
+    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+  },
+  "sourceDocuments": [
+    "设备SOP/台钻/台钻SOP.pdf",
+    "设备SOP/台钻/台钻.pdf"
+  ],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "draft_teacher_review_required"
+}

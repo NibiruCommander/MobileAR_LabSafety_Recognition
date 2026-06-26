@@ -1,0 +1,39 @@
+{
+  "id": "laser_marking_machine_001",
+  "displayNameEN": "Laser Marking Machine",
+  "displayNameCN": "激光刻印机",
+  "category": "large_instrument",
+  "model": "",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "high",
+  "vuforiaTargets": [],
+  "sections": {
+    "overviewEN": "Laser marking equipment. Notes cover red-light continuous mode, water-cooling maintenance, shutdown order, burn color changes, frequency/pulse-width/speed behavior, and rotary-axis settings.",
+    "overviewCN": "用于激光刻印，资料包含红光连续模式、水冷维护、关机顺序、材料烧焦程度、频率/脉宽/速度和旋转轴参数要点。",
+    "risksEN": "激光可能伤眼或损伤镜头。; 高反材料如铝和钢可能反射激光，增加镜头风险。; 水冷维护不足可能影响设备稳定。",
+    "risksCN": "激光可能伤眼或损伤镜头。；高反材料如铝和钢可能反射激光，增加镜头风险。；水冷维护不足可能影响设备稳定。",
+    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
+    "precautionsEN": "不要修改电流 1。; 铝和钢尽量少打。; 按周期维护水冷机。; 旋转轴参数需确保红框在圆柱体正中间。",
+    "precautionsCN": "不要修改电流 1。；铝和钢尽量少打。；按周期维护水冷机。；旋转轴参数需确保红框在圆柱体正中间。",
+    "emergencyEN": "出现异常反光、焦糊、镜头异常、水冷报警或软件异常时，停止标刻并联系负责人。",
+    "emergencyCN": "出现异常反光、焦糊、镜头异常、水冷报警或软件异常时，停止标刻并联系负责人。",
+    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+  },
+  "sourceDocuments": [
+    "设备SOP/激光刻印机/要点.docx",
+    "设备SOP/激光刻印机/Open.xlsx",
+    "设备SOP/激光刻印机/Close.xlsx"
+  ],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "draft_teacher_review_required"
+}

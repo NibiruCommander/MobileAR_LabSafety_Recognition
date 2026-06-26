@@ -1,0 +1,62 @@
+[
+  {
+    "id": "machining_center_001_q1",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "开机.pdf",
+    "questionCN": "加工中心开机后解除急停报警需要按哪个键？",
+    "questionEN": "Which key resets the emergency-stop alarm after startup?",
+    "optionsCN": [
+      "Reset 键",
+      "Start 键",
+      "照明键"
+    ],
+    "optionsEN": [
+      "Reset key",
+      "Start key",
+      "Light key"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "开机 SOP 第 4 步为按 Reset 复位急停报警。",
+    "explanationEN": "Startup SOP step 4 is pressing Reset to clear the emergency-stop alarm."
+  },
+  {
+    "id": "machining_center_001_q2",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "对刀.pdf",
+    "questionCN": "对刀程序启动前必须确认什么？",
+    "questionEN": "What must be confirmed before starting the tool-setting program?",
+    "optionsCN": [
+      "前门关闭",
+      "电柜门打开",
+      "工件移出机床"
+    ],
+    "optionsEN": [
+      "The front door is closed",
+      "The electrical cabinet door is open",
+      "The workpiece is removed"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "对刀 SOP 第 3 步为关闭前门。",
+    "explanationEN": "Tool-setting SOP step 3 is closing the front door."
+  },
+  {
+    "id": "machining_center_001_q3",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "关机.pdf",
+    "questionCN": "关机成功应通过什么状态确认？",
+    "questionEN": "How is successful shutdown confirmed?",
+    "optionsCN": [
+      "设备运行灯不亮",
+      "主轴开始旋转",
+      "屏幕亮度升高"
+    ],
+    "optionsEN": [
+      "Running indicator is off",
+      "Spindle starts rotating",
+      "Screen brightness increases"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "关机 SOP 写明运行灯不亮即关机成功。",
+    "explanationEN": "Shutdown SOP confirms success when the running indicator is off."
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "id": "machining_center_001",
+  "displayNameEN": "Machining Center",
+  "displayNameCN": "加工中心",
+  "category": "large_instrument",
+  "model": "Fair Friend / machining center",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "high",
+  "vuforiaTargets": [],
+  "sections": {
+    "overviewEN": "CNC machining center covering startup, emergency-stop reset, origin setting, tool setting, shutdown, and safety instructions.",
+    "overviewCN": "用于数控铣削/加工，当前资料覆盖开机、急停复位、原点设置、对刀、关机和设备安全须知。",
+    "risksEN": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。; 前门未关闭或程序错误可能导致设备和人员风险。; 原点、刀长或坐标系错误可能造成撞刀。",
+    "risksCN": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。；前门未关闭或程序错误可能导致设备和人员风险。；原点、刀长或坐标系错误可能造成撞刀。",
+    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
+    "precautionsEN": "对刀程序启动前必须关闭前门。; G54 坐标和刀长信息必须确认。; 急停解除后必须复位报警。; 未经培训不得独立运行程序。",
+    "precautionsCN": "对刀程序启动前必须关闭前门。；G54 坐标和刀长信息必须确认。；急停解除后必须复位报警。；未经培训不得独立运行程序。",
+    "emergencyEN": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
+    "emergencyCN": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
+    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+  },
+  "sourceDocuments": [
+    "设备SOP/加工中心/开机.pdf",
+    "设备SOP/加工中心/关机.pdf",
+    "设备SOP/加工中心/原点设置.pdf",
+    "设备SOP/加工中心/对刀.pdf",
+    "设备SOP/加工中心/加工中心操作手册.pdf"
+  ],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "draft_teacher_review_required"
+}

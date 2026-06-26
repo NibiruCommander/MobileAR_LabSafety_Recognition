@@ -1,0 +1,62 @@
+[
+  {
+    "id": "laser_marking_machine_001_q1",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "要点.docx",
+    "questionCN": "水冷机纯净水建议多久更换一次？",
+    "questionEN": "How often should purified water be replaced?",
+    "optionsCN": [
+      "每三个月",
+      "每天",
+      "每三年"
+    ],
+    "optionsEN": [
+      "Every three months",
+      "Every day",
+      "Every three years"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "资料写明每三个月换一次纯净水。",
+    "explanationEN": "The notes state purified water should be replaced every three months."
+  },
+  {
+    "id": "laser_marking_machine_001_q2",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "要点.docx",
+    "questionCN": "为什么铝和钢应尽量少打？",
+    "questionEN": "Why should aluminum and steel be marked less often?",
+    "optionsCN": [
+      "它们是高反材料，可能伤害镜头",
+      "它们太软",
+      "它们不会导电"
+    ],
+    "optionsEN": [
+      "They are highly reflective and may damage the lens",
+      "They are too soft",
+      "They are not conductive"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "资料写明铝和钢是高反材料，会伤害镜头。",
+    "explanationEN": "The notes state aluminum and steel are highly reflective and can damage the lens."
+  },
+  {
+    "id": "laser_marking_machine_001_q3",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "要点.docx",
+    "questionCN": "关机顺序建议是什么？",
+    "questionEN": "What shutdown order is recommended?",
+    "optionsCN": [
+      "先从电脑界面关机，再关总电源",
+      "直接拔电源",
+      "只关显示器"
+    ],
+    "optionsEN": [
+      "Shut down from the computer UI first, then main power",
+      "Pull the power cable directly",
+      "Only turn off the display"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "资料写明关机最好先从电脑界面关机，再关总电源。",
+    "explanationEN": "The notes recommend shutting down via the computer UI before main power."
+  }
+]

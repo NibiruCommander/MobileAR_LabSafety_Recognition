@@ -1,5 +1,62 @@
-{
-  "equipmentId": "cncengraving_001",
-  "reviewStatus": "ai_draft",
-  "questions": []
-}
+[
+  {
+    "id": "cncengraving_001_q1",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "程序加载.pdf",
+    "questionCN": "程序加载后需要重点确认哪两个数值是否一致？",
+    "questionEN": "After loading a program, which two values should be checked for consistency?",
+    "optionsCN": [
+      "T 和 H",
+      "X 和 Y",
+      "电压和温度"
+    ],
+    "optionsEN": [
+      "T and H",
+      "X and Y",
+      "Voltage and temperature"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "程序加载 SOP 要求确认刀补和刀长，即 T 与 H 后面的数值。",
+    "explanationEN": "The program loading SOP requires checking the tool compensation and tool length values, T and H."
+  },
+  {
+    "id": "cncengraving_001_q2",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "吸盘清洗.pdf",
+    "questionCN": "数控雕刻机使用后为什么要清洗吸盘？",
+    "questionEN": "Why must the vacuum table/suction cups be cleaned after use?",
+    "optionsCN": [
+      "保证后续工件能再次吸紧",
+      "让设备颜色更好看",
+      "减少屏幕亮度"
+    ],
+    "optionsEN": [
+      "To ensure later workpieces can be held securely",
+      "To improve the machine color",
+      "To reduce screen brightness"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "吸盘清洗 SOP 写明不清洗会影响再次吸紧并造成损失。",
+    "explanationEN": "The suction cleaning SOP states cleaning is needed so the workpiece can be held securely again."
+  },
+  {
+    "id": "cncengraving_001_q3",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "关机.pdf",
+    "questionCN": "关机流程中最后应确认什么？",
+    "questionEN": "What should be confirmed at the end of shutdown?",
+    "optionsCN": [
+      "设备运行灯不亮",
+      "U盘还插着",
+      "主轴继续旋转"
+    ],
+    "optionsEN": [
+      "The running indicator is off",
+      "The USB drive remains inserted",
+      "The spindle continues rotating"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "关机 SOP 要求确认设备运行灯不亮即关机成功。",
+    "explanationEN": "The shutdown SOP confirms power-off by checking the running indicator is off."
+  }
+]

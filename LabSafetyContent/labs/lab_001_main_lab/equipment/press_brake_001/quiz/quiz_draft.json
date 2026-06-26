@@ -1,0 +1,62 @@
+[
+  {
+    "id": "press_brake_001_q1",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "折弯机SOP.pdf",
+    "questionCN": "折弯机 SOP 要求佩戴哪些防护用品？",
+    "questionEN": "What PPE does the bending machine SOP require?",
+    "optionsCN": [
+      "护目镜和防割手套",
+      "只需耳塞",
+      "无需防护"
+    ],
+    "optionsEN": [
+      "Safety goggles and cut-resistant gloves",
+      "Earplugs only",
+      "No PPE"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 第一项要求佩戴护目镜、防割手套。",
+    "explanationEN": "The SOP requires safety goggles and cut-resistant gloves."
+  },
+  {
+    "id": "press_brake_001_q2",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "折弯机SOP.pdf",
+    "questionCN": "吸稳工件时需要持续按住什么？",
+    "questionEN": "What must be held to keep the workpiece clamped?",
+    "optionsCN": [
+      "START 按钮或脚踏开关",
+      "关闭按钮",
+      "显示器边框"
+    ],
+    "optionsEN": [
+      "START button or foot pedal",
+      "Power-off button",
+      "Display frame"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 写明需持续按住 START 按钮或脚踏开关。",
+    "explanationEN": "The SOP states that START or foot pedal must be held continuously."
+  },
+  {
+    "id": "press_brake_001_q3",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "折弯机SOP.pdf",
+    "questionCN": "折弯动作如何完成？",
+    "questionEN": "How is the bending action performed?",
+    "optionsCN": [
+      "双手抬起把柄",
+      "单手推显示屏",
+      "踩油门踏板"
+    ],
+    "optionsEN": [
+      "Lift the handle with both hands",
+      "Push the display with one hand",
+      "Press an accelerator pedal"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 最后一步是双手抬起把柄实现折弯。",
+    "explanationEN": "The final SOP step is lifting the handle with both hands."
+  }
+]

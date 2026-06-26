@@ -1,0 +1,41 @@
+{
+  "id": "press_brake_001",
+  "displayNameEN": "Magnetic Sheet Metal Bending Machine",
+  "displayNameCN": "折弯机",
+  "category": "large_instrument",
+  "model": "MAGNA BEND 1250E",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "high",
+  "vuforiaTargets": [],
+  "sections": {
+    "overviewEN": "Electromagnetic sheet metal bending machine that clamps sheet metal with an electromagnet and forms bends by lifting the handle.",
+    "overviewCN": "电磁手动折弯机利用电磁铁夹紧钣金件，通过抬起把柄完成折弯。",
+    "risksEN": "夹紧和折弯过程可能造成夹伤。; 板材边缘锋利，可能割伤手部。; 磁性夹紧未稳定时工件可能移位。",
+    "risksCN": "夹紧和折弯过程可能造成夹伤。；板材边缘锋利，可能割伤手部。；磁性夹紧未稳定时工件可能移位。",
+    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
+    "precautionsEN": "必须持续按住 START 或脚踏开关确保工件吸稳。; 折弯前确认停止环角度和折弯间隙。; 双手抬把柄时保持身体和手指离开夹紧危险区。",
+    "precautionsCN": "必须持续按住 START 或脚踏开关确保工件吸稳。；折弯前确认停止环角度和折弯间隙。；双手抬把柄时保持身体和手指离开夹紧危险区。",
+    "emergencyEN": "发生夹伤、工件移位、无法释放或电磁异常时，立即释放操作，断电并通知负责人。",
+    "emergencyCN": "发生夹伤、工件移位、无法释放或电磁异常时，立即释放操作，断电并通知负责人。",
+    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+  },
+  "sourceDocuments": [
+    "设备SOP/折弯机/折弯机SOP.pdf",
+    "设备SOP/折弯机/中文安装操作说明书(1).pdf",
+    "设备SOP/折弯机/Dingtalk_20240415094244.jpg",
+    "设备SOP/折弯机/WeChat_20230209161432.mp4",
+    "设备SOP/折弯机/WeChat_20230209161439.mp4"
+  ],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "draft_teacher_review_required"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "shearing_machine_001_q1",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "剪板机SOP.pdf",
+    "questionCN": "剪板机 SOP 要求佩戴什么防护用品？",
+    "questionEN": "What PPE does the shearing machine SOP require?",
+    "optionsCN": [
+      "防割手套",
+      "普通棉手套",
+      "无需防护"
+    ],
+    "optionsEN": [
+      "Cut-resistant gloves",
+      "Ordinary cotton gloves",
+      "No PPE"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 第一项是佩戴防割手套。",
+    "explanationEN": "The first SOP item is wearing cut-resistant gloves."
+  },
+  {
+    "id": "shearing_machine_001_q2",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "剪板机SOP.pdf",
+    "questionCN": "输入剪板宽度值后，需要将哪个值同步到 X 值？",
+    "questionEN": "After entering the cutting width, which value is synchronized to X?",
+    "optionsCN": [
+      "XP 值",
+      "温度值",
+      "油压值"
+    ],
+    "optionsEN": [
+      "XP value",
+      "Temperature value",
+      "Oil pressure value"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 写明运行/停止后机器将同步 XP 值到 X 值。",
+    "explanationEN": "The SOP states that XP is synchronized to X."
+  },
+  {
+    "id": "shearing_machine_001_q3",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "剪板机SOP.pdf",
+    "questionCN": "剪板结束后首先应如何停止油泵？",
+    "questionEN": "How should the oil pump be stopped after cutting?",
+    "optionsCN": [
+      "按下急停按键",
+      "继续踩脚踏板",
+      "只关闭显示器"
+    ],
+    "optionsEN": [
+      "Press the emergency stop button",
+      "Keep pressing the foot pedal",
+      "Only turn off the display"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "工作完毕步骤写明按下急停按键，油泵停止。",
+    "explanationEN": "The completion step says pressing emergency stop stops the oil pump."
+  }
+]

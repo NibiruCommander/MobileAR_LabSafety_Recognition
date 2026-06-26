@@ -1,9 +1,15 @@
-# CNC Engraving Equipment FAQ
+# FAQ Draft - 数控雕刻机
 
-```yaml
-equipmentId: cncengraving_001
-reviewStatus: draft
-```
+- status: `ai_draft_teacher_review_required`
 
-Add teacher-provided common questions here.
+## Q1. 这台设备现在可以直接用于正式考核吗？
+不能。当前内容是根据老师资料整理的草稿，必须由实验室负责人或导师审核后才能作为正式培训和考核内容。
 
+## Q2. 识别到 `数控雕刻机` 后 AI 应该回答哪些内容？
+只回答 `数控雕刻机` 相关的 SOP、风险、注意事项和应急处置，不跨设备回答。
+
+## Q3. 操作前最重要的确认项是什么？
+程序加载后必须核对刀补和刀长 T/H 数值。
+
+## Q4. 出现异常时应该怎么做？
+出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。

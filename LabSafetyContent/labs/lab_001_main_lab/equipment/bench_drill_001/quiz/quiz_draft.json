@@ -1,0 +1,62 @@
+[
+  {
+    "id": "bench_drill_001_q1",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "台钻SOP.pdf",
+    "questionCN": "台钻操作前需要佩戴什么？",
+    "questionEN": "What PPE is required before using the bench drill?",
+    "optionsCN": [
+      "护目镜",
+      "墨镜",
+      "无需防护"
+    ],
+    "optionsEN": [
+      "Safety goggles",
+      "Sunglasses",
+      "No PPE"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "台钻 SOP 第一项为佩戴护目镜。",
+    "explanationEN": "Bench drill SOP first requires safety goggles."
+  },
+  {
+    "id": "bench_drill_001_q2",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "台钻SOP.pdf",
+    "questionCN": "钻头应如何固定？",
+    "questionEN": "How should the drill bit be secured?",
+    "optionsCN": [
+      "用钻夹头钥匙顺时针旋紧",
+      "用手轻轻插入即可",
+      "用胶带固定"
+    ],
+    "optionsEN": [
+      "Tighten clockwise with the chuck key",
+      "Insert it lightly by hand only",
+      "Use tape"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 要求用钻夹头钥匙顺时针方向旋紧。",
+    "explanationEN": "The SOP requires tightening clockwise with the chuck key."
+  },
+  {
+    "id": "bench_drill_001_q3",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "台钻SOP.pdf",
+    "questionCN": "关闭台钻电源应按哪个按钮？",
+    "questionEN": "Which button turns off the bench drill?",
+    "optionsCN": [
+      "红色按钮",
+      "绿色按钮",
+      "脚踏板"
+    ],
+    "optionsEN": [
+      "Red button",
+      "Green button",
+      "Foot pedal"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "SOP 最后一步为按红色按钮关闭电源。",
+    "explanationEN": "The final SOP step is pressing the red button to turn off power."
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "id": "tapping_drilling_machine_001",
+  "displayNameEN": "Tapping and Drilling Machine",
+  "displayNameCN": "攻钻一体机",
+  "category": "large_instrument",
+  "model": "",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "medium",
+  "vuforiaTargets": [],
+  "sections": {
+    "overviewEN": "Draft placeholder. Only a legacy tapping speed table was provided; the full SOP is still needed before formal training content can be generated.",
+    "overviewCN": "草稿占位。目前只找到攻丝转速表，缺少完整 SOP，暂不能生成正式培训内容。",
+    "risksEN": "TODO: Add reviewed risk content after SOP is provided.",
+    "risksCN": "TODO：补充 SOP 后由教师审核风险内容。",
+    "operationEN": "TODO: Add official operating procedure.",
+    "operationCN": "TODO：补充正式操作流程。",
+    "precautionsEN": "TODO: Add reviewed precautions.",
+    "precautionsCN": "TODO：补充审核后的注意事项。",
+    "emergencyEN": "TODO: Add reviewed emergency response.",
+    "emergencyCN": "TODO：补充审核后的应急处置。",
+    "usageGuideEN": "Keep this stable equipment ID for future Vuforia targets and source materials.",
+    "usageGuideCN": "保留该稳定设备 ID，后续可直接接入 Vuforia target 和资料。"
+  },
+  "sourceDocuments": [
+    "设备SOP/攻钻一体机/攻丝的转速表.xls"
+  ],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "source_incomplete"
+}
