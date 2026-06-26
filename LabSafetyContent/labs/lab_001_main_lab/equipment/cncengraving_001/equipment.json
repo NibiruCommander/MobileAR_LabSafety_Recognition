@@ -1,0 +1,35 @@
+{
+  "id": "cncengraving_001",
+  "displayNameEN": "CNC Engraving Equipment",
+  "displayNameCN": "CNC 雕刻设备",
+  "category": "large_instrument",
+  "model": "",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "medium",
+  "vuforiaTargets": [],
+  "sections": {
+    "overviewEN": "TODO: Replace with teacher-provided equipment overview.",
+    "overviewCN": "TODO：替换为教师或实验室负责人提供的设备简介。",
+    "risksEN": "TODO: Replace with reviewed risk content.",
+    "risksCN": "TODO：替换为审核后的风险内容。",
+    "operationEN": "TODO: Replace with official SOP.",
+    "operationCN": "TODO：替换为正式 SOP。",
+    "precautionsEN": "TODO: Replace with reviewed precautions.",
+    "precautionsCN": "TODO：替换为审核后的注意事项。",
+    "emergencyEN": "TODO: Replace with reviewed emergency response.",
+    "emergencyCN": "TODO：替换为审核后的应急处置。",
+    "usageGuideEN": "TODO: Add usage guide after source materials are reviewed.",
+    "usageGuideCN": "TODO：资料审核后补充使用说明。"
+  },
+  "sourceDocuments": [],
+  "galleryImages": [],
+  "recognitionImages": [],
+  "status": "draft"
+}
