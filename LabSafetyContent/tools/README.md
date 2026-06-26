@@ -25,6 +25,8 @@ It writes:
 - `LabSafetyContent/review/teacher_review_checklist_2026_06_26.md`
 - `LabSafetyContent/review/content_gap_report_2026_06_26.md`
 - `LabSafetyContent/review/equipment_review_status_2026_06_26.csv`
+- `LabSafetyContent/review/equipment_review_packets_index.md`
+- `LabSafetyContent/review/equipment_packets/*_review_packet.md`
 
 ## Validation Only
 
@@ -35,6 +37,21 @@ python3 LabSafetyContent/tools/build_content_indexes.py --validate-only
 Validation checks that generated RAG chunks are scoped by `equipmentId`, because
 the AI tutor must not answer a scanned equipment question from another machine's
 material.
+
+## Teacher Review Packets
+
+The files under `LabSafetyContent/review/equipment_packets/` are designed to be
+read by a teacher, lab owner, or senior student. Each packet combines:
+
+- equipment metadata
+- source document list
+- extracted SOP content
+- draft quiz questions
+- an approval checklist
+
+Use these packets for review discussion. After approval, move accepted questions
+into each equipment folder's `quiz/quiz_reviewed.json` and change the equipment
+status to `reviewed`.
 
 ## Workflow
 

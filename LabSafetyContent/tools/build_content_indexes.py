@@ -124,6 +124,19 @@ def quiz_draft_count(path: Path) -> int:
     return 0
 
 
+def load_quiz_items(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    data = read_json(path)
+    if isinstance(data, list):
+        return [item for item in data if isinstance(item, dict)]
+    if isinstance(data, dict):
+        questions = data.get("questions")
+        if isinstance(questions, list):
+            return [item for item in questions if isinstance(item, dict)]
+    return []
+
+
 def iter_equipment_dirs(equipment_root: Path) -> list[Path]:
     return [
         path
@@ -282,6 +295,166 @@ def review_message(summary: EquipmentSummary) -> str:
 def pluralize(count: int, singular: str, plural: str) -> str:
     label = singular if count == 1 else plural
     return f"{count} {label}"
+
+
+def markdown_table_escape(value: Any) -> str:
+    return str(value).replace("|", "\\|").replace("\n", "<br>")
+
+
+def get_option_index(question: dict[str, Any]) -> int | None:
+    for key in ("correctOptionIndex", "correctIndex"):
+        value = question.get(key)
+        if isinstance(value, int):
+            return value
+    return None
+
+
+def quiz_question_to_markdown(question: dict[str, Any], index: int) -> list[str]:
+    question_cn = question.get("questionCN") or question.get("question") or ""
+    question_en = question.get("questionEN") or ""
+    options_cn = question.get("optionsCN") or question.get("options") or []
+    options_en = question.get("optionsEN") or []
+    correct_index = get_option_index(question)
+    explanation_cn = question.get("explanationCN") or question.get("explanation") or ""
+    explanation_en = question.get("explanationEN") or ""
+    status = question.get("reviewStatus", question.get("reviewStatusCN", "ai_draft_teacher_review_required"))
+    source = question.get("source", "")
+
+    lines = [
+        f"### Q{index}. {question_cn}",
+        "",
+        f"- status: `{status}`",
+    ]
+    if question_en:
+        lines.append(f"- EN: {question_en}")
+    if source:
+        lines.append(f"- source: `{source}`")
+    if correct_index is not None:
+        lines.append(f"- suggestedAnswerIndex: `{correct_index}`")
+    lines.append("")
+    lines.append("| Option | 中文 | English | Suggested Correct |")
+    lines.append("|---:|---|---|---|")
+    max_len = max(len(options_cn), len(options_en))
+    for option_index in range(max_len):
+        cn = options_cn[option_index] if option_index < len(options_cn) else ""
+        en = options_en[option_index] if option_index < len(options_en) else ""
+        correct = "yes" if correct_index == option_index else ""
+        lines.append(
+            f"| {option_index} | {markdown_table_escape(cn)} | {markdown_table_escape(en)} | {correct} |"
+        )
+    if explanation_cn or explanation_en:
+        lines.extend(["", "**Draft explanation**", ""])
+        if explanation_cn:
+            lines.append(f"- CN: {explanation_cn}")
+        if explanation_en:
+            lines.append(f"- EN: {explanation_en}")
+    return lines
+
+
+def write_equipment_review_packets(
+    output_dir: Path,
+    lab_id: str,
+    equipment_root: Path,
+    summaries: list[EquipmentSummary],
+) -> None:
+    packet_dir = output_dir / "equipment_packets"
+    packet_dir.mkdir(parents=True, exist_ok=True)
+
+    summary_by_id = {summary.equipment_id: summary for summary in summaries}
+    index_lines = [
+        "# Equipment Review Packets",
+        "",
+        "These packets are generated for teacher/lab-owner review. They combine the equipment metadata, extracted SOP knowledge, draft quiz questions, and approval checklist into one readable file per machine.",
+        "",
+        "| Equipment ID | CN Name | Packet | Status |",
+        "|---|---|---|---|",
+    ]
+
+    for equipment_dir in iter_equipment_dirs(equipment_root):
+        equipment_path = equipment_dir / "equipment.json"
+        chunks_path = equipment_dir / "knowledge" / "chunks.md"
+        if not equipment_path.exists() or not chunks_path.exists():
+            continue
+
+        equipment = read_json(equipment_path)
+        equipment_id = equipment["id"]
+        summary = summary_by_id[equipment_id]
+        packet_name = f"{equipment_id}_review_packet.md"
+        packet_path = packet_dir / packet_name
+        source_documents = equipment.get("sourceDocuments", [])
+        quiz_items = load_quiz_items(equipment_dir / "quiz" / "quiz_draft.json")
+        sections = split_markdown_sections(chunks_path.read_text(encoding="utf-8"))
+
+        lines = [
+            f"# {equipment.get('displayNameCN', equipment_id)} Review Packet",
+            "",
+            f"- equipmentId: `{equipment_id}`",
+            f"- displayNameEN: {equipment.get('displayNameEN', '')}",
+            f"- labId: `{lab_id}`",
+            f"- contentStatus: `{equipment.get('status', '')}`",
+            f"- riskLevel: `{equipment.get('riskLevel', '')}`",
+            f"- quizDraftCount: `{summary.quiz_draft_count}`",
+            f"- reviewedQuizAvailable: `{str(summary.has_reviewed_quiz).lower()}`",
+            f"- vuforiaTargetsAvailable: `{str(summary.has_vuforia_targets).lower()}`",
+            f"- recognitionImagesAvailable: `{str(summary.has_recognition_images).lower()}`",
+            "",
+            "## Source Documents",
+            "",
+        ]
+        if source_documents:
+            lines.extend([f"- `{source}`" for source in source_documents])
+        else:
+            lines.append("- No source document recorded yet.")
+
+        lines.extend(
+            [
+                "",
+                "## Extracted SOP Content for Review",
+                "",
+            ]
+        )
+        for title, body in sections:
+            if title in {"metadata", "Source Documents"}:
+                continue
+            lines.extend([f"### {title}", "", body, ""])
+
+        lines.extend(["## Draft Quiz Questions", ""])
+        if quiz_items:
+            for index, question in enumerate(quiz_items, start=1):
+                lines.extend(quiz_question_to_markdown(question, index))
+                lines.append("")
+        else:
+            lines.append("No draft quiz questions are available yet.")
+            lines.append("")
+
+        lines.extend(
+            [
+                "## Teacher Approval Checklist",
+                "",
+                "- [ ] Equipment name and model are correct.",
+                "- [ ] Required PPE is complete.",
+                "- [ ] Operation steps are correct and in the right order.",
+                "- [ ] Main risks are accurate and not overstated/understated.",
+                "- [ ] Forbidden actions are explicitly covered.",
+                "- [ ] Emergency stop / safe shutdown response is correct.",
+                "- [ ] Quiz questions have one clear correct answer.",
+                "- [ ] Approved questions have been moved to `quiz_reviewed.json`.",
+                "- [ ] Vuforia target names are recorded after database upload.",
+                "- [ ] Recognition photos are archived with stable file names.",
+                "",
+                "## Notes for AI Tutor",
+                "",
+                f"AI answers for `{equipment_id}` must be grounded only in this equipment's approved content. If the student asks about another machine, the tutor should ask them to scan or select that machine first.",
+                "",
+            ]
+        )
+
+        write_text(packet_path, "\n".join(lines))
+        index_lines.append(
+            f"| `{equipment_id}` | {summary.display_name_cn} | [packet](equipment_packets/{packet_name}) | `{summary.status}` |"
+        )
+
+    write_text(output_dir / "equipment_review_packets_index.md", "\n".join(index_lines) + "\n")
 
 
 def write_review_outputs(output_dir: Path, lab_id: str, summaries: list[EquipmentSummary]) -> None:
@@ -484,6 +657,7 @@ def main() -> None:
     if not args.validate_only:
         write_rag_outputs(rag_dir, lab_id, records, summaries)
         write_review_outputs(review_dir, lab_id, summaries)
+        write_equipment_review_packets(review_dir, lab_id, equipment_root, summaries)
     validate_outputs(repo_root, lab_id, records, summaries)
     print(f"Built {len(records)} RAG chunks for {len(summaries)} equipment records.")
 
