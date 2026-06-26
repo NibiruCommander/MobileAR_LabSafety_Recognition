@@ -23,6 +23,7 @@ This report lists what still blocks production-quality AR training, AI tutor gro
 | `dust_collector_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `dust_collector_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `dust_collector_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
+| `four_axis_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 | `laser_marking_machine_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `laser_marking_machine_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `laser_marking_machine_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |

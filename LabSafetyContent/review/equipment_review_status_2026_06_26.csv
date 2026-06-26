@@ -4,7 +4,7 @@ bench_drill_001,台钻,draft_teacher_review_required,medium,2,8,3,false,false,fa
 cncengraving_001,数控雕刻机,draft_teacher_review_required,high,10,8,3,false,false,false,true
 die_cutting_machine_001,模切机,draft_teacher_review_required,high,3,8,3,false,false,false,true
 dust_collector_001,工业集尘器 / 吸尘器,draft_teacher_review_required,medium,4,8,3,false,false,false,true
-four_axis_001,四轴设备,draft,medium,0,4,0,false,true,true,true
+four_axis_001,四轴设备,draft,medium,0,4,1,false,true,true,true
 laser_marking_machine_001,激光刻印机,draft_teacher_review_required,high,3,8,3,false,false,false,true
 lathe_001,数控车床,draft_teacher_review_required,high,8,8,3,false,false,false,true
 machining_center_001,加工中心,draft_teacher_review_required,high,5,8,3,false,false,false,true

@@ -88,7 +88,7 @@
       "riskLevel": "medium",
       "sourceCount": 0,
       "knowledgeChunkCount": 4,
-      "quizDraftCount": 0,
+      "quizDraftCount": 1,
       "hasReviewedQuiz": false,
       "hasVuforiaTargets": true,
       "hasRecognitionImages": true,
