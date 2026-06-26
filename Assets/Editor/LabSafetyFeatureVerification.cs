@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEditor;
 using UnityEngine;
 
@@ -52,6 +53,7 @@ public static class LabSafetyFeatureVerification
 
             VerifyRuntimeGeneratedUI();
             VerifyHeadingCalibrationAndRouteMesh(map);
+            VerifyRealEquipmentContent();
 
             Debug.Log("LabSafetyFeatureVerification passed: navigation algorithms and runtime-generated UI are valid.");
         }
@@ -177,6 +179,29 @@ public static class LabSafetyFeatureVerification
         finally
         {
             UnityEngine.Object.DestroyImmediate(trainingHud.gameObject);
+        }
+    }
+
+    private static void VerifyRealEquipmentContent()
+    {
+        string streamingAssets = Application.streamingAssetsPath;
+        Require(File.Exists(Path.Combine(streamingAssets, "Vuforia/Lab001_CoreTargets.xml")), "The real-lab Vuforia XML database must be available in StreamingAssets.");
+        Require(File.Exists(Path.Combine(streamingAssets, "Vuforia/Lab001_CoreTargets.dat")), "The real-lab Vuforia DAT database must be available in StreamingAssets.");
+
+        GameObject managerObject = new GameObject("ContentVerification");
+        try
+        {
+            SafetyContentManager content = managerObject.AddComponent<SafetyContentManager>();
+            EquipmentData equipment = content.GetDeviceInfo("four_axis_001");
+            Require(equipment != null, "The four_axis_001 equipment entry must be available.");
+            Require(equipment.targetNames != null && equipment.targetNames.Count >= 8, "The four_axis_001 entry must include all Vuforia target names.");
+            Require(content.GetEquipmentByTargetName("four-axis_001_front") == equipment, "The Vuforia hyphen target name must map to four_axis_001.");
+            Require(content.GetEquipmentByTargetName("Four-Axis_001_FRONT") == equipment, "Target lookup must tolerate case differences.");
+            Require(content.GetEquipmentByTargetName("four_axis_001_front") == equipment, "Target lookup must tolerate hyphen/underscore differences.");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(managerObject);
         }
     }
 

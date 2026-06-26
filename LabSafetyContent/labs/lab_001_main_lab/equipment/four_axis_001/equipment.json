@@ -1,0 +1,85 @@
+{
+  "id": "four_axis_001",
+  "displayNameEN": "Four-Axis Equipment",
+  "displayNameCN": "四轴设备",
+  "category": "large_instrument",
+  "model": "",
+  "manufacturer": "",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "riskLevel": "medium",
+  "vuforiaTargets": [
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_front",
+      "equipmentView": "front"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_back",
+      "equipmentView": "back"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_left1",
+      "equipmentView": "left"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_left2",
+      "equipmentView": "left"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_right",
+      "equipmentView": "right"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_right2",
+      "equipmentView": "right"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_face1",
+      "equipmentView": "panel"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_face2",
+      "equipmentView": "panel"
+    }
+  ],
+  "sections": {
+    "overviewEN": "First real equipment target connected to the AR training flow.",
+    "overviewCN": "首个接入 AR 培训流程的真实设备识别目标。",
+    "risksEN": "Placeholder risk content. Replace after teacher review.",
+    "risksCN": "风险内容占位，等待教师审核后替换。",
+    "operationEN": "Placeholder operation content. Replace with the official SOP.",
+    "operationCN": "操作内容占位，后续替换为正式 SOP。",
+    "precautionsEN": "Avoid glare while scanning and confirm official operating requirements before deployment.",
+    "precautionsCN": "扫描时避免反光；正式部署前需确认官方操作要求。",
+    "emergencyEN": "Stop operation if safe and contact the laboratory owner if an abnormal condition occurs.",
+    "emergencyCN": "出现异常情况时，在安全前提下停止操作并联系实验室负责人。",
+    "usageGuideEN": "All eight recognition targets identify this same equipment entry.",
+    "usageGuideCN": "8 个识别 target 都指向同一个设备条目。"
+  },
+  "sourceDocuments": [],
+  "galleryImages": [],
+  "recognitionImages": [
+    "images/recognition/four_axis_001_back.jpg",
+    "images/recognition/four_axis_001_face1.jpg",
+    "images/recognition/four_axis_001_face2.jpg",
+    "images/recognition/four_axis_001_front.jpg",
+    "images/recognition/four_axis_001_left1.jpg",
+    "images/recognition/four_axis_001_left2.jpg",
+    "images/recognition/four_axis_001_right.jpg",
+    "images/recognition/four_axis_001_right2.jpg"
+  ],
+  "status": "draft"
+}

@@ -42,6 +42,7 @@ Recordings/
 *.apk
 *.aab
 *.unitypackage
+!LabSafetyContent/vuforia/databases/**/downloads/*.unitypackage
 
 # macOS / Windows system files
 .DS_Store

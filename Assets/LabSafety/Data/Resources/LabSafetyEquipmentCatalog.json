@@ -199,6 +199,69 @@
         "cup_back"
       ],
       "quizQuestions": []
+    },
+    {
+      "deviceId": "four_axis_001",
+      "equipmentId": "four_axis_001",
+      "deviceName": "Four-Axis Equipment",
+      "name": "Four-Axis Equipment",
+      "nameCN": "四轴设备",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "Real equipment target for multi-angle recognition testing.",
+      "riskDescription": "This is the first real equipment target connected to the AR training flow. The current content is a reviewed-format placeholder until the laboratory provides the official SOP.",
+      "riskDescriptionCN": "这是首个接入 AR 培训流程的真实设备识别目标。当前内容使用已审核格式的占位文本，等待实验室提供正式操作规程后替换。",
+      "operationRule": "Scan the equipment from a stable angle and open the detail panel for the reviewed operating procedure.",
+      "operationGuide": "Use one of the approved recognition views, keep the camera steady, and avoid glare. Replace this placeholder with the official operation procedure after teacher review.",
+      "operationGuideCN": "使用已上传的识别角度之一进行扫描，保持手机稳定并避免反光。教师审核后应将此处替换为正式操作流程。",
+      "precautions": "Do not treat this placeholder as the final SOP. Confirm equipment model, access requirement, PPE, and forbidden operations with the lab owner.",
+      "precautionsCN": "当前内容不能作为最终操作规程。需向实验室负责人确认设备型号、准入要求、防护用品和禁止操作。",
+      "emergencyAction": "Stop operation and contact the laboratory owner if abnormal noise, motion, heat, odor, or warning indicators occur.",
+      "emergencyResponse": "Stop operation if safe to do so, keep distance from moving parts, notify the responsible person, and follow the official emergency procedure once provided.",
+      "emergencyResponseCN": "如发生异常声音、运动、发热、气味或报警，应在安全前提下停止操作，远离运动部件，通知负责人，并按后续提供的正式应急流程处理。",
+      "trainingTip": "Multiple recognition photos map to this single equipment entry, so scanning the front, side, or panel should open the same training module.",
+      "trainingTipCN": "该设备的多个识别照片都映射到同一个设备条目，扫描正面、侧面或面板应打开同一个培训模块。",
+      "assessmentPlaceholder": "Why do multiple recognition targets map to one equipment entry?",
+      "assessmentPlaceholderCN": "为什么多个识别目标要映射到同一个设备条目？",
+      "aiContextNote": "Use only the four_axis_001 equipment content. Do not answer as if this placeholder is a reviewed SOP.",
+      "isDemoPlaceholder": false,
+      "targetNames": [
+        "four-axis_001_back",
+        "four-axis_001_face1",
+        "four-axis_001_face2",
+        "four-axis_001_front",
+        "four-axis_001_left1",
+        "four-axis_001_left2",
+        "four-axis_001_right",
+        "four-axis_001_right2",
+        "four_axis_001_back",
+        "four_axis_001_face1",
+        "four_axis_001_face2",
+        "four_axis_001_front",
+        "four_axis_001_left1",
+        "four_axis_001_left2",
+        "four_axis_001_right",
+        "four_axis_001_right2"
+      ],
+      "quizQuestions": [
+        {
+          "question": "What does it mean when several image targets map to the same equipment?",
+          "questionCN": "多个图像目标映射到同一设备是什么意思？",
+          "options": [
+            "Different views open the same equipment training module",
+            "Each view is treated as a different device",
+            "The app should show eight labels at once"
+          ],
+          "optionsCN": [
+            "不同角度都会打开同一个设备培训模块",
+            "每个角度都被当成不同设备",
+            "应用应同时显示八个标签"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The targets are recognition anchors. They all identify the same physical equipment.",
+          "explanationCN": "这些 target 是识别锚点，它们共同指向同一台真实设备。"
+        }
+      ]
     }
   ]
 }

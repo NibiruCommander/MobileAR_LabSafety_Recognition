@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="four-axis_001_face1" size="0.400000 0.575000" />
+    <ImageTarget name="four-axis_001_left2" size="0.620000 0.852984" />
+    <ImageTarget name="four-axis_001_left1" size="2.380000 3.173953" />
+    <ImageTarget name="four-axis_001_back" size="2.900000 2.174575" />
+    <ImageTarget name="four-axis_001_right2" size="0.870000 1.160227" />
+    <ImageTarget name="four-axis_001_right" size="1.350000 1.800352" />
+    <ImageTarget name="four-axis_001_face2" size="0.540000 1.201078" />
+    <ImageTarget name="four-axis_001_front" size="2.320000 2.185136" />
+  </Tracking>
+</QCARConfig>

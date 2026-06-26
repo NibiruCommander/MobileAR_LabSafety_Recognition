@@ -12,6 +12,7 @@ public enum LabSafetyAppMode
 public class RecognitionManager : MonoBehaviour
 {
     public SafetyContentManager safetyContentManager;
+    public VuforiaDatabaseTargetLoader vuforiaDatabaseTargetLoader;
     public InfoOverlayUI infoOverlayUI;
     public SafetyDetailPanelUI detailPanelUI;
     public LabTrainingProgressHUD labTrainingProgressHUD;
@@ -25,6 +26,8 @@ public class RecognitionManager : MonoBehaviour
     public LabSafetyAppMode currentMode = LabSafetyAppMode.Home;
 
     private readonly HashSet<string> visibleTargets = new HashSet<string>();
+    private readonly Dictionary<string, string> visibleTargetEquipmentBySource = new Dictionary<string, string>();
+    private readonly Dictionary<string, string> activeLabelSourceByEquipment = new Dictionary<string, string>();
     private EquipmentData currentDeviceInfo;
 
     private void Awake()
@@ -84,7 +87,14 @@ public class RecognitionManager : MonoBehaviour
         }
 
         currentDeviceInfo = deviceInfo;
+        if (string.IsNullOrWhiteSpace(sourceTargetId))
+        {
+            sourceTargetId = deviceInfo.Id;
+        }
+
         visibleTargets.Add(sourceTargetId);
+        visibleTargetEquipmentBySource[sourceTargetId] = deviceInfo.Id;
+        EnsureActiveLabelSource(deviceInfo.Id, sourceTargetId);
     }
 
     public void OnTargetLost()
@@ -96,6 +106,22 @@ public class RecognitionManager : MonoBehaviour
     {
         EnsureReferences();
         visibleTargets.Remove(sourceTargetId);
+        if (visibleTargetEquipmentBySource.TryGetValue(sourceTargetId, out string equipmentId))
+        {
+            visibleTargetEquipmentBySource.Remove(sourceTargetId);
+            if (activeLabelSourceByEquipment.TryGetValue(equipmentId, out string activeSource) && activeSource == sourceTargetId)
+            {
+                string replacement = FindVisibleSourceForEquipment(equipmentId);
+                if (string.IsNullOrWhiteSpace(replacement))
+                {
+                    activeLabelSourceByEquipment.Remove(equipmentId);
+                }
+                else
+                {
+                    activeLabelSourceByEquipment[equipmentId] = replacement;
+                }
+            }
+        }
 
         if (visibleTargets.Count > 0)
         {
@@ -208,6 +234,23 @@ public class RecognitionManager : MonoBehaviour
     public bool CanShowTargetInfoCards()
     {
         return currentMode == LabSafetyAppMode.ARTraining && !targetInfoCardsSuppressed && !ARTargetInfoCard.GlobalSuppressed;
+    }
+
+    public bool ShouldShowTargetInfoCard(EquipmentData deviceInfo, string sourceTargetId)
+    {
+        if (deviceInfo == null || !CanShowTargetInfoCards())
+        {
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(sourceTargetId))
+        {
+            return true;
+        }
+
+        EnsureActiveLabelSource(deviceInfo.Id, sourceTargetId);
+        return activeLabelSourceByEquipment.TryGetValue(deviceInfo.Id, out string activeSource)
+            && activeSource == sourceTargetId;
     }
 
     public void EnterHomeMode()
@@ -412,6 +455,22 @@ public class RecognitionManager : MonoBehaviour
         {
             emergencyNavigationUI.recognitionManager = this;
         }
+
+        if (vuforiaDatabaseTargetLoader == null)
+        {
+            vuforiaDatabaseTargetLoader = GetComponent<VuforiaDatabaseTargetLoader>();
+        }
+
+        if (vuforiaDatabaseTargetLoader == null)
+        {
+            vuforiaDatabaseTargetLoader = gameObject.AddComponent<VuforiaDatabaseTargetLoader>();
+        }
+
+        if (vuforiaDatabaseTargetLoader != null)
+        {
+            vuforiaDatabaseTargetLoader.recognitionManager = this;
+            vuforiaDatabaseTargetLoader.safetyContentManager = safetyContentManager;
+        }
     }
 
     private bool ShouldCreateHomeDashboard()
@@ -442,5 +501,31 @@ public class RecognitionManager : MonoBehaviour
         }
 
         return safetyContentManager.GetEquipmentByTargetName(targetName);
+    }
+
+    private void EnsureActiveLabelSource(string equipmentId, string sourceTargetId)
+    {
+        if (string.IsNullOrWhiteSpace(equipmentId) || string.IsNullOrWhiteSpace(sourceTargetId))
+        {
+            return;
+        }
+
+        if (!activeLabelSourceByEquipment.TryGetValue(equipmentId, out string activeSource) || !visibleTargets.Contains(activeSource))
+        {
+            activeLabelSourceByEquipment[equipmentId] = sourceTargetId;
+        }
+    }
+
+    private string FindVisibleSourceForEquipment(string equipmentId)
+    {
+        foreach (KeyValuePair<string, string> pair in visibleTargetEquipmentBySource)
+        {
+            if (pair.Value == equipmentId && visibleTargets.Contains(pair.Key))
+            {
+                return pair.Key;
+            }
+        }
+
+        return null;
     }
 }

@@ -11,6 +11,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
     private ObserverBehaviour observerBehaviour;
     private bool isCurrentlyVisible;
     private bool wasRecognitionPaused;
+    private EquipmentData currentDeviceInfo;
 
     private void Awake()
     {
@@ -64,6 +65,8 @@ public class VuforiaRecognitionHandler : MonoBehaviour
             targetInfoCard.Hide();
         }
 
+        RefreshTargetInfoCardVisibility();
+
         if (wasRecognitionPaused && canHandleRecognition && observerBehaviour.TargetStatus.Status == Status.TRACKED)
         {
             isCurrentlyVisible = false;
@@ -115,28 +118,23 @@ public class VuforiaRecognitionHandler : MonoBehaviour
 
         if (deviceInfo != null)
         {
-            recognitionManager.OnTargetRecognized(deviceInfo.Id, gameObject.name);
+            currentDeviceInfo = deviceInfo;
+            recognitionManager.OnTargetRecognized(deviceInfo.Id, GetSourceTargetId());
         }
         else
         {
             deviceInfo = recognitionManager.GetDeviceInfo(deviceId);
-            recognitionManager.OnTargetRecognized(deviceId, gameObject.name);
+            currentDeviceInfo = deviceInfo;
+            recognitionManager.OnTargetRecognized(deviceId, GetSourceTargetId());
         }
 
-        if (deviceInfo != null && recognitionManager.CanShowTargetInfoCards() && !ARTargetInfoCard.GlobalSuppressed)
+        if (deviceInfo != null && recognitionManager.ShouldShowTargetInfoCard(deviceInfo, GetSourceTargetId()))
         {
-            if (targetInfoCard == null)
-            {
-                targetInfoCard = GetComponent<ARTargetInfoCard>();
-            }
-
-            if (targetInfoCard == null)
-            {
-                Debug.LogWarning("VuforiaRecognitionHandler is missing ARTargetInfoCard. Adding a temporary fallback card.");
-                targetInfoCard = gameObject.AddComponent<ARTargetInfoCard>();
-            }
-
-            targetInfoCard.Show(deviceInfo, recognitionManager);
+            ShowInfoCard(deviceInfo);
+        }
+        else if (targetInfoCard != null)
+        {
+            targetInfoCard.Hide();
         }
     }
 
@@ -151,7 +149,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
 
         if (recognitionManager != null)
         {
-            recognitionManager.OnTargetLost(gameObject.name);
+            recognitionManager.OnTargetLost(GetSourceTargetId());
         }
 
         if (targetInfoCard != null)
@@ -173,5 +171,44 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         }
 
         return gameObject.name;
+    }
+
+    private string GetSourceTargetId()
+    {
+        string targetName = GetTargetName();
+        return string.IsNullOrWhiteSpace(targetName) ? gameObject.name : targetName;
+    }
+
+    private void RefreshTargetInfoCardVisibility()
+    {
+        if (!isCurrentlyVisible || currentDeviceInfo == null || recognitionManager == null)
+        {
+            return;
+        }
+
+        if (recognitionManager.ShouldShowTargetInfoCard(currentDeviceInfo, GetSourceTargetId()))
+        {
+            ShowInfoCard(currentDeviceInfo);
+        }
+        else if (targetInfoCard != null)
+        {
+            targetInfoCard.Hide();
+        }
+    }
+
+    private void ShowInfoCard(EquipmentData deviceInfo)
+    {
+        if (targetInfoCard == null)
+        {
+            targetInfoCard = GetComponent<ARTargetInfoCard>();
+        }
+
+        if (targetInfoCard == null)
+        {
+            Debug.LogWarning("VuforiaRecognitionHandler is missing ARTargetInfoCard. Adding a temporary fallback card.");
+            targetInfoCard = gameObject.AddComponent<ARTargetInfoCard>();
+        }
+
+        targetInfoCard.Show(deviceInfo, recognitionManager);
     }
 }

@@ -18,6 +18,8 @@ public class ARTargetInfoCard : MonoBehaviour
     private EquipmentData currentDeviceInfo;
     private RecognitionManager recognitionManager;
 
+    public bool IsVisible => cardRoot != null && cardRoot.activeSelf;
+
     private void Awake()
     {
         EnsureEventSystem();
