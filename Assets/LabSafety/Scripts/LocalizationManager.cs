@@ -56,8 +56,6 @@ public class LocalizationManager : MonoBehaviour
         { "ai.mainRisk", E("What is the main risk?", "主要风险是什么？") },
         { "ai.emergency", E("Emergency?", "如何应急？") },
         { "ai.safeUse", E("Use safely?", "如何安全使用？") },
-        { "ai.compare", E("Compare", "对比") },
-        { "ai.noCompare", E("No comparison", "不对比") },
         { "ai.ask", E("Ask the AI tutor about this equipment.", "向 AI 导师询问当前设备。") },
         { "ai.send", E("Send", "发送") },
         { "module.scroll", E("Scroll to the bottom to unlock completion.", "滑动到内容底部后可完成本项。") },

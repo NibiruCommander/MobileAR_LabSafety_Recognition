@@ -19,30 +19,29 @@ public class AIChatService : MonoBehaviour
     public string Ask(
         EquipmentData equipmentData,
         string question,
-        IReadOnlyList<EquipmentData> availableEquipments = null,
-        string comparisonEquipmentId = null)
+        IReadOnlyList<EquipmentData> availableEquipments = null)
     {
         if (equipmentData == null)
         {
             return LocalizationManager.IsChinese ? "请先选择一个已识别设备。" : "Please select a recognized equipment first.";
         }
 
-        bool isComparisonQuestion = IsComparisonQuestion(question);
-        EquipmentData comparisonEquipment = ResolveComparisonEquipment(
+        List<EquipmentData> mentionedEquipments = ResolveMentionedEquipments(
             equipmentData,
             question,
-            availableEquipments,
-            comparisonEquipmentId
+            availableEquipments
         );
 
-        if (isComparisonQuestion || comparisonEquipment != null)
+        if (mentionedEquipments.Count > 0)
         {
-            if (comparisonEquipment == null)
-            {
-                return BuildComparisonSelectionPrompt(equipmentData, availableEquipments);
-            }
+            return BuildExpandedScopeAnswer(equipmentData, mentionedEquipments, question);
+        }
 
-            return BuildComparisonAnswer(equipmentData, comparisonEquipment);
+        if (IsAmbiguousOtherEquipmentQuestion(question))
+        {
+            return LocalizationManager.IsChinese
+                ? $"当前只使用 {equipmentData.LocalizedDisplayName} 的资料。你如果想问另一台设备，请直接说出设备名称，例如“砂带机”和“数控雕刻机”。"
+                : $"I am only using {equipmentData.LocalizedDisplayName} right now. If you want to include another device, please name it explicitly, for example “belt sander” or “CNC engraving machine.”";
         }
 
         if (LocalizationManager.IsChinese)
@@ -109,7 +108,24 @@ public class AIChatService : MonoBehaviour
         return $"模拟 AI 导师 - {equipmentData.LocalizedDisplayName}\n风险等级：{equipmentData.LocalizedRiskLevel}\n风险：{equipmentData.LocalizedRiskDescription}\n操作：{equipmentData.LocalizedOperationGuide}\n注意事项：{equipmentData.LocalizedPrecautions}\n应急：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
     }
 
-    private static bool IsComparisonQuestion(string question)
+    private static bool IsAmbiguousOtherEquipmentQuestion(string question)
+    {
+        if (string.IsNullOrWhiteSpace(question))
+        {
+            return false;
+        }
+
+        string normalized = question.ToLowerInvariant();
+        return normalized.Contains("another") ||
+               normalized.Contains("other device") ||
+               normalized.Contains("other equipment") ||
+               normalized.Contains("另一台") ||
+               normalized.Contains("其他设备") ||
+               normalized.Contains("别的设备") ||
+               normalized.Contains("那个设备");
+    }
+
+    private static bool IsRelationshipQuestion(string question)
     {
         if (string.IsNullOrWhiteSpace(question))
         {
@@ -130,45 +146,35 @@ public class AIChatService : MonoBehaviour
                normalized.Contains("哪个更");
     }
 
-    private static EquipmentData ResolveComparisonEquipment(
+    private static List<EquipmentData> ResolveMentionedEquipments(
         EquipmentData activeEquipment,
         string question,
-        IReadOnlyList<EquipmentData> availableEquipments,
-        string explicitComparisonEquipmentId)
+        IReadOnlyList<EquipmentData> availableEquipments)
     {
+        List<EquipmentData> matches = new List<EquipmentData>();
         if (availableEquipments == null || activeEquipment == null)
         {
-            return null;
-        }
-
-        if (!string.IsNullOrWhiteSpace(explicitComparisonEquipmentId))
-        {
-            EquipmentData explicitMatch = availableEquipments.FirstOrDefault(equipment =>
-                equipment != null &&
-                equipment.Id == explicitComparisonEquipmentId &&
-                equipment.Id != activeEquipment.Id);
-
-            if (explicitMatch != null)
-            {
-                return explicitMatch;
-            }
+            return matches;
         }
 
         if (string.IsNullOrWhiteSpace(question))
         {
-            return null;
+            return matches;
         }
 
         string normalizedQuestion = NormalizeForMatching(question);
-        return availableEquipments.FirstOrDefault(equipment =>
+        return availableEquipments.Where(equipment =>
             equipment != null &&
             equipment.Id != activeEquipment.Id &&
+            !equipment.isDemoPlaceholder &&
             (
                 ContainsToken(normalizedQuestion, equipment.Id) ||
                 ContainsToken(normalizedQuestion, equipment.DisplayName) ||
                 ContainsToken(normalizedQuestion, equipment.nameCN) ||
                 ContainsToken(normalizedQuestion, equipment.deviceName)
-            ));
+            ))
+            .Take(3)
+            .ToList();
     }
 
     private static bool ContainsToken(string normalizedQuestion, string candidate)
@@ -188,43 +194,27 @@ public class AIChatService : MonoBehaviour
             : text.Trim().ToLowerInvariant().Replace("-", "_").Replace(" ", string.Empty);
     }
 
-    private static string BuildComparisonSelectionPrompt(EquipmentData activeEquipment, IReadOnlyList<EquipmentData> availableEquipments)
+    private static string BuildExpandedScopeAnswer(EquipmentData activeEquipment, List<EquipmentData> mentionedEquipments, string question)
     {
-        List<EquipmentData> candidates = availableEquipments == null
-            ? new List<EquipmentData>()
-            : availableEquipments
-                .Where(equipment => equipment != null && equipment.Id != activeEquipment.Id && !equipment.isDemoPlaceholder)
-                .ToList();
-
-        if (candidates.Count == 0)
+        if (mentionedEquipments.Count == 1 && IsRelationshipQuestion(question))
         {
-            return LocalizationManager.IsChinese
-                ? $"当前标签只包含 {activeEquipment.LocalizedDisplayName} 的资料。暂时没有可对比设备。"
-                : $"The current tag only contains {activeEquipment.LocalizedDisplayName}. No comparison equipment is available yet.";
+            return BuildTwoEquipmentAnswer(activeEquipment, mentionedEquipments[0]);
         }
 
-        string candidateList = string.Join(
-            LocalizationManager.IsChinese ? "\n" : "\n",
-            candidates.Select(item => LocalizationManager.IsChinese
-                ? $"- {item.LocalizedDisplayName}（{item.Id}）"
-                : $"- {item.LocalizedDisplayName} ({item.Id})"));
-
         return LocalizationManager.IsChinese
-            ? $"请选择或明确说出要与 {activeEquipment.LocalizedDisplayName} 对比的设备。\n\n可对比设备：\n{candidateList}\n\n安全边界：AI 只会使用当前设备和被指定设备的资料，不会检索全实验室。"
-            : $"Please select or name the equipment to compare with {activeEquipment.LocalizedDisplayName}.\n\nAvailable comparison equipment:\n{candidateList}\n\nSafety boundary: the AI only uses the active equipment and the selected comparison equipment, not the full lab library.";
+            ? BuildChineseMultiEquipmentAnswer(activeEquipment, mentionedEquipments)
+            : BuildEnglishMultiEquipmentAnswer(activeEquipment, mentionedEquipments);
     }
 
-    private static string BuildComparisonAnswer(EquipmentData activeEquipment, EquipmentData comparisonEquipment)
+    private static string BuildTwoEquipmentAnswer(EquipmentData a, EquipmentData b)
     {
-        return LocalizationManager.IsChinese
-            ? BuildChineseComparison(activeEquipment, comparisonEquipment)
-            : BuildEnglishComparison(activeEquipment, comparisonEquipment);
+        return LocalizationManager.IsChinese ? BuildChineseTwoEquipmentAnswer(a, b) : BuildEnglishTwoEquipmentAnswer(a, b);
     }
 
-    private static string BuildChineseComparison(EquipmentData a, EquipmentData b)
+    private static string BuildChineseTwoEquipmentAnswer(EquipmentData a, EquipmentData b)
     {
         return
-            $"受控设备对比：{a.LocalizedDisplayName} vs {b.LocalizedDisplayName}\n\n" +
+            $"已同时参考：{a.LocalizedDisplayName}、{b.LocalizedDisplayName}\n\n" +
             $"用途/定位：\n- {a.LocalizedDisplayName}：{a.LocalizedTrainingTip}\n- {b.LocalizedDisplayName}：{b.LocalizedTrainingTip}\n\n" +
             $"主要风险差异：\n- {a.LocalizedDisplayName}：{a.LocalizedRiskDescription}\n- {b.LocalizedDisplayName}：{b.LocalizedRiskDescription}\n\n" +
             $"操作前与安全检查：\n- {a.LocalizedDisplayName}：{a.LocalizedOperationGuide}\n- {b.LocalizedDisplayName}：{b.LocalizedOperationGuide}\n\n" +
@@ -233,16 +223,34 @@ public class AIChatService : MonoBehaviour
             $"边界：本回答只使用 {a.Id} 和 {b.Id} 两台设备的资料，不扩展到其他设备。";
     }
 
-    private static string BuildEnglishComparison(EquipmentData a, EquipmentData b)
+    private static string BuildEnglishTwoEquipmentAnswer(EquipmentData a, EquipmentData b)
     {
         return
-            $"Controlled equipment comparison: {a.LocalizedDisplayName} vs {b.LocalizedDisplayName}\n\n" +
+            $"Using records for: {a.LocalizedDisplayName}, {b.LocalizedDisplayName}\n\n" +
             $"Use / training focus:\n- {a.LocalizedDisplayName}: {a.LocalizedTrainingTip}\n- {b.LocalizedDisplayName}: {b.LocalizedTrainingTip}\n\n" +
             $"Main risk difference:\n- {a.LocalizedDisplayName}: {a.LocalizedRiskDescription}\n- {b.LocalizedDisplayName}: {b.LocalizedRiskDescription}\n\n" +
             $"Pre-operation and safety checks:\n- {a.LocalizedDisplayName}: {a.LocalizedOperationGuide}\n- {b.LocalizedDisplayName}: {b.LocalizedOperationGuide}\n\n" +
             $"Emergency response difference:\n- {a.LocalizedDisplayName}: {a.LocalizedEmergencyResponse}\n- {b.LocalizedDisplayName}: {b.LocalizedEmergencyResponse}\n\n" +
             $"Review status: {BuildReviewNotice(a, b, false)}\n\n" +
             $"Boundary: this answer only uses records for {a.Id} and {b.Id}; it does not search the full lab library.";
+    }
+
+    private static string BuildChineseMultiEquipmentAnswer(EquipmentData activeEquipment, List<EquipmentData> mentionedEquipments)
+    {
+        string equipmentList = string.Join("、", mentionedEquipments.Select(equipment => equipment.LocalizedDisplayName));
+        string details = string.Join("\n\n", mentionedEquipments.Select(equipment =>
+            $"{equipment.LocalizedDisplayName}：\n风险：{equipment.LocalizedRiskDescription}\n操作：{equipment.LocalizedOperationGuide}\n应急：{equipment.LocalizedEmergencyResponse}"));
+
+        return $"已同时参考当前设备 {activeEquipment.LocalizedDisplayName}，以及问题中明确提到的 {equipmentList}。\n\n当前设备：\n风险：{activeEquipment.LocalizedRiskDescription}\n操作：{activeEquipment.LocalizedOperationGuide}\n应急：{activeEquipment.LocalizedEmergencyResponse}\n\n提到的其他设备：\n{details}\n\n边界：本回答只使用当前设备和问题中明确提到的设备资料。{BuildReviewNotice(activeEquipment, mentionedEquipments, true)}";
+    }
+
+    private static string BuildEnglishMultiEquipmentAnswer(EquipmentData activeEquipment, List<EquipmentData> mentionedEquipments)
+    {
+        string equipmentList = string.Join(", ", mentionedEquipments.Select(equipment => equipment.LocalizedDisplayName));
+        string details = string.Join("\n\n", mentionedEquipments.Select(equipment =>
+            $"{equipment.LocalizedDisplayName}:\nRisk: {equipment.LocalizedRiskDescription}\nOperation: {equipment.LocalizedOperationGuide}\nEmergency: {equipment.LocalizedEmergencyResponse}"));
+
+        return $"Using the active equipment record for {activeEquipment.LocalizedDisplayName}, plus explicitly mentioned equipment: {equipmentList}.\n\nActive equipment:\nRisk: {activeEquipment.LocalizedRiskDescription}\nOperation: {activeEquipment.LocalizedOperationGuide}\nEmergency: {activeEquipment.LocalizedEmergencyResponse}\n\nMentioned equipment:\n{details}\n\nBoundary: this answer only uses the active equipment and equipment explicitly named in the question. {BuildReviewNotice(activeEquipment, mentionedEquipments, false)}";
     }
 
     private static string BuildReviewNotice(EquipmentData a, EquipmentData b, bool chinese)
@@ -256,5 +264,18 @@ public class AIChatService : MonoBehaviour
         return chinese
             ? "至少一台设备仍为草稿/待审核内容，正式操作和考核必须以老师或实验室负责人确认为准。"
             : "At least one equipment record is still draft/review pending. Formal operation and assessment must follow teacher or lab owner approval.";
+    }
+
+    private static string BuildReviewNotice(EquipmentData activeEquipment, List<EquipmentData> mentionedEquipments, bool chinese)
+    {
+        bool draft = activeEquipment.IsDraftContent || mentionedEquipments.Any(equipment => equipment.IsDraftContent);
+        if (!draft)
+        {
+            return chinese ? "这些设备资料均标记为已审核。" : "All referenced equipment records are marked as reviewed.";
+        }
+
+        return chinese
+            ? "至少一个设备条目仍为草稿/待审核内容，正式操作和考核必须以老师或实验室负责人确认为准。"
+            : "At least one referenced equipment record is still draft/review pending. Formal operation and assessment must follow teacher or lab owner approval.";
     }
 }

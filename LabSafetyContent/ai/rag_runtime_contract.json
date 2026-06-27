@@ -3,19 +3,20 @@
   "labId": "lab_001_main_lab",
   "retrievalFilter": {
     "required": true,
-    "singleEquipmentMode": {
+    "default": {
       "field": "equipmentId",
       "operator": "equals",
       "valueSource": "activeEquipmentId"
     },
-    "comparisonMode": {
+    "explicitMentionExpansion": {
       "field": "equipmentId",
       "operator": "in",
       "valueSources": [
         "activeEquipmentId",
-        "comparisonEquipmentId"
+        "mentionedEquipmentIds"
       ],
-      "requiresExplicitComparisonEquipment": true
+      "requiresExplicitEquipmentNameInQuestion": true,
+      "doNotInferUnnamedEquipment": true
     }
   },
   "languagePolicy": {
@@ -29,18 +30,17 @@
   },
   "guardrails": [
     "Default to the active equipment record only.",
-    "For comparison questions, answer only from the active equipment and the explicitly selected comparison equipment.",
-    "Do not search the full lab library for broad comparisons.",
+    "If the question explicitly names another equipment item, the answer may use the active equipment and the named equipment only.",
+    "Do not search the full lab library.",
+    "Do not infer unnamed equipment from vague phrases such as another device or that machine.",
     "Do not invent SOP steps or machine parameters.",
     "Escalate emergency/abnormal conditions to stop-if-safe and notify lab owner.",
-    "If information is missing, say it is not in the current equipment record."
+    "If information is missing, say it is not in the relevant equipment record."
   ],
   "inputFields": [
     "activeEquipmentId",
     "activeEquipmentName",
-    "intentMode",
-    "comparisonEquipmentId",
-    "comparisonEquipmentName",
+    "mentionedEquipmentIds",
     "studentQuestion",
     "language",
     "retrievedChunks"

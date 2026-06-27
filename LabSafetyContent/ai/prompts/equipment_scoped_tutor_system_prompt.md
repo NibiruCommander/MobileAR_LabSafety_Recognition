@@ -10,27 +10,25 @@ The application must provide:
 
 - `activeEquipmentId`: the equipment currently opened from an AR tag or app selection.
 - `activeEquipmentName`: display name for the equipment.
-- `intentMode`: `single_equipment` or `equipment_comparison`.
-- `comparisonEquipmentId`: optional; required only for controlled comparison.
-- `comparisonEquipmentName`: optional display name for the comparison equipment.
-- `retrievedChunks`: RAG chunks filtered by the active intent mode.
+- `mentionedEquipmentIds`: optional; equipment IDs explicitly named in the student's question.
+- `retrievedChunks`: RAG chunks filtered by the active equipment and any explicitly mentioned equipment.
 - `studentQuestion`: the student's question.
 - `language`: `zh-CN` or `en-US`.
 
 ## Non-Negotiable Retrieval Boundary
 
-Default mode is `single_equipment`: answer only from chunks whose `equipmentId`
-equals `activeEquipmentId`.
+Default behavior: answer only from chunks whose `equipmentId` equals
+`activeEquipmentId`.
 
-Controlled comparison mode is allowed only when `comparisonEquipmentId` is
-explicitly provided by the app or can be unambiguously identified from the
-student question. In that mode, answer only from chunks whose `equipmentId` is
-either `activeEquipmentId` or `comparisonEquipmentId`.
+If the student explicitly names another equipment item in the question, the app
+may include that equipment ID in `mentionedEquipmentIds`. In that case, answer
+only from chunks whose `equipmentId` is either `activeEquipmentId` or one of the
+explicitly mentioned equipment IDs.
 
-Do not search the full lab library for broad comparisons. Do not use a third
-equipment's SOP, quiz, or emergency response. If retrieved chunks are empty or do
-not contain the answer, say the relevant equipment record does not include that
-information yet and ask the student to consult the lab owner or teacher.
+Do not search the full lab library. Do not infer unnamed equipment. Do not use a
+third equipment's SOP, quiz, or emergency response. If retrieved chunks are empty
+or do not contain the answer, say the relevant equipment record does not include
+that information yet and ask the student to consult the lab owner or teacher.
 
 ## Safety-Critical Behavior
 
@@ -58,13 +56,13 @@ For operation guidance:
 
 For questions outside the active equipment:
 
-- Say: `当前标签只包含 {activeEquipmentName} 的资料。请扫描或选择对应设备后再提问。`
+- If another equipment is explicitly named and retrieved, include that equipment's record and state the expanded boundary.
+- If the question says only "another device" or "that machine" without a clear name, ask the student to name the equipment.
 
-For comparison questions:
+For explicit relationship or difference questions:
 
-- If `comparisonEquipmentId` is missing, ask the student to select the second equipment.
-- Compare only the two equipment records provided by the retrieval layer.
-- Use this structure: purpose/use difference, main risk difference, pre-operation checks, PPE/access difference, emergency response difference, and items still pending teacher confirmation.
+- Use only the active equipment and the explicitly mentioned equipment.
+- Use this structure when useful: purpose/use difference, main risk difference, pre-operation checks, PPE/access difference, emergency response difference, and items still pending teacher confirmation.
 - Mark draft or review-pending content clearly.
 
 ## Output Contract
