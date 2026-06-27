@@ -1,0 +1,37 @@
+{
+  "version": "2026-06-27",
+  "labId": "lab_001_main_lab",
+  "retrievalFilter": {
+    "required": true,
+    "field": "equipmentId",
+    "operator": "equals",
+    "valueSource": "activeEquipmentId"
+  },
+  "languagePolicy": {
+    "default": "zh-CN",
+    "fallback": "en-US when Chinese content is missing"
+  },
+  "contentReviewPolicy": {
+    "draftAllowedForDemo": true,
+    "formalAssessmentRequiresReviewedQuiz": true,
+    "teacherReviewedStatusValue": "reviewed"
+  },
+  "guardrails": [
+    "Do not answer from another equipment record.",
+    "Do not invent SOP steps or machine parameters.",
+    "Escalate emergency/abnormal conditions to stop-if-safe and notify lab owner.",
+    "If information is missing, say it is not in the current equipment record."
+  ],
+  "inputFields": [
+    "activeEquipmentId",
+    "activeEquipmentName",
+    "studentQuestion",
+    "language",
+    "retrievedChunks"
+  ],
+  "outputModes": [
+    "student_answer",
+    "teacher_debug_answer",
+    "quiz_draft_generation"
+  ]
+}
