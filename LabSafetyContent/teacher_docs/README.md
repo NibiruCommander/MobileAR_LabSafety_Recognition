@@ -13,4 +13,4 @@ The `.docx` version is generated for convenient sharing. The Markdown version is
 
 Render QA note:
 
-- `DOCX_QA_NOTE.md` records the current local render limitation. The DOCX was structurally checked, but this Mac could not render it to PNG because the bundled LibreOffice runtime is missing a native dependency.
+- `DOCX_QA_NOTE.md` records the completed DOCX structural and render QA. The earlier local LibreOffice dependency issue was fixed by installing `little-cms2` and `fontconfig`, and the DOCX was rendered to PNG pages for visual inspection.
