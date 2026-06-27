@@ -3,9 +3,20 @@
   "labId": "lab_001_main_lab",
   "retrievalFilter": {
     "required": true,
-    "field": "equipmentId",
-    "operator": "equals",
-    "valueSource": "activeEquipmentId"
+    "singleEquipmentMode": {
+      "field": "equipmentId",
+      "operator": "equals",
+      "valueSource": "activeEquipmentId"
+    },
+    "comparisonMode": {
+      "field": "equipmentId",
+      "operator": "in",
+      "valueSources": [
+        "activeEquipmentId",
+        "comparisonEquipmentId"
+      ],
+      "requiresExplicitComparisonEquipment": true
+    }
   },
   "languagePolicy": {
     "default": "zh-CN",
@@ -17,7 +28,9 @@
     "teacherReviewedStatusValue": "reviewed"
   },
   "guardrails": [
-    "Do not answer from another equipment record.",
+    "Default to the active equipment record only.",
+    "For comparison questions, answer only from the active equipment and the explicitly selected comparison equipment.",
+    "Do not search the full lab library for broad comparisons.",
     "Do not invent SOP steps or machine parameters.",
     "Escalate emergency/abnormal conditions to stop-if-safe and notify lab owner.",
     "If information is missing, say it is not in the current equipment record."
@@ -25,6 +38,9 @@
   "inputFields": [
     "activeEquipmentId",
     "activeEquipmentName",
+    "intentMode",
+    "comparisonEquipmentId",
+    "comparisonEquipmentName",
     "studentQuestion",
     "language",
     "retrievedChunks"

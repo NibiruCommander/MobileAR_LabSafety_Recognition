@@ -1,5 +1,5 @@
 {
-  "laboratoryId": "lab_safety_demo",
+  "laboratoryId": "lab_001_main_lab",
   "laboratoryName": "AR Lab Safety Demo Room",
   "studentDisplayName": "Demo Student",
   "studentIdentifier": "Login not connected",
@@ -68,7 +68,9 @@
           "explanation": "Abnormal vibration can indicate imbalance or rotor problems. Stop the run and wait until the rotor fully stops.",
           "explanationCN": "异常振动可能表示配平或转子存在问题，应停止运行并等待转子完全停止。"
         }
-      ]
+      ],
+      "sourceDocuments": [],
+      "contentReviewStatus": "demo_or_draft"
     },
     {
       "deviceId": "bottle_01",
@@ -134,7 +136,9 @@
           "explanation": "Glare and reflection reduce visible feature points, making tracking less stable.",
           "explanationCN": "眩光和反射会减少可见特征点，使跟踪稳定性下降。"
         }
-      ]
+      ],
+      "sourceDocuments": [],
+      "contentReviewStatus": "demo_or_draft"
     },
     {
       "deviceId": "umbrella_01",
@@ -167,7 +171,9 @@
         "umbrella_top",
         "umbrella_bottom"
       ],
-      "quizQuestions": []
+      "quizQuestions": [],
+      "sourceDocuments": [],
+      "contentReviewStatus": "demo_placeholder"
     },
     {
       "deviceId": "cup_01",
@@ -198,7 +204,9 @@
         "cup_face",
         "cup_back"
       ],
-      "quizQuestions": []
+      "quizQuestions": [],
+      "sourceDocuments": [],
+      "contentReviewStatus": "demo_placeholder"
     },
     {
       "deviceId": "four_axis_001",
@@ -261,7 +269,191 @@
           "explanation": "The targets are recognition anchors. They all identify the same physical equipment.",
           "explanationCN": "这些 target 是识别锚点，它们共同指向同一台真实设备。"
         }
-      ]
+      ],
+      "sourceDocuments": [
+        "Lab001_CoreTargets Vuforia image target archive",
+        "four_axis_001 review packet placeholder"
+      ],
+      "contentReviewStatus": "draft_teacher_review_pending",
+      "sourceSummary": "Real multi-angle recognition target connected to the AR flow. Formal SOP content is still pending lab-owner review.",
+      "sourceSummaryCN": "已接入 AR 流程的真实多角度识别目标。正式 SOP 内容仍等待实验室负责人审核补充。",
+      "isReferenceOnly": false
+    },
+    {
+      "deviceId": "beltsanding_001",
+      "equipmentId": "beltsanding_001",
+      "deviceName": "Belt Sander",
+      "name": "Belt Sander",
+      "nameCN": "砂带机",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "砂带高速运动可能卷入手指、衣物或松散物品。; 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。; 工件未握稳可能被砂带带走或弹出。",
+      "riskDescription": "砂带高速运动可能卷入手指、衣物或松散物品。; 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。; 工件未握稳可能被砂带带走或弹出。",
+      "riskDescriptionCN": "• 砂带高速运动可能卷入手指、衣物或松散物品。\n• 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。\n• 工件未握稳可能被砂带带走或弹出。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 佩戴护目镜。\n2. 将电源开关打到 ON。\n3. 自由打磨时站在设备侧面，双手拿牢工件进行打磨。\n4. 固定打磨时先调整角度调节器到所需角度。\n5. 固定打磨时人员站在设备侧面，将工件放在工作台上实施打磨。\n6. 结束后将开关打到 OFF。",
+      "precautions": "不要正对砂带站立，优先站在设备侧面。; 打磨前确认工件可稳定握持或稳定放置。; 避免手指靠近砂带运动区域。; 长发、宽松袖口和挂绳应收紧。",
+      "precautionsCN": "• 不要正对砂带站立，优先站在设备侧面。\n• 打磨前确认工件可稳定握持或稳定放置。\n• 避免手指靠近砂带运动区域。\n• 长发、宽松袖口和挂绳应收紧。",
+      "emergencyAction": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
+      "emergencyResponse": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
+      "emergencyResponseCN": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "What PPE is required before using the belt sander?",
+      "assessmentPlaceholderCN": "使用砂带机前必须佩戴哪类防护用品？",
+      "aiContextNote": "Use only content for equipmentId beltsanding_001. This runtime export is a draft until teacher review is complete. Reference-only entry: use for controlled comparison and materials preview, not as a scan-ready training item yet.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What PPE is required before using the belt sander?",
+          "questionCN": "使用砂带机前必须佩戴哪类防护用品？",
+          "options": [
+            "Safety goggles",
+            "Disposable gloves only",
+            "Headphones"
+          ],
+          "optionsCN": [
+            "护目镜",
+            "一次性手套即可",
+            "耳机"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The SOP requires safety goggles.",
+          "explanationCN": "SOP 明确要求佩戴护目镜。"
+        },
+        {
+          "question": "Where should the operator stand during freehand sanding?",
+          "questionCN": "自由打磨时人员应站在哪里？",
+          "options": [
+            "At the side of the machine",
+            "Directly in front of the belt",
+            "Far behind the machine"
+          ],
+          "optionsCN": [
+            "设备侧面",
+            "砂带正前方",
+            "设备后方越远越好"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The SOP states the operator should stand at the side and hold the workpiece firmly.",
+          "explanationCN": "SOP 写明自由打磨时站在设备侧面并拿牢工件。"
+        },
+        {
+          "question": "How should the machine be shut down after use?",
+          "questionCN": "结束使用后应如何关闭设备？",
+          "options": [
+            "Turn the switch to OFF",
+            "Pull any cable",
+            "Leave the belt running"
+          ],
+          "optionsCN": [
+            "将开关打到 OFF",
+            "拔掉任意线缆",
+            "让砂带自然一直运行"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The final SOP step is switching the machine OFF.",
+          "explanationCN": "SOP 最后一步是将开关打到 OFF。"
+        }
+      ],
+      "isReferenceOnly": true,
+      "contentReviewStatus": "draft_teacher_review_pending",
+      "sourceDocuments": [
+        "beltsanding_001 review packet",
+        "LabSafetyContent RAG chunks for beltsanding_001"
+      ],
+      "sourceSummaryCN": "砂带机 已整理为设备级教学内容、RAG 知识块和题目草稿；当前用于资料展示和受控设备对比，等待 Vuforia target 和老师审核后进入正式扫描培训。",
+      "sourceSummary": "Belt Sander has organized teaching content, RAG chunks and draft quiz items. It is available for materials display and controlled comparison until Vuforia targets and teacher review are complete."
+    },
+    {
+      "deviceId": "cncengraving_001",
+      "equipmentId": "cncengraving_001",
+      "deviceName": "CNC Engraving Machine",
+      "name": "CNC Engraving Machine",
+      "nameCN": "数控雕刻机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。; 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。; 吸盘未清洗或吸附不足可能导致工件松动。",
+      "riskDescription": "主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。; 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。; 吸盘未清洗或吸附不足可能导致工件松动。",
+      "riskDescriptionCN": "• 主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。\n• 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。\n• 吸盘未清洗或吸附不足可能导致工件松动。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 开机：总电源上电，打开控制系统并登录，旋转主机电源钥匙，依次执行回参考点、正压吹气、照明、自动冷却、ALL。\n2. 暖机：进入 MDI 和参数化编程，选择暖机程序并设置参数后启动。\n3. 程序加载：插入 U 盘，在编辑模式打开程序文件，选择 NC 格式，核对 T 与 H 数值后编译。\n4. 换刀：点动模式下按松拉刀按钮装刀，在弹框输入目标刀位，并通过 MDI/F7/E2 执行预设换刀程序。\n5. 对刀/原点设置：按 SOP 进入触碰式对刀或手轮模式，记录刀长和 G54 原点。\n6. 关机：退出系统，关闭电脑，切断设备总电源，确认运行灯熄灭。\n7. 使用后按流程清洗吸盘，否则可能造成设备损失。",
+      "precautions": "程序加载后必须核对刀补和刀长 T/H 数值。; 换刀和对刀流程必须按设备 SOP 执行。; 所有轴回零和加工指示灯状态需确认。; 未经培训不得独立操作。",
+      "precautionsCN": "• 程序加载后必须核对刀补和刀长 T/H 数值。\n• 换刀和对刀流程必须按设备 SOP 执行。\n• 所有轴回零和加工指示灯状态需确认。\n• 未经培训不得独立操作。",
+      "emergencyAction": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
+      "emergencyResponse": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
+      "emergencyResponseCN": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
+      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
+      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
+      "assessmentPlaceholder": "After loading a program, which two values should be checked for consistency?",
+      "assessmentPlaceholderCN": "程序加载后需要重点确认哪两个数值是否一致？",
+      "aiContextNote": "Use only content for equipmentId cncengraving_001. This runtime export is a draft until teacher review is complete. Reference-only entry: use for controlled comparison and materials preview, not as a scan-ready training item yet.",
+      "isDemoPlaceholder": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "After loading a program, which two values should be checked for consistency?",
+          "questionCN": "程序加载后需要重点确认哪两个数值是否一致？",
+          "options": [
+            "T and H",
+            "X and Y",
+            "Voltage and temperature"
+          ],
+          "optionsCN": [
+            "T 和 H",
+            "X 和 Y",
+            "电压和温度"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The program loading SOP requires checking the tool compensation and tool length values, T and H.",
+          "explanationCN": "程序加载 SOP 要求确认刀补和刀长，即 T 与 H 后面的数值。"
+        },
+        {
+          "question": "Why must the vacuum table/suction cups be cleaned after use?",
+          "questionCN": "数控雕刻机使用后为什么要清洗吸盘？",
+          "options": [
+            "To ensure later workpieces can be held securely",
+            "To improve the machine color",
+            "To reduce screen brightness"
+          ],
+          "optionsCN": [
+            "保证后续工件能再次吸紧",
+            "让设备颜色更好看",
+            "减少屏幕亮度"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The suction cleaning SOP states cleaning is needed so the workpiece can be held securely again.",
+          "explanationCN": "吸盘清洗 SOP 写明不清洗会影响再次吸紧并造成损失。"
+        },
+        {
+          "question": "What should be confirmed at the end of shutdown?",
+          "questionCN": "关机流程中最后应确认什么？",
+          "options": [
+            "The running indicator is off",
+            "The USB drive remains inserted",
+            "The spindle continues rotating"
+          ],
+          "optionsCN": [
+            "设备运行灯不亮",
+            "U盘还插着",
+            "主轴继续旋转"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The shutdown SOP confirms power-off by checking the running indicator is off.",
+          "explanationCN": "关机 SOP 要求确认设备运行灯不亮即关机成功。"
+        }
+      ],
+      "isReferenceOnly": true,
+      "contentReviewStatus": "draft_teacher_review_pending",
+      "sourceDocuments": [
+        "cncengraving_001 review packet",
+        "LabSafetyContent RAG chunks for cncengraving_001"
+      ],
+      "sourceSummaryCN": "数控雕刻机 已整理为设备级教学内容、RAG 知识块和题目草稿；当前用于资料展示和受控设备对比，等待 Vuforia target 和老师审核后进入正式扫描培训。",
+      "sourceSummary": "CNC Engraving Machine has organized teaching content, RAG chunks and draft quiz items. It is available for materials display and controlled comparison until Vuforia targets and teacher review are complete."
     }
   ]
 }

@@ -17,6 +17,11 @@ The AI tutor must be equipment-scoped. When a student scans or selects a device,
 the active `equipmentId` becomes the retrieval boundary. The tutor should not use
 another machine's SOP to answer the current machine's question.
 
+Controlled equipment comparison is the only exception. If the app explicitly
+provides a second equipment ID, the tutor may compare the active equipment with
+that selected equipment only. It must not search the whole lab library for broad
+comparisons.
+
 ## Files
 
 - `prompts/equipment_scoped_tutor_system_prompt.md`: system/developer prompt for the student-facing tutor.

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -53,10 +54,13 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private TMP_InputField firstAiInput;
     private TMP_Text firstAiResponseText;
+    private TMP_Dropdown firstComparisonDropdown;
     private TMP_InputField secondAiInput;
     private TMP_Text secondAiResponseText;
+    private TMP_Dropdown secondComparisonDropdown;
 
     private RecognitionManager recognitionManager;
+    private SafetyContentManager safetyContentManager;
     private TrainingProgressManager progressManager;
     private AIChatService aiChatService;
     private EquipmentData currentEquipment;
@@ -107,6 +111,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     public void SetRecognitionManager(RecognitionManager manager)
     {
         recognitionManager = manager;
+        safetyContentManager = manager == null ? safetyContentManager : manager.safetyContentManager;
     }
 
     public void Show(EquipmentData equipmentData)
@@ -116,6 +121,10 @@ public class SafetyDetailPanelUI : MonoBehaviour
         currentEquipment = equipmentData;
         progressManager = TrainingProgressManager.EnsureInstance();
         aiChatService = AIChatService.EnsureInstance();
+        if (safetyContentManager == null)
+        {
+            safetyContentManager = FindObjectOfType<SafetyContentManager>();
+        }
 
         if (panel != null)
         {
@@ -154,6 +163,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
         {
             return;
         }
+
+        RefreshComparisonDropdowns();
 
         if (firstLevelPage != null && firstLevelPage.activeSelf)
         {
@@ -240,9 +251,10 @@ public class SafetyDetailPanelUI : MonoBehaviour
         CreateModuleButton(ModuleType.Risk, "module.risk", new Vector2(0.54f, 0.60f), new Vector2(0.94f, 0.68f), () => OpenModule(ModuleType.Risk));
         CreateModuleButton(ModuleType.Operation, "module.operation", new Vector2(0.06f, 0.50f), new Vector2(0.46f, 0.58f), () => OpenModule(ModuleType.Operation));
         CreateModuleButton(ModuleType.Emergency, "module.emergency", new Vector2(0.54f, 0.50f), new Vector2(0.94f, 0.58f), () => OpenModule(ModuleType.Emergency));
-        CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.06f, 0.40f), new Vector2(0.94f, 0.48f), () => OpenModule(ModuleType.Quiz));
+        CreateModuleButton(ModuleType.Materials, "module.materials", new Vector2(0.06f, 0.40f), new Vector2(0.46f, 0.48f), () => OpenModule(ModuleType.Materials));
+        CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.54f, 0.40f), new Vector2(0.94f, 0.48f), () => OpenModule(ModuleType.Quiz));
 
-        BuildAIBar(firstLevelPage.transform, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.36f), out firstAiInput, out firstAiResponseText);
+        BuildAIBar(firstLevelPage.transform, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.36f), out firstAiInput, out firstAiResponseText, out firstComparisonDropdown);
 
         closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 28, new Vector2(0.30f, 0.03f), new Vector2(0.70f, 0.09f), Gold, TextDark);
         LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "training.scanBack");
@@ -267,7 +279,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         quizContentRoot = CreatePanel(secondLevelPage.transform, "QuizContentCard", new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.86f), CardWhite);
         BuildQuizContent();
 
-        BuildAIBar(secondLevelPage.transform, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.30f), out secondAiInput, out secondAiResponseText);
+        BuildAIBar(secondLevelPage.transform, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.30f), out secondAiInput, out secondAiResponseText, out secondComparisonDropdown);
     }
 
     private void BuildModuleScrollContent()
@@ -373,7 +385,13 @@ public class SafetyDetailPanelUI : MonoBehaviour
         continueButton.onClick.AddListener(() => quizLeaveConfirmRoot.SetActive(false));
     }
 
-    private void BuildAIBar(Transform parent, Vector2 anchorMin, Vector2 anchorMax, out TMP_InputField inputField, out TMP_Text responseText)
+    private void BuildAIBar(
+        Transform parent,
+        Vector2 anchorMin,
+        Vector2 anchorMax,
+        out TMP_InputField inputField,
+        out TMP_Text responseText,
+        out TMP_Dropdown comparisonDropdown)
     {
         GameObject aiRoot = CreatePanel(parent, "AIQA", anchorMin, anchorMax, DeepBlue);
 
@@ -381,16 +399,30 @@ public class SafetyDetailPanelUI : MonoBehaviour
         CreateChip(aiRoot.transform, "EmergencyChip", "ai.emergency", new Vector2(0.36f, 0.72f), new Vector2(0.67f, 0.94f), "What should I do in an emergency?", "发生紧急情况时应该怎么做？");
         CreateChip(aiRoot.transform, "SafeUseChip", "ai.safeUse", new Vector2(0.69f, 0.72f), new Vector2(0.97f, 0.94f), "How do I use this safely?", "如何安全使用这个设备？");
 
-        responseText = CreateText(aiRoot.transform, "AIResponse", 21, new Vector2(0.04f, 0.44f), new Vector2(0.96f, 0.68f), TextAlignmentOptions.TopLeft, CardWhite);
+        responseText = CreateText(aiRoot.transform, "AIResponse", 20, new Vector2(0.04f, 0.52f), new Vector2(0.96f, 0.68f), TextAlignmentOptions.TopLeft, CardWhite);
         LocalizedText.Bind(responseText, "ai.ask");
+
+        comparisonDropdown = CreateDropdown(aiRoot.transform, "ComparisonDropdown", new Vector2(0.04f, 0.39f), new Vector2(0.58f, 0.50f));
+        TMP_Dropdown capturedDropdown = comparisonDropdown;
+        TMP_Text capturedResponse = responseText;
+
+        Button compareButton = CreateButton(aiRoot.transform, "AICompare", "Compare", 21, new Vector2(0.61f, 0.39f), new Vector2(0.96f, 0.50f), TechBlue, Color.white);
+        LocalizedText.Bind(compareButton.GetComponentInChildren<TMP_Text>(), "ai.compare");
+        compareButton.onClick.AddListener(() =>
+        {
+            TMP_InputField activeInput = secondLevelPage.activeSelf ? secondAiInput : firstAiInput;
+            TMP_Text activeResponse = secondLevelPage.activeSelf ? secondAiResponseText : capturedResponse;
+            TMP_Dropdown activeDropdown = secondLevelPage.activeSelf ? secondComparisonDropdown : capturedDropdown;
+            activeInput.text = LocalizationManager.IsChinese ? "这两台设备有什么区别？" : "What is the difference between these two pieces of equipment?";
+            SendAIQuestion(activeInput, activeResponse, activeDropdown);
+        });
 
         inputField = CreateInputField(aiRoot.transform, "AIInput", "Ask a safety question...", new Vector2(0.04f, 0.10f), new Vector2(0.76f, 0.38f));
         TMP_InputField capturedInput = inputField;
-        TMP_Text capturedResponse = responseText;
 
         Button sendButton = CreateButton(aiRoot.transform, "AISend", "Send", 23, new Vector2(0.79f, 0.10f), new Vector2(0.96f, 0.38f), Gold, TextDark);
         LocalizedText.Bind(sendButton.GetComponentInChildren<TMP_Text>(), "ai.send");
-        sendButton.onClick.AddListener(() => SendAIQuestion(capturedInput, capturedResponse));
+        sendButton.onClick.AddListener(() => SendAIQuestion(capturedInput, capturedResponse, capturedDropdown));
 
         if (parent == secondLevelPage.transform)
         {
@@ -406,8 +438,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
         {
             TMP_InputField input = secondLevelPage.activeSelf ? secondAiInput : firstAiInput;
             TMP_Text response = secondLevelPage.activeSelf ? secondAiResponseText : firstAiResponseText;
+            TMP_Dropdown dropdown = secondLevelPage.activeSelf ? secondComparisonDropdown : firstComparisonDropdown;
             input.text = LocalizationManager.Choose(englishQuestion, chineseQuestion);
-            SendAIQuestion(input, response);
+            SendAIQuestion(input, response, dropdown);
         });
     }
 
@@ -440,6 +473,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
             ? $"风险等级：{currentEquipment.LocalizedRiskLevel}  |  点击模块继续培训。"
             : $"Risk Level: {currentEquipment.LocalizedRiskLevel}  |  Tap a module to continue training.";
         UpdateProgressUI();
+        RefreshComparisonDropdowns();
         RefreshModuleButtons();
     }
 
@@ -800,7 +834,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
                !quizFinished;
     }
 
-    private void SendAIQuestion(TMP_InputField inputField, TMP_Text responseText)
+    private void SendAIQuestion(TMP_InputField inputField, TMP_Text responseText, TMP_Dropdown comparisonDropdown)
     {
         if (inputField == null || responseText == null)
         {
@@ -808,7 +842,80 @@ public class SafetyDetailPanelUI : MonoBehaviour
         }
 
         string question = inputField.text;
-        responseText.text = aiChatService.Ask(currentEquipment, question);
+        string comparisonEquipmentId = GetSelectedComparisonEquipmentId(comparisonDropdown);
+        IReadOnlyList<EquipmentData> availableEquipments = safetyContentManager == null
+            ? null
+            : safetyContentManager.equipments;
+        responseText.text = aiChatService.Ask(currentEquipment, question, availableEquipments, comparisonEquipmentId);
+    }
+
+    private string GetSelectedComparisonEquipmentId(TMP_Dropdown comparisonDropdown)
+    {
+        if (comparisonDropdown == null || comparisonDropdown.value <= 0)
+        {
+            return null;
+        }
+
+        List<EquipmentData> candidates = GetComparisonCandidates();
+        int candidateIndex = comparisonDropdown.value - 1;
+        return candidateIndex >= 0 && candidateIndex < candidates.Count ? candidates[candidateIndex].Id : null;
+    }
+
+    private void RefreshComparisonDropdowns()
+    {
+        RefreshComparisonDropdown(firstComparisonDropdown);
+        RefreshComparisonDropdown(secondComparisonDropdown);
+    }
+
+    private void RefreshComparisonDropdown(TMP_Dropdown dropdown)
+    {
+        if (dropdown == null)
+        {
+            return;
+        }
+
+        int previousValue = dropdown.value;
+        dropdown.ClearOptions();
+        List<string> options = new List<string> { LocalizationManager.T("ai.noCompare") };
+        options.AddRange(GetComparisonCandidates().Select(equipment => equipment.LocalizedDisplayName));
+        dropdown.AddOptions(options);
+        dropdown.value = Mathf.Clamp(previousValue, 0, Mathf.Max(0, options.Count - 1));
+        dropdown.RefreshShownValue();
+    }
+
+    private List<EquipmentData> GetComparisonCandidates()
+    {
+        if (safetyContentManager == null || safetyContentManager.equipments == null || currentEquipment == null)
+        {
+            return new List<EquipmentData>();
+        }
+
+        return safetyContentManager.equipments
+            .Where(equipment => equipment != null &&
+                                equipment.Id != currentEquipment.Id &&
+                                !equipment.isDemoPlaceholder &&
+                                !string.IsNullOrWhiteSpace(equipment.LocalizedRiskDescription))
+            .OrderBy(equipment => equipment.LocalizedDisplayName)
+            .ToList();
+    }
+
+    private string GetMaterialsContent()
+    {
+        string reviewStatus = string.IsNullOrWhiteSpace(currentEquipment.contentReviewStatus)
+            ? (LocalizationManager.IsChinese ? "草稿/待审核" : "Draft / review pending")
+            : currentEquipment.contentReviewStatus;
+
+        string sourceSummary = string.IsNullOrWhiteSpace(currentEquipment.LocalizedSourceSummary)
+            ? (LocalizationManager.IsChinese ? "暂无独立资料摘要，当前使用设备条目中的整理内容。" : "No separate source summary yet. This page uses the organized equipment record.")
+            : currentEquipment.LocalizedSourceSummary;
+
+        string sourceDocuments = currentEquipment.sourceDocuments == null || currentEquipment.sourceDocuments.Count == 0
+            ? (LocalizationManager.IsChinese ? "暂无已登记源文件。" : "No source documents registered yet.")
+            : string.Join("\n", currentEquipment.sourceDocuments.Select(source => "- " + source));
+
+        return LocalizationManager.IsChinese
+            ? $"资料状态：{reviewStatus}\n参考资料：\n{sourceDocuments}\n\n资料摘要：\n{sourceSummary}\n\n后续扩展：这里可以接入设备照片、PDF 手册、老师 FAQ、审核后的题库和设备级 RAG 知识块。当前 AI 回答会优先约束在本设备资料内；设备对比必须明确选择第二台设备。"
+            : $"Content Status: {reviewStatus}\nSource Documents:\n{sourceDocuments}\n\nSource Summary:\n{sourceSummary}\n\nFuture extension: this page can link equipment photos, PDF manuals, teacher FAQs, reviewed quiz items, and equipment-scoped RAG chunks. The AI tutor remains bounded to this equipment unless a comparison equipment is explicitly selected.";
     }
 
     private QuizQuestion GetQuizQuestion(int questionIndex)
@@ -839,6 +946,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
             case ModuleType.Risk: return LocalizationManager.T("module.risk");
             case ModuleType.Operation: return LocalizationManager.T("module.operation");
             case ModuleType.Emergency: return LocalizationManager.T("module.emergency");
+            case ModuleType.Materials: return LocalizationManager.T("module.materials");
             case ModuleType.Quiz: return LocalizationManager.T("module.quiz");
             default: return moduleType.ToString();
         }
@@ -856,6 +964,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
                 return TrainingProgressManager.OperationItem;
             case ModuleType.Emergency:
                 return TrainingProgressManager.EmergencyItem;
+            case ModuleType.Materials:
+                return "Materials";
             case ModuleType.Quiz:
                 return TrainingProgressManager.QuizItem;
             default:
@@ -879,6 +989,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
                     : $"Operation Guide:\n{currentEquipment.LocalizedOperationGuide}\n\nPrecautions:\n{currentEquipment.LocalizedPrecautions}";
             case ModuleType.Emergency:
                 return currentEquipment.LocalizedEmergencyResponse;
+            case ModuleType.Materials:
+                return GetMaterialsContent();
             default:
                 return string.Empty;
         }
@@ -1071,6 +1183,61 @@ public class SafetyDetailPanelUI : MonoBehaviour
         return inputField;
     }
 
+    private static TMP_Dropdown CreateDropdown(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)
+    {
+        GameObject dropdownObject = CreatePanel(parent, name, anchorMin, anchorMax, Color.white);
+        TMP_Dropdown dropdown = dropdownObject.AddComponent<TMP_Dropdown>();
+
+        TMP_Text label = CreateText(dropdownObject.transform, name + "Label", 19, new Vector2(0.04f, 0f), new Vector2(0.92f, 1f), TextAlignmentOptions.Left, TextDark);
+        TMP_Text arrow = CreateText(dropdownObject.transform, name + "Arrow", 18, new Vector2(0.88f, 0f), new Vector2(0.98f, 1f), TextAlignmentOptions.Center, TextDark);
+        arrow.text = "▼";
+
+        GameObject template = CreatePanel(dropdownObject.transform, "Template", new Vector2(0f, -3.8f), new Vector2(1f, 0f), CardWhite);
+        RectTransform templateRect = template.GetComponent<RectTransform>();
+        templateRect.pivot = new Vector2(0.5f, 1f);
+
+        ScrollRect scrollRect = template.AddComponent<ScrollRect>();
+        scrollRect.horizontal = false;
+        scrollRect.vertical = true;
+
+        GameObject viewport = CreatePanel(template.transform, "Viewport", Vector2.zero, Vector2.one, new Color(1f, 1f, 1f, 0.02f));
+        Mask mask = viewport.AddComponent<Mask>();
+        mask.showMaskGraphic = false;
+        RectTransform viewportRect = viewport.GetComponent<RectTransform>();
+
+        GameObject content = new GameObject("Content");
+        content.transform.SetParent(viewport.transform, false);
+        RectTransform contentRect = content.AddComponent<RectTransform>();
+        contentRect.anchorMin = new Vector2(0f, 1f);
+        contentRect.anchorMax = new Vector2(1f, 1f);
+        contentRect.pivot = new Vector2(0.5f, 1f);
+        contentRect.sizeDelta = new Vector2(0f, 220f);
+
+        GameObject item = CreatePanel(content.transform, "Item", new Vector2(0f, 0.74f), new Vector2(1f, 1f), Color.white);
+        Toggle toggle = item.AddComponent<Toggle>();
+        toggle.targetGraphic = item.GetComponent<Image>();
+        RectTransform itemRect = item.GetComponent<RectTransform>();
+        itemRect.sizeDelta = new Vector2(0f, 46f);
+
+        TMP_Text itemText = CreateText(item.transform, "Item Label", 19, new Vector2(0.04f, 0f), new Vector2(0.96f, 1f), TextAlignmentOptions.Left, TextDark);
+
+        scrollRect.viewport = viewportRect;
+        scrollRect.content = contentRect;
+
+        dropdown.captionText = label;
+        dropdown.itemText = itemText;
+        dropdown.targetGraphic = dropdownObject.GetComponent<Image>();
+        dropdown.template = templateRect;
+        dropdown.options = new List<TMP_Dropdown.OptionData>
+        {
+            new TMP_Dropdown.OptionData(LocalizationManager.T("ai.noCompare"))
+        };
+        dropdown.value = 0;
+        dropdown.RefreshShownValue();
+        template.SetActive(false);
+        return dropdown;
+    }
+
     private static TMP_Text CreateText(Transform parent, string name, int fontSize, Vector2 anchorMin, Vector2 anchorMax, TextAlignmentOptions alignment, Color color)
     {
         GameObject textObject = new GameObject(name);
@@ -1162,6 +1329,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         Risk,
         Operation,
         Emergency,
+        Materials,
         Quiz
     }
 

@@ -45,7 +45,12 @@ public class EquipmentData
     public string assessmentPlaceholder;
     public string assessmentPlaceholderCN;
     public string aiContextNote;
+    public string contentReviewStatus;
+    public string sourceSummary;
+    public string sourceSummaryCN;
+    public List<string> sourceDocuments = new List<string>();
     public bool isDemoPlaceholder;
+    public bool isReferenceOnly;
     public List<string> targetNames = new List<string>();
     public List<QuizQuestion> quizQuestions = new List<QuizQuestion>();
 
@@ -65,6 +70,11 @@ public class EquipmentData
     public string LocalizedEmergencyResponse => LocalizationManager.Choose(EmergencyResponse, emergencyResponseCN);
     public string LocalizedTrainingTip => LocalizationManager.Choose(trainingTip, trainingTipCN);
     public string LocalizedAssessmentPlaceholder => LocalizationManager.Choose(assessmentPlaceholder, assessmentPlaceholderCN);
+    public string LocalizedSourceSummary => LocalizationManager.Choose(sourceSummary, sourceSummaryCN);
+    public bool HasRecognitionTargets => targetNames != null && targetNames.Count > 0;
+    public bool IsDraftContent => string.IsNullOrWhiteSpace(contentReviewStatus) ||
+                                  contentReviewStatus.ToLowerInvariant().Contains("draft") ||
+                                  contentReviewStatus.ToLowerInvariant().Contains("pending");
 }
 
 [Serializable]

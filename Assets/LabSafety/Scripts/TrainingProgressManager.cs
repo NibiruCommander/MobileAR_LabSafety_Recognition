@@ -210,7 +210,10 @@ public class TrainingProgressManager : MonoBehaviour
         }
 
         return equipments
-            .Where(equipment => equipment != null && equipment.quizQuestions != null && equipment.quizQuestions.Count > 0)
+            .Where(equipment => equipment != null &&
+                                !equipment.isReferenceOnly &&
+                                equipment.quizQuestions != null &&
+                                equipment.quizQuestions.Count > 0)
             .ToList();
     }
 
