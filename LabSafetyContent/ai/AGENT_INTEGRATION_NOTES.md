@@ -1,6 +1,6 @@
-# Agent Handoff for Bruce
+# Agent Integration Notes
 
-This document summarizes the current AI tutor / RAG logic in the Unity AR Lab Safety project so the agent layer can be developed or replaced without reverse-engineering the whole Unity app.
+This document summarizes the current AI tutor / RAG logic in the Unity AR Lab Safety project. It defines the product boundary, data files, Unity integration point, retrieval rules, and recommended API contract for the agent service.
 
 ## Current Status
 
@@ -185,7 +185,7 @@ The current Unity mock does simple string matching against:
 - Chinese display name
 - legacy `deviceName`
 
-Bruce can replace this with a better alias table. Recommended alias source:
+This can be replaced with a more complete alias table. Recommended alias source:
 
 - `Assets/LabSafety/Data/Resources/LabSafetyEquipmentCatalog.json`
 - Equipment folder metadata under `LabSafetyContent/labs/lab_001_main_lab/equipment/*/equipment.json`
@@ -268,7 +268,7 @@ If the user asks an ambiguous cross-equipment question:
 }
 ```
 
-## Current Gap for Bruce
+## Current Implementation Gap
 
 The main missing piece is the real agent service:
 
@@ -279,13 +279,13 @@ The main missing piece is the real agent service:
 - Optional teacher/debug mode with chunk citations and review metadata.
 - Normal student mode without internal review labels.
 
-## Quick Start
+## Implementation Checklist
 
-1. Pull the latest `main`.
-2. Read this file.
-3. Read `LabSafetyContent/rag/RAG_POLICY.md`.
-4. Load `LabSafetyContent/rag/lab_001_main_lab_knowledge.jsonl` into the retrieval layer.
-5. Implement strict `equipmentId` filtering.
+1. Read `LabSafetyContent/rag/RAG_POLICY.md`.
+2. Load `LabSafetyContent/rag/lab_001_main_lab_knowledge.jsonl` into the retrieval layer.
+3. Implement strict `equipmentId` filtering.
+4. Add equipment alias detection for Chinese names, English names, and stable IDs.
+5. Assemble prompts with `equipment_scoped_tutor_system_prompt.md`.
 6. Replace or wrap `Assets/LabSafety/Scripts/AIChatService.cs` with the API adapter.
 7. Test:
    - Ask current-device-only questions.
