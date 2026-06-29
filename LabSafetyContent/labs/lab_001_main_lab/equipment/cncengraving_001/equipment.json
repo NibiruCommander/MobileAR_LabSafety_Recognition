@@ -13,7 +13,38 @@
   },
   "responsiblePerson": "",
   "riskLevel": "high",
-  "vuforiaTargets": [],
+  "vuforiaTargets": [
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "cncengraving_001_left02",
+      "equipmentView": "left"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "cncengraving_001_left",
+      "equipmentView": "left"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "cncengraving_001_back",
+      "equipmentView": "back"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "cncengraving_001_right",
+      "equipmentView": "right"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "cncengraving_001_face",
+      "equipmentView": "face"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "cncengraving_001_front",
+      "equipmentView": "front"
+    }
+  ],
   "sections": {
     "overviewEN": "CNC engraving equipment covering power-on, homing, program loading, tool change, tool setting, origin setting, warm-up, and vacuum table cleaning.",
     "overviewCN": "用于数控雕刻加工，涉及上电、回零、程序加载、换刀、对刀、原点设置、暖机和吸盘清洗等流程。",
@@ -41,6 +72,13 @@
     "设备SOP/雕刻机/数控雕刻机使用说明书.pdf"
   ],
   "galleryImages": [],
-  "recognitionImages": [],
+  "recognitionImages": [
+    "images/recognition/cncengraving_001_back.jpg",
+    "images/recognition/cncengraving_001_face.jpg",
+    "images/recognition/cncengraving_001_front.jpg",
+    "images/recognition/cncengraving_001_left.jpg",
+    "images/recognition/cncengraving_001_left02.jpg",
+    "images/recognition/cncengraving_001_right.jpg"
+  ],
   "status": "draft_teacher_review_required"
 }

@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QCARConfig>
   <Tracking>
+    <ImageTarget name="beltsanding_001_face" size="0.600000 0.710625" />
+    <ImageTarget name="beltsanding_001_left" size="0.650000 0.346615" />
+    <ImageTarget name="beltsanding_001_back" size="0.480000 0.528000" />
+    <ImageTarget name="beltsanding_001_right" size="0.560000 0.397843" />
+    <ImageTarget name="beltsanding_001_up" size="0.500000 0.881317" />
+    <ImageTarget name="cncengraving_001_left02" size="0.600000 0.745781" />
+    <ImageTarget name="cncengraving_001_left" size="2.250000 1.596452" />
+    <ImageTarget name="cncengraving_001_back" size="1.400000 1.867031" />
+    <ImageTarget name="cncengraving_001_right" size="2.280000 1.556480" />
+    <ImageTarget name="cncengraving_001_face" size="0.400000 0.506875" />
+    <ImageTarget name="cncengraving_001_front" size="1.400000 1.556406" />
     <ImageTarget name="four-axis_001_face1" size="0.400000 0.575000" />
     <ImageTarget name="four-axis_001_left2" size="0.620000 0.852984" />
     <ImageTarget name="four-axis_001_left1" size="2.380000 3.173953" />

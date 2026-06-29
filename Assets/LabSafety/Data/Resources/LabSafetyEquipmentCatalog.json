@@ -209,75 +209,112 @@
       "contentReviewStatus": "demo_placeholder"
     },
     {
-      "deviceId": "four_axis_001",
-      "equipmentId": "four_axis_001",
-      "deviceName": "Four-Axis Equipment",
-      "name": "Four-Axis Equipment",
-      "nameCN": "四轴设备",
-      "riskLevel": "Medium",
-      "riskLevelCN": "中",
-      "risk": "Real equipment target for multi-angle recognition testing.",
-      "riskDescription": "This is the first real equipment target connected to the AR training flow. The current content is a reviewed-format placeholder until the laboratory provides the official SOP.",
-      "riskDescriptionCN": "这是首个接入 AR 培训流程的真实设备识别目标。当前内容使用已审核格式的占位文本，等待实验室提供正式操作规程后替换。",
-      "operationRule": "Scan the equipment from a stable angle and open the detail panel for the reviewed operating procedure.",
-      "operationGuide": "Use one of the approved recognition views, keep the camera steady, and avoid glare. Replace this placeholder with the official operation procedure after teacher review.",
-      "operationGuideCN": "使用已上传的识别角度之一进行扫描，保持手机稳定并避免反光。教师审核后应将此处替换为正式操作流程。",
-      "precautions": "Do not treat this placeholder as the final SOP. Confirm equipment model, access requirement, PPE, and forbidden operations with the lab owner.",
-      "precautionsCN": "当前内容不能作为最终操作规程。需向实验室负责人确认设备型号、准入要求、防护用品和禁止操作。",
-      "emergencyAction": "Stop operation and contact the laboratory owner if abnormal noise, motion, heat, odor, or warning indicators occur.",
-      "emergencyResponse": "Stop operation if safe to do so, keep distance from moving parts, notify the responsible person, and follow the official emergency procedure once provided.",
-      "emergencyResponseCN": "如发生异常声音、运动、发热、气味或报警，应在安全前提下停止操作，远离运动部件，通知负责人，并按后续提供的正式应急流程处理。",
-      "trainingTip": "Multiple recognition photos map to this single equipment entry, so scanning the front, side, or panel should open the same training module.",
-      "trainingTipCN": "该设备的多个识别照片都映射到同一个设备条目，扫描正面、侧面或面板应打开同一个培训模块。",
-      "assessmentPlaceholder": "Why do multiple recognition targets map to one equipment entry?",
-      "assessmentPlaceholderCN": "为什么多个识别目标要映射到同一个设备条目？",
-      "aiContextNote": "Use only the four_axis_001 equipment content. Do not answer as if this placeholder is a reviewed SOP.",
+      "deviceId": "machining_center_001",
+      "equipmentId": "machining_center_001",
+      "deviceName": "Machining Center",
+      "name": "Machining Center",
+      "nameCN": "加工中心",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。; 前门未关闭或程序错误可能导致设备和人员风险。; 原点、刀长或坐标系错误可能造成撞刀。",
+      "riskDescription": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。; 前门未关闭或程序错误可能导致设备和人员风险。; 原点、刀长或坐标系错误可能造成撞刀。",
+      "riskDescriptionCN": "• 主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。\n• 前门未关闭或程序错误可能导致设备和人员风险。\n• 原点、刀长或坐标系错误可能造成撞刀。",
+      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
+      "operationGuideCN": "1. 开机：背面总电源打到 ON，按设备 ON 键，顺时针旋转急停按钮解除急停并按 Reset。\n2. 原点设置：进入手轮模式，主轴正转并按需要调整速度，摇动手轮到建模原点，进入 OFT/SET 工件坐标系设置 G54 的 X/Y/Z。\n3. 对刀：进入单动，输入对刀程序，关闭前门，程序启动，随后在 OFT/SET 确认刀长信息。\n4. 关机：按紧急停止，点击 OFF，在电柜处总电源打到 OFF，确认运行灯不亮。",
+      "precautions": "对刀程序启动前必须关闭前门。; G54 坐标和刀长信息必须确认。; 急停解除后必须复位报警。; 未经培训不得独立运行程序。",
+      "precautionsCN": "• 对刀程序启动前必须关闭前门。\n• G54 坐标和刀长信息必须确认。\n• 急停解除后必须复位报警。\n• 未经培训不得独立运行程序。",
+      "emergencyAction": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
+      "emergencyResponse": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
+      "emergencyResponseCN": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
+      "trainingTip": "This equipment reuses the early four-axis_001 recognition targets; all recognized views open the Machining Center training module.",
+      "trainingTipCN": "该设备沿用早期 four-axis_001 识别 target；学生扫描这些角度时统一进入“加工中心”培训模块。",
+      "assessmentPlaceholder": "Which key resets the emergency-stop alarm after startup?",
+      "assessmentPlaceholderCN": "加工中心开机后解除急停报警需要按哪个键？",
+      "aiContextNote": "Use only content for equipmentId machining_center_001. This runtime export is a draft until teacher review is complete.",
       "isDemoPlaceholder": false,
       "targetNames": [
-        "four-axis_001_back",
         "four-axis_001_face1",
+        "four-axis_001_left2",
+        "four-axis_001_left1",
+        "four-axis_001_back",
+        "four-axis_001_right2",
+        "four-axis_001_right",
         "four-axis_001_face2",
         "four-axis_001_front",
-        "four-axis_001_left1",
-        "four-axis_001_left2",
-        "four-axis_001_right",
-        "four-axis_001_right2",
-        "four_axis_001_back",
         "four_axis_001_face1",
-        "four_axis_001_face2",
-        "four_axis_001_front",
-        "four_axis_001_left1",
         "four_axis_001_left2",
+        "four_axis_001_left1",
+        "four_axis_001_back",
+        "four_axis_001_right2",
         "four_axis_001_right",
-        "four_axis_001_right2"
+        "four_axis_001_face2",
+        "four_axis_001_front"
       ],
       "quizQuestions": [
         {
-          "question": "What does it mean when several image targets map to the same equipment?",
-          "questionCN": "多个图像目标映射到同一设备是什么意思？",
+          "question": "Which key resets the emergency-stop alarm after startup?",
+          "questionCN": "加工中心开机后解除急停报警需要按哪个键？",
           "options": [
-            "Different views open the same equipment training module",
-            "Each view is treated as a different device",
-            "The app should show eight labels at once"
+            "Reset key",
+            "Start key",
+            "Light key"
           ],
           "optionsCN": [
-            "不同角度都会打开同一个设备培训模块",
-            "每个角度都被当成不同设备",
-            "应用应同时显示八个标签"
+            "Reset 键",
+            "Start 键",
+            "照明键"
           ],
           "correctOptionIndex": 0,
-          "explanation": "The targets are recognition anchors. They all identify the same physical equipment.",
-          "explanationCN": "这些 target 是识别锚点，它们共同指向同一台真实设备。"
+          "explanation": "Startup SOP step 4 is pressing Reset to clear the emergency-stop alarm.",
+          "explanationCN": "开机 SOP 第 4 步为按 Reset 复位急停报警。"
+        },
+        {
+          "question": "What must be confirmed before starting the tool-setting program?",
+          "questionCN": "对刀程序启动前必须确认什么？",
+          "options": [
+            "The front door is closed",
+            "The electrical cabinet door is open",
+            "The workpiece is removed"
+          ],
+          "optionsCN": [
+            "前门关闭",
+            "电柜门打开",
+            "工件移出机床"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Tool-setting SOP step 3 is closing the front door.",
+          "explanationCN": "对刀 SOP 第 3 步为关闭前门。"
+        },
+        {
+          "question": "How is successful shutdown confirmed?",
+          "questionCN": "关机成功应通过什么状态确认？",
+          "options": [
+            "Running indicator is off",
+            "Spindle starts rotating",
+            "Screen brightness increases"
+          ],
+          "optionsCN": [
+            "设备运行灯不亮",
+            "主轴开始旋转",
+            "屏幕亮度升高"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "Shutdown SOP confirms success when the running indicator is off.",
+          "explanationCN": "关机 SOP 写明运行灯不亮即关机成功。"
         }
       ],
-      "sourceDocuments": [
-        "Lab001_CoreTargets Vuforia image target archive",
-        "four_axis_001 review packet placeholder"
-      ],
+      "isReferenceOnly": false,
       "contentReviewStatus": "draft_teacher_review_pending",
-      "sourceSummary": "Real multi-angle recognition target connected to the AR flow. Formal SOP content is still pending lab-owner review.",
-      "sourceSummaryCN": "已接入 AR 流程的真实多角度识别目标。正式 SOP 内容仍等待实验室负责人审核补充。",
-      "isReferenceOnly": false
+      "sourceDocuments": [
+        "设备SOP/加工中心/开机.pdf",
+        "设备SOP/加工中心/关机.pdf",
+        "设备SOP/加工中心/原点设置.pdf",
+        "设备SOP/加工中心/对刀.pdf",
+        "设备SOP/加工中心/加工中心操作手册.pdf"
+      ],
+      "sourceSummaryCN": "加工中心使用原 four-axis_001 多角度识别 target 接入 AR 流程；正式名称、SOP、RAG 知识库和题库均按加工中心资料管理。",
+      "sourceSummary": "Machining Center uses the legacy four-axis_001 multi-angle recognition targets for AR scanning. Runtime display, SOP content, RAG grounding, and quiz drafts now use the standard machining_center_001 equipment record."
     },
     {
       "deviceId": "beltsanding_001",
@@ -302,9 +339,15 @@
       "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
       "assessmentPlaceholder": "What PPE is required before using the belt sander?",
       "assessmentPlaceholderCN": "使用砂带机前必须佩戴哪类防护用品？",
-      "aiContextNote": "Use only content for equipmentId beltsanding_001. This runtime export is a draft until teacher review is complete. Reference-only entry: use for controlled comparison and materials preview, not as a scan-ready training item yet.",
+      "aiContextNote": "Use only content for equipmentId beltsanding_001. This runtime export is a draft until teacher review is complete.",
       "isDemoPlaceholder": false,
-      "targetNames": [],
+      "targetNames": [
+        "beltsanding_001_face",
+        "beltsanding_001_left",
+        "beltsanding_001_back",
+        "beltsanding_001_right",
+        "beltsanding_001_up"
+      ],
       "quizQuestions": [
         {
           "question": "What PPE is required before using the belt sander?",
@@ -358,14 +401,13 @@
           "explanationCN": "SOP 最后一步是将开关打到 OFF。"
         }
       ],
-      "isReferenceOnly": true,
+      "isReferenceOnly": false,
       "contentReviewStatus": "draft_teacher_review_pending",
       "sourceDocuments": [
-        "beltsanding_001 review packet",
-        "LabSafetyContent RAG chunks for beltsanding_001"
+        "设备SOP/砂带机/砂带机SOP.pdf"
       ],
-      "sourceSummaryCN": "砂带机 已整理为设备级教学内容、RAG 知识块和题目草稿；当前用于资料展示和受控设备对比，等待 Vuforia target 和老师审核后进入正式扫描培训。",
-      "sourceSummary": "Belt Sander has organized teaching content, RAG chunks and draft quiz items. It is available for materials display and controlled comparison until Vuforia targets and teacher review are complete."
+      "sourceSummaryCN": "砂带机 已整理为设备级教学内容、RAG 知识块和题目草稿；当前已接入 Vuforia target，可用于扫描培训演示，正式准入前仍需教师审核。",
+      "sourceSummary": "Belt Sander has organized teaching content, RAG chunks, draft quiz items, and Vuforia targets. It is scan-ready for pilot demos, but teacher review is still required before formal admission use."
     },
     {
       "deviceId": "cncengraving_001",
@@ -390,9 +432,16 @@
       "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
       "assessmentPlaceholder": "After loading a program, which two values should be checked for consistency?",
       "assessmentPlaceholderCN": "程序加载后需要重点确认哪两个数值是否一致？",
-      "aiContextNote": "Use only content for equipmentId cncengraving_001. This runtime export is a draft until teacher review is complete. Reference-only entry: use for controlled comparison and materials preview, not as a scan-ready training item yet.",
+      "aiContextNote": "Use only content for equipmentId cncengraving_001. This runtime export is a draft until teacher review is complete.",
       "isDemoPlaceholder": false,
-      "targetNames": [],
+      "targetNames": [
+        "cncengraving_001_left02",
+        "cncengraving_001_left",
+        "cncengraving_001_back",
+        "cncengraving_001_right",
+        "cncengraving_001_face",
+        "cncengraving_001_front"
+      ],
       "quizQuestions": [
         {
           "question": "After loading a program, which two values should be checked for consistency?",
@@ -446,14 +495,22 @@
           "explanationCN": "关机 SOP 要求确认设备运行灯不亮即关机成功。"
         }
       ],
-      "isReferenceOnly": true,
+      "isReferenceOnly": false,
       "contentReviewStatus": "draft_teacher_review_pending",
       "sourceDocuments": [
-        "cncengraving_001 review packet",
-        "LabSafetyContent RAG chunks for cncengraving_001"
+        "设备SOP/雕刻机/开机.pdf",
+        "设备SOP/雕刻机/关机.pdf",
+        "设备SOP/雕刻机/程序加载.pdf",
+        "设备SOP/雕刻机/换刀.pdf",
+        "设备SOP/雕刻机/对刀.pdf",
+        "设备SOP/雕刻机/原点设置.pdf",
+        "设备SOP/雕刻机/分中.pdf",
+        "设备SOP/雕刻机/暖机.pdf",
+        "设备SOP/雕刻机/吸盘清洗.pdf",
+        "设备SOP/雕刻机/数控雕刻机使用说明书.pdf"
       ],
-      "sourceSummaryCN": "数控雕刻机 已整理为设备级教学内容、RAG 知识块和题目草稿；当前用于资料展示和受控设备对比，等待 Vuforia target 和老师审核后进入正式扫描培训。",
-      "sourceSummary": "CNC Engraving Machine has organized teaching content, RAG chunks and draft quiz items. It is available for materials display and controlled comparison until Vuforia targets and teacher review are complete."
+      "sourceSummaryCN": "数控雕刻机 已整理为设备级教学内容、RAG 知识块和题目草稿；当前已接入 Vuforia target，可用于扫描培训演示，正式准入前仍需教师审核。",
+      "sourceSummary": "CNC Engraving Machine has organized teaching content, RAG chunks, draft quiz items, and Vuforia targets. It is scan-ready for pilot demos, but teacher review is still required before formal admission use."
     }
   ]
 }

@@ -13,7 +13,33 @@
   },
   "responsiblePerson": "",
   "riskLevel": "medium",
-  "vuforiaTargets": [],
+  "vuforiaTargets": [
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "beltsanding_001_face",
+      "equipmentView": "face"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "beltsanding_001_left",
+      "equipmentView": "left"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "beltsanding_001_back",
+      "equipmentView": "back"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "beltsanding_001_right",
+      "equipmentView": "right"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "beltsanding_001_up",
+      "equipmentView": "up"
+    }
+  ],
   "sections": {
     "overviewEN": "Belt sanding equipment for freehand and fixed-angle grinding. Drafted from the provided SOP and pending teacher review.",
     "overviewCN": "用于工件表面打磨和固定角度打磨的砂带设备。当前内容来自砂带机 SOP，需实验室负责人审核后用于正式培训。",
@@ -32,6 +58,12 @@
     "设备SOP/砂带机/砂带机SOP.pdf"
   ],
   "galleryImages": [],
-  "recognitionImages": [],
+  "recognitionImages": [
+    "images/recognition/beltsanding_001_back.jpg",
+    "images/recognition/beltsanding_001_face.jpg",
+    "images/recognition/beltsanding_001_left.jpg",
+    "images/recognition/beltsanding_001_right.jpg",
+    "images/recognition/beltsanding_001_up.jpg"
+  ],
   "status": "draft_teacher_review_required"
 }

@@ -17,15 +17,14 @@
 
 | Equipment ID | CN Name | Risk | Sources | RAG Chunks | Quiz Draft | Vuforia/Photos | Status |
 |---|---|---:|---:|---:|---:|---|---|
-| `beltsanding_001` | 砂带机 | medium | 1 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
+| `beltsanding_001` | 砂带机 | medium | 1 | 8 | 3 | targets yes; images yes | `draft_teacher_review_required` |
 | `bench_drill_001` | 台钻 | medium | 2 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
-| `cncengraving_001` | 数控雕刻机 | high | 10 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
+| `cncengraving_001` | 数控雕刻机 | high | 10 | 8 | 3 | targets yes; images yes | `draft_teacher_review_required` |
 | `die_cutting_machine_001` | 模切机 | high | 3 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
 | `dust_collector_001` | 工业集尘器 / 吸尘器 | medium | 4 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
-| `four_axis_001` | 四轴设备 | medium | 0 | 4 | 1 | targets yes; images yes | `draft` |
 | `laser_marking_machine_001` | 激光刻印机 | high | 3 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
 | `lathe_001` | 数控车床 | high | 8 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
-| `machining_center_001` | 加工中心 | high | 5 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
+| `machining_center_001` | 加工中心 | high | 5 | 8 | 3 | targets yes via legacy `four-axis_001`; images yes | `draft_teacher_review_required` |
 | `press_brake_001` | 折弯机 | high | 5 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
 | `shearing_machine_001` | 剪板机 | high | 3 | 8 | 3 | targets missing; images missing | `draft_teacher_review_required` |
 | `tapping_drilling_machine_001` | 攻钻一体机 | medium | 1 | 3 | 0 | targets missing; images missing | `source_incomplete` |
@@ -61,7 +60,9 @@
 
 - 攻钻一体机：只有转速表，缺完整 SOP。
 - 角磨机：只有未下载完成的视频，暂不能生成正式内容。
-- 大多数设备：内容已整理，但缺 Vuforia target 映射和识别照片归档。
+- 加工中心沿用早期 `four-axis_001` 多角度 target；App 中已统一显示为加工中心。
+- 砂带机和数控雕刻机已补充 Vuforia target 和识别照片归档，仍需教师审核题库和 SOP 摘要。
+- 其他多数设备：内容已整理，但缺 Vuforia target 映射和识别照片归档。
 - 所有 quiz：目前仍是 AI 草稿，正式考核前必须老师审核。
 
 ## 7. 建议下一步

@@ -13,7 +13,48 @@
   },
   "responsiblePerson": "",
   "riskLevel": "high",
-  "vuforiaTargets": [],
+  "vuforiaTargets": [
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_face1",
+      "equipmentView": "panel"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_left2",
+      "equipmentView": "left"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_left1",
+      "equipmentView": "left"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_back",
+      "equipmentView": "back"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_right2",
+      "equipmentView": "right"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_right",
+      "equipmentView": "right"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_face2",
+      "equipmentView": "panel"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "four-axis_001_front",
+      "equipmentView": "front"
+    }
+  ],
   "sections": {
     "overviewEN": "CNC machining center covering startup, emergency-stop reset, origin setting, tool setting, shutdown, and safety instructions.",
     "overviewCN": "用于数控铣削/加工，当前资料覆盖开机、急停复位、原点设置、对刀、关机和设备安全须知。",
@@ -36,6 +77,15 @@
     "设备SOP/加工中心/加工中心操作手册.pdf"
   ],
   "galleryImages": [],
-  "recognitionImages": [],
+  "recognitionImages": [
+    "../four_axis_001/images/recognition/four_axis_001_back.jpg",
+    "../four_axis_001/images/recognition/four_axis_001_face1.jpg",
+    "../four_axis_001/images/recognition/four_axis_001_face2.jpg",
+    "../four_axis_001/images/recognition/four_axis_001_front.jpg",
+    "../four_axis_001/images/recognition/four_axis_001_left1.jpg",
+    "../four_axis_001/images/recognition/four_axis_001_left2.jpg",
+    "../four_axis_001/images/recognition/four_axis_001_right.jpg",
+    "../four_axis_001/images/recognition/four_axis_001_right2.jpg"
+  ],
   "status": "draft_teacher_review_required"
 }

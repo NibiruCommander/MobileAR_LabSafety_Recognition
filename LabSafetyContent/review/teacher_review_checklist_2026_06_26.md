@@ -8,15 +8,14 @@ Purpose: review AI-drafted SOP summaries, quiz drafts, and metadata before using
 
 | Equipment ID | CN Name | Content | Quiz Draft | Source Docs | Vuforia/Photos | Required Review |
 |---|---|---:|---:|---:|---|---|
-| `beltsanding_001` | 砂带机 | 8 chunks | 3 questions | 1 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
+| `beltsanding_001` | 砂带机 | 8 chunks | 3 questions | 1 | targets yes; images yes | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
 | `bench_drill_001` | 台钻 | 8 chunks | 3 questions | 2 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
-| `cncengraving_001` | 数控雕刻机 | 8 chunks | 3 questions | 10 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
+| `cncengraving_001` | 数控雕刻机 | 8 chunks | 3 questions | 10 | targets yes; images yes | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
 | `die_cutting_machine_001` | 模切机 | 8 chunks | 3 questions | 3 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
 | `dust_collector_001` | 工业集尘器 / 吸尘器 | 8 chunks | 3 questions | 4 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
-| `four_axis_001` | 四轴设备 | 4 chunks | 1 question | 0 | targets yes; images yes | Placeholder real target: replace with official SOP or map to true device name. |
 | `laser_marking_machine_001` | 激光刻印机 | 8 chunks | 3 questions | 3 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
 | `lathe_001` | 数控车床 | 8 chunks | 3 questions | 8 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
-| `machining_center_001` | 加工中心 | 8 chunks | 3 questions | 5 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
+| `machining_center_001` | 加工中心 | 8 chunks | 3 questions | 5 | targets yes via legacy `four-axis_001`; images yes | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
 | `press_brake_001` | 折弯机 | 8 chunks | 3 questions | 5 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
 | `shearing_machine_001` | 剪板机 | 8 chunks | 3 questions | 3 | targets missing; images missing | Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers. Quiz draft is not approved yet. |
 | `tapping_drilling_machine_001` | 攻钻一体机 | 3 chunks | 0 questions | 1 | targets missing; images missing | Source incomplete: request full SOP before formal use. |
