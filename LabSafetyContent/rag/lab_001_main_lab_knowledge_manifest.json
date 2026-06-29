@@ -1,8 +1,8 @@
 {
   "labId": "lab_001_main_lab",
   "generatedFrom": "LabSafetyContent/labs/lab_001_main_lab/equipment/*/knowledge/chunks.md",
-  "chunkCount": 87,
-  "equipmentCount": 12,
+  "chunkCount": 83,
+  "equipmentCount": 11,
   "requiredRuntimeFilter": "equipmentId",
   "notes": [
     "Each chunk is scoped to exactly one equipmentId.",
@@ -78,20 +78,6 @@
       "hasReviewedQuiz": false,
       "hasVuforiaTargets": false,
       "hasRecognitionImages": false,
-      "needsTeacherReview": true
-    },
-    {
-      "equipmentId": "four_axis_001",
-      "displayNameCN": "四轴设备",
-      "displayNameEN": "Four-Axis Equipment",
-      "status": "draft",
-      "riskLevel": "medium",
-      "sourceCount": 0,
-      "knowledgeChunkCount": 4,
-      "quizDraftCount": 1,
-      "hasReviewedQuiz": false,
-      "hasVuforiaTargets": true,
-      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {

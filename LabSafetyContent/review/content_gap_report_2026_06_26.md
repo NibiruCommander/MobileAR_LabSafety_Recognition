@@ -8,14 +8,10 @@ This report lists what still blocks production-quality AR training, AI tutor gro
 
 | Equipment ID | Gap | Why It Matters | Next Action |
 |---|---|---|---|
-| `beltsanding_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
-| `beltsanding_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `beltsanding_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 | `bench_drill_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `bench_drill_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `bench_drill_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
-| `cncengraving_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
-| `cncengraving_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `cncengraving_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 | `die_cutting_machine_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `die_cutting_machine_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
@@ -23,15 +19,12 @@ This report lists what still blocks production-quality AR training, AI tutor gro
 | `dust_collector_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `dust_collector_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `dust_collector_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
-| `four_axis_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 | `laser_marking_machine_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `laser_marking_machine_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `laser_marking_machine_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 | `lathe_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `lathe_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `lathe_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
-| `machining_center_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
-| `machining_center_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
 | `machining_center_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 | `press_brake_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `press_brake_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |

@@ -405,61 +405,6 @@
       ]
     },
     {
-      "deviceId": "four_axis_001",
-      "equipmentId": "four_axis_001",
-      "deviceName": "Four-Axis Equipment",
-      "name": "Four-Axis Equipment",
-      "nameCN": "四轴设备",
-      "riskLevel": "Medium",
-      "riskLevelCN": "中",
-      "risk": "Placeholder risk content. Replace after teacher review.",
-      "riskDescription": "Placeholder risk content. Replace after teacher review.",
-      "riskDescriptionCN": "风险内容占位，等待教师审核后替换。",
-      "operationRule": "Placeholder operation content. Replace with the official SOP.",
-      "operationGuide": "Placeholder operation content. Replace with the official SOP.",
-      "operationGuideCN": "操作内容占位，后续替换为正式 SOP。",
-      "precautions": "Avoid glare while scanning and confirm official operating requirements before deployment.",
-      "precautionsCN": "扫描时避免反光；正式部署前需确认官方操作要求。",
-      "emergencyAction": "Stop operation if safe and contact the laboratory owner if an abnormal condition occurs.",
-      "emergencyResponse": "Stop operation if safe and contact the laboratory owner if an abnormal condition occurs.",
-      "emergencyResponseCN": "出现异常情况时，在安全前提下停止操作并联系实验室负责人。",
-      "trainingTip": "All eight recognition targets identify this same equipment entry.",
-      "trainingTipCN": "8 个识别 target 都指向同一个设备条目。",
-      "assessmentPlaceholder": "What does it mean when several image targets map to the same equipment?",
-      "assessmentPlaceholderCN": "多个图像目标映射到同一设备是什么意思？",
-      "aiContextNote": "Use only content for equipmentId four_axis_001. This runtime export is a draft until teacher review is complete.",
-      "isDemoPlaceholder": false,
-      "targetNames": [
-        "four-axis_001_front",
-        "four-axis_001_back",
-        "four-axis_001_left1",
-        "four-axis_001_left2",
-        "four-axis_001_right",
-        "four-axis_001_right2",
-        "four-axis_001_face1",
-        "four-axis_001_face2"
-      ],
-      "quizQuestions": [
-        {
-          "question": "What does it mean when several image targets map to the same equipment?",
-          "questionCN": "多个图像目标映射到同一设备是什么意思？",
-          "options": [
-            "Different views open the same equipment training module",
-            "Each view is treated as a different device",
-            "The app should show eight labels at once"
-          ],
-          "optionsCN": [
-            "不同角度都会打开同一个设备培训模块",
-            "每个角度都被当成不同设备",
-            "应用应同时显示八个标签"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The targets are recognition anchors. They all identify the same physical equipment.",
-          "explanationCN": "这些 target 是识别锚点，它们共同指向同一台真实设备。"
-        }
-      ]
-    },
-    {
       "deviceId": "laser_marking_machine_001",
       "equipmentId": "laser_marking_machine_001",
       "deviceName": "Laser Marking Machine",

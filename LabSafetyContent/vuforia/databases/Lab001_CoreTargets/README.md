@@ -10,7 +10,7 @@ First real-lab Vuforia Device Database for the MVP.
 
 ## Current Targets
 
-All current targets map to `four_axis_001`:
+These legacy target names now map to `machining_center_001`:
 
 ```text
 four-axis_001_back
@@ -22,6 +22,30 @@ four-axis_001_left2
 four-axis_001_right
 four-axis_001_right2
 ```
+
+These targets map to `beltsanding_001`:
+
+```text
+beltsanding_001_back
+beltsanding_001_face
+beltsanding_001_left
+beltsanding_001_right
+beltsanding_001_up
+```
+
+These targets map to `cncengraving_001`:
+
+```text
+cncengraving_001_back
+cncengraving_001_face
+cncengraving_001_front
+cncengraving_001_left
+cncengraving_001_left02
+cncengraving_001_right
+```
+
+Keep the legacy `four-axis_001_*` names in Vuforia. They are recognition target
+IDs, not the student-facing equipment name.
 
 ## Target Naming
 

@@ -283,8 +283,6 @@ def write_rag_outputs(
 def review_message(summary: EquipmentSummary) -> str:
     if summary.status == "source_incomplete":
         return "Source incomplete: request full SOP before formal use."
-    if summary.equipment_id == "four_axis_001":
-        return "Placeholder real target: replace with official SOP or map to true device name."
 
     message = "Teacher must verify SOP accuracy, PPE, forbidden actions, emergency response, and quiz answers."
     if summary.quiz_draft_count and not summary.has_reviewed_quiz:

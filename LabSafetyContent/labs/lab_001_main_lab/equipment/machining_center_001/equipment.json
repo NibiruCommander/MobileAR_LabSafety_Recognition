@@ -78,14 +78,14 @@
   ],
   "galleryImages": [],
   "recognitionImages": [
-    "../four_axis_001/images/recognition/four_axis_001_back.jpg",
-    "../four_axis_001/images/recognition/four_axis_001_face1.jpg",
-    "../four_axis_001/images/recognition/four_axis_001_face2.jpg",
-    "../four_axis_001/images/recognition/four_axis_001_front.jpg",
-    "../four_axis_001/images/recognition/four_axis_001_left1.jpg",
-    "../four_axis_001/images/recognition/four_axis_001_left2.jpg",
-    "../four_axis_001/images/recognition/four_axis_001_right.jpg",
-    "../four_axis_001/images/recognition/four_axis_001_right2.jpg"
+    "images/recognition/machining_center_001_legacy_back.jpg",
+    "images/recognition/machining_center_001_legacy_face1.jpg",
+    "images/recognition/machining_center_001_legacy_face2.jpg",
+    "images/recognition/machining_center_001_legacy_front.jpg",
+    "images/recognition/machining_center_001_legacy_left1.jpg",
+    "images/recognition/machining_center_001_legacy_left2.jpg",
+    "images/recognition/machining_center_001_legacy_right.jpg",
+    "images/recognition/machining_center_001_legacy_right2.jpg"
   ],
   "status": "draft_teacher_review_required"
 }

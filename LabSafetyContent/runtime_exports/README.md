@@ -16,6 +16,6 @@ Recommended use:
 
 Current Unity catalog policy:
 
-- `four_axis_001` is scan-ready because its Vuforia targets are already present in `Lab001_CoreTargets`.
-- `beltsanding_001` and `cncengraving_001` may appear in Unity as `isReferenceOnly` entries for materials preview and controlled AI comparison.
-- Reference-only entries must not count toward certificate progress and should not be treated as scan-ready until Vuforia target names and teacher review are complete.
+- `machining_center_001` is scan-ready through legacy `four-axis_001_*` target names.
+- `beltsanding_001` and `cncengraving_001` are scan-ready in the current Unity catalog.
+- First-rollout entries still require teacher review before they become formal admission content.

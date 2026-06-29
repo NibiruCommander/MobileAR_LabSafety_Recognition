@@ -7,7 +7,7 @@ Current target:
 
 - Lab: `lab_001_main_lab`
 - Deployment focus: Red Bird Workshop / current workshop landing scenario
-- First rollout devices: `four_axis_001`, `beltsanding_001`, `cncengraving_001`
+- First rollout devices: `machining_center_001`, `beltsanding_001`, `cncengraving_001`
 - Platform direction: AI tutor + AR training + digital certificate + management export
 
 Recommended order:
