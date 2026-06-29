@@ -47,24 +47,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for CNC Lathe.",
-      "summaryCN": "本模块用于学习数控车床的设备认知。",
+      "summary": "Confirm the CNC Lathe purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。",
           "bodyCN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解开关机、X/Z 对刀、程序传输和加工监控。",
           "bodyCN": "学生需要理解开关机、X/Z 对刀、程序传输和加工监控。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Equipment Context",
+          "titleCN": "设备认知",
           "body": "车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。",
           "bodyCN": "车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。"
         }
@@ -74,30 +74,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for CNC Lathe.",
-      "summaryCN": "本模块用于学习数控车床的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this CNC Lathe.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。",
           "bodyCN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "长条工件伸出过长会甩动，造成打击伤。",
           "bodyCN": "长条工件伸出过长会甩动，造成打击伤。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "切屑锋利且可能高温，徒手清理容易割伤或烫伤。",
           "bodyCN": "切屑锋利且可能高温，徒手清理容易割伤或烫伤。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Setup Error",
+          "titleCN": "设置错误",
           "body": "X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
           "bodyCN": "X/Z 对刀错误或程序错误会导致撞刀和工件飞出。"
         }
@@ -107,36 +107,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for CNC Lathe.",
-      "summaryCN": "本模块用于学习数控车床的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
           "bodyCN": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。",
           "bodyCN": "装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。",
           "bodyCN": "按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "试运行或单段运行时观察刀具路径、声音和切屑状态。",
           "bodyCN": "试运行或单段运行时观察刀具路径、声音和切屑状态。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
           "bodyCN": "结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。"
         }
@@ -146,30 +146,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for CNC Lathe.",
-      "summaryCN": "本模块用于学习数控车床的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "PPE / Clothing",
+          "titleCN": "PPE与着装",
           "body": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。",
           "bodyCN": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得用手触摸旋转工件、卡盘或切屑。",
           "bodyCN": "不得用手触摸旋转工件、卡盘或切屑。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "卡盘扳手使用后必须立即取下，不得留在卡盘上。",
           "bodyCN": "卡盘扳手使用后必须立即取下，不得留在卡盘上。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "程序、夹持、对刀不确定时不得启动自动加工。",
           "bodyCN": "程序、夹持、对刀不确定时不得启动自动加工。"
         }
@@ -179,30 +179,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for CNC Lathe.",
-      "summaryCN": "本模块用于学习数控车床的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。",
           "bodyCN": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "按急停后不要伸手处理旋转件，必须等待完全停稳。",
           "bodyCN": "按急停后不要伸手处理旋转件，必须等待完全停稳。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Emergency Action",
+          "titleCN": "应急动作",
           "body": "切屑缠绕或刀具异常由老师处理，学生不得自行排故。",
           "bodyCN": "切屑缠绕或刀具异常由老师处理，学生不得自行排故。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Emergency Action",
+          "titleCN": "应急动作",
           "body": "割伤或烫伤时远离设备并按急救流程处理。",
           "bodyCN": "割伤或烫伤时远离设备并按急救流程处理。"
         }

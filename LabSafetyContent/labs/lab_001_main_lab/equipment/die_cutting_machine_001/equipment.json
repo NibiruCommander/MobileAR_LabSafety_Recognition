@@ -41,24 +41,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for Die Cutting Machine.",
-      "summaryCN": "本模块用于学习模切机的设备认知。",
+      "summary": "Confirm the Die Cutting Machine purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。",
           "bodyCN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解开机、定位、模具/材料检查和关机流程。",
           "bodyCN": "学生需要理解开机、定位、模具/材料检查和关机流程。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Training Goal",
+          "titleCN": "培训目标",
           "body": "核心目标是远离压合区域并避免误启动。",
           "bodyCN": "核心目标是远离压合区域并避免误启动。"
         }
@@ -68,30 +68,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for Die Cutting Machine.",
-      "summaryCN": "本模块用于学习模切机的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this Die Cutting Machine.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "压合区域存在夹伤、压伤风险。",
           "bodyCN": "压合区域存在夹伤、压伤风险。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "刀模或材料边缘锋利，取放时可能割伤。",
           "bodyCN": "刀模或材料边缘锋利，取放时可能割伤。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "压力、模具或材料不匹配会导致模具损坏或材料飞出。",
           "bodyCN": "压力、模具或材料不匹配会导致模具损坏或材料飞出。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "误触启动按钮可能造成手部进入危险区域时动作。",
           "bodyCN": "误触启动按钮可能造成手部进入危险区域时动作。"
         }
@@ -101,36 +101,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for Die Cutting Machine.",
-      "summaryCN": "本模块用于学习模切机的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "开机前检查急停、防护、工作台、刀模和材料位置。",
           "bodyCN": "开机前检查急停、防护、工作台、刀模和材料位置。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "确认模具安装牢固，材料平整放置并完成定位。",
           "bodyCN": "确认模具安装牢固，材料平整放置并完成定位。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "启动前双手离开压合区，观察设备动作是否平稳。",
           "bodyCN": "启动前双手离开压合区，观察设备动作是否平稳。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "加工后等待机构复位，再取出材料和废料。",
           "bodyCN": "加工后等待机构复位，再取出材料和废料。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "结束后按关机流程关闭并清理刀模、边角料和工作台。",
           "bodyCN": "结束后按关机流程关闭并清理刀模、边角料和工作台。"
         }
@@ -140,30 +140,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for Die Cutting Machine.",
-      "summaryCN": "本模块用于学习模切机的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得把手伸入压合区或在设备动作时调整材料。",
           "bodyCN": "不得把手伸入压合区或在设备动作时调整材料。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得使用破损刀模或不适配材料。",
           "bodyCN": "不得使用破损刀模或不适配材料。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得绕过双手/防护/急停等安全装置。",
           "bodyCN": "不得绕过双手/防护/急停等安全装置。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "Authorization",
+          "titleCN": "权限与确认",
           "body": "清理废料前必须确认设备停止并复位。",
           "bodyCN": "清理废料前必须确认设备停止并复位。"
         }
@@ -173,30 +173,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for Die Cutting Machine.",
-      "summaryCN": "本模块用于学习模切机的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。",
           "bodyCN": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Emergency Action",
+          "titleCN": "应急动作",
           "body": "卡料不得强拉，应由负责人确认释放方式。",
           "bodyCN": "卡料不得强拉，应由负责人确认释放方式。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "割伤或压伤时停止设备并进行急救报告。",
           "bodyCN": "割伤或压伤时停止设备并进行急救报告。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "电气异常或焦味时切断电源并停止使用。",
           "bodyCN": "电气异常或焦味时切断电源并停止使用。"
         }

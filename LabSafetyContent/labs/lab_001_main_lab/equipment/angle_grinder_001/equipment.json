@@ -27,24 +27,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for Angle Grinder.",
-      "summaryCN": "本模块用于学习角磨机的设备认知。",
+      "summary": "Confirm the Angle Grinder purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。",
           "bodyCN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。",
           "bodyCN": "学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Training Goal",
+          "titleCN": "培训目标",
           "body": "核心目标是防止砂轮爆裂、反弹、飞溅和触电。",
           "bodyCN": "核心目标是防止砂轮爆裂、反弹、飞溅和触电。"
         }
@@ -54,30 +54,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for Angle Grinder.",
-      "summaryCN": "本模块用于学习角磨机的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this Angle Grinder.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Rotating Parts",
+          "titleCN": "旋转部件",
           "body": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。",
           "bodyCN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "反弹会让工具突然失控，造成割伤或打击伤。",
           "bodyCN": "反弹会让工具突然失控，造成割伤或打击伤。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Dust / Debris",
+          "titleCN": "粉尘与碎屑",
           "body": "火花、粉尘和噪声会影响眼睛、呼吸和听力。",
           "bodyCN": "火花、粉尘和噪声会影响眼睛、呼吸和听力。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Electrical Risk",
+          "titleCN": "电气风险",
           "body": "电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
           "bodyCN": "电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。"
         }
@@ -87,36 +87,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for Angle Grinder.",
-      "summaryCN": "本模块用于学习角磨机的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
           "bodyCN": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。",
           "bodyCN": "确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。",
           "bodyCN": "固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。",
           "bodyCN": "双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
           "bodyCN": "切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。"
         }
@@ -126,30 +126,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for Angle Grinder.",
-      "summaryCN": "本模块用于学习角磨机的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。",
           "bodyCN": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得手持小工件切割，不得站在砂轮正前方。",
           "bodyCN": "不得手持小工件切割，不得站在砂轮正前方。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得用切割片侧面打磨或用错误方向强行推进。",
           "bodyCN": "不得用切割片侧面打磨或用错误方向强行推进。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得在潮湿、有易燃物或旁人靠近火花方向时操作。",
           "bodyCN": "不得在潮湿、有易燃物或旁人靠近火花方向时操作。"
         }
@@ -159,30 +159,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for Angle Grinder.",
-      "summaryCN": "本模块用于学习角磨机的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。",
           "bodyCN": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Emergency Action",
+          "titleCN": "应急动作",
           "body": "砂轮未停稳前不得触碰或放下工具。",
           "bodyCN": "砂轮未停稳前不得触碰或放下工具。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "发生割伤、飞溅入眼或疑似触电时立即停止并呼救。",
           "bodyCN": "发生割伤、飞溅入眼或疑似触电时立即停止并呼救。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Fire / Electrical",
+          "titleCN": "火情与电气异常",
           "body": "火花引燃材料时按消防流程处置，禁止冒险继续操作。",
           "bodyCN": "火花引燃材料时按消防流程处置，禁止冒险继续操作。"
         }

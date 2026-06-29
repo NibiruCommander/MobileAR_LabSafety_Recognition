@@ -41,24 +41,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for Laser Marking Machine.",
-      "summaryCN": "本模块用于学习激光刻印机的设备认知。",
+      "summary": "Confirm the Laser Marking Machine purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于在材料表面进行激光标记、刻印或编码。",
           "bodyCN": "用于在材料表面进行激光标记、刻印或编码。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解激光防护、焦距/平台设置、材料适配和排烟。",
           "bodyCN": "学生需要理解激光防护、焦距/平台设置、材料适配和排烟。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Training Goal",
+          "titleCN": "培训目标",
           "body": "核心目标是防止眼部暴露、烟雾吸入和材料燃烧。",
           "bodyCN": "核心目标是防止眼部暴露、烟雾吸入和材料燃烧。"
         }
@@ -68,30 +68,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for Laser Marking Machine.",
-      "summaryCN": "本模块用于学习激光刻印机的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this Laser Marking Machine.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Laser Exposure",
+          "titleCN": "激光暴露",
           "body": "激光直射或反射可能伤害眼睛和皮肤。",
           "bodyCN": "激光直射或反射可能伤害眼睛和皮肤。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "不适配材料可能产生有毒烟雾、异味或燃烧。",
           "bodyCN": "不适配材料可能产生有毒烟雾、异味或燃烧。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "焦距、功率或速度设置错误会导致标记失败或材料过热。",
           "bodyCN": "焦距、功率或速度设置错误会导致标记失败或材料过热。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "排烟不足会让烟雾聚集在操作区域。",
           "bodyCN": "排烟不足会让烟雾聚集在操作区域。"
         }
@@ -101,36 +101,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for Laser Marking Machine.",
-      "summaryCN": "本模块用于学习激光刻印机的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "操作前检查防护罩、排烟、急停、平台和材料类型。",
           "bodyCN": "操作前检查防护罩、排烟、急停、平台和材料类型。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "放置材料并调整焦距，导入或确认刻印文件。",
           "bodyCN": "放置材料并调整焦距，导入或确认刻印文件。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "先低功率或小范围测试，确认位置、尺寸和效果。",
           "bodyCN": "先低功率或小范围测试，确认位置、尺寸和效果。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "加工时保持防护关闭，观察烟雾、火星和材料状态。",
           "bodyCN": "加工时保持防护关闭，观察烟雾、火星和材料状态。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
           "bodyCN": "结束后等待烟雾排出，取出材料并关闭激光和排烟系统。"
         }
@@ -140,30 +140,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for Laser Marking Machine.",
-      "summaryCN": "本模块用于学习激光刻印机的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得直视激光光路，不得绕过防护罩或联锁。",
           "bodyCN": "不得直视激光光路，不得绕过防护罩或联锁。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得加工未知、含氯或可能产生有毒气体的材料。",
           "bodyCN": "不得加工未知、含氯或可能产生有毒气体的材料。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得在无人看管时运行激光。",
           "bodyCN": "不得在无人看管时运行激光。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "After Stop",
+          "titleCN": "停机后处理",
           "body": "发现烟雾异常、火星或异味时立即停止。",
           "bodyCN": "发现烟雾异常、火星或异味时立即停止。"
         }
@@ -173,30 +173,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for Laser Marking Machine.",
-      "summaryCN": "本模块用于学习激光刻印机的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "出现火星、明火、烟雾异常或设备报警时立即停止激光。",
           "bodyCN": "出现火星、明火、烟雾异常或设备报警时立即停止激光。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "小火源按实验室规定使用合适灭火器，人员保持安全距离。",
           "bodyCN": "小火源按实验室规定使用合适灭火器，人员保持安全距离。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "眼睛不适或疑似激光暴露时立即停止并报告。",
           "bodyCN": "眼睛不适或疑似激光暴露时立即停止并报告。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Report / Preserve",
+          "titleCN": "报告与保留现场",
           "body": "排烟或电气异常时切断设备并通知负责人。",
           "bodyCN": "排烟或电气异常时切断设备并通知负责人。"
         }

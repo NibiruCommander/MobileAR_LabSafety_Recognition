@@ -94,24 +94,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for Machining Center.",
-      "summaryCN": "本模块用于学习加工中心的设备认知。",
+      "summary": "Confirm the Machining Center purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。",
           "bodyCN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。",
           "bodyCN": "学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Training Goal",
+          "titleCN": "培训目标",
           "body": "核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。",
           "bodyCN": "核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。"
         }
@@ -121,30 +121,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for Machining Center.",
-      "summaryCN": "本模块用于学习加工中心的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this Machining Center.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Rotating Parts",
+          "titleCN": "旋转部件",
           "body": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。",
           "bodyCN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。",
           "bodyCN": "主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Setup Error",
+          "titleCN": "设置错误",
           "body": "程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。",
           "bodyCN": "程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Dust / Debris",
+          "titleCN": "粉尘与碎屑",
           "body": "切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
           "bodyCN": "切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。"
         }
@@ -154,36 +154,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for Machining Center.",
-      "summaryCN": "本模块用于学习加工中心的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
           "bodyCN": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。",
           "bodyCN": "按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。",
           "bodyCN": "对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。",
           "bodyCN": "加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
           "bodyCN": "结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。"
         }
@@ -193,30 +193,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for Machining Center.",
-      "summaryCN": "本模块用于学习加工中心的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "PPE / Clothing",
+          "titleCN": "PPE与着装",
           "body": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。",
           "bodyCN": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。",
           "bodyCN": "不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。",
           "bodyCN": "未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "After Stop",
+          "titleCN": "停机后处理",
           "body": "取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。",
           "bodyCN": "取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。"
         }
@@ -226,30 +226,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for Machining Center.",
-      "summaryCN": "本模块用于学习加工中心的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。",
           "bodyCN": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。",
           "bodyCN": "按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。",
           "bodyCN": "如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Fire / Electrical",
+          "titleCN": "火情与电气异常",
           "body": "发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
           "bodyCN": "发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。"
         }

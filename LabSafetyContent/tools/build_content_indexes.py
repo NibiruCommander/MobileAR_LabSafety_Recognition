@@ -407,6 +407,157 @@ def normalize_markdown_body(value: str) -> str:
     return "\n".join(lines)
 
 
+def markdown_list_items(value: str) -> list[str]:
+    items: list[str] = []
+    for raw_line in value.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("- "):
+            items.append(line[2:].strip())
+            continue
+        numbered = re.match(r"^\d+\.\s+(.*)$", line)
+        if numbered:
+            items.append(numbered.group(1).strip())
+    return items
+
+
+def student_module_summary(module_id: str, display_name: str) -> dict[str, str]:
+    summaries = {
+        "overview": (
+            "Confirm the equipment purpose, learning boundary, and what the student should be able to identify.",
+            "先确认设备用途、学习边界，以及学生需要能识别的重点。"
+        ),
+        "risks": (
+            "Identify the hazards that must be controlled before using this equipment.",
+            "识别使用本设备前必须控制的关键危险源。"
+        ),
+        "workflow": (
+            "Understand the safe sequence from pre-check to shutdown and cleanup.",
+            "按照“检查、准备、运行、停机清理”的顺序理解安全操作。"
+        ),
+        "safety_rules": (
+            "Remember the protective requirements and forbidden actions during operation.",
+            "记住操作中必须遵守的防护要求和禁止行为。"
+        ),
+        "emergency": (
+            "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+            "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。"
+        ),
+    }
+    summary, summary_cn = summaries.get(module_id, ("Review the key learning points.", "阅读本模块的关键知识点。"))
+    return {
+        "summary": summary.replace("equipment", display_name),
+        "summaryCN": summary_cn,
+    }
+
+
+def learning_point_title(module_id: str, text: str, index: int) -> tuple[str, str]:
+    if module_id == "overview":
+        if "用于" in text or "适合" in text:
+            return "Use Case", "设备用途"
+        if "核心" in text or "目标" in text:
+            return "Training Goal", "培训目标"
+        if "学生需要" in text or "理解" in text:
+            return "Learning Focus", "学习重点"
+        return "Equipment Context", "设备认知"
+
+    if module_id == "risks":
+        if any(keyword in text for keyword in ["激光", "光束", "光辐射"]):
+            return "Laser Exposure", "激光暴露"
+        if any(keyword in text for keyword in ["夹", "卷入", "挤压", "压伤", "剪切"]):
+            return "Pinch / Crush Hazard", "夹伤与挤压"
+        if any(keyword in text for keyword in ["高速", "旋转", "刀具", "砂轮", "主轴", "钻头"]):
+            return "Rotating Parts", "旋转部件"
+        if any(keyword in text for keyword in ["程序", "坐标", "对刀", "刀补", "参数"]):
+            return "Setup Error", "设置错误"
+        if any(keyword in text for keyword in ["粉尘", "切削液", "油污", "金属屑", "碎屑", "烟尘"]):
+            return "Dust / Debris", "粉尘与碎屑"
+        if any(keyword in text for keyword in ["电", "触电", "电气"]):
+            return "Electrical Risk", "电气风险"
+        if any(keyword in text for keyword in ["火花", "火灾", "易燃", "烟味"]):
+            return "Fire Risk", "火花与火情"
+        return "Key Hazard", "关键风险"
+
+    if module_id == "workflow":
+        titles = [
+            ("Pre-check", "操作前检查"),
+            ("Startup / Setup", "启动与准备"),
+            ("Trial Run", "运行前确认"),
+            ("During Operation", "操作中监控"),
+            ("Shutdown / Cleanup", "停机与清理"),
+        ]
+        return titles[min(index, len(titles) - 1)]
+
+    if module_id == "safety_rules":
+        if any(keyword in text for keyword in ["护目", "面屏", "手套", "长发", "袖口", "PPE", "佩戴"]):
+            return "PPE / Clothing", "PPE与着装"
+        if "不得" in text or "禁止" in text:
+            return "Forbidden Action", "禁止行为"
+        if any(keyword in text for keyword in ["未经", "确认", "权限", "修改", "参数"]):
+            return "Authorization", "权限与确认"
+        if any(keyword in text for keyword in ["取放", "清理", "停止", "停机"]):
+            return "After Stop", "停机后处理"
+        return "Safety Rule", "安全要求"
+
+    if module_id == "emergency":
+        if any(keyword in text for keyword in ["受伤", "止血", "冲洗", "人员", "呼救"]):
+            return "Injury Response", "人员受伤处置"
+        if any(keyword in text for keyword in ["立即", "暂停", "急停", "停止"]):
+            return "Stop First", "先停机"
+        if any(keyword in text for keyword in ["不要立即复位", "保持现场", "通知", "报告"]):
+            return "Report / Preserve", "报告与保留现场"
+        if any(keyword in text for keyword in ["电气", "冒烟", "火花", "火情", "灭火器", "切断电源"]):
+            return "Fire / Electrical", "火情与电气异常"
+        return "Emergency Action", "应急动作"
+
+    return f"Point {index + 1}", f"要点 {index + 1}"
+
+
+def build_learning_modules_from_chunks(equipment: dict[str, Any], chunks_path: Path) -> list[dict[str, Any]]:
+    sections = {}
+    if chunks_path.exists():
+        for title, body in split_markdown_sections(chunks_path.read_text(encoding="utf-8")):
+            sections[title] = body
+
+    display_name = equipment.get("displayNameEN") or equipment.get("displayNameCN") or equipment.get("id", "Equipment")
+    module_specs = [
+        ("overview", "Equipment Basics", "设备认知", "Scope"),
+        ("risks", "Risk Recognition", "风险识别", "Main Risks"),
+        ("workflow", "Workflow", "操作流程", "Operation Flow"),
+        ("safety_rules", "Safety Rules", "安全规则", "Precautions"),
+        ("emergency", "Emergency Response", "应急处置", "Emergency Response"),
+    ]
+
+    modules: list[dict[str, Any]] = []
+    for module_id, title, title_cn, section_title in module_specs:
+        items = markdown_list_items(sections.get(section_title, ""))
+        points: list[dict[str, str]] = []
+        for index, item in enumerate(items):
+            point_title, point_title_cn = learning_point_title(module_id, item, index)
+            points.append(
+                {
+                    "title": point_title,
+                    "titleCN": point_title_cn,
+                    "body": item,
+                    "bodyCN": item,
+                }
+            )
+
+        summary = student_module_summary(module_id, display_name)
+        modules.append(
+            {
+                "moduleId": module_id,
+                "title": title,
+                "titleCN": title_cn,
+                "summary": summary["summary"],
+                "summaryCN": summary["summaryCN"],
+                "points": points,
+            }
+        )
+    return modules
+
+
 def section_map_from_chunks(chunks_path: Path) -> dict[str, str]:
     if not chunks_path.exists():
         return {}
@@ -629,6 +780,132 @@ def write_equipment_review_packets(
     write_text(output_dir / "equipment_review_packets_index.md", "\n".join(index_lines) + "\n")
 
 
+def admin_section_body(sections: dict[str, str], title: str) -> list[str]:
+    items = markdown_list_items(sections.get(title, ""))
+    if items:
+        return [f"- {item}" for item in items]
+    body = normalize_markdown_body(sections.get(title, ""))
+    return [body] if body else ["- 暂无内容。"]
+
+
+def quiz_review_lines(quiz_items: list[dict[str, Any]]) -> list[str]:
+    if not quiz_items:
+        return ["暂无题目。", ""]
+
+    lines: list[str] = []
+    for index, question in enumerate(quiz_items, start=1):
+        question_text = question.get("questionCN") or question.get("question") or f"Question {index}"
+        options = question.get("optionsCN") or question.get("options") or []
+        correct_index = get_option_index(question)
+        explanation = question.get("explanationCN") or question.get("explanation") or ""
+        lines.extend([f"### Q{index}. {question_text}", ""])
+        for option_index, option in enumerate(options):
+            marker = "（正确答案）" if option_index == correct_index else ""
+            lines.append(f"- {chr(65 + option_index)}. {option}{marker}")
+        if explanation:
+            lines.extend(["", f"解析：{explanation}"])
+        lines.append("")
+    return lines
+
+
+def write_admin_review_packets(repo_root: Path, lab_id: str, equipment_root: Path) -> None:
+    output_dir = repo_root / "LabSafetyContent" / "admin_review"
+    packet_dir = output_dir / "equipment"
+    packet_dir.mkdir(parents=True, exist_ok=True)
+
+    index_lines = [
+        "# 实验室管理员审核资料包",
+        "",
+        "本目录用于给实验室管理员、设备负责人或导师审核学生端展示内容。",
+        "",
+        "说明：",
+        "",
+        "- 本目录只保留教学审核需要的内容，不包含开发过程字段。",
+        "- 每台设备文件包含：设备信息、风险识别、操作流程、安全规则、应急处置、题库和资料来源。",
+        "- 管理员可直接在 Markdown 中修改或批注；修改后再同步回设备内容文件。",
+        "",
+        "| 设备 | 文件 |",
+        "|---|---|",
+    ]
+
+    for equipment_dir in iter_equipment_dirs(equipment_root):
+        equipment_path = equipment_dir / "equipment.json"
+        chunks_path = equipment_dir / "knowledge" / "chunks.md"
+        if not equipment_path.exists() or not chunks_path.exists():
+            continue
+
+        equipment = read_json(equipment_path)
+        equipment_id = equipment["id"]
+        display_name = equipment.get("displayNameCN") or equipment.get("displayNameEN") or equipment_id
+        display_name_en = equipment.get("displayNameEN", "")
+        source_documents = equipment.get("sourceDocuments", [])
+        quiz_items = load_quiz_items(equipment_dir / "quiz" / "quiz_draft.json")
+        sections = {title: body for title, body in split_markdown_sections(chunks_path.read_text(encoding="utf-8"))}
+        packet_name = f"{equipment_id}_admin_review.md"
+
+        lines = [
+            f"# {display_name} 安全培训内容审核",
+            "",
+            "## 设备基本信息",
+            "",
+            f"- 设备名称：{display_name}",
+            f"- English Name：{display_name_en}",
+            f"- 设备编号：`{equipment_id}`",
+            f"- 风险等级：{risk_level_cn(equipment.get('riskLevel', ''))}",
+            "",
+            "## 设备认知",
+            "",
+            *admin_section_body(sections, "Scope"),
+            "",
+            "## 风险识别",
+            "",
+            *admin_section_body(sections, "Main Risks"),
+            "",
+            "## 操作流程",
+            "",
+            *admin_section_body(sections, "Operation Flow"),
+            "",
+            "## 安全规则",
+            "",
+            *admin_section_body(sections, "Precautions"),
+            "",
+            "## 应急处置",
+            "",
+            *admin_section_body(sections, "Emergency Response"),
+            "",
+            "## Quiz 题库与答案",
+            "",
+            *quiz_review_lines(quiz_items),
+            "## 原始资料来源",
+            "",
+        ]
+        if source_documents:
+            lines.extend([f"- {source}" for source in source_documents])
+        else:
+            lines.append("- 暂无已登记资料。")
+
+        lines.extend(
+            [
+                "",
+                "## 管理员确认清单",
+                "",
+                "- [ ] 设备名称、型号和所在区域正确。",
+                "- [ ] 风险描述准确，没有夸大或遗漏关键危险。",
+                "- [ ] 操作流程顺序正确，符合现场 SOP。",
+                "- [ ] 安全规则覆盖 PPE、禁止行为和权限要求。",
+                "- [ ] 应急处置符合实验室规定。",
+                "- [ ] Quiz 每题只有一个明确正确答案。",
+                "- [ ] 原始资料来源可追溯。",
+                "",
+            ]
+        )
+
+        write_text(packet_dir / packet_name, "\n".join(lines))
+        index_lines.append(f"| {display_name} | [查看](equipment/{packet_name}) |")
+
+    write_text(output_dir / "README.md", "\n".join(index_lines) + "\n")
+
+
 def write_review_outputs(output_dir: Path, lab_id: str, summaries: list[EquipmentSummary]) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -830,6 +1107,7 @@ def main() -> None:
         write_rag_outputs(rag_dir, lab_id, records, summaries)
         write_review_outputs(review_dir, lab_id, summaries)
         write_equipment_review_packets(review_dir, lab_id, equipment_root, summaries)
+        write_admin_review_packets(repo_root, lab_id, equipment_root)
         write_runtime_export(repo_root, lab_id, equipment_root)
     validate_outputs(repo_root, lab_id, records, summaries)
     print(f"Built {len(records)} RAG chunks for {len(summaries)} equipment records.")

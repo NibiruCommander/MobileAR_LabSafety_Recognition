@@ -87,24 +87,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for CNC Engraving Machine.",
-      "summaryCN": "本模块用于学习数控雕刻机的设备认知。",
+      "summary": "Confirm the CNC Engraving Machine purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。",
           "bodyCN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。",
           "bodyCN": "学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。",
           "bodyCN": "学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。"
         }
@@ -114,30 +114,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for CNC Engraving Machine.",
-      "summaryCN": "本模块用于学习数控雕刻机的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this CNC Engraving Machine.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Rotating Parts",
+          "titleCN": "旋转部件",
           "body": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。",
           "bodyCN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。",
           "bodyCN": "吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Rotating Parts",
+          "titleCN": "旋转部件",
           "body": "原点、分中或对刀错误会让刀具切入错误位置。",
           "bodyCN": "原点、分中或对刀错误会让刀具切入错误位置。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Dust / Debris",
+          "titleCN": "粉尘与碎屑",
           "body": "粉尘、噪声和碎屑会影响呼吸、听力和视线。",
           "bodyCN": "粉尘、噪声和碎屑会影响呼吸、听力和视线。"
         }
@@ -147,36 +147,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for CNC Engraving Machine.",
-      "summaryCN": "本模块用于学习数控雕刻机的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
           "bodyCN": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。",
           "bodyCN": "根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。",
           "bodyCN": "换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "程序加载后先预览路径，确认加工范围不会越界，再低速试运行。",
           "bodyCN": "程序加载后先预览路径，确认加工范围不会越界，再低速试运行。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
           "bodyCN": "加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。"
         }
@@ -186,30 +186,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for CNC Engraving Machine.",
-      "summaryCN": "本模块用于学习数控雕刻机的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "PPE / Clothing",
+          "titleCN": "PPE与着装",
           "body": "必须佩戴护目镜，必要时佩戴防尘或听力防护。",
           "bodyCN": "必须佩戴护目镜，必要时佩戴防尘或听力防护。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得在主轴旋转时换刀、伸手、清洁或移动工件。",
           "bodyCN": "不得在主轴旋转时换刀、伸手、清洁或移动工件。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得跳过吸附/夹持检查，不得加工未确认适配的材料。",
           "bodyCN": "不得跳过吸附/夹持检查，不得加工未确认适配的材料。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "Authorization",
+          "titleCN": "权限与确认",
           "body": "程序、原点和刀具参数不确定时必须停止并请老师确认。",
           "bodyCN": "程序、原点和刀具参数不确定时必须停止并请老师确认。"
         }
@@ -219,30 +219,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for CNC Engraving Machine.",
-      "summaryCN": "本模块用于学习数控雕刻机的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。",
           "bodyCN": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "发生粉尘异常、烟味或材料过热时停止加工并保持距离。",
           "bodyCN": "发生粉尘异常、烟味或材料过热时停止加工并保持距离。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "急停后保留现场，不要自行重新启动或继续运行原程序。",
           "bodyCN": "急停后保留现场，不要自行重新启动或继续运行原程序。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
           "bodyCN": "人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。"
         }

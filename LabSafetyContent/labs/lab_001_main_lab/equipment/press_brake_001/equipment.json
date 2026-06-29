@@ -43,24 +43,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for Press Brake.",
-      "summaryCN": "本模块用于学习折弯机的设备认知。",
+      "summary": "Confirm the Press Brake purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。",
           "bodyCN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。",
           "bodyCN": "学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Equipment Context",
+          "titleCN": "设备认知",
           "body": "重点是手部位置、板材支撑和启动口令。",
           "bodyCN": "重点是手部位置、板材支撑和启动口令。"
         }
@@ -70,30 +70,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for Press Brake.",
-      "summaryCN": "本模块用于学习折弯机的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this Press Brake.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "上下模闭合会造成严重夹伤或压伤。",
           "bodyCN": "上下模闭合会造成严重夹伤或压伤。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "板材折弯过程中可能上翘或回弹，打到手臂或身体。",
           "bodyCN": "板材折弯过程中可能上翘或回弹，打到手臂或身体。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "后挡料运动和板材定位可能夹伤手指。",
           "bodyCN": "后挡料运动和板材定位可能夹伤手指。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Setup Error",
+          "titleCN": "设置错误",
           "body": "模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
           "bodyCN": "模具、参数或材料厚度不匹配会导致工件失控或设备损伤。"
         }
@@ -103,36 +103,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for Press Brake.",
-      "summaryCN": "本模块用于学习折弯机的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
           "bodyCN": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "根据图纸或老师指令设置折弯参数和后挡料位置。",
           "bodyCN": "根据图纸或老师指令设置折弯参数和后挡料位置。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "放置板材时保持手离开模具闭合区，确认支撑稳定。",
           "bodyCN": "放置板材时保持手离开模具闭合区，确认支撑稳定。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "启动折弯时观察板材上翘方向，不站在危险回弹路径上。",
           "bodyCN": "启动折弯时观察板材上翘方向，不站在危险回弹路径上。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "完成后取出工件，检查角度，清理工作区并关闭设备。",
           "bodyCN": "完成后取出工件，检查角度，清理工作区并关闭设备。"
         }
@@ -142,30 +142,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for Press Brake.",
-      "summaryCN": "本模块用于学习折弯机的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得把手放在上下模之间，不得绕过光栅或防护。",
           "bodyCN": "不得把手放在上下模之间，不得绕过光栅或防护。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得独自调整模具或关键参数。",
           "bodyCN": "不得独自调整模具或关键参数。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "多人扶板时必须统一口令，未确认站位不得启动。",
           "bodyCN": "多人扶板时必须统一口令，未确认站位不得启动。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "Authorization",
+          "titleCN": "权限与确认",
           "body": "材料厚度、模具或角度不确定时必须请老师确认。",
           "bodyCN": "材料厚度、模具或角度不确定时必须请老师确认。"
         }
@@ -175,30 +175,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for Press Brake.",
-      "summaryCN": "本模块用于学习折弯机的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "夹手、板材失控、模具异常或报警时立即急停。",
           "bodyCN": "夹手、板材失控、模具异常或报警时立即急停。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "急停后不要自行复位，应等待负责人检查。",
           "bodyCN": "急停后不要自行复位，应等待负责人检查。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "人员受伤时保持设备停止，协助脱离危险并报告。",
           "bodyCN": "人员受伤时保持设备停止，协助脱离危险并报告。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "液压、电气或异味异常时切断电源并停止使用。",
           "bodyCN": "液压、电气或异味异常时切断电源并停止使用。"
         }

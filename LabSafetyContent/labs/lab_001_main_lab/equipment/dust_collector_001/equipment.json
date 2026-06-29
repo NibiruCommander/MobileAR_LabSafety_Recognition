@@ -42,24 +42,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for Industrial Dust Collector / Vacuum.",
-      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的设备认知。",
+      "summary": "Confirm the Industrial Dust Collector / Vacuum purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。",
           "bodyCN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。",
           "bodyCN": "学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。",
           "bodyCN": "核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。"
         }
@@ -69,30 +69,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for Industrial Dust Collector / Vacuum.",
-      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this Industrial Dust Collector / Vacuum.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Dust / Debris",
+          "titleCN": "粉尘与碎屑",
           "body": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。",
           "bodyCN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Dust / Debris",
+          "titleCN": "粉尘与碎屑",
           "body": "滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。",
           "bodyCN": "滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Dust / Debris",
+          "titleCN": "粉尘与碎屑",
           "body": "吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。",
           "bodyCN": "吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Electrical Risk",
+          "titleCN": "电气风险",
           "body": "电源线、软管和地面杂物可能造成绊倒。",
           "bodyCN": "电源线、软管和地面杂物可能造成绊倒。"
         }
@@ -102,36 +102,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for Industrial Dust Collector / Vacuum.",
-      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "使用前检查电源线、软管、滤芯、集尘桶和连接口。",
           "bodyCN": "使用前检查电源线、软管、滤芯、集尘桶和连接口。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。",
           "bodyCN": "确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "启动后观察吸力和异常噪声，保持软管顺畅不堵塞。",
           "bodyCN": "启动后观察吸力和异常噪声，保持软管顺畅不堵塞。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "使用过程中避免软管缠绕脚下或靠近运动部件。",
           "bodyCN": "使用过程中避免软管缠绕脚下或靠近运动部件。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "结束后关闭设备，清理集尘桶或滤芯并整理软管。",
           "bodyCN": "结束后关闭设备，清理集尘桶或滤芯并整理软管。"
         }
@@ -141,30 +141,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for Industrial Dust Collector / Vacuum.",
-      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。",
           "bodyCN": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得在滤芯缺失、破损或桶满时继续使用。",
           "bodyCN": "不得在滤芯缺失、破损或桶满时继续使用。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "PPE / Clothing",
+          "titleCN": "PPE与着装",
           "body": "清理粉尘时佩戴合适防护，避免二次扬尘。",
           "bodyCN": "清理粉尘时佩戴合适防护，避免二次扬尘。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "After Stop",
+          "titleCN": "停机后处理",
           "body": "设备异常发热、异味或吸力明显下降时停止使用。",
           "bodyCN": "设备异常发热、异味或吸力明显下降时停止使用。"
         }
@@ -174,30 +174,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for Industrial Dust Collector / Vacuum.",
-      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。",
           "bodyCN": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "粉尘大量外泄时停止相关加工并通风清理。",
           "bodyCN": "粉尘大量外泄时停止相关加工并通风清理。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "人员吸入不适或眼部刺激时离开现场并报告。",
           "bodyCN": "人员吸入不适或眼部刺激时离开现场并报告。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Emergency Action",
+          "titleCN": "应急动作",
           "body": "疑似火源时远离设备并按实验室消防流程处理。",
           "bodyCN": "疑似火源时远离设备并按实验室消防流程处理。"
         }

@@ -40,24 +40,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for Bench Drill.",
-      "summaryCN": "本模块用于学习台钻的设备认知。",
+      "summary": "Confirm the Bench Drill purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。",
           "bodyCN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。",
           "bodyCN": "学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Equipment Context",
+          "titleCN": "设备认知",
           "body": "台钻看似简单，但旋转钻头和未夹紧工件是主要危险。",
           "bodyCN": "台钻看似简单，但旋转钻头和未夹紧工件是主要危险。"
         }
@@ -67,30 +67,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for Bench Drill.",
-      "summaryCN": "本模块用于学习台钻的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this Bench Drill.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "钻头旋转会卷入头发、袖口、手套或细长材料。",
           "bodyCN": "钻头旋转会卷入头发、袖口、手套或细长材料。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "工件未夹紧可能随钻头旋转并打伤操作者。",
           "bodyCN": "工件未夹紧可能随钻头旋转并打伤操作者。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "钻屑锋利且可能发热，徒手清理容易割伤。",
           "bodyCN": "钻屑锋利且可能发热，徒手清理容易割伤。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Rotating Parts",
+          "titleCN": "旋转部件",
           "body": "钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
           "bodyCN": "钻头选择或转速不当会导致钻头折断、飞出或卡滞。"
         }
@@ -100,36 +100,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for Bench Drill.",
-      "summaryCN": "本模块用于学习台钻的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
           "bodyCN": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "将工件用台钳或夹具固定，不用手直接握持工件钻孔。",
           "bodyCN": "将工件用台钳或夹具固定，不用手直接握持工件钻孔。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "启动后让钻头稳定旋转，垂直、均匀进给，不强压。",
           "bodyCN": "启动后让钻头稳定旋转，垂直、均匀进给，不强压。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "钻孔过程中观察声音、振动和切屑，必要时退刀排屑。",
           "bodyCN": "钻孔过程中观察声音、振动和切屑，必要时退刀排屑。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "停机后等待钻头停止，用刷子清理钻屑并整理工位。",
           "bodyCN": "停机后等待钻头停止，用刷子清理钻屑并整理工位。"
         }
@@ -139,30 +139,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for Bench Drill.",
-      "summaryCN": "本模块用于学习台钻的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "PPE / Clothing",
+          "titleCN": "PPE与着装",
           "body": "严禁戴普通手套靠近旋转钻头。",
           "bodyCN": "严禁戴普通手套靠近旋转钻头。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得用手清理钻屑，不得边旋转边调整工件。",
           "bodyCN": "不得用手清理钻屑，不得边旋转边调整工件。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "Safety Rule",
+          "titleCN": "安全要求",
           "body": "钻夹头钥匙使用后必须取下。",
           "bodyCN": "钻夹头钥匙使用后必须取下。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "Authorization",
+          "titleCN": "权限与确认",
           "body": "材料、钻头、转速或夹持方式不确定时先请老师确认。",
           "bodyCN": "材料、钻头、转速或夹持方式不确定时先请老师确认。"
         }
@@ -172,30 +172,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for Bench Drill.",
-      "summaryCN": "本模块用于学习台钻的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "工件旋转、钻头卡死、断裂或异常振动时立即停机。",
           "bodyCN": "工件旋转、钻头卡死、断裂或异常振动时立即停机。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "停机后等待完全停止，再处理卡滞或取出工件。",
           "bodyCN": "停机后等待完全停止，再处理卡滞或取出工件。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "飞屑入眼或割伤时停止操作并按急救流程处理。",
           "bodyCN": "飞屑入眼或割伤时停止操作并按急救流程处理。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Report / Preserve",
+          "titleCN": "报告与保留现场",
           "body": "设备异味、冒烟或电气异常时切断电源并报告。",
           "bodyCN": "设备异味、冒烟或电气异常时切断电源并报告。"
         }

@@ -72,24 +72,24 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "This module explains equipment basics for Belt Sander.",
-      "summaryCN": "本模块用于学习砂带机的设备认知。",
+      "summary": "Confirm the Belt Sander purpose, learning boundary, and what the student should be able to identify.",
+      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
       "points": [
         {
-          "title": "学习目标 1",
-          "titleCN": "学习目标 1",
+          "title": "Use Case",
+          "titleCN": "设备用途",
           "body": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。",
           "bodyCN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。"
         },
         {
-          "title": "学习目标 2",
-          "titleCN": "学习目标 2",
+          "title": "Learning Focus",
+          "titleCN": "学习重点",
           "body": "学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。",
           "bodyCN": "学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。"
         },
         {
-          "title": "学习目标 3",
-          "titleCN": "学习目标 3",
+          "title": "Training Goal",
+          "titleCN": "培训目标",
           "body": "核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。",
           "bodyCN": "核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。"
         }
@@ -99,30 +99,30 @@
       "moduleId": "risks",
       "title": "Risk Recognition",
       "titleCN": "风险识别",
-      "summary": "This module explains risk recognition for Belt Sander.",
-      "summaryCN": "本模块用于学习砂带机的风险识别。",
+      "summary": "Identify the hazards that must be controlled before using this Belt Sander.",
+      "summaryCN": "识别使用本设备前必须控制的关键危险源。",
       "points": [
         {
-          "title": "主要风险 1",
-          "titleCN": "主要风险 1",
+          "title": "Pinch / Crush Hazard",
+          "titleCN": "夹伤与挤压",
           "body": "砂带高速运动可卷入手指、头发、袖口或挂绳。",
           "bodyCN": "砂带高速运动可卷入手指、头发、袖口或挂绳。"
         },
         {
-          "title": "主要风险 2",
-          "titleCN": "主要风险 2",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "工件未握稳会被带走、弹出或突然改变方向。",
           "bodyCN": "工件未握稳会被带走、弹出或突然改变方向。"
         },
         {
-          "title": "主要风险 3",
-          "titleCN": "主要风险 3",
+          "title": "Dust / Debris",
+          "titleCN": "粉尘与碎屑",
           "body": "粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。",
           "bodyCN": "粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。"
         },
         {
-          "title": "主要风险 4",
-          "titleCN": "主要风险 4",
+          "title": "Key Hazard",
+          "titleCN": "关键风险",
           "body": "长时间打磨会产生热量，工件边缘可能烫手或割手。",
           "bodyCN": "长时间打磨会产生热量，工件边缘可能烫手或割手。"
         }
@@ -132,36 +132,36 @@
       "moduleId": "workflow",
       "title": "Workflow",
       "titleCN": "操作流程",
-      "summary": "This module explains workflow for Belt Sander.",
-      "summaryCN": "本模块用于学习砂带机的操作流程。",
+      "summary": "Understand the safe sequence from pre-check to shutdown and cleanup.",
+      "summaryCN": "按照“检查、准备、运行、停机清理”的顺序理解安全操作。",
       "points": [
         {
-          "title": "操作步骤 1",
-          "titleCN": "操作步骤 1",
+          "title": "Pre-check",
+          "titleCN": "操作前检查",
           "body": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
           "bodyCN": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。"
         },
         {
-          "title": "操作步骤 2",
-          "titleCN": "操作步骤 2",
+          "title": "Startup / Setup",
+          "titleCN": "启动与准备",
           "body": "开启设备后等待砂带稳定运行，再将工件平稳接触砂带。",
           "bodyCN": "开启设备后等待砂带稳定运行，再将工件平稳接触砂带。"
         },
         {
-          "title": "操作步骤 3",
-          "titleCN": "操作步骤 3",
+          "title": "Trial Run",
+          "titleCN": "运行前确认",
           "body": "自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。",
           "bodyCN": "自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。"
         },
         {
-          "title": "操作步骤 4",
-          "titleCN": "操作步骤 4",
+          "title": "During Operation",
+          "titleCN": "操作中监控",
           "body": "固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。",
           "bodyCN": "固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。"
         },
         {
-          "title": "操作步骤 5",
-          "titleCN": "操作步骤 5",
+          "title": "Shutdown / Cleanup",
+          "titleCN": "停机与清理",
           "body": "结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
           "bodyCN": "结束后关闭开关，等待砂带停止，再清理粉尘和工件。"
         }
@@ -171,30 +171,30 @@
       "moduleId": "safety_rules",
       "title": "Safety Rules",
       "titleCN": "安全规则",
-      "summary": "This module explains safety rules for Belt Sander.",
-      "summaryCN": "本模块用于学习砂带机的安全规则。",
+      "summary": "Remember the protective requirements and forbidden actions during operation.",
+      "summaryCN": "记住操作中必须遵守的防护要求和禁止行为。",
       "points": [
         {
-          "title": "安全规则 1",
-          "titleCN": "安全规则 1",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得正对砂带站立，不得把手指靠近砂带接触区。",
           "bodyCN": "不得正对砂带站立，不得把手指靠近砂带接触区。"
         },
         {
-          "title": "安全规则 2",
-          "titleCN": "安全规则 2",
+          "title": "Forbidden Action",
+          "titleCN": "禁止行为",
           "body": "不得打磨过小、过薄或无法稳定握持的工件。",
           "bodyCN": "不得打磨过小、过薄或无法稳定握持的工件。"
         },
         {
-          "title": "安全规则 3",
-          "titleCN": "安全规则 3",
+          "title": "PPE / Clothing",
+          "titleCN": "PPE与着装",
           "body": "不得戴松散手套、挂绳或宽松袖口操作。",
           "bodyCN": "不得戴松散手套、挂绳或宽松袖口操作。"
         },
         {
-          "title": "安全规则 4",
-          "titleCN": "安全规则 4",
+          "title": "Safety Rule",
+          "titleCN": "安全要求",
           "body": "出现砂带跑偏、异响或工件失控时立即关闭设备。",
           "bodyCN": "出现砂带跑偏、异响或工件失控时立即关闭设备。"
         }
@@ -204,30 +204,30 @@
       "moduleId": "emergency",
       "title": "Emergency Response",
       "titleCN": "应急处置",
-      "summary": "This module explains emergency response for Belt Sander.",
-      "summaryCN": "本模块用于学习砂带机的应急处置。",
+      "summary": "Know how to stop, isolate risk, report, and protect people during abnormal events.",
+      "summaryCN": "掌握异常情况下停机、隔离风险、报告和人员保护的顺序。",
       "points": [
         {
-          "title": "应急处置 1",
-          "titleCN": "应急处置 1",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "工件被卷入或弹出时立即关闭电源并后退。",
           "bodyCN": "工件被卷入或弹出时立即关闭电源并后退。"
         },
         {
-          "title": "应急处置 2",
-          "titleCN": "应急处置 2",
+          "title": "Stop First",
+          "titleCN": "先停机",
           "body": "砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。",
           "bodyCN": "砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。"
         },
         {
-          "title": "应急处置 3",
-          "titleCN": "应急处置 3",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。",
           "bodyCN": "粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。"
         },
         {
-          "title": "应急处置 4",
-          "titleCN": "应急处置 4",
+          "title": "Injury Response",
+          "titleCN": "人员受伤处置",
           "body": "人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
           "bodyCN": "人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。"
         }
