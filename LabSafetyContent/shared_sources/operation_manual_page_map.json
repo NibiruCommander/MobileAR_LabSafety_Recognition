@@ -1,0 +1,36 @@
+{
+  "sourceFile": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/operation manmual.pdf",
+  "sourceType": "workshop_level_operation_manual",
+  "pageNumbering": "pdf_page_number",
+  "equipmentMappings": [
+    {
+      "equipmentId": "cncengraving_001",
+      "displayNameCN": "数控雕刻机",
+      "displayNameEN": "CNC Engraving Machine",
+      "pageStart": 6,
+      "pageEnd": 106,
+      "section": "Parts 1-3: coaster, planar four-bar mechanism, bookmark tutorials",
+      "retrievalScope": "active_equipment_only"
+    },
+    {
+      "equipmentId": "machining_center_001",
+      "displayNameCN": "加工中心",
+      "displayNameEN": "CNC Machining Center",
+      "pageStart": 107,
+      "pageEnd": 132,
+      "section": "Part 4: anti-gravity levitator tutorial",
+      "retrievalScope": "active_equipment_only"
+    },
+    {
+      "equipmentId": "lathe_001",
+      "displayNameCN": "数控车床",
+      "displayNameEN": "CNC Lathe",
+      "pageStart": 133,
+      "pageEnd": 149,
+      "section": "Part 5: vase tutorial",
+      "retrievalScope": "active_equipment_only"
+    }
+  ],
+  "citationFormat": "operation manmual.pdf, p. {page}",
+  "teacherReviewRequired": true
+}

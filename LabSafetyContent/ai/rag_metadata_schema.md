@@ -16,6 +16,7 @@ Each line is one chunk.
 | `status` | draft/reviewed/source_incomplete | review warning |
 | `section` | SOP section name | answer framing |
 | `sourceDocuments` | source file names | teacher audit |
+| `sourcePages` | optional PDF page range or page list | student citation and source trace |
 | `language` | chunk language | response language matching |
 | `text` | chunk content | answer generation |
 | `retrievalPolicy.mustFilterByEquipmentId` | hard safety boundary | must be true |
