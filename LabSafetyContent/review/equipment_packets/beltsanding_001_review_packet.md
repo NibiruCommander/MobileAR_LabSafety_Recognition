@@ -5,112 +5,149 @@
 - labId: `lab_001_main_lab`
 - contentStatus: `draft_teacher_review_required`
 - riskLevel: `medium`
-- quizDraftCount: `3`
+- quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
 - `设备SOP/砂带机/砂带机SOP.pdf`
+- `设备SOP/砂带机/Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4`
 
 ## Extracted SOP Content for Review
 
 ### Scope
 
-用于工件表面打磨和固定角度打磨的砂带设备。当前内容来自砂带机 SOP，需实验室负责人审核后用于正式培训。
-
-### Required PPE
-
-- 护目镜
-
-### Operation Flow
-
-1. 佩戴护目镜。
-2. 将电源开关打到 ON。
-3. 自由打磨时站在设备侧面，双手拿牢工件进行打磨。
-4. 固定打磨时先调整角度调节器到所需角度。
-5. 固定打磨时人员站在设备侧面，将工件放在工作台上实施打磨。
-6. 结束后将开关打到 OFF。
+- 用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。
+- 学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。
+- 核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。
 
 ### Main Risks
 
-- 砂带高速运动可能卷入手指、衣物或松散物品。
-- 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。
-- 工件未握稳可能被砂带带走或弹出。
+- 砂带高速运动可卷入手指、头发、袖口或挂绳。
+- 工件未握稳会被带走、弹出或突然改变方向。
+- 粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。
+- 长时间打磨会产生热量，工件边缘可能烫手或割手。
+
+### Operation Flow
+
+1. 佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。
+2. 开启设备后等待砂带稳定运行，再将工件平稳接触砂带。
+3. 自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。
+4. 固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。
+5. 结束后关闭开关，等待砂带停止，再清理粉尘和工件。
 
 ### Precautions
 
-- 不要正对砂带站立，优先站在设备侧面。
-- 打磨前确认工件可稳定握持或稳定放置。
-- 避免手指靠近砂带运动区域。
-- 长发、宽松袖口和挂绳应收紧。
+- 不得正对砂带站立，不得把手指靠近砂带接触区。
+- 不得打磨过小、过薄或无法稳定握持的工件。
+- 不得戴松散手套、挂绳或宽松袖口操作。
+- 出现砂带跑偏、异响或工件失控时立即关闭设备。
 
 ### Emergency Response
 
-发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。
+- 工件被卷入或弹出时立即关闭电源并后退。
+- 砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。
+- 粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。
+- 人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。
 
 ### RAG Boundary
 
-- AI answers for `beltsanding_001` should only use this equipment folder and reviewed source documents unless the user explicitly switches equipment.
-- If a question asks about another machine, the tutor should say that the current tag only covers this machine and ask the student to scan/select the correct equipment.
-- This file is a draft extraction. Teacher review is required before formal student assessment.
+- AI answers for `beltsanding_001` should primarily use this equipment folder.
+- If a student explicitly names another equipment, retrieval may include that named equipment in addition to the active one.
 
 ## Draft Quiz Questions
 
-### Q1. 使用砂带机前必须佩戴哪类防护用品？
+### Q1. 使用该设备前，第一步最应该确认什么？
 
 - status: `ai_draft_teacher_review_required`
-- EN: What PPE is required before using the belt sander?
-- source: `砂带机SOP.pdf`
+- EN: What should be confirmed first before using this equipment?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 护目镜 | Safety goggles | yes |
-| 1 | 一次性手套即可 | Disposable gloves only |  |
-| 2 | 耳机 | Headphones |  |
+| 0 | 佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。 | 佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。 | yes |
+| 1 | 只看设备外观即可 | 只看设备外观即可 |  |
+| 2 | 可以直接启动，无需检查 | 可以直接启动，无需检查 |  |
 
 **Draft explanation**
 
-- CN: SOP 明确要求佩戴护目镜。
-- EN: The SOP requires safety goggles.
+- CN: 操作前确认防护、工件/材料、工具和环境状态。
+- EN: 操作前确认防护、工件/材料、工具和环境状态。
 
-### Q2. 自由打磨时人员应站在哪里？
+### Q2. 哪个行为属于禁止行为？
 
 - status: `ai_draft_teacher_review_required`
-- EN: Where should the operator stand during freehand sanding?
-- source: `砂带机SOP.pdf`
+- EN: Which action is forbidden?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 设备侧面 | At the side of the machine | yes |
-| 1 | 砂带正前方 | Directly in front of the belt |  |
-| 2 | 设备后方越远越好 | Far behind the machine |  |
+| 0 | 不得正对砂带站立，不得把手指靠近砂带接触区。 | 不得正对砂带站立，不得把手指靠近砂带接触区。 | yes |
+| 1 | 佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。 | 佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。 |  |
+| 2 | 先确认风险再操作 | 先确认风险再操作 |  |
 
 **Draft explanation**
 
-- CN: SOP 写明自由打磨时站在设备侧面并拿牢工件。
-- EN: The SOP states the operator should stand at the side and hold the workpiece firmly.
+- CN: 禁止行为通常会绕过防护或让身体进入危险区。
+- EN: 禁止行为通常会绕过防护或让身体进入危险区。
 
-### Q3. 结束使用后应如何关闭设备？
+### Q3. 出现异常声音、振动或报警时应如何处理？
 
 - status: `ai_draft_teacher_review_required`
-- EN: How should the machine be shut down after use?
-- source: `砂带机SOP.pdf`
+- EN: What should you do if abnormal noise, vibration, or alarm occurs?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 将开关打到 OFF | Turn the switch to OFF | yes |
-| 1 | 拔掉任意线缆 | Pull any cable |  |
-| 2 | 让砂带自然一直运行 | Leave the belt running |  |
+| 0 | 工件被卷入或弹出时立即关闭电源并后退。 | 工件被卷入或弹出时立即关闭电源并后退。 | yes |
+| 1 | 继续观察一会儿 | 继续观察一会儿 |  |
+| 2 | 提高速度让设备稳定 | 提高速度让设备稳定 |  |
 
 **Draft explanation**
 
-- CN: SOP 最后一步是将开关打到 OFF。
-- EN: The final SOP step is switching the machine OFF.
+- CN: 异常是停止信号，应先停止并报告。
+- EN: 异常是停止信号，应先停止并报告。
+
+### Q4. 为什么必须保持工件稳定或夹紧？
+
+- status: `ai_draft_teacher_review_required`
+- EN: Why must the workpiece be stable or clamped?
+- source: `structured_learning_modules`
+- suggestedAnswerIndex: `0`
+
+| Option | 中文 | English | Suggested Correct |
+|---:|---|---|---|
+| 0 | 避免工件移动、弹出或导致工具/刀具损坏 | 避免工件移动、弹出或导致工具/刀具损坏 | yes |
+| 1 | 为了让设备更响 | 为了让设备更响 |  |
+| 2 | 为了缩短清理时间 | 为了缩短清理时间 |  |
+
+**Draft explanation**
+
+- CN: 工件稳定是防止夹伤、飞出和加工事故的基础。
+- EN: 工件稳定是防止夹伤、飞出和加工事故的基础。
+
+### Q5. 本设备最需要重点防范的风险是什么？
+
+- status: `ai_draft_teacher_review_required`
+- EN: What is the key risk to control for this equipment?
+- source: `structured_learning_modules`
+- suggestedAnswerIndex: `0`
+
+| Option | 中文 | English | Suggested Correct |
+|---:|---|---|---|
+| 0 | 砂带高速运动可卷入手指、头发、袖口或挂绳。 | 砂带高速运动可卷入手指、头发、袖口或挂绳。 | yes |
+| 1 | 设备颜色是否统一 | 设备颜色是否统一 |  |
+| 2 | 按钮标签是否好看 | 按钮标签是否好看 |  |
+
+**Draft explanation**
+
+- CN: 题目对应本设备最核心的危险源。
+- EN: 题目对应本设备最核心的危险源。
 
 ## Teacher Approval Checklist
 

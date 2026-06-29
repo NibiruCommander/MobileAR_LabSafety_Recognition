@@ -1,0 +1,214 @@
+{
+  "id": "angle_grinder_001",
+  "displayNameEN": "Angle Grinder",
+  "displayNameCN": "角磨机",
+  "category": "large_instrument",
+  "model": "手持角磨机",
+  "riskLevel": "high",
+  "sections": {
+    "overviewEN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。",
+    "overviewCN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。；学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。；核心目标是防止砂轮爆裂、反弹、飞溅和触电。",
+    "risksEN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。; 反弹会让工具突然失控，造成割伤或打击伤。; 火花、粉尘和噪声会影响眼睛、呼吸和听力。; 电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
+    "risksCN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。；反弹会让工具突然失控，造成割伤或打击伤。；火花、粉尘和噪声会影响眼睛、呼吸和听力。；电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
+    "operationEN": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。; 确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。; 固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。; 双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。; 切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
+    "operationCN": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。；确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。；固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。；双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。；切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
+    "precautionsEN": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。; 不得手持小工件切割，不得站在砂轮正前方。; 不得用切割片侧面打磨或用错误方向强行推进。; 不得在潮湿、有易燃物或旁人靠近火花方向时操作。",
+    "precautionsCN": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。；不得手持小工件切割，不得站在砂轮正前方。；不得用切割片侧面打磨或用错误方向强行推进。；不得在潮湿、有易燃物或旁人靠近火花方向时操作。",
+    "emergencyEN": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。; 砂轮未停稳前不得触碰或放下工具。; 发生割伤、飞溅入眼或疑似触电时立即停止并呼救。; 火花引燃材料时按消防流程处置，禁止冒险继续操作。",
+    "emergencyCN": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。；砂轮未停稳前不得触碰或放下工具。；发生割伤、飞溅入眼或疑似触电时立即停止并呼救。；火花引燃材料时按消防流程处置，禁止冒险继续操作。",
+    "usageGuideEN": "Learn the required safe-use workflow for Angle Grinder.",
+    "usageGuideCN": "学习角磨机的安全使用流程。"
+  },
+  "sourceDocuments": [
+    "设备SOP/角磨机/角磨机的基础知识、砂轮、安全使用方法和应用.mp4"
+  ],
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Angle Grinder.",
+      "summaryCN": "本模块用于学习角磨机的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。",
+          "bodyCN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。",
+          "bodyCN": "学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "核心目标是防止砂轮爆裂、反弹、飞溅和触电。",
+          "bodyCN": "核心目标是防止砂轮爆裂、反弹、飞溅和触电。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Angle Grinder.",
+      "summaryCN": "本模块用于学习角磨机的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。",
+          "bodyCN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "反弹会让工具突然失控，造成割伤或打击伤。",
+          "bodyCN": "反弹会让工具突然失控，造成割伤或打击伤。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "火花、粉尘和噪声会影响眼睛、呼吸和听力。",
+          "bodyCN": "火花、粉尘和噪声会影响眼睛、呼吸和听力。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
+          "bodyCN": "电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Angle Grinder.",
+      "summaryCN": "本模块用于学习角磨机的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+          "bodyCN": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。",
+          "bodyCN": "确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。",
+          "bodyCN": "固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。",
+          "bodyCN": "双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
+          "bodyCN": "切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Angle Grinder.",
+      "summaryCN": "本模块用于学习角磨机的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。",
+          "bodyCN": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得手持小工件切割，不得站在砂轮正前方。",
+          "bodyCN": "不得手持小工件切割，不得站在砂轮正前方。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "不得用切割片侧面打磨或用错误方向强行推进。",
+          "bodyCN": "不得用切割片侧面打磨或用错误方向强行推进。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "不得在潮湿、有易燃物或旁人靠近火花方向时操作。",
+          "bodyCN": "不得在潮湿、有易燃物或旁人靠近火花方向时操作。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Angle Grinder.",
+      "summaryCN": "本模块用于学习角磨机的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。",
+          "bodyCN": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "砂轮未停稳前不得触碰或放下工具。",
+          "bodyCN": "砂轮未停稳前不得触碰或放下工具。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "发生割伤、飞溅入眼或疑似触电时立即停止并呼救。",
+          "bodyCN": "发生割伤、飞溅入眼或疑似触电时立即停止并呼救。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "火花引燃材料时按消防流程处置，禁止冒险继续操作。",
+          "bodyCN": "火花引燃材料时按消防流程处置，禁止冒险继续操作。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "source_1",
+      "title": "角磨机的基础知识、砂轮、安全使用方法和应用.mp4",
+      "titleCN": "角磨机的基础知识、砂轮、安全使用方法和应用.mp4",
+      "filePath": "LabSafetySources/angle_grinder_001/video.mp4",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "video"
+    }
+  ],
+  "status": "draft_teacher_review_required",
+  "location": {
+    "labId": "lab_001_main_lab",
+    "room": "",
+    "area": "",
+    "mapNodeId": ""
+  },
+  "responsiblePerson": "",
+  "vuforiaTargets": [],
+  "galleryImages": [],
+  "recognitionImages": []
+}

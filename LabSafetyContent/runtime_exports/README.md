@@ -13,9 +13,3 @@ Recommended use:
 4. Copy only the reviewed, target-ready equipment records into the Unity runtime catalog.
 
 - Draft catalog: `lab_001_main_lab_equipment_catalog_draft.json`
-
-Current Unity catalog policy:
-
-- `machining_center_001` is scan-ready through legacy `four-axis_001_*` target names.
-- `beltsanding_001` and `cncengraving_001` are scan-ready in the current Unity catalog.
-- First-rollout entries still require teacher review before they become formal admission content.

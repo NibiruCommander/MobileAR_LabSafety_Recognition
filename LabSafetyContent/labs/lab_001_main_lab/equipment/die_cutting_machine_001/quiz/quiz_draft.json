@@ -1,62 +1,97 @@
 [
   {
     "id": "die_cutting_machine_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "模切机SOP.pdf",
-    "questionCN": "模切机资料明确谁可以操作？",
-    "questionEN": "Who is allowed to operate the die cutting machine according to the material?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "经纬官方认可技术人员培训后人员",
-      "任何学生",
-      "只要会开机即可"
+      "开机前检查急停、防护、工作台、刀模和材料位置。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "Personnel trained and approved by Jingwei technicians",
-      "Any student",
-      "Anyone who can power it on"
+      "开机前检查急停、防护、工作台、刀模和材料位置。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "资料写明本教程只针对经纬官方认可技术人员培训后方可操作。",
-    "explanationEN": "The manual states operation is only for personnel trained by approved Jingwei technicians."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "die_cutting_machine_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "模切机SOP.pdf",
-    "questionCN": "机器复位检查归位时需要注意什么？",
-    "questionEN": "What must be checked during reset/homing?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "观察周围有无人员",
-      "关闭所有灯光",
-      "拔出所有工具"
+      "不得把手伸入压合区或在设备动作时调整材料。",
+      "开机前检查急停、防护、工作台、刀模和材料位置。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "Check whether people are nearby",
-      "Turn off all lights",
-      "Remove all tools"
+      "不得把手伸入压合区或在设备动作时调整材料。",
+      "开机前检查急停、防护、工作台、刀模和材料位置。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "资料说明机器复位时会动，应观察周围有无人员。",
-    "explanationEN": "The material states the machine moves during reset, so check for nearby people."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "die_cutting_machine_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "模切机SOP.pdf",
-    "questionCN": "震动刀刀片安装后需要怎么处理小螺丝？",
-    "questionEN": "What should be done to the small screws after installing the oscillating knife blade?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "拧紧",
-      "全部拆除",
-      "保持松动"
+      "材料卡住、模具错位、异常声响或人员夹伤时立即急停。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "Tighten them",
-      "Remove all of them",
-      "Leave them loose"
+      "材料卡住、模具错位、异常声响或人员夹伤时立即急停。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "资料要求刀片装到底后把螺丝拧紧。",
-    "explanationEN": "The material requires tightening the screws after fully inserting the blade."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
+  },
+  {
+    "id": "die_cutting_machine_001_q4",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
+    "optionsCN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "optionsEN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+  },
+  {
+    "id": "die_cutting_machine_001_q5",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
+    "optionsCN": [
+      "压合区域存在夹伤、压伤风险。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "optionsEN": [
+      "压合区域存在夹伤、压伤风险。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

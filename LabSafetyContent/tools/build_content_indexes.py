@@ -467,8 +467,11 @@ def runtime_equipment_record(equipment_dir: Path) -> dict[str, Any]:
         "assessmentPlaceholderCN": first_quiz["questionCN"] if first_quiz else "",
         "aiContextNote": (
             f"Use only content for equipmentId {equipment_id}. "
-            "This runtime export is a draft until teacher review is complete."
+            "If another equipment is explicitly named, retrieval may include only that named equipment in addition to the active one."
         ),
+        "sourceDocuments": equipment.get("sourceDocuments", []),
+        "learningModules": equipment.get("learningModules", []),
+        "sourceAssets": equipment.get("sourceAssets", []),
         "isDemoPlaceholder": equipment.get("status") == "source_incomplete",
         "targetNames": target_names,
         "quizQuestions": [runtime_quiz_question(question) for question in quiz_items],

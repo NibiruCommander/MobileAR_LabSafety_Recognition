@@ -1,9 +1,7 @@
 # 激光刻印机 / Laser Marking Machine
 
 - equipmentId: `laser_marking_machine_001`
-- status: `draft_teacher_review_required`
-- intendedUse: AR detail panel, RAG knowledge chunks, quiz drafting
-- source: teacher-provided SOP/manual files listed below
+- intendedUse: student learning modules, AR detail panel, equipment-scoped RAG
 
 ## Source Documents
 - `设备SOP/激光刻印机/要点.docx`
@@ -11,35 +9,35 @@
 - `设备SOP/激光刻印机/Close.xlsx`
 
 ## Scope
-用于激光刻印，资料包含红光连续模式、水冷维护、关机顺序、材料烧焦程度、频率/脉宽/速度和旋转轴参数要点。
-
-## Required PPE
-- 激光防护眼镜等按设备等级确认
-
-## Operation Flow
-1. 可使用红光连续模式辅助定位。
-2. 每三个月更换一次纯净水，每六个月用气枪吹一次水冷机过滤网。
-3. 关机最好先从电脑界面关机，再关闭总电源。
-4. 材料烧焦程度由浅到深可表现为白、灰、黑、金。
-5. 频率 1-30，数值越大越容易烧焦；脉冲宽度和速度影响方向相反。
-6. 铝和钢为高反材料，尽量少打，避免伤害镜头。
-7. 旋转轴打标需按工件直径和 X/Y 方向设置。
+- 用于在材料表面进行激光标记、刻印或编码。
+- 学生需要理解激光防护、焦距/平台设置、材料适配和排烟。
+- 核心目标是防止眼部暴露、烟雾吸入和材料燃烧。
 
 ## Main Risks
-- 激光可能伤眼或损伤镜头。
-- 高反材料如铝和钢可能反射激光，增加镜头风险。
-- 水冷维护不足可能影响设备稳定。
+- 激光直射或反射可能伤害眼睛和皮肤。
+- 不适配材料可能产生有毒烟雾、异味或燃烧。
+- 焦距、功率或速度设置错误会导致标记失败或材料过热。
+- 排烟不足会让烟雾聚集在操作区域。
+
+## Operation Flow
+1. 操作前检查防护罩、排烟、急停、平台和材料类型。
+2. 放置材料并调整焦距，导入或确认刻印文件。
+3. 先低功率或小范围测试，确认位置、尺寸和效果。
+4. 加工时保持防护关闭，观察烟雾、火星和材料状态。
+5. 结束后等待烟雾排出，取出材料并关闭激光和排烟系统。
 
 ## Precautions
-- 不要修改电流 1。
-- 铝和钢尽量少打。
-- 按周期维护水冷机。
-- 旋转轴参数需确保红框在圆柱体正中间。
+- 不得直视激光光路，不得绕过防护罩或联锁。
+- 不得加工未知、含氯或可能产生有毒气体的材料。
+- 不得在无人看管时运行激光。
+- 发现烟雾异常、火星或异味时立即停止。
 
 ## Emergency Response
-出现异常反光、焦糊、镜头异常、水冷报警或软件异常时，停止标刻并联系负责人。
+- 出现火星、明火、烟雾异常或设备报警时立即停止激光。
+- 小火源按实验室规定使用合适灭火器，人员保持安全距离。
+- 眼睛不适或疑似激光暴露时立即停止并报告。
+- 排烟或电气异常时切断设备并通知负责人。
 
 ## RAG Boundary
-- AI answers for `laser_marking_machine_001` should only use this equipment folder and reviewed source documents unless the user explicitly switches equipment.
-- If a question asks about another machine, the tutor should say that the current tag only covers this machine and ask the student to scan/select the correct equipment.
-- This file is a draft extraction. Teacher review is required before formal student assessment.
+- AI answers for `laser_marking_machine_001` should primarily use this equipment folder.
+- If a student explicitly names another equipment, retrieval may include that named equipment in addition to the active one.

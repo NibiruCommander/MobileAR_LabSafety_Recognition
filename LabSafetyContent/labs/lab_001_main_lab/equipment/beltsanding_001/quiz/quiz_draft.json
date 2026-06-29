@@ -1,62 +1,97 @@
 [
   {
     "id": "beltsanding_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "砂带机SOP.pdf",
-    "questionCN": "使用砂带机前必须佩戴哪类防护用品？",
-    "questionEN": "What PPE is required before using the belt sander?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "护目镜",
-      "一次性手套即可",
-      "耳机"
+      "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "Safety goggles",
-      "Disposable gloves only",
-      "Headphones"
+      "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 明确要求佩戴护目镜。",
-    "explanationEN": "The SOP requires safety goggles."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "beltsanding_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "砂带机SOP.pdf",
-    "questionCN": "自由打磨时人员应站在哪里？",
-    "questionEN": "Where should the operator stand during freehand sanding?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "设备侧面",
-      "砂带正前方",
-      "设备后方越远越好"
+      "不得正对砂带站立，不得把手指靠近砂带接触区。",
+      "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "At the side of the machine",
-      "Directly in front of the belt",
-      "Far behind the machine"
+      "不得正对砂带站立，不得把手指靠近砂带接触区。",
+      "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 写明自由打磨时站在设备侧面并拿牢工件。",
-    "explanationEN": "The SOP states the operator should stand at the side and hold the workpiece firmly."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "beltsanding_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "砂带机SOP.pdf",
-    "questionCN": "结束使用后应如何关闭设备？",
-    "questionEN": "How should the machine be shut down after use?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "将开关打到 OFF",
-      "拔掉任意线缆",
-      "让砂带自然一直运行"
+      "工件被卷入或弹出时立即关闭电源并后退。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "Turn the switch to OFF",
-      "Pull any cable",
-      "Leave the belt running"
+      "工件被卷入或弹出时立即关闭电源并后退。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 最后一步是将开关打到 OFF。",
-    "explanationEN": "The final SOP step is switching the machine OFF."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
+  },
+  {
+    "id": "beltsanding_001_q4",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
+    "optionsCN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "optionsEN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+  },
+  {
+    "id": "beltsanding_001_q5",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
+    "optionsCN": [
+      "砂带高速运动可卷入手指、头发、袖口或挂绳。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "optionsEN": [
+      "砂带高速运动可卷入手指、头发、袖口或挂绳。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

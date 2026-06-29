@@ -1,62 +1,97 @@
 [
   {
     "id": "shearing_machine_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "剪板机SOP.pdf",
-    "questionCN": "剪板机 SOP 要求佩戴什么防护用品？",
-    "questionEN": "What PPE does the shearing machine SOP require?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "防割手套",
-      "普通棉手套",
-      "无需防护"
+      "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "Cut-resistant gloves",
-      "Ordinary cotton gloves",
-      "No PPE"
+      "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 第一项是佩戴防割手套。",
-    "explanationEN": "The first SOP item is wearing cut-resistant gloves."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "shearing_machine_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "剪板机SOP.pdf",
-    "questionCN": "输入剪板宽度值后，需要将哪个值同步到 X 值？",
-    "questionEN": "After entering the cutting width, which value is synchronized to X?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "XP 值",
-      "温度值",
-      "油压值"
+      "不得绕过护栏或把手伸入压料、刀口区域。",
+      "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "XP value",
-      "Temperature value",
-      "Oil pressure value"
+      "不得绕过护栏或把手伸入压料、刀口区域。",
+      "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 写明运行/停止后机器将同步 XP 值到 X 值。",
-    "explanationEN": "The SOP states that XP is synchronized to X."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "shearing_machine_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "剪板机SOP.pdf",
-    "questionCN": "剪板结束后首先应如何停止油泵？",
-    "questionEN": "How should the oil pump be stopped after cutting?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "按下急停按键",
-      "继续踩脚踏板",
-      "只关闭显示器"
+      "误启动、卡料、异常响声或板材偏移时立即停止。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "Press the emergency stop button",
-      "Keep pressing the foot pedal",
-      "Only turn off the display"
+      "误启动、卡料、异常响声或板材偏移时立即停止。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "工作完毕步骤写明按下急停按键，油泵停止。",
-    "explanationEN": "The completion step says pressing emergency stop stops the oil pump."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
+  },
+  {
+    "id": "shearing_machine_001_q4",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
+    "optionsCN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "optionsEN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+  },
+  {
+    "id": "shearing_machine_001_q5",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
+    "optionsCN": [
+      "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "optionsEN": [
+      "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

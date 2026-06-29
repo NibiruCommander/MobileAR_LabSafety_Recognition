@@ -41,21 +41,22 @@
     }
   ],
   "sections": {
-    "overviewEN": "Belt sanding equipment for freehand and fixed-angle grinding. Drafted from the provided SOP and pending teacher review.",
-    "overviewCN": "用于工件表面打磨和固定角度打磨的砂带设备。当前内容来自砂带机 SOP，需实验室负责人审核后用于正式培训。",
-    "risksEN": "砂带高速运动可能卷入手指、衣物或松散物品。; 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。; 工件未握稳可能被砂带带走或弹出。",
-    "risksCN": "砂带高速运动可能卷入手指、衣物或松散物品。；打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。；工件未握稳可能被砂带带走或弹出。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "不要正对砂带站立，优先站在设备侧面。; 打磨前确认工件可稳定握持或稳定放置。; 避免手指靠近砂带运动区域。; 长发、宽松袖口和挂绳应收紧。",
-    "precautionsCN": "不要正对砂带站立，优先站在设备侧面。；打磨前确认工件可稳定握持或稳定放置。；避免手指靠近砂带运动区域。；长发、宽松袖口和挂绳应收紧。",
-    "emergencyEN": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
-    "emergencyCN": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。",
+    "overviewCN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。；学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。；核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。",
+    "risksEN": "砂带高速运动可卷入手指、头发、袖口或挂绳。; 工件未握稳会被带走、弹出或突然改变方向。; 粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。; 长时间打磨会产生热量，工件边缘可能烫手或割手。",
+    "risksCN": "砂带高速运动可卷入手指、头发、袖口或挂绳。；工件未握稳会被带走、弹出或突然改变方向。；粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。；长时间打磨会产生热量，工件边缘可能烫手或割手。",
+    "operationEN": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。; 开启设备后等待砂带稳定运行，再将工件平稳接触砂带。; 自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。; 固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。; 结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
+    "operationCN": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。；开启设备后等待砂带稳定运行，再将工件平稳接触砂带。；自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。；固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。；结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
+    "precautionsEN": "不得正对砂带站立，不得把手指靠近砂带接触区。; 不得打磨过小、过薄或无法稳定握持的工件。; 不得戴松散手套、挂绳或宽松袖口操作。; 出现砂带跑偏、异响或工件失控时立即关闭设备。",
+    "precautionsCN": "不得正对砂带站立，不得把手指靠近砂带接触区。；不得打磨过小、过薄或无法稳定握持的工件。；不得戴松散手套、挂绳或宽松袖口操作。；出现砂带跑偏、异响或工件失控时立即关闭设备。",
+    "emergencyEN": "工件被卷入或弹出时立即关闭电源并后退。; 砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。; 粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。; 人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
+    "emergencyCN": "工件被卷入或弹出时立即关闭电源并后退。；砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。；粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。；人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
+    "usageGuideEN": "Learn the required safe-use workflow for Belt Sander.",
+    "usageGuideCN": "学习砂带机的安全使用流程。"
   },
   "sourceDocuments": [
-    "设备SOP/砂带机/砂带机SOP.pdf"
+    "设备SOP/砂带机/砂带机SOP.pdf",
+    "设备SOP/砂带机/Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4"
   ],
   "galleryImages": [],
   "recognitionImages": [
@@ -65,5 +66,194 @@
     "images/recognition/beltsanding_001_right.jpg",
     "images/recognition/beltsanding_001_up.jpg"
   ],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Belt Sander.",
+      "summaryCN": "本模块用于学习砂带机的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。",
+          "bodyCN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。",
+          "bodyCN": "学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。",
+          "bodyCN": "核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Belt Sander.",
+      "summaryCN": "本模块用于学习砂带机的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "砂带高速运动可卷入手指、头发、袖口或挂绳。",
+          "bodyCN": "砂带高速运动可卷入手指、头发、袖口或挂绳。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "工件未握稳会被带走、弹出或突然改变方向。",
+          "bodyCN": "工件未握稳会被带走、弹出或突然改变方向。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。",
+          "bodyCN": "粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "长时间打磨会产生热量，工件边缘可能烫手或割手。",
+          "bodyCN": "长时间打磨会产生热量，工件边缘可能烫手或割手。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Belt Sander.",
+      "summaryCN": "本模块用于学习砂带机的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+          "bodyCN": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "开启设备后等待砂带稳定运行，再将工件平稳接触砂带。",
+          "bodyCN": "开启设备后等待砂带稳定运行，再将工件平稳接触砂带。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。",
+          "bodyCN": "自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。",
+          "bodyCN": "固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
+          "bodyCN": "结束后关闭开关，等待砂带停止，再清理粉尘和工件。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Belt Sander.",
+      "summaryCN": "本模块用于学习砂带机的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "不得正对砂带站立，不得把手指靠近砂带接触区。",
+          "bodyCN": "不得正对砂带站立，不得把手指靠近砂带接触区。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得打磨过小、过薄或无法稳定握持的工件。",
+          "bodyCN": "不得打磨过小、过薄或无法稳定握持的工件。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "不得戴松散手套、挂绳或宽松袖口操作。",
+          "bodyCN": "不得戴松散手套、挂绳或宽松袖口操作。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "出现砂带跑偏、异响或工件失控时立即关闭设备。",
+          "bodyCN": "出现砂带跑偏、异响或工件失控时立即关闭设备。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Belt Sander.",
+      "summaryCN": "本模块用于学习砂带机的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "工件被卷入或弹出时立即关闭电源并后退。",
+          "bodyCN": "工件被卷入或弹出时立即关闭电源并后退。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。",
+          "bodyCN": "砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。",
+          "bodyCN": "粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
+          "bodyCN": "人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "sop_1",
+      "title": "砂带机SOP.pdf",
+      "titleCN": "砂带机SOP.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/砂带机/砂带机SOP.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/beltsanding_001/sop_1/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "y2mate_is_unboxing_and_using_my_new_luxter_disc_and_belt_san_2",
+      "title": "Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4",
+      "titleCN": "Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4",
+      "filePath": "LabSafetySources/beltsanding_001/y2mate_is_unboxing_and_using_my_new_luxter_disc_and_belt_sander_2ibnbxvnlxm_1080.mp4",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "video"
+    }
+  ]
 }

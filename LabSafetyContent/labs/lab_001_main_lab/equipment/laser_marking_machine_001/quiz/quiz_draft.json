@@ -1,62 +1,97 @@
 [
   {
     "id": "laser_marking_machine_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "要点.docx",
-    "questionCN": "水冷机纯净水建议多久更换一次？",
-    "questionEN": "How often should purified water be replaced?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "每三个月",
-      "每天",
-      "每三年"
+      "操作前检查防护罩、排烟、急停、平台和材料类型。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "Every three months",
-      "Every day",
-      "Every three years"
+      "操作前检查防护罩、排烟、急停、平台和材料类型。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "资料写明每三个月换一次纯净水。",
-    "explanationEN": "The notes state purified water should be replaced every three months."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "laser_marking_machine_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "要点.docx",
-    "questionCN": "为什么铝和钢应尽量少打？",
-    "questionEN": "Why should aluminum and steel be marked less often?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "它们是高反材料，可能伤害镜头",
-      "它们太软",
-      "它们不会导电"
+      "不得直视激光光路，不得绕过防护罩或联锁。",
+      "操作前检查防护罩、排烟、急停、平台和材料类型。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "They are highly reflective and may damage the lens",
-      "They are too soft",
-      "They are not conductive"
+      "不得直视激光光路，不得绕过防护罩或联锁。",
+      "操作前检查防护罩、排烟、急停、平台和材料类型。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "资料写明铝和钢是高反材料，会伤害镜头。",
-    "explanationEN": "The notes state aluminum and steel are highly reflective and can damage the lens."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "laser_marking_machine_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "要点.docx",
-    "questionCN": "关机顺序建议是什么？",
-    "questionEN": "What shutdown order is recommended?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "先从电脑界面关机，再关总电源",
-      "直接拔电源",
-      "只关显示器"
+      "出现火星、明火、烟雾异常或设备报警时立即停止激光。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "Shut down from the computer UI first, then main power",
-      "Pull the power cable directly",
-      "Only turn off the display"
+      "出现火星、明火、烟雾异常或设备报警时立即停止激光。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "资料写明关机最好先从电脑界面关机，再关总电源。",
-    "explanationEN": "The notes recommend shutting down via the computer UI before main power."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
+  },
+  {
+    "id": "laser_marking_machine_001_q4",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
+    "optionsCN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "optionsEN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+  },
+  {
+    "id": "laser_marking_machine_001_q5",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
+    "optionsCN": [
+      "激光直射或反射可能伤害眼睛和皮肤。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "optionsEN": [
+      "激光直射或反射可能伤害眼睛和皮肤。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

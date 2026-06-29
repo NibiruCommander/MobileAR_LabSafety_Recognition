@@ -1,62 +1,97 @@
 [
   {
     "id": "press_brake_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "折弯机SOP.pdf",
-    "questionCN": "折弯机 SOP 要求佩戴哪些防护用品？",
-    "questionEN": "What PPE does the bending machine SOP require?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "护目镜和防割手套",
-      "只需耳塞",
-      "无需防护"
+      "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "Safety goggles and cut-resistant gloves",
-      "Earplugs only",
-      "No PPE"
+      "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 第一项要求佩戴护目镜、防割手套。",
-    "explanationEN": "The SOP requires safety goggles and cut-resistant gloves."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "press_brake_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "折弯机SOP.pdf",
-    "questionCN": "吸稳工件时需要持续按住什么？",
-    "questionEN": "What must be held to keep the workpiece clamped?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "START 按钮或脚踏开关",
-      "关闭按钮",
-      "显示器边框"
+      "不得把手放在上下模之间，不得绕过光栅或防护。",
+      "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "START button or foot pedal",
-      "Power-off button",
-      "Display frame"
+      "不得把手放在上下模之间，不得绕过光栅或防护。",
+      "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 写明需持续按住 START 按钮或脚踏开关。",
-    "explanationEN": "The SOP states that START or foot pedal must be held continuously."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "press_brake_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "折弯机SOP.pdf",
-    "questionCN": "折弯动作如何完成？",
-    "questionEN": "How is the bending action performed?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "双手抬起把柄",
-      "单手推显示屏",
-      "踩油门踏板"
+      "夹手、板材失控、模具异常或报警时立即急停。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "Lift the handle with both hands",
-      "Push the display with one hand",
-      "Press an accelerator pedal"
+      "夹手、板材失控、模具异常或报警时立即急停。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 最后一步是双手抬起把柄实现折弯。",
-    "explanationEN": "The final SOP step is lifting the handle with both hands."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
+  },
+  {
+    "id": "press_brake_001_q4",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
+    "optionsCN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "optionsEN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+  },
+  {
+    "id": "press_brake_001_q5",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
+    "optionsCN": [
+      "上下模闭合会造成严重夹伤或压伤。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "optionsEN": [
+      "上下模闭合会造成严重夹伤或压伤。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

@@ -24,7 +24,7 @@ public class AdminTrainingExportService : MonoBehaviour
     public static string BuildTrainingProgressCsv(SafetyContentManager content, TrainingProgressManager progress)
     {
         StringBuilder builder = new StringBuilder();
-        builder.AppendLine("laboratoryId,laboratoryName,studentDisplayName,studentIdentifier,equipmentId,equipmentNameCN,equipmentNameEN,isReferenceOnly,targetReady,contentReviewStatus,overview,risk,operation,emergency,quiz,completedRequired,totalRequired,progressPercent,certificateEligible");
+        builder.AppendLine("laboratoryId,laboratoryName,studentDisplayName,studentIdentifier,equipmentId,equipmentNameCN,equipmentNameEN,isReferenceOnly,targetReady,contentReviewStatus,overview,risk,operation,safetyRules,emergency,quiz,completedRequired,totalRequired,progressPercent,certificateEligible");
 
         if (content == null || progress == null || content.equipments == null)
         {
@@ -40,10 +40,10 @@ public class AdminTrainingExportService : MonoBehaviour
                 continue;
             }
 
-            int completed = progress.GetCompletedRequiredCount(equipment.Id);
+            int completed = progress.GetCompletedRequiredItemCount(equipment);
             int total = equipment.isReferenceOnly || equipment.quizQuestions == null || equipment.quizQuestions.Count == 0
                 ? 0
-                : TrainingProgressManager.RequiredItems.Length;
+                : progress.GetRequiredLearningItems(equipment).Count;
 
             builder.Append(Escape(content.laboratoryId)).Append(',');
             builder.Append(Escape(content.laboratoryName)).Append(',');
@@ -58,11 +58,12 @@ public class AdminTrainingExportService : MonoBehaviour
             builder.Append(progress.IsLearningItemCompleted(equipment.Id, TrainingProgressManager.OverviewItem) ? "true" : "false").Append(',');
             builder.Append(progress.IsLearningItemCompleted(equipment.Id, TrainingProgressManager.RiskItem) ? "true" : "false").Append(',');
             builder.Append(progress.IsLearningItemCompleted(equipment.Id, TrainingProgressManager.OperationItem) ? "true" : "false").Append(',');
+            builder.Append(progress.IsLearningItemCompleted(equipment.Id, TrainingProgressManager.SafetyRulesItem) ? "true" : "false").Append(',');
             builder.Append(progress.IsLearningItemCompleted(equipment.Id, TrainingProgressManager.EmergencyItem) ? "true" : "false").Append(',');
             builder.Append(progress.IsLearningItemCompleted(equipment.Id, TrainingProgressManager.QuizItem) ? "true" : "false").Append(',');
             builder.Append(completed).Append(',');
             builder.Append(total).Append(',');
-            builder.Append(Mathf.RoundToInt(progress.GetEquipmentProgress(equipment.Id) * 100f)).Append(',');
+            builder.Append(Mathf.RoundToInt(progress.GetEquipmentProgressPercent(equipment))).Append(',');
             builder.Append(certificateEligible ? "true" : "false").AppendLine();
         }
 

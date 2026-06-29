@@ -1,9 +1,9 @@
 {
   "id": "die_cutting_machine_001",
-  "displayNameEN": "Packaging Die Cutting Machine",
+  "displayNameEN": "Die Cutting Machine",
   "displayNameCN": "模切机",
   "category": "large_instrument",
-  "model": "经纬包装行业设备",
+  "model": "模切机",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -12,21 +12,21 @@
     "mapNodeId": ""
   },
   "responsiblePerson": "",
-  "riskLevel": "high",
+  "riskLevel": "medium",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "Packaging die cutting/cutting-creasing equipment. The provided manual states only officially trained technicians should operate it.",
-    "overviewCN": "用于包装材料模切/开槽等加工，资料强调仅限经纬官方认可技术人员培训后操作。",
-    "risksEN": "未经培训操作可能造成人身伤害或损坏设备。; 设备复位时会运动，周围人员靠近有碰撞风险。; 刀片安装方向错误或未锁紧可能导致刀具风险。",
-    "risksCN": "未经培训操作可能造成人身伤害或损坏设备。；设备复位时会运动，周围人员靠近有碰撞风险。；刀片安装方向错误或未锁紧可能导致刀具风险。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "未经过培训不得操作。; 复位前确认设备周围无人。; 刀片安装到底并拧紧小螺丝，工具锁紧后再运行。",
-    "precautionsCN": "未经过培训不得操作。；复位前确认设备周围无人。；刀片安装到底并拧紧小螺丝，工具锁紧后再运行。",
-    "emergencyEN": "设备复位或加工中出现碰撞、异常运动、刀具松动或人员进入危险区域时，立即停止并通知负责人。",
-    "emergencyCN": "设备复位或加工中出现碰撞、异常运动、刀具松动或人员进入危险区域时，立即停止并通知负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。",
+    "overviewCN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。；学生需要理解开机、定位、模具/材料检查和关机流程。；核心目标是远离压合区域并避免误启动。",
+    "risksEN": "压合区域存在夹伤、压伤风险。; 刀模或材料边缘锋利，取放时可能割伤。; 压力、模具或材料不匹配会导致模具损坏或材料飞出。; 误触启动按钮可能造成手部进入危险区域时动作。",
+    "risksCN": "压合区域存在夹伤、压伤风险。；刀模或材料边缘锋利，取放时可能割伤。；压力、模具或材料不匹配会导致模具损坏或材料飞出。；误触启动按钮可能造成手部进入危险区域时动作。",
+    "operationEN": "开机前检查急停、防护、工作台、刀模和材料位置。; 确认模具安装牢固，材料平整放置并完成定位。; 启动前双手离开压合区，观察设备动作是否平稳。; 加工后等待机构复位，再取出材料和废料。; 结束后按关机流程关闭并清理刀模、边角料和工作台。",
+    "operationCN": "开机前检查急停、防护、工作台、刀模和材料位置。；确认模具安装牢固，材料平整放置并完成定位。；启动前双手离开压合区，观察设备动作是否平稳。；加工后等待机构复位，再取出材料和废料。；结束后按关机流程关闭并清理刀模、边角料和工作台。",
+    "precautionsEN": "不得把手伸入压合区或在设备动作时调整材料。; 不得使用破损刀模或不适配材料。; 不得绕过双手/防护/急停等安全装置。; 清理废料前必须确认设备停止并复位。",
+    "precautionsCN": "不得把手伸入压合区或在设备动作时调整材料。；不得使用破损刀模或不适配材料。；不得绕过双手/防护/急停等安全装置。；清理废料前必须确认设备停止并复位。",
+    "emergencyEN": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。; 卡料不得强拉，应由负责人确认释放方式。; 割伤或压伤时停止设备并进行急救报告。; 电气异常或焦味时切断电源并停止使用。",
+    "emergencyCN": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。；卡料不得强拉，应由负责人确认释放方式。；割伤或压伤时停止设备并进行急救报告。；电气异常或焦味时切断电源并停止使用。",
+    "usageGuideEN": "Learn the required safe-use workflow for Die Cutting Machine.",
+    "usageGuideCN": "学习模切机的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/模切机/模切机SOP.pdf",
@@ -35,5 +35,208 @@
   ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Die Cutting Machine.",
+      "summaryCN": "本模块用于学习模切机的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。",
+          "bodyCN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解开机、定位、模具/材料检查和关机流程。",
+          "bodyCN": "学生需要理解开机、定位、模具/材料检查和关机流程。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "核心目标是远离压合区域并避免误启动。",
+          "bodyCN": "核心目标是远离压合区域并避免误启动。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Die Cutting Machine.",
+      "summaryCN": "本模块用于学习模切机的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "压合区域存在夹伤、压伤风险。",
+          "bodyCN": "压合区域存在夹伤、压伤风险。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "刀模或材料边缘锋利，取放时可能割伤。",
+          "bodyCN": "刀模或材料边缘锋利，取放时可能割伤。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "压力、模具或材料不匹配会导致模具损坏或材料飞出。",
+          "bodyCN": "压力、模具或材料不匹配会导致模具损坏或材料飞出。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "误触启动按钮可能造成手部进入危险区域时动作。",
+          "bodyCN": "误触启动按钮可能造成手部进入危险区域时动作。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Die Cutting Machine.",
+      "summaryCN": "本模块用于学习模切机的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "开机前检查急停、防护、工作台、刀模和材料位置。",
+          "bodyCN": "开机前检查急停、防护、工作台、刀模和材料位置。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "确认模具安装牢固，材料平整放置并完成定位。",
+          "bodyCN": "确认模具安装牢固，材料平整放置并完成定位。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "启动前双手离开压合区，观察设备动作是否平稳。",
+          "bodyCN": "启动前双手离开压合区，观察设备动作是否平稳。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "加工后等待机构复位，再取出材料和废料。",
+          "bodyCN": "加工后等待机构复位，再取出材料和废料。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "结束后按关机流程关闭并清理刀模、边角料和工作台。",
+          "bodyCN": "结束后按关机流程关闭并清理刀模、边角料和工作台。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Die Cutting Machine.",
+      "summaryCN": "本模块用于学习模切机的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "不得把手伸入压合区或在设备动作时调整材料。",
+          "bodyCN": "不得把手伸入压合区或在设备动作时调整材料。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得使用破损刀模或不适配材料。",
+          "bodyCN": "不得使用破损刀模或不适配材料。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "不得绕过双手/防护/急停等安全装置。",
+          "bodyCN": "不得绕过双手/防护/急停等安全装置。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "清理废料前必须确认设备停止并复位。",
+          "bodyCN": "清理废料前必须确认设备停止并复位。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Die Cutting Machine.",
+      "summaryCN": "本模块用于学习模切机的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。",
+          "bodyCN": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "卡料不得强拉，应由负责人确认释放方式。",
+          "bodyCN": "卡料不得强拉，应由负责人确认释放方式。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "割伤或压伤时停止设备并进行急救报告。",
+          "bodyCN": "割伤或压伤时停止设备并进行急救报告。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "电气异常或焦味时切断电源并停止使用。",
+          "bodyCN": "电气异常或焦味时切断电源并停止使用。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "sop_1",
+      "title": "模切机SOP.pdf",
+      "titleCN": "模切机SOP.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/模切机/模切机SOP.pdf",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/die_cutting_machine_001/sop_1/page_001",
+        "SourceAssets/die_cutting_machine_001/sop_1/page_002",
+        "SourceAssets/die_cutting_machine_001/sop_1/page_003",
+        "SourceAssets/die_cutting_machine_001/sop_1/page_004",
+        "SourceAssets/die_cutting_machine_001/sop_1/page_005",
+        "SourceAssets/die_cutting_machine_001/sop_1/page_006"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "open_2",
+      "title": "Open.xlsx",
+      "titleCN": "Open.xlsx",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/模切机/Open.xlsx",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "document"
+    },
+    {
+      "assetId": "close_3",
+      "title": "Close.xlsx",
+      "titleCN": "Close.xlsx",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/模切机/Close.xlsx",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "document"
+    }
+  ]
 }

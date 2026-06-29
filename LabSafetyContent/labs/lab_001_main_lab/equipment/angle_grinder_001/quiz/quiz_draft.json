@@ -1,0 +1,97 @@
+[
+  {
+    "id": "angle_grinder_001_q1",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
+    "optionsCN": [
+      "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
+    ],
+    "optionsEN": [
+      "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
+  },
+  {
+    "id": "angle_grinder_001_q2",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
+    "optionsCN": [
+      "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。",
+      "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+      "先确认风险再操作"
+    ],
+    "optionsEN": [
+      "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。",
+      "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+      "先确认风险再操作"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
+  },
+  {
+    "id": "angle_grinder_001_q3",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
+    "optionsCN": [
+      "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
+    ],
+    "optionsEN": [
+      "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
+  },
+  {
+    "id": "angle_grinder_001_q4",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
+    "optionsCN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "optionsEN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+  },
+  {
+    "id": "angle_grinder_001_q5",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
+    "optionsCN": [
+      "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "optionsEN": [
+      "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
+  }
+]

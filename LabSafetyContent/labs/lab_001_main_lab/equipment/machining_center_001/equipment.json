@@ -3,7 +3,7 @@
   "displayNameEN": "Machining Center",
   "displayNameCN": "加工中心",
   "category": "large_instrument",
-  "model": "Fair Friend / machining center",
+  "model": "加工中心",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -56,18 +56,18 @@
     }
   ],
   "sections": {
-    "overviewEN": "CNC machining center covering startup, emergency-stop reset, origin setting, tool setting, shutdown, and safety instructions.",
-    "overviewCN": "用于数控铣削/加工，当前资料覆盖开机、急停复位、原点设置、对刀、关机和设备安全须知。",
-    "risksEN": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。; 前门未关闭或程序错误可能导致设备和人员风险。; 原点、刀长或坐标系错误可能造成撞刀。",
-    "risksCN": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。；前门未关闭或程序错误可能导致设备和人员风险。；原点、刀长或坐标系错误可能造成撞刀。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "对刀程序启动前必须关闭前门。; G54 坐标和刀长信息必须确认。; 急停解除后必须复位报警。; 未经培训不得独立运行程序。",
-    "precautionsCN": "对刀程序启动前必须关闭前门。；G54 坐标和刀长信息必须确认。；急停解除后必须复位报警。；未经培训不得独立运行程序。",
-    "emergencyEN": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
-    "emergencyCN": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。",
+    "overviewCN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。；学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。；核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。",
+    "risksEN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。; 主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。; 程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。; 切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
+    "risksCN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。；主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。；程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。；切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
+    "operationEN": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。; 按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。; 对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。; 加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。; 结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
+    "operationCN": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。；按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。；对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。；加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。；结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
+    "precautionsEN": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。; 不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。; 未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。; 取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。",
+    "precautionsCN": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。；不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。；未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。；取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。",
+    "emergencyEN": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。; 按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。; 如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。; 发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
+    "emergencyCN": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。；按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。；如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。；发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
+    "usageGuideEN": "Learn the required safe-use workflow for Machining Center.",
+    "usageGuideCN": "学习加工中心的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/加工中心/开机.pdf",
@@ -88,5 +88,250 @@
     "images/recognition/machining_center_001_legacy_right.jpg",
     "images/recognition/machining_center_001_legacy_right2.jpg"
   ],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Machining Center.",
+      "summaryCN": "本模块用于学习加工中心的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。",
+          "bodyCN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。",
+          "bodyCN": "学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。",
+          "bodyCN": "核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Machining Center.",
+      "summaryCN": "本模块用于学习加工中心的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。",
+          "bodyCN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。",
+          "bodyCN": "主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。",
+          "bodyCN": "程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
+          "bodyCN": "切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Machining Center.",
+      "summaryCN": "本模块用于学习加工中心的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+          "bodyCN": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。",
+          "bodyCN": "按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。",
+          "bodyCN": "对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。",
+          "bodyCN": "加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
+          "bodyCN": "结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Machining Center.",
+      "summaryCN": "本模块用于学习加工中心的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。",
+          "bodyCN": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。",
+          "bodyCN": "不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。",
+          "bodyCN": "未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。",
+          "bodyCN": "取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Machining Center.",
+      "summaryCN": "本模块用于学习加工中心的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。",
+          "bodyCN": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。",
+          "bodyCN": "按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。",
+          "bodyCN": "如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
+          "bodyCN": "发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "source_1",
+      "title": "开机.pdf",
+      "titleCN": "开机.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/开机.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/machining_center_001/source_1/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_2",
+      "title": "关机.pdf",
+      "titleCN": "关机.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/关机.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/machining_center_001/source_2/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_3",
+      "title": "原点设置.pdf",
+      "titleCN": "原点设置.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/原点设置.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/machining_center_001/source_3/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_4",
+      "title": "对刀.pdf",
+      "titleCN": "对刀.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/对刀.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/machining_center_001/source_4/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_5",
+      "title": "加工中心操作手册.pdf",
+      "titleCN": "加工中心操作手册.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/加工中心操作手册.pdf",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/machining_center_001/source_5/page_001",
+        "SourceAssets/machining_center_001/source_5/page_002",
+        "SourceAssets/machining_center_001/source_5/page_003",
+        "SourceAssets/machining_center_001/source_5/page_004",
+        "SourceAssets/machining_center_001/source_5/page_005",
+        "SourceAssets/machining_center_001/source_5/page_006"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "operation_manmual_6",
+      "title": "operation manmual.pdf",
+      "titleCN": "operation manmual.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/operation manmual.pdf",
+      "pageRange": "107-132",
+      "pageImageResources": [
+        "SourceAssets/machining_center_001/operation_manmual_6/page_107",
+        "SourceAssets/machining_center_001/operation_manmual_6/page_108",
+        "SourceAssets/machining_center_001/operation_manmual_6/page_109",
+        "SourceAssets/machining_center_001/operation_manmual_6/page_110",
+        "SourceAssets/machining_center_001/operation_manmual_6/page_111",
+        "SourceAssets/machining_center_001/operation_manmual_6/page_112"
+      ],
+      "assetType": "pdfPages"
+    }
+  ]
 }

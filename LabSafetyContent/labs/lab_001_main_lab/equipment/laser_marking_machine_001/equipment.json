@@ -3,7 +3,7 @@
   "displayNameEN": "Laser Marking Machine",
   "displayNameCN": "激光刻印机",
   "category": "large_instrument",
-  "model": "",
+  "model": "激光刻印机",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -15,18 +15,18 @@
   "riskLevel": "high",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "Laser marking equipment. Notes cover red-light continuous mode, water-cooling maintenance, shutdown order, burn color changes, frequency/pulse-width/speed behavior, and rotary-axis settings.",
-    "overviewCN": "用于激光刻印，资料包含红光连续模式、水冷维护、关机顺序、材料烧焦程度、频率/脉宽/速度和旋转轴参数要点。",
-    "risksEN": "激光可能伤眼或损伤镜头。; 高反材料如铝和钢可能反射激光，增加镜头风险。; 水冷维护不足可能影响设备稳定。",
-    "risksCN": "激光可能伤眼或损伤镜头。；高反材料如铝和钢可能反射激光，增加镜头风险。；水冷维护不足可能影响设备稳定。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "不要修改电流 1。; 铝和钢尽量少打。; 按周期维护水冷机。; 旋转轴参数需确保红框在圆柱体正中间。",
-    "precautionsCN": "不要修改电流 1。；铝和钢尽量少打。；按周期维护水冷机。；旋转轴参数需确保红框在圆柱体正中间。",
-    "emergencyEN": "出现异常反光、焦糊、镜头异常、水冷报警或软件异常时，停止标刻并联系负责人。",
-    "emergencyCN": "出现异常反光、焦糊、镜头异常、水冷报警或软件异常时，停止标刻并联系负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于在材料表面进行激光标记、刻印或编码。",
+    "overviewCN": "用于在材料表面进行激光标记、刻印或编码。；学生需要理解激光防护、焦距/平台设置、材料适配和排烟。；核心目标是防止眼部暴露、烟雾吸入和材料燃烧。",
+    "risksEN": "激光直射或反射可能伤害眼睛和皮肤。; 不适配材料可能产生有毒烟雾、异味或燃烧。; 焦距、功率或速度设置错误会导致标记失败或材料过热。; 排烟不足会让烟雾聚集在操作区域。",
+    "risksCN": "激光直射或反射可能伤害眼睛和皮肤。；不适配材料可能产生有毒烟雾、异味或燃烧。；焦距、功率或速度设置错误会导致标记失败或材料过热。；排烟不足会让烟雾聚集在操作区域。",
+    "operationEN": "操作前检查防护罩、排烟、急停、平台和材料类型。; 放置材料并调整焦距，导入或确认刻印文件。; 先低功率或小范围测试，确认位置、尺寸和效果。; 加工时保持防护关闭，观察烟雾、火星和材料状态。; 结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
+    "operationCN": "操作前检查防护罩、排烟、急停、平台和材料类型。；放置材料并调整焦距，导入或确认刻印文件。；先低功率或小范围测试，确认位置、尺寸和效果。；加工时保持防护关闭，观察烟雾、火星和材料状态。；结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
+    "precautionsEN": "不得直视激光光路，不得绕过防护罩或联锁。; 不得加工未知、含氯或可能产生有毒气体的材料。; 不得在无人看管时运行激光。; 发现烟雾异常、火星或异味时立即停止。",
+    "precautionsCN": "不得直视激光光路，不得绕过防护罩或联锁。；不得加工未知、含氯或可能产生有毒气体的材料。；不得在无人看管时运行激光。；发现烟雾异常、火星或异味时立即停止。",
+    "emergencyEN": "出现火星、明火、烟雾异常或设备报警时立即停止激光。; 小火源按实验室规定使用合适灭火器，人员保持安全距离。; 眼睛不适或疑似激光暴露时立即停止并报告。; 排烟或电气异常时切断设备并通知负责人。",
+    "emergencyCN": "出现火星、明火、烟雾异常或设备报警时立即停止激光。；小火源按实验室规定使用合适灭火器，人员保持安全距离。；眼睛不适或疑似激光暴露时立即停止并报告。；排烟或电气异常时切断设备并通知负责人。",
+    "usageGuideEN": "Learn the required safe-use workflow for Laser Marking Machine.",
+    "usageGuideCN": "学习激光刻印机的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/激光刻印机/要点.docx",
@@ -35,5 +35,201 @@
   ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Laser Marking Machine.",
+      "summaryCN": "本模块用于学习激光刻印机的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于在材料表面进行激光标记、刻印或编码。",
+          "bodyCN": "用于在材料表面进行激光标记、刻印或编码。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解激光防护、焦距/平台设置、材料适配和排烟。",
+          "bodyCN": "学生需要理解激光防护、焦距/平台设置、材料适配和排烟。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "核心目标是防止眼部暴露、烟雾吸入和材料燃烧。",
+          "bodyCN": "核心目标是防止眼部暴露、烟雾吸入和材料燃烧。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Laser Marking Machine.",
+      "summaryCN": "本模块用于学习激光刻印机的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "激光直射或反射可能伤害眼睛和皮肤。",
+          "bodyCN": "激光直射或反射可能伤害眼睛和皮肤。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "不适配材料可能产生有毒烟雾、异味或燃烧。",
+          "bodyCN": "不适配材料可能产生有毒烟雾、异味或燃烧。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "焦距、功率或速度设置错误会导致标记失败或材料过热。",
+          "bodyCN": "焦距、功率或速度设置错误会导致标记失败或材料过热。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "排烟不足会让烟雾聚集在操作区域。",
+          "bodyCN": "排烟不足会让烟雾聚集在操作区域。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Laser Marking Machine.",
+      "summaryCN": "本模块用于学习激光刻印机的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "操作前检查防护罩、排烟、急停、平台和材料类型。",
+          "bodyCN": "操作前检查防护罩、排烟、急停、平台和材料类型。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "放置材料并调整焦距，导入或确认刻印文件。",
+          "bodyCN": "放置材料并调整焦距，导入或确认刻印文件。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "先低功率或小范围测试，确认位置、尺寸和效果。",
+          "bodyCN": "先低功率或小范围测试，确认位置、尺寸和效果。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "加工时保持防护关闭，观察烟雾、火星和材料状态。",
+          "bodyCN": "加工时保持防护关闭，观察烟雾、火星和材料状态。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
+          "bodyCN": "结束后等待烟雾排出，取出材料并关闭激光和排烟系统。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Laser Marking Machine.",
+      "summaryCN": "本模块用于学习激光刻印机的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "不得直视激光光路，不得绕过防护罩或联锁。",
+          "bodyCN": "不得直视激光光路，不得绕过防护罩或联锁。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得加工未知、含氯或可能产生有毒气体的材料。",
+          "bodyCN": "不得加工未知、含氯或可能产生有毒气体的材料。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "不得在无人看管时运行激光。",
+          "bodyCN": "不得在无人看管时运行激光。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "发现烟雾异常、火星或异味时立即停止。",
+          "bodyCN": "发现烟雾异常、火星或异味时立即停止。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Laser Marking Machine.",
+      "summaryCN": "本模块用于学习激光刻印机的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "出现火星、明火、烟雾异常或设备报警时立即停止激光。",
+          "bodyCN": "出现火星、明火、烟雾异常或设备报警时立即停止激光。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "小火源按实验室规定使用合适灭火器，人员保持安全距离。",
+          "bodyCN": "小火源按实验室规定使用合适灭火器，人员保持安全距离。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "眼睛不适或疑似激光暴露时立即停止并报告。",
+          "bodyCN": "眼睛不适或疑似激光暴露时立即停止并报告。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "排烟或电气异常时切断设备并通知负责人。",
+          "bodyCN": "排烟或电气异常时切断设备并通知负责人。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "source_1",
+      "title": "要点.docx",
+      "titleCN": "要点.docx",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/激光刻印机/要点.docx",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "document"
+    },
+    {
+      "assetId": "open_2",
+      "title": "Open.xlsx",
+      "titleCN": "Open.xlsx",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/激光刻印机/Open.xlsx",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "document"
+    },
+    {
+      "assetId": "close_3",
+      "title": "Close.xlsx",
+      "titleCN": "Close.xlsx",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/激光刻印机/Close.xlsx",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "document"
+    }
+  ]
 }

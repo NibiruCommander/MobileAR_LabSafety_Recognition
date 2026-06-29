@@ -1,9 +1,9 @@
 {
   "id": "dust_collector_001",
-  "displayNameEN": "Industrial Dust Collector",
+  "displayNameEN": "Industrial Dust Collector / Vacuum",
   "displayNameCN": "工业集尘器 / 吸尘器",
   "category": "large_instrument",
-  "model": "欧曼克 FC 系列 / 5400F",
+  "model": "欧曼克集尘器/吸尘器",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -15,18 +15,18 @@
   "riskLevel": "medium",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "Industrial dust collector for workshop dust collection, with timed automatic filter back-pulse cleaning, filtration, continuous operation, and drawer-style dust collection.",
-    "overviewCN": "用于收集加工粉尘，FC 系列资料说明其具备自控定时反吹、过滤、连续工作和抽斗式集灰结构。",
-    "risksEN": "粉尘吸入可能危害呼吸系统。; 过滤或管路异常会降低吸尘效果。; 电气故障、过载或漏电存在安全风险。",
-    "risksCN": "粉尘吸入可能危害呼吸系统。；过滤或管路异常会降低吸尘效果。；电气故障、过载或漏电存在安全风险。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "不可将包装材料当家庭垃圾处理，应回收。; 按说明书使用设备，不随意改接电源或拆除保护。; 处理集尘粉尘时避免二次扬尘。",
-    "precautionsCN": "不可将包装材料当家庭垃圾处理，应回收。；按说明书使用设备，不随意改接电源或拆除保护。；处理集尘粉尘时避免二次扬尘。",
-    "emergencyEN": "出现过载、漏电、异常噪声、吸力骤降或粉尘外泄时，停止设备并通知负责人。",
-    "emergencyCN": "出现过载、漏电、异常噪声、吸力骤降或粉尘外泄时，停止设备并通知负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。",
+    "overviewCN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。；学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。；核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。",
+    "risksEN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。; 滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。; 吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。; 电源线、软管和地面杂物可能造成绊倒。",
+    "risksCN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。；滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。；吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。；电源线、软管和地面杂物可能造成绊倒。",
+    "operationEN": "使用前检查电源线、软管、滤芯、集尘桶和连接口。; 确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。; 启动后观察吸力和异常噪声，保持软管顺畅不堵塞。; 使用过程中避免软管缠绕脚下或靠近运动部件。; 结束后关闭设备，清理集尘桶或滤芯并整理软管。",
+    "operationCN": "使用前检查电源线、软管、滤芯、集尘桶和连接口。；确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。；启动后观察吸力和异常噪声，保持软管顺畅不堵塞。；使用过程中避免软管缠绕脚下或靠近运动部件。；结束后关闭设备，清理集尘桶或滤芯并整理软管。",
+    "precautionsEN": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。; 不得在滤芯缺失、破损或桶满时继续使用。; 清理粉尘时佩戴合适防护，避免二次扬尘。; 设备异常发热、异味或吸力明显下降时停止使用。",
+    "precautionsCN": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。；不得在滤芯缺失、破损或桶满时继续使用。；清理粉尘时佩戴合适防护，避免二次扬尘。；设备异常发热、异味或吸力明显下降时停止使用。",
+    "emergencyEN": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。; 粉尘大量外泄时停止相关加工并通风清理。; 人员吸入不适或眼部刺激时离开现场并报告。; 疑似火源时远离设备并按实验室消防流程处理。",
+    "emergencyCN": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。；粉尘大量外泄时停止相关加工并通风清理。；人员吸入不适或眼部刺激时离开现场并报告。；疑似火源时远离设备并按实验室消防流程处理。",
+    "usageGuideEN": "Learn the required safe-use workflow for Industrial Dust Collector / Vacuum.",
+    "usageGuideCN": "学习工业集尘器 / 吸尘器的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/吸尘器/欧曼克集尘器FC说明书 .doc",
@@ -36,5 +36,210 @@
   ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Industrial Dust Collector / Vacuum.",
+      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。",
+          "bodyCN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。",
+          "bodyCN": "学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。",
+          "bodyCN": "核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Industrial Dust Collector / Vacuum.",
+      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。",
+          "bodyCN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。",
+          "bodyCN": "滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。",
+          "bodyCN": "吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "电源线、软管和地面杂物可能造成绊倒。",
+          "bodyCN": "电源线、软管和地面杂物可能造成绊倒。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Industrial Dust Collector / Vacuum.",
+      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "使用前检查电源线、软管、滤芯、集尘桶和连接口。",
+          "bodyCN": "使用前检查电源线、软管、滤芯、集尘桶和连接口。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。",
+          "bodyCN": "确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "启动后观察吸力和异常噪声，保持软管顺畅不堵塞。",
+          "bodyCN": "启动后观察吸力和异常噪声，保持软管顺畅不堵塞。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "使用过程中避免软管缠绕脚下或靠近运动部件。",
+          "bodyCN": "使用过程中避免软管缠绕脚下或靠近运动部件。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "结束后关闭设备，清理集尘桶或滤芯并整理软管。",
+          "bodyCN": "结束后关闭设备，清理集尘桶或滤芯并整理软管。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Industrial Dust Collector / Vacuum.",
+      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。",
+          "bodyCN": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得在滤芯缺失、破损或桶满时继续使用。",
+          "bodyCN": "不得在滤芯缺失、破损或桶满时继续使用。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "清理粉尘时佩戴合适防护，避免二次扬尘。",
+          "bodyCN": "清理粉尘时佩戴合适防护，避免二次扬尘。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "设备异常发热、异味或吸力明显下降时停止使用。",
+          "bodyCN": "设备异常发热、异味或吸力明显下降时停止使用。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Industrial Dust Collector / Vacuum.",
+      "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。",
+          "bodyCN": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "粉尘大量外泄时停止相关加工并通风清理。",
+          "bodyCN": "粉尘大量外泄时停止相关加工并通风清理。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "人员吸入不适或眼部刺激时离开现场并报告。",
+          "bodyCN": "人员吸入不适或眼部刺激时离开现场并报告。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "疑似火源时远离设备并按实验室消防流程处理。",
+          "bodyCN": "疑似火源时远离设备并按实验室消防流程处理。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "fc_1",
+      "title": "欧曼克集尘器FC说明书 .doc",
+      "titleCN": "欧曼克集尘器FC说明书 .doc",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/吸尘器/欧曼克集尘器FC说明书 .doc",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "document"
+    },
+    {
+      "assetId": "5400f_2",
+      "title": "欧曼克5400F吸尘器说明书.doc",
+      "titleCN": "欧曼克5400F吸尘器说明书.doc",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/吸尘器/欧曼克5400F吸尘器说明书.doc",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "document"
+    },
+    {
+      "assetId": "wechat_20230209160407_3",
+      "title": "WeChat_20230209160407.mp4",
+      "titleCN": "WeChat_20230209160407.mp4",
+      "filePath": "LabSafetySources/dust_collector_001/wechat_20230209160407.mp4",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "video"
+    },
+    {
+      "assetId": "wechat_20230209160412_4",
+      "title": "WeChat_20230209160412.mp4",
+      "titleCN": "WeChat_20230209160412.mp4",
+      "filePath": "LabSafetySources/dust_collector_001/wechat_20230209160412.mp4",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "video"
+    }
+  ]
 }

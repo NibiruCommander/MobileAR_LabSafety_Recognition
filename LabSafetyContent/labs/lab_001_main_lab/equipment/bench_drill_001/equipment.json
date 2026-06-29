@@ -3,7 +3,7 @@
   "displayNameEN": "Bench Drill",
   "displayNameCN": "台钻",
   "category": "large_instrument",
-  "model": "西湖台钻 ZS4112C",
+  "model": "台钻",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -15,18 +15,18 @@
   "riskLevel": "medium",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "Bench drill for drilling operations, covering chuck installation, bit clamping, stroke adjustment, foot-pedal/reverse mode, and power control.",
-    "overviewCN": "用于钻孔作业，资料包含钻夹头安装、装刀、行程调整、脚踏/定深反转功能和开关机步骤。",
-    "risksEN": "旋转钻头可能卷入头发、衣物或手套。; 钻头未夹紧可能脱落。; 飞屑可能伤眼。",
-    "risksCN": "旋转钻头可能卷入头发、衣物或手套。；钻头未夹紧可能脱落。；飞屑可能伤眼。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "钻头必须用钻夹头钥匙夹紧。; 钻孔时保持工件稳定，不用手直接扶持危险位置。; 长发、宽松衣物和挂绳应收紧。",
-    "precautionsCN": "钻头必须用钻夹头钥匙夹紧。；钻孔时保持工件稳定，不用手直接扶持危险位置。；长发、宽松衣物和挂绳应收紧。",
-    "emergencyEN": "钻头卡滞、工件松动、飞屑伤人或异常声音出现时，立即关闭电源并通知负责人。",
-    "emergencyCN": "钻头卡滞、工件松动、飞屑伤人或异常声音出现时，立即关闭电源并通知负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。",
+    "overviewCN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。；学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。；台钻看似简单，但旋转钻头和未夹紧工件是主要危险。",
+    "risksEN": "钻头旋转会卷入头发、袖口、手套或细长材料。; 工件未夹紧可能随钻头旋转并打伤操作者。; 钻屑锋利且可能发热，徒手清理容易割伤。; 钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
+    "risksCN": "钻头旋转会卷入头发、袖口、手套或细长材料。；工件未夹紧可能随钻头旋转并打伤操作者。；钻屑锋利且可能发热，徒手清理容易割伤。；钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
+    "operationEN": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。; 将工件用台钳或夹具固定，不用手直接握持工件钻孔。; 启动后让钻头稳定旋转，垂直、均匀进给，不强压。; 钻孔过程中观察声音、振动和切屑，必要时退刀排屑。; 停机后等待钻头停止，用刷子清理钻屑并整理工位。",
+    "operationCN": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。；将工件用台钳或夹具固定，不用手直接握持工件钻孔。；启动后让钻头稳定旋转，垂直、均匀进给，不强压。；钻孔过程中观察声音、振动和切屑，必要时退刀排屑。；停机后等待钻头停止，用刷子清理钻屑并整理工位。",
+    "precautionsEN": "严禁戴普通手套靠近旋转钻头。; 不得用手清理钻屑，不得边旋转边调整工件。; 钻夹头钥匙使用后必须取下。; 材料、钻头、转速或夹持方式不确定时先请老师确认。",
+    "precautionsCN": "严禁戴普通手套靠近旋转钻头。；不得用手清理钻屑，不得边旋转边调整工件。；钻夹头钥匙使用后必须取下。；材料、钻头、转速或夹持方式不确定时先请老师确认。",
+    "emergencyEN": "工件旋转、钻头卡死、断裂或异常振动时立即停机。; 停机后等待完全停止，再处理卡滞或取出工件。; 飞屑入眼或割伤时停止操作并按急救流程处理。; 设备异味、冒烟或电气异常时切断电源并报告。",
+    "emergencyCN": "工件旋转、钻头卡死、断裂或异常振动时立即停机。；停机后等待完全停止，再处理卡滞或取出工件。；飞屑入眼或割伤时停止操作并按急救流程处理。；设备异味、冒烟或电气异常时切断电源并报告。",
+    "usageGuideEN": "Learn the required safe-use workflow for Bench Drill.",
+    "usageGuideCN": "学习台钻的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/台钻/台钻SOP.pdf",
@@ -34,5 +34,201 @@
   ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Bench Drill.",
+      "summaryCN": "本模块用于学习台钻的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。",
+          "bodyCN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。",
+          "bodyCN": "学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "台钻看似简单，但旋转钻头和未夹紧工件是主要危险。",
+          "bodyCN": "台钻看似简单，但旋转钻头和未夹紧工件是主要危险。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Bench Drill.",
+      "summaryCN": "本模块用于学习台钻的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "钻头旋转会卷入头发、袖口、手套或细长材料。",
+          "bodyCN": "钻头旋转会卷入头发、袖口、手套或细长材料。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "工件未夹紧可能随钻头旋转并打伤操作者。",
+          "bodyCN": "工件未夹紧可能随钻头旋转并打伤操作者。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "钻屑锋利且可能发热，徒手清理容易割伤。",
+          "bodyCN": "钻屑锋利且可能发热，徒手清理容易割伤。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
+          "bodyCN": "钻头选择或转速不当会导致钻头折断、飞出或卡滞。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Bench Drill.",
+      "summaryCN": "本模块用于学习台钻的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+          "bodyCN": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "将工件用台钳或夹具固定，不用手直接握持工件钻孔。",
+          "bodyCN": "将工件用台钳或夹具固定，不用手直接握持工件钻孔。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "启动后让钻头稳定旋转，垂直、均匀进给，不强压。",
+          "bodyCN": "启动后让钻头稳定旋转，垂直、均匀进给，不强压。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "钻孔过程中观察声音、振动和切屑，必要时退刀排屑。",
+          "bodyCN": "钻孔过程中观察声音、振动和切屑，必要时退刀排屑。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "停机后等待钻头停止，用刷子清理钻屑并整理工位。",
+          "bodyCN": "停机后等待钻头停止，用刷子清理钻屑并整理工位。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Bench Drill.",
+      "summaryCN": "本模块用于学习台钻的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "严禁戴普通手套靠近旋转钻头。",
+          "bodyCN": "严禁戴普通手套靠近旋转钻头。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得用手清理钻屑，不得边旋转边调整工件。",
+          "bodyCN": "不得用手清理钻屑，不得边旋转边调整工件。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "钻夹头钥匙使用后必须取下。",
+          "bodyCN": "钻夹头钥匙使用后必须取下。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "材料、钻头、转速或夹持方式不确定时先请老师确认。",
+          "bodyCN": "材料、钻头、转速或夹持方式不确定时先请老师确认。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Bench Drill.",
+      "summaryCN": "本模块用于学习台钻的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "工件旋转、钻头卡死、断裂或异常振动时立即停机。",
+          "bodyCN": "工件旋转、钻头卡死、断裂或异常振动时立即停机。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "停机后等待完全停止，再处理卡滞或取出工件。",
+          "bodyCN": "停机后等待完全停止，再处理卡滞或取出工件。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "飞屑入眼或割伤时停止操作并按急救流程处理。",
+          "bodyCN": "飞屑入眼或割伤时停止操作并按急救流程处理。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "设备异味、冒烟或电气异常时切断电源并报告。",
+          "bodyCN": "设备异味、冒烟或电气异常时切断电源并报告。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "sop_1",
+      "title": "台钻SOP.pdf",
+      "titleCN": "台钻SOP.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/台钻/台钻SOP.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/bench_drill_001/sop_1/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_2",
+      "title": "台钻.pdf",
+      "titleCN": "台钻.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/台钻/台钻.pdf",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/bench_drill_001/source_2/page_001",
+        "SourceAssets/bench_drill_001/source_2/page_002",
+        "SourceAssets/bench_drill_001/source_2/page_003",
+        "SourceAssets/bench_drill_001/source_2/page_004",
+        "SourceAssets/bench_drill_001/source_2/page_005",
+        "SourceAssets/bench_drill_001/source_2/page_006"
+      ],
+      "assetType": "pdfPages"
+    }
+  ]
 }

@@ -28,6 +28,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private readonly List<ModuleButtonBinding> moduleButtonBindings = new List<ModuleButtonBinding>();
     private readonly List<Button> quizOptionButtons = new List<Button>();
     private readonly List<TMP_Text> quizOptionTexts = new List<TMP_Text>();
+    private readonly Dictionary<int, List<int>> quizOptionDisplayOrders = new Dictionary<int, List<int>>();
 
     private GameObject firstLevelPage;
     private GameObject secondLevelPage;
@@ -61,6 +62,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private SafetyContentManager safetyContentManager;
     private TrainingProgressManager progressManager;
     private AIChatService aiChatService;
+    private SourceLibraryPanelUI sourceLibraryPanel;
     private EquipmentData currentEquipment;
     private ModuleType currentModuleType;
     private int currentQuizIndex;
@@ -200,6 +202,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         BuildFirstLevelPage();
         BuildSecondLevelPage();
+
+        sourceLibraryPanel = gameObject.GetComponent<SourceLibraryPanelUI>() ?? gameObject.AddComponent<SourceLibraryPanelUI>();
+        sourceLibraryPanel.Build(panel.transform);
     }
 
     private void EnsureUIBuilt()
@@ -243,14 +248,15 @@ public class SafetyDetailPanelUI : MonoBehaviour
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressBarFill", Vector2.zero, new Vector2(0.01f, 1f), Gold);
         progressFillImage = progressFill.GetComponent<Image>();
 
-        CreateModuleButton(ModuleType.Overview, "module.overview", new Vector2(0.06f, 0.60f), new Vector2(0.46f, 0.68f), () => OpenModule(ModuleType.Overview));
-        CreateModuleButton(ModuleType.Risk, "module.risk", new Vector2(0.54f, 0.60f), new Vector2(0.94f, 0.68f), () => OpenModule(ModuleType.Risk));
-        CreateModuleButton(ModuleType.Operation, "module.operation", new Vector2(0.06f, 0.50f), new Vector2(0.46f, 0.58f), () => OpenModule(ModuleType.Operation));
-        CreateModuleButton(ModuleType.Emergency, "module.emergency", new Vector2(0.54f, 0.50f), new Vector2(0.94f, 0.58f), () => OpenModule(ModuleType.Emergency));
-        CreateModuleButton(ModuleType.Materials, "module.materials", new Vector2(0.06f, 0.40f), new Vector2(0.46f, 0.48f), () => OpenModule(ModuleType.Materials));
-        CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.54f, 0.40f), new Vector2(0.94f, 0.48f), () => OpenModule(ModuleType.Quiz));
+        CreateModuleButton(ModuleType.Overview, "module.overview", new Vector2(0.06f, 0.63f), new Vector2(0.46f, 0.70f), () => OpenModule(ModuleType.Overview));
+        CreateModuleButton(ModuleType.Risk, "module.risk", new Vector2(0.54f, 0.63f), new Vector2(0.94f, 0.70f), () => OpenModule(ModuleType.Risk));
+        CreateModuleButton(ModuleType.Operation, "module.operation", new Vector2(0.06f, 0.54f), new Vector2(0.46f, 0.61f), () => OpenModule(ModuleType.Operation));
+        CreateModuleButton(ModuleType.SafetyRules, "module.safetyRules", new Vector2(0.54f, 0.54f), new Vector2(0.94f, 0.61f), () => OpenModule(ModuleType.SafetyRules));
+        CreateModuleButton(ModuleType.Emergency, "module.emergency", new Vector2(0.06f, 0.45f), new Vector2(0.46f, 0.52f), () => OpenModule(ModuleType.Emergency));
+        CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.54f, 0.45f), new Vector2(0.94f, 0.52f), () => OpenModule(ModuleType.Quiz));
+        CreateModuleButton(ModuleType.Sources, "module.sources", new Vector2(0.06f, 0.36f), new Vector2(0.94f, 0.43f), () => OpenModule(ModuleType.Sources));
 
-        BuildAIBar(firstLevelPage.transform, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.36f), out firstAiInput, out firstAiResponseText);
+        BuildAIBar(firstLevelPage.transform, new Vector2(0.06f, 0.11f), new Vector2(0.94f, 0.33f), out firstAiInput, out firstAiResponseText);
 
         closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 28, new Vector2(0.30f, 0.03f), new Vector2(0.70f, 0.09f), Gold, TextDark);
         LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "training.scanBack");
@@ -463,6 +469,12 @@ public class SafetyDetailPanelUI : MonoBehaviour
             return;
         }
 
+        if (moduleType == ModuleType.Sources)
+        {
+            sourceLibraryPanel?.Show(currentEquipment);
+            return;
+        }
+
         firstLevelPage.SetActive(false);
         secondLevelPage.SetActive(true);
         moduleContentRoot.SetActive(moduleType != ModuleType.Quiz);
@@ -531,6 +543,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         selectedQuizOptionIndex = -1;
         currentQuizSubmitted = false;
         pendingQuizExitClosesPanel = false;
+        quizOptionDisplayOrders.Clear();
     }
 
     private void ShowQuizQuestion()
@@ -558,14 +571,15 @@ public class SafetyDetailPanelUI : MonoBehaviour
         for (int i = 0; i < quizOptionButtons.Count; i++)
         {
             IReadOnlyList<string> displayOptions = question.DisplayOptions;
-            bool hasOption = displayOptions != null && i < displayOptions.Count;
+            List<int> displayOrder = GetQuizDisplayOrder(currentQuizIndex, question);
+            bool hasOption = displayOptions != null && i < displayOrder.Count;
             quizOptionButtons[i].gameObject.SetActive(hasOption);
             quizOptionButtons[i].interactable = true;
             SetButtonColor(quizOptionButtons[i], Color.white);
 
             if (hasOption)
             {
-                quizOptionTexts[i].text = displayOptions[i];
+                quizOptionTexts[i].text = displayOptions[displayOrder[i]];
             }
         }
     }
@@ -595,23 +609,26 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         RefreshQuizQuestionText();
         IReadOnlyList<string> options = question.DisplayOptions;
+        List<int> displayOrder = GetQuizDisplayOrder(currentQuizIndex, question);
+        int selectedOriginalIndex = GetOriginalQuizOptionIndex(selectedQuizOptionIndex);
         for (int i = 0; i < quizOptionButtons.Count; i++)
         {
-            bool hasOption = options != null && i < options.Count;
+            bool hasOption = options != null && i < displayOrder.Count;
             quizOptionButtons[i].gameObject.SetActive(hasOption);
             if (!hasOption)
             {
                 continue;
             }
 
-            quizOptionTexts[i].text = options[i];
+            int originalIndex = displayOrder[i];
+            quizOptionTexts[i].text = options[originalIndex];
             if (!currentQuizSubmitted)
             {
                 SetButtonColor(quizOptionButtons[i], i == selectedQuizOptionIndex ? Gold : Color.white);
                 continue;
             }
 
-            if (i == question.correctOptionIndex)
+            if (originalIndex == question.correctOptionIndex)
             {
                 SetButtonColor(quizOptionButtons[i], Success);
                 quizOptionTexts[i].text += LocalizationManager.IsChinese
@@ -627,7 +644,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         if (currentQuizSubmitted)
         {
-            bool isCorrect = selectedQuizOptionIndex == question.correctOptionIndex;
+            bool isCorrect = selectedOriginalIndex == question.correctOptionIndex;
             string correctAnswer = options != null && question.correctOptionIndex < options.Count ? options[question.correctOptionIndex] : "Unknown";
             string status = LocalizationManager.IsChinese
                 ? isCorrect ? "回答正确。" : $"回答错误。正确答案：{correctAnswer}。"
@@ -679,12 +696,20 @@ public class SafetyDetailPanelUI : MonoBehaviour
         }
 
         currentQuizSubmitted = true;
-        bool isCorrect = selectedQuizOptionIndex == question.correctOptionIndex;
+        int selectedOriginalIndex = GetOriginalQuizOptionIndex(selectedQuizOptionIndex);
+        bool isCorrect = selectedOriginalIndex == question.correctOptionIndex;
+        List<int> displayOrder = GetQuizDisplayOrder(currentQuizIndex, question);
 
         for (int i = 0; i < quizOptionButtons.Count; i++)
         {
             quizOptionButtons[i].interactable = false;
-            if (i == question.correctOptionIndex)
+            if (i >= displayOrder.Count)
+            {
+                continue;
+            }
+
+            int originalIndex = displayOrder[i];
+            if (originalIndex == question.correctOptionIndex)
             {
                 SetButtonColor(quizOptionButtons[i], Success);
                 quizOptionTexts[i].text += LocalizationManager.IsChinese
@@ -829,21 +854,13 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private string GetMaterialsContent()
     {
-        string reviewStatus = string.IsNullOrWhiteSpace(currentEquipment.contentReviewStatus)
-            ? (LocalizationManager.IsChinese ? "草稿/待审核" : "Draft / review pending")
-            : currentEquipment.contentReviewStatus;
-
-        string sourceSummary = string.IsNullOrWhiteSpace(currentEquipment.LocalizedSourceSummary)
-            ? (LocalizationManager.IsChinese ? "暂无独立资料摘要，当前使用设备条目中的整理内容。" : "No separate source summary yet. This page uses the organized equipment record.")
-            : currentEquipment.LocalizedSourceSummary;
-
         string sourceDocuments = currentEquipment.sourceDocuments == null || currentEquipment.sourceDocuments.Count == 0
             ? (LocalizationManager.IsChinese ? "暂无已登记源文件。" : "No source documents registered yet.")
             : string.Join("\n", currentEquipment.sourceDocuments.Select(source => "- " + source));
 
         return LocalizationManager.IsChinese
-            ? $"资料状态：{reviewStatus}\n参考资料：\n{sourceDocuments}\n\n资料摘要：\n{sourceSummary}\n\n后续扩展：这里可以接入设备照片、PDF 手册、老师 FAQ、审核后的题库和设备级 RAG 知识块。当前 AI 回答默认约束在本设备资料内；只有问题中明确提到另一台设备时，才会同时使用被提到设备的资料。"
-            : $"Content Status: {reviewStatus}\nSource Documents:\n{sourceDocuments}\n\nSource Summary:\n{sourceSummary}\n\nFuture extension: this page can link equipment photos, PDF manuals, teacher FAQs, reviewed quiz items, and equipment-scoped RAG chunks. The AI tutor is bounded to this equipment by default; it only adds another equipment record when the question explicitly names that equipment.";
+            ? $"原始资料：\n{sourceDocuments}"
+            : $"Source Documents:\n{sourceDocuments}";
     }
 
     private QuizQuestion GetQuizQuestion(int questionIndex)
@@ -866,6 +883,39 @@ public class SafetyDetailPanelUI : MonoBehaviour
         return currentEquipment.quizQuestions.Count;
     }
 
+    private List<int> GetQuizDisplayOrder(int questionIndex, QuizQuestion question)
+    {
+        if (quizOptionDisplayOrders.TryGetValue(questionIndex, out List<int> existingOrder))
+        {
+            return existingOrder;
+        }
+
+        int optionCount = question.DisplayOptions == null ? 0 : question.DisplayOptions.Count;
+        List<int> order = Enumerable.Range(0, optionCount).ToList();
+        for (int i = 0; i < order.Count; i++)
+        {
+            int swapIndex = Random.Range(i, order.Count);
+            int temp = order[i];
+            order[i] = order[swapIndex];
+            order[swapIndex] = temp;
+        }
+
+        quizOptionDisplayOrders[questionIndex] = order;
+        return order;
+    }
+
+    private int GetOriginalQuizOptionIndex(int displayIndex)
+    {
+        QuizQuestion question = GetQuizQuestion(currentQuizIndex);
+        if (question == null || displayIndex < 0)
+        {
+            return -1;
+        }
+
+        List<int> order = GetQuizDisplayOrder(currentQuizIndex, question);
+        return displayIndex < order.Count ? order[displayIndex] : -1;
+    }
+
     private string GetModuleTitle(ModuleType moduleType)
     {
         switch (moduleType)
@@ -873,8 +923,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
             case ModuleType.Overview: return LocalizationManager.T("module.overview");
             case ModuleType.Risk: return LocalizationManager.T("module.risk");
             case ModuleType.Operation: return LocalizationManager.T("module.operation");
+            case ModuleType.SafetyRules: return LocalizationManager.T("module.safetyRules");
             case ModuleType.Emergency: return LocalizationManager.T("module.emergency");
-            case ModuleType.Materials: return LocalizationManager.T("module.materials");
+            case ModuleType.Sources: return LocalizationManager.T("module.sources");
             case ModuleType.Quiz: return LocalizationManager.T("module.quiz");
             default: return moduleType.ToString();
         }
@@ -890,10 +941,10 @@ public class SafetyDetailPanelUI : MonoBehaviour
                 return TrainingProgressManager.RiskItem;
             case ModuleType.Operation:
                 return TrainingProgressManager.OperationItem;
+            case ModuleType.SafetyRules:
+                return TrainingProgressManager.SafetyRulesItem;
             case ModuleType.Emergency:
                 return TrainingProgressManager.EmergencyItem;
-            case ModuleType.Materials:
-                return "Materials";
             case ModuleType.Quiz:
                 return TrainingProgressManager.QuizItem;
             default:
@@ -906,30 +957,71 @@ public class SafetyDetailPanelUI : MonoBehaviour
         switch (moduleType)
         {
             case ModuleType.Overview:
-                return LocalizationManager.IsChinese
-                    ? $"设备：{currentEquipment.LocalizedDisplayName}\n风险等级：{currentEquipment.LocalizedRiskLevel}\n演示占位：{(currentEquipment.isDemoPlaceholder ? "是，正式部署前需替换" : "否")}\n\n培训提示：\n{currentEquipment.LocalizedTrainingTip}"
-                    : $"Equipment: {currentEquipment.LocalizedDisplayName}\nRisk Level: {currentEquipment.LocalizedRiskLevel}\nDemo Placeholder: {(currentEquipment.isDemoPlaceholder ? "Yes - replace before formal deployment" : "No")}\n\nTraining Tip:\n{currentEquipment.LocalizedTrainingTip}";
+                return GetStructuredModuleContent("overview", LocalizationManager.IsChinese
+                    ? $"设备：{currentEquipment.LocalizedDisplayName}\n风险等级：{currentEquipment.LocalizedRiskLevel}\n\n学习目标：\n{currentEquipment.LocalizedTrainingTip}"
+                    : $"Equipment: {currentEquipment.LocalizedDisplayName}\nRisk Level: {currentEquipment.LocalizedRiskLevel}\n\nLearning Goal:\n{currentEquipment.LocalizedTrainingTip}");
             case ModuleType.Risk:
-                return currentEquipment.LocalizedRiskDescription;
+                return GetStructuredModuleContent("risks", currentEquipment.LocalizedRiskDescription);
             case ModuleType.Operation:
-                return LocalizationManager.IsChinese
-                    ? $"操作指南：\n{currentEquipment.LocalizedOperationGuide}\n\n注意事项：\n{currentEquipment.LocalizedPrecautions}"
-                    : $"Operation Guide:\n{currentEquipment.LocalizedOperationGuide}\n\nPrecautions:\n{currentEquipment.LocalizedPrecautions}";
+                return GetStructuredModuleContent("workflow", currentEquipment.LocalizedOperationGuide);
+            case ModuleType.SafetyRules:
+                return GetStructuredModuleContent("safety_rules", currentEquipment.LocalizedPrecautions);
             case ModuleType.Emergency:
-                return currentEquipment.LocalizedEmergencyResponse;
-            case ModuleType.Materials:
-                return GetMaterialsContent();
+                return GetStructuredModuleContent("emergency", currentEquipment.LocalizedEmergencyResponse);
             default:
                 return string.Empty;
         }
+    }
+
+    private string GetStructuredModuleContent(string moduleId, string fallbackContent)
+    {
+        LearningModuleContent module = currentEquipment.learningModules == null
+            ? null
+            : currentEquipment.learningModules.FirstOrDefault(item => item != null && item.moduleId == moduleId);
+        if (module == null)
+        {
+            return fallbackContent;
+        }
+
+        List<string> lines = new List<string>();
+        if (!string.IsNullOrWhiteSpace(module.DisplaySummary))
+        {
+            lines.Add(module.DisplaySummary);
+            lines.Add(string.Empty);
+        }
+
+        if (module.points != null)
+        {
+            foreach (LearningPoint point in module.points)
+            {
+                if (point == null)
+                {
+                    continue;
+                }
+
+                if (!string.IsNullOrWhiteSpace(point.DisplayTitle))
+                {
+                    lines.Add("■ " + point.DisplayTitle);
+                }
+
+                if (!string.IsNullOrWhiteSpace(point.DisplayBody))
+                {
+                    lines.Add(point.DisplayBody);
+                }
+
+                lines.Add(string.Empty);
+            }
+        }
+
+        return lines.Count == 0 ? fallbackContent : string.Join("\n", lines).Trim();
     }
 
     private string GetScrollableModuleContent(ModuleType moduleType)
     {
         string baseContent = GetModuleContent(moduleType);
         return LocalizationManager.IsChinese
-            ? baseContent + "\n\n阅读确认：\n- 阅读上方设备信息。\n- 标记完成前确认风险和正确处置方式。\n- 完成按钮位于内容底部，需阅读后才能解锁。\n\n继续向下滑动以完成本学习项。"
-            : baseContent + "\n\nRead-through checkpoint:\n- Review the equipment information above.\n- Confirm the risk and the correct response before marking this item complete.\n- The completion button is intentionally placed at the bottom so students must review the page instead of tapping through immediately.\n\nContinue scrolling to finish this learning item.";
+            ? baseContent + "\n\n学习确认：\n- 已阅读本模块的核心知识点。\n- 能说明本设备的关键风险和正确处置方式。\n- 滑动到内容底部后点击完成保存本项进度。"
+            : baseContent + "\n\nLearning checkpoint:\n- Review the key points in this module.\n- Confirm that you can explain the risk and the correct response.\n- Scroll to the bottom, then tap Complete to save this item.";
     }
 
     private void HandleModuleScrollChanged(Vector2 normalizedPosition)
@@ -1001,11 +1093,12 @@ public class SafetyDetailPanelUI : MonoBehaviour
             return;
         }
 
-        float progress = progressManager.GetEquipmentProgress(currentEquipment.Id);
-        int completedCount = progressManager.GetCompletedRequiredCount(currentEquipment.Id);
+        float progress = progressManager.GetEquipmentProgressPercent(currentEquipment) / 100f;
+        int completedCount = progressManager.GetCompletedRequiredItemCount(currentEquipment);
+        int requiredCount = progressManager.GetRequiredLearningItems(currentEquipment).Count;
         progressText.text = LocalizationManager.IsChinese
-            ? $"培训进度：{Mathf.RoundToInt(progress * 100f)}%  ({completedCount}/{TrainingProgressManager.RequiredItems.Length})"
-            : $"Training Progress: {Mathf.RoundToInt(progress * 100f)}%  ({completedCount}/{TrainingProgressManager.RequiredItems.Length})";
+            ? $"培训进度：{Mathf.RoundToInt(progress * 100f)}%  ({completedCount}/{requiredCount})"
+            : $"Training Progress: {Mathf.RoundToInt(progress * 100f)}%  ({completedCount}/{requiredCount})";
 
         if (progressFillImage != null)
         {
@@ -1027,13 +1120,14 @@ public class SafetyDetailPanelUI : MonoBehaviour
         foreach (ModuleButtonBinding binding in moduleButtonBindings)
         {
             string itemId = GetProgressItemId(binding.moduleType);
-            bool completed = progressManager.IsLearningItemCompleted(currentEquipment.Id, itemId);
-            SetButtonColor(binding.button, completed ? Success : TechBlue);
+            bool isRequired = progressManager.IsProgressRequiredItem(itemId);
+            bool completed = isRequired && progressManager.IsLearningItemCompleted(currentEquipment.Id, itemId);
+            SetButtonColor(binding.button, completed ? Success : binding.moduleType == ModuleType.Sources ? Gold : TechBlue);
             if (binding.text != null)
             {
                 string label = LocalizationManager.T(binding.localizationKey);
                 binding.text.text = completed ? label + (LocalizationManager.IsChinese ? " [已完成]" : " [DONE]") : label;
-                binding.text.color = Color.white;
+                binding.text.color = binding.moduleType == ModuleType.Sources ? TextDark : Color.white;
             }
         }
     }
@@ -1201,8 +1295,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
         Overview,
         Risk,
         Operation,
+        SafetyRules,
         Emergency,
-        Materials,
+        Sources,
         Quiz
     }
 

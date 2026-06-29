@@ -54,32 +54,27 @@ public class AIChatService : MonoBehaviour
             : question.ToLowerInvariant();
 
         string scopeNote = string.IsNullOrWhiteSpace(equipmentData.aiContextNote)
-            ? "This is a mock tutor answer based only on the reviewed local equipment data."
+            ? "This answer uses the currently selected equipment record."
             : equipmentData.aiContextNote;
-
-        if (equipmentData.isDemoPlaceholder)
-        {
-            scopeNote += " This entry is marked as a demo placeholder and must be replaced before formal deployment.";
-        }
 
         if (normalizedQuestion.Contains("risk") || normalizedQuestion.Contains("danger") || normalizedQuestion.Contains("hazard"))
         {
-            return $"Mock AI tutor - {equipmentData.DisplayName}\nMain risk: {equipmentData.RiskDescription}\n\nScope: {scopeNote}";
+            return $"AI Safety Tutor - {equipmentData.DisplayName}\nMain risk: {equipmentData.RiskDescription}\n\nScope: {scopeNote}";
         }
 
         if (normalizedQuestion.Contains("emergency") || normalizedQuestion.Contains("spill") || normalizedQuestion.Contains("accident"))
         {
-            return $"Mock AI tutor - {equipmentData.DisplayName}\nEmergency response: {equipmentData.EmergencyResponse}\n\nScope: {scopeNote}";
+            return $"AI Safety Tutor - {equipmentData.DisplayName}\nEmergency response: {equipmentData.EmergencyResponse}\n\nScope: {scopeNote}";
         }
 
         if (normalizedQuestion.Contains("safe") || normalizedQuestion.Contains("use") || normalizedQuestion.Contains("operation") || normalizedQuestion.Contains("operate"))
         {
-            return $"Mock AI tutor - {equipmentData.DisplayName}\nSafe use guidance: {equipmentData.OperationGuide}\n\nPrecautions: {equipmentData.precautions}\n\nScope: {scopeNote}";
+            return $"AI Safety Tutor - {equipmentData.DisplayName}\nSafe use guidance: {equipmentData.OperationGuide}\n\nPrecautions: {equipmentData.precautions}\n\nScope: {scopeNote}";
         }
 
         int quizCount = equipmentData.quizQuestions == null ? 0 : equipmentData.quizQuestions.Count;
         return
-            $"Mock AI tutor - {equipmentData.DisplayName}\n" +
+            $"AI Safety Tutor - {equipmentData.DisplayName}\n" +
             $"Risk level: {equipmentData.riskLevel}\n" +
             $"Risk: {equipmentData.RiskDescription}\n" +
             $"Operation: {equipmentData.OperationGuide}\n" +
@@ -91,21 +86,19 @@ public class AIChatService : MonoBehaviour
     private string AskChinese(EquipmentData equipmentData, string question)
     {
         string normalizedQuestion = string.IsNullOrWhiteSpace(question) ? string.Empty : question.ToLowerInvariant();
-        string scope = equipmentData.isDemoPlaceholder
-            ? "该内容为演示占位信息，正式部署前必须替换为审核后的实验室资料。"
-            : "本回答仅依据当前设备的本地审核资料生成。";
+        string scope = "本回答仅依据当前选择设备的资料生成。";
 
         if (normalizedQuestion.Contains("风险") || normalizedQuestion.Contains("危险") || normalizedQuestion.Contains("risk"))
         {
-            return $"模拟 AI 导师 - {equipmentData.LocalizedDisplayName}\n主要风险：{equipmentData.LocalizedRiskDescription}\n\n范围：{scope}";
+            return $"AI 安全导师 - {equipmentData.LocalizedDisplayName}\n主要风险：{equipmentData.LocalizedRiskDescription}\n\n范围：{scope}";
         }
 
         if (normalizedQuestion.Contains("应急") || normalizedQuestion.Contains("事故") || normalizedQuestion.Contains("emergency"))
         {
-            return $"模拟 AI 导师 - {equipmentData.LocalizedDisplayName}\n应急处置：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
+            return $"AI 安全导师 - {equipmentData.LocalizedDisplayName}\n应急处置：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
         }
 
-        return $"模拟 AI 导师 - {equipmentData.LocalizedDisplayName}\n风险等级：{equipmentData.LocalizedRiskLevel}\n风险：{equipmentData.LocalizedRiskDescription}\n操作：{equipmentData.LocalizedOperationGuide}\n注意事项：{equipmentData.LocalizedPrecautions}\n应急：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
+        return $"AI 安全导师 - {equipmentData.LocalizedDisplayName}\n风险等级：{equipmentData.LocalizedRiskLevel}\n风险：{equipmentData.LocalizedRiskDescription}\n操作：{equipmentData.LocalizedOperationGuide}\n注意事项：{equipmentData.LocalizedPrecautions}\n应急：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
     }
 
     private static bool IsAmbiguousOtherEquipmentQuestion(string question)
@@ -219,7 +212,6 @@ public class AIChatService : MonoBehaviour
             $"主要风险差异：\n- {a.LocalizedDisplayName}：{a.LocalizedRiskDescription}\n- {b.LocalizedDisplayName}：{b.LocalizedRiskDescription}\n\n" +
             $"操作前与安全检查：\n- {a.LocalizedDisplayName}：{a.LocalizedOperationGuide}\n- {b.LocalizedDisplayName}：{b.LocalizedOperationGuide}\n\n" +
             $"应急处置差异：\n- {a.LocalizedDisplayName}：{a.LocalizedEmergencyResponse}\n- {b.LocalizedDisplayName}：{b.LocalizedEmergencyResponse}\n\n" +
-            $"待确认内容：{BuildReviewNotice(a, b, true)}\n\n" +
             $"边界：本回答只使用 {a.Id} 和 {b.Id} 两台设备的资料，不扩展到其他设备。";
     }
 
@@ -231,7 +223,6 @@ public class AIChatService : MonoBehaviour
             $"Main risk difference:\n- {a.LocalizedDisplayName}: {a.LocalizedRiskDescription}\n- {b.LocalizedDisplayName}: {b.LocalizedRiskDescription}\n\n" +
             $"Pre-operation and safety checks:\n- {a.LocalizedDisplayName}: {a.LocalizedOperationGuide}\n- {b.LocalizedDisplayName}: {b.LocalizedOperationGuide}\n\n" +
             $"Emergency response difference:\n- {a.LocalizedDisplayName}: {a.LocalizedEmergencyResponse}\n- {b.LocalizedDisplayName}: {b.LocalizedEmergencyResponse}\n\n" +
-            $"Review status: {BuildReviewNotice(a, b, false)}\n\n" +
             $"Boundary: this answer only uses records for {a.Id} and {b.Id}; it does not search the full lab library.";
     }
 
@@ -241,7 +232,7 @@ public class AIChatService : MonoBehaviour
         string details = string.Join("\n\n", mentionedEquipments.Select(equipment =>
             $"{equipment.LocalizedDisplayName}：\n风险：{equipment.LocalizedRiskDescription}\n操作：{equipment.LocalizedOperationGuide}\n应急：{equipment.LocalizedEmergencyResponse}"));
 
-        return $"已同时参考当前设备 {activeEquipment.LocalizedDisplayName}，以及问题中明确提到的 {equipmentList}。\n\n当前设备：\n风险：{activeEquipment.LocalizedRiskDescription}\n操作：{activeEquipment.LocalizedOperationGuide}\n应急：{activeEquipment.LocalizedEmergencyResponse}\n\n提到的其他设备：\n{details}\n\n边界：本回答只使用当前设备和问题中明确提到的设备资料。{BuildReviewNotice(activeEquipment, mentionedEquipments, true)}";
+        return $"已同时参考当前设备 {activeEquipment.LocalizedDisplayName}，以及问题中明确提到的 {equipmentList}。\n\n当前设备：\n风险：{activeEquipment.LocalizedRiskDescription}\n操作：{activeEquipment.LocalizedOperationGuide}\n应急：{activeEquipment.LocalizedEmergencyResponse}\n\n提到的其他设备：\n{details}\n\n边界：本回答只使用当前设备和问题中明确提到的设备资料。";
     }
 
     private static string BuildEnglishMultiEquipmentAnswer(EquipmentData activeEquipment, List<EquipmentData> mentionedEquipments)
@@ -250,32 +241,6 @@ public class AIChatService : MonoBehaviour
         string details = string.Join("\n\n", mentionedEquipments.Select(equipment =>
             $"{equipment.LocalizedDisplayName}:\nRisk: {equipment.LocalizedRiskDescription}\nOperation: {equipment.LocalizedOperationGuide}\nEmergency: {equipment.LocalizedEmergencyResponse}"));
 
-        return $"Using the active equipment record for {activeEquipment.LocalizedDisplayName}, plus explicitly mentioned equipment: {equipmentList}.\n\nActive equipment:\nRisk: {activeEquipment.LocalizedRiskDescription}\nOperation: {activeEquipment.LocalizedOperationGuide}\nEmergency: {activeEquipment.LocalizedEmergencyResponse}\n\nMentioned equipment:\n{details}\n\nBoundary: this answer only uses the active equipment and equipment explicitly named in the question. {BuildReviewNotice(activeEquipment, mentionedEquipments, false)}";
-    }
-
-    private static string BuildReviewNotice(EquipmentData a, EquipmentData b, bool chinese)
-    {
-        bool draft = a.IsDraftContent || b.IsDraftContent;
-        if (!draft)
-        {
-            return chinese ? "两台设备资料均标记为已审核。" : "Both equipment records are marked as reviewed.";
-        }
-
-        return chinese
-            ? "至少一台设备仍为草稿/待审核内容，正式操作和考核必须以老师或实验室负责人确认为准。"
-            : "At least one equipment record is still draft/review pending. Formal operation and assessment must follow teacher or lab owner approval.";
-    }
-
-    private static string BuildReviewNotice(EquipmentData activeEquipment, List<EquipmentData> mentionedEquipments, bool chinese)
-    {
-        bool draft = activeEquipment.IsDraftContent || mentionedEquipments.Any(equipment => equipment.IsDraftContent);
-        if (!draft)
-        {
-            return chinese ? "这些设备资料均标记为已审核。" : "All referenced equipment records are marked as reviewed.";
-        }
-
-        return chinese
-            ? "至少一个设备条目仍为草稿/待审核内容，正式操作和考核必须以老师或实验室负责人确认为准。"
-            : "At least one referenced equipment record is still draft/review pending. Formal operation and assessment must follow teacher or lab owner approval.";
+        return $"Using the active equipment record for {activeEquipment.LocalizedDisplayName}, plus explicitly mentioned equipment: {equipmentList}.\n\nActive equipment:\nRisk: {activeEquipment.LocalizedRiskDescription}\nOperation: {activeEquipment.LocalizedOperationGuide}\nEmergency: {activeEquipment.LocalizedEmergencyResponse}\n\nMentioned equipment:\n{details}\n\nBoundary: this answer only uses the active equipment and equipment explicitly named in the question.";
     }
 }

@@ -5,7 +5,7 @@
 - labId: `lab_001_main_lab`
 - contentStatus: `draft_teacher_review_required`
 - riskLevel: `high`
-- quizDraftCount: `3`
+- quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
 - vuforiaTargetsAvailable: `false`
 - recognitionImagesAvailable: `false`
@@ -20,102 +20,141 @@
 - `设备SOP/车床/拷贝程序 (设备到U盘).pdf`
 - `设备SOP/车床/L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf`
 - `设备SOP/车床/编程说明书.PDF`
+- `operation manmual.pdf pp. 133-149 (CNC lathe tutorial)`
 
 ## Extracted SOP Content for Review
 
 ### Scope
 
-数控卧式车床，用于金属切削。资料覆盖开机、关机、X/Z 轴对刀、程序拷贝和 FANUC 系统安全说明。
-
-### Required PPE
-
-- 护目镜、防护鞋、防割手套按车削任务确认
-
-### Operation Flow
-
-1. 开机：背面总电源打到 ON，按通电按钮，顺时针旋转急停按钮，切到手动模式并按准备完毕。
-2. X/Z 对刀：切到手轮模式，选择对应轴，通过手轮倍率和手脉移动刀尖到工件表面，并用纸张辅助确认接触。
-3. 程序拷贝：编辑模式下选择 USB 或 CNC MEM，复制目标程序；注意目的地必须命名。
-4. 关机：按急停，按断电按钮，背面总电源打到 OFF，确认运行灯不亮。
+- 用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。
+- 学生需要理解开关机、X/Z 对刀、程序传输和加工监控。
+- 车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。
 
 ### Main Risks
 
-- 车床用于金属切削，主轴、卡盘和刀具运动风险高。
-- 对刀错误、程序错误或工件装夹不当可能造成撞刀或飞出。
-- 说明书强调只有经过专业培训的人员才可操作。
+- 高速旋转工件和卡盘可卷入手套、袖口、头发或工具。
+- 长条工件伸出过长会甩动，造成打击伤。
+- 切屑锋利且可能高温，徒手清理容易割伤或烫伤。
+- X/Z 对刀错误或程序错误会导致撞刀和工件飞出。
+
+### Operation Flow
+
+1. 开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。
+2. 装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。
+3. 按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。
+4. 试运行或单段运行时观察刀具路径、声音和切屑状态。
+5. 结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。
 
 ### Precautions
 
-- 开始操作前确保所有安全装置就位并有效。
-- 拷贝程序目的地必须命名，否则可能出现无名且无法删除的文件。
-- 对刀时按轴向和纸张接触步骤谨慎操作。
-- 未培训人员不得操作。
+- 严禁戴普通手套接近旋转部件，长发和袖口必须固定。
+- 不得用手触摸旋转工件、卡盘或切屑。
+- 卡盘扳手使用后必须立即取下，不得留在卡盘上。
+- 程序、夹持、对刀不确定时不得启动自动加工。
 
 ### Emergency Response
 
-发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。
+- 工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。
+- 按急停后不要伸手处理旋转件，必须等待完全停稳。
+- 切屑缠绕或刀具异常由老师处理，学生不得自行排故。
+- 割伤或烫伤时远离设备并按急救流程处理。
 
 ### RAG Boundary
 
-- AI answers for `lathe_001` should only use this equipment folder and reviewed source documents unless the user explicitly switches equipment.
-- If a question asks about another machine, the tutor should say that the current tag only covers this machine and ask the student to scan/select the correct equipment.
-- This file is a draft extraction. Teacher review is required before formal student assessment.
+- AI answers for `lathe_001` should primarily use this equipment folder.
+- If a student explicitly names another equipment, retrieval may include that named equipment in addition to the active one.
 
 ## Draft Quiz Questions
 
-### Q1. 数控车床开机后应将模式切到哪里？
+### Q1. 使用该设备前，第一步最应该确认什么？
 
 - status: `ai_draft_teacher_review_required`
-- EN: After startup, which mode should the CNC lathe be switched to?
-- source: `开机.pdf`
+- EN: What should be confirmed first before using this equipment?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 手动 | Manual | yes |
-| 1 | 自动连续加工 | Automatic continuous machining |  |
-| 2 | 关机模式 | Shutdown mode |  |
+| 0 | 开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。 | 开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。 | yes |
+| 1 | 只看设备外观即可 | 只看设备外观即可 |  |
+| 2 | 可以直接启动，无需检查 | 可以直接启动，无需检查 |  |
 
 **Draft explanation**
 
-- CN: 开机 SOP 第 4 步是将模式打到“手动”。
-- EN: Startup SOP step 4 is switching the mode to Manual.
+- CN: 操作前确认防护、工件/材料、工具和环境状态。
+- EN: 操作前确认防护、工件/材料、工具和环境状态。
 
-### Q2. 拷贝程序时目的地为什么必须命名？
+### Q2. 哪个行为属于禁止行为？
 
 - status: `ai_draft_teacher_review_required`
-- EN: Why must the destination be named when copying a program?
-- source: `拷贝程序.pdf`
+- EN: Which action is forbidden?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 否则可能出现没有名字且无法删除的文件 | Otherwise an unnamed undeletable file may appear | yes |
-| 1 | 为了改变机床颜色 | To change machine color |  |
-| 2 | 为了让主轴更快 | To make the spindle faster |  |
+| 0 | 严禁戴普通手套接近旋转部件，长发和袖口必须固定。 | 严禁戴普通手套接近旋转部件，长发和袖口必须固定。 | yes |
+| 1 | 开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。 | 开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。 |  |
+| 2 | 先确认风险再操作 | 先确认风险再操作 |  |
 
 **Draft explanation**
 
-- CN: 程序拷贝 SOP 明确提示目的地必须命名。
-- EN: The program-copying SOP explicitly notes the destination must be named.
+- CN: 禁止行为通常会绕过防护或让身体进入危险区。
+- EN: 禁止行为通常会绕过防护或让身体进入危险区。
 
-### Q3. 关机成功通过什么确认？
+### Q3. 出现异常声音、振动或报警时应如何处理？
 
 - status: `ai_draft_teacher_review_required`
-- EN: How is successful shutdown confirmed?
-- source: `关机.pdf`
+- EN: What should you do if abnormal noise, vibration, or alarm occurs?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 运行灯不亮 | Running light is off | yes |
-| 1 | 主轴开始转动 | Spindle starts rotating |  |
-| 2 | 屏幕出现程序列表 | Program list appears |  |
+| 0 | 工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。 | 工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。 | yes |
+| 1 | 继续观察一会儿 | 继续观察一会儿 |  |
+| 2 | 提高速度让设备稳定 | 提高速度让设备稳定 |  |
 
 **Draft explanation**
 
-- CN: 关机 SOP 要求确认设备运行灯不亮。
-- EN: Shutdown SOP requires confirming the running light is off.
+- CN: 异常是停止信号，应先停止并报告。
+- EN: 异常是停止信号，应先停止并报告。
+
+### Q4. 为什么必须保持工件稳定或夹紧？
+
+- status: `ai_draft_teacher_review_required`
+- EN: Why must the workpiece be stable or clamped?
+- source: `structured_learning_modules`
+- suggestedAnswerIndex: `0`
+
+| Option | 中文 | English | Suggested Correct |
+|---:|---|---|---|
+| 0 | 避免工件移动、弹出或导致工具/刀具损坏 | 避免工件移动、弹出或导致工具/刀具损坏 | yes |
+| 1 | 为了让设备更响 | 为了让设备更响 |  |
+| 2 | 为了缩短清理时间 | 为了缩短清理时间 |  |
+
+**Draft explanation**
+
+- CN: 工件稳定是防止夹伤、飞出和加工事故的基础。
+- EN: 工件稳定是防止夹伤、飞出和加工事故的基础。
+
+### Q5. 本设备最需要重点防范的风险是什么？
+
+- status: `ai_draft_teacher_review_required`
+- EN: What is the key risk to control for this equipment?
+- source: `structured_learning_modules`
+- suggestedAnswerIndex: `0`
+
+| Option | 中文 | English | Suggested Correct |
+|---:|---|---|---|
+| 0 | 高速旋转工件和卡盘可卷入手套、袖口、头发或工具。 | 高速旋转工件和卡盘可卷入手套、袖口、头发或工具。 | yes |
+| 1 | 设备颜色是否统一 | 设备颜色是否统一 |  |
+| 2 | 按钮标签是否好看 | 按钮标签是否好看 |  |
+
+**Draft explanation**
+
+- CN: 题目对应本设备最核心的危险源。
+- EN: 题目对应本设备最核心的危险源。
 
 ## Teacher Approval Checklist
 

@@ -5,10 +5,10 @@
 - labId: `lab_001_main_lab`
 - contentStatus: `draft_teacher_review_required`
 - riskLevel: `high`
-- quizDraftCount: `3`
+- quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
@@ -22,105 +22,141 @@
 - `设备SOP/雕刻机/暖机.pdf`
 - `设备SOP/雕刻机/吸盘清洗.pdf`
 - `设备SOP/雕刻机/数控雕刻机使用说明书.pdf`
+- `operation manmual.pdf pp. 6-106 (CNC engraving tutorials)`
 
 ## Extracted SOP Content for Review
 
 ### Scope
 
-用于数控雕刻加工，涉及上电、回零、程序加载、换刀、对刀、原点设置、暖机和吸盘清洗等流程。
-
-### Required PPE
-
-- 护目镜、防割手套按实验室要求确认
-
-### Operation Flow
-
-1. 开机：总电源上电，打开控制系统并登录，旋转主机电源钥匙，依次执行回参考点、正压吹气、照明、自动冷却、ALL。
-2. 暖机：进入 MDI 和参数化编程，选择暖机程序并设置参数后启动。
-3. 程序加载：插入 U 盘，在编辑模式打开程序文件，选择 NC 格式，核对 T 与 H 数值后编译。
-4. 换刀：点动模式下按松拉刀按钮装刀，在弹框输入目标刀位，并通过 MDI/F7/E2 执行预设换刀程序。
-5. 对刀/原点设置：按 SOP 进入触碰式对刀或手轮模式，记录刀长和 G54 原点。
-6. 关机：退出系统，关闭电脑，切断设备总电源，确认运行灯熄灭。
-7. 使用后按流程清洗吸盘，否则可能造成设备损失。
+- 用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。
+- 学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。
+- 学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。
 
 ### Main Risks
 
-- 主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。
-- 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。
-- 吸盘未清洗或吸附不足可能导致工件松动。
+- 刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。
+- 吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。
+- 原点、分中或对刀错误会让刀具切入错误位置。
+- 粉尘、噪声和碎屑会影响呼吸、听力和视线。
+
+### Operation Flow
+
+1. 开机后检查气源/真空/冷却、工作台、刀具和程序文件。
+2. 根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。
+3. 换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。
+4. 程序加载后先预览路径，确认加工范围不会越界，再低速试运行。
+5. 加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。
 
 ### Precautions
 
-- 程序加载后必须核对刀补和刀长 T/H 数值。
-- 换刀和对刀流程必须按设备 SOP 执行。
-- 所有轴回零和加工指示灯状态需确认。
-- 未经培训不得独立操作。
+- 必须佩戴护目镜，必要时佩戴防尘或听力防护。
+- 不得在主轴旋转时换刀、伸手、清洁或移动工件。
+- 不得跳过吸附/夹持检查，不得加工未确认适配的材料。
+- 程序、原点和刀具参数不确定时必须停止并请老师确认。
 
 ### Emergency Response
 
-出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。
+- 听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。
+- 发生粉尘异常、烟味或材料过热时停止加工并保持距离。
+- 急停后保留现场，不要自行重新启动或继续运行原程序。
+- 人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。
 
 ### RAG Boundary
 
-- AI answers for `cncengraving_001` should only use this equipment folder and reviewed source documents unless the user explicitly switches equipment.
-- If a question asks about another machine, the tutor should say that the current tag only covers this machine and ask the student to scan/select the correct equipment.
-- This file is a draft extraction. Teacher review is required before formal student assessment.
+- AI answers for `cncengraving_001` should primarily use this equipment folder.
+- If a student explicitly names another equipment, retrieval may include that named equipment in addition to the active one.
 
 ## Draft Quiz Questions
 
-### Q1. 程序加载后需要重点确认哪两个数值是否一致？
+### Q1. 使用该设备前，第一步最应该确认什么？
 
 - status: `ai_draft_teacher_review_required`
-- EN: After loading a program, which two values should be checked for consistency?
-- source: `程序加载.pdf`
+- EN: What should be confirmed first before using this equipment?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | T 和 H | T and H | yes |
-| 1 | X 和 Y | X and Y |  |
-| 2 | 电压和温度 | Voltage and temperature |  |
+| 0 | 开机后检查气源/真空/冷却、工作台、刀具和程序文件。 | 开机后检查气源/真空/冷却、工作台、刀具和程序文件。 | yes |
+| 1 | 只看设备外观即可 | 只看设备外观即可 |  |
+| 2 | 可以直接启动，无需检查 | 可以直接启动，无需检查 |  |
 
 **Draft explanation**
 
-- CN: 程序加载 SOP 要求确认刀补和刀长，即 T 与 H 后面的数值。
-- EN: The program loading SOP requires checking the tool compensation and tool length values, T and H.
+- CN: 操作前确认防护、工件/材料、工具和环境状态。
+- EN: 操作前确认防护、工件/材料、工具和环境状态。
 
-### Q2. 数控雕刻机使用后为什么要清洗吸盘？
+### Q2. 哪个行为属于禁止行为？
 
 - status: `ai_draft_teacher_review_required`
-- EN: Why must the vacuum table/suction cups be cleaned after use?
-- source: `吸盘清洗.pdf`
+- EN: Which action is forbidden?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 保证后续工件能再次吸紧 | To ensure later workpieces can be held securely | yes |
-| 1 | 让设备颜色更好看 | To improve the machine color |  |
-| 2 | 减少屏幕亮度 | To reduce screen brightness |  |
+| 0 | 必须佩戴护目镜，必要时佩戴防尘或听力防护。 | 必须佩戴护目镜，必要时佩戴防尘或听力防护。 | yes |
+| 1 | 开机后检查气源/真空/冷却、工作台、刀具和程序文件。 | 开机后检查气源/真空/冷却、工作台、刀具和程序文件。 |  |
+| 2 | 先确认风险再操作 | 先确认风险再操作 |  |
 
 **Draft explanation**
 
-- CN: 吸盘清洗 SOP 写明不清洗会影响再次吸紧并造成损失。
-- EN: The suction cleaning SOP states cleaning is needed so the workpiece can be held securely again.
+- CN: 禁止行为通常会绕过防护或让身体进入危险区。
+- EN: 禁止行为通常会绕过防护或让身体进入危险区。
 
-### Q3. 关机流程中最后应确认什么？
+### Q3. 出现异常声音、振动或报警时应如何处理？
 
 - status: `ai_draft_teacher_review_required`
-- EN: What should be confirmed at the end of shutdown?
-- source: `关机.pdf`
+- EN: What should you do if abnormal noise, vibration, or alarm occurs?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 设备运行灯不亮 | The running indicator is off | yes |
-| 1 | U盘还插着 | The USB drive remains inserted |  |
-| 2 | 主轴继续旋转 | The spindle continues rotating |  |
+| 0 | 听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。 | 听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。 | yes |
+| 1 | 继续观察一会儿 | 继续观察一会儿 |  |
+| 2 | 提高速度让设备稳定 | 提高速度让设备稳定 |  |
 
 **Draft explanation**
 
-- CN: 关机 SOP 要求确认设备运行灯不亮即关机成功。
-- EN: The shutdown SOP confirms power-off by checking the running indicator is off.
+- CN: 异常是停止信号，应先停止并报告。
+- EN: 异常是停止信号，应先停止并报告。
+
+### Q4. 为什么必须保持工件稳定或夹紧？
+
+- status: `ai_draft_teacher_review_required`
+- EN: Why must the workpiece be stable or clamped?
+- source: `structured_learning_modules`
+- suggestedAnswerIndex: `0`
+
+| Option | 中文 | English | Suggested Correct |
+|---:|---|---|---|
+| 0 | 避免工件移动、弹出或导致工具/刀具损坏 | 避免工件移动、弹出或导致工具/刀具损坏 | yes |
+| 1 | 为了让设备更响 | 为了让设备更响 |  |
+| 2 | 为了缩短清理时间 | 为了缩短清理时间 |  |
+
+**Draft explanation**
+
+- CN: 工件稳定是防止夹伤、飞出和加工事故的基础。
+- EN: 工件稳定是防止夹伤、飞出和加工事故的基础。
+
+### Q5. 本设备最需要重点防范的风险是什么？
+
+- status: `ai_draft_teacher_review_required`
+- EN: What is the key risk to control for this equipment?
+- source: `structured_learning_modules`
+- suggestedAnswerIndex: `0`
+
+| Option | 中文 | English | Suggested Correct |
+|---:|---|---|---|
+| 0 | 刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。 | 刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。 | yes |
+| 1 | 设备颜色是否统一 | 设备颜色是否统一 |  |
+| 2 | 按钮标签是否好看 | 按钮标签是否好看 |  |
+
+**Draft explanation**
+
+- CN: 题目对应本设备最核心的危险源。
+- EN: 题目对应本设备最核心的危险源。
 
 ## Teacher Approval Checklist
 

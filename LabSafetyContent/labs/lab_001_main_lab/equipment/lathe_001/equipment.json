@@ -3,7 +3,7 @@
   "displayNameEN": "CNC Lathe",
   "displayNameCN": "数控车床",
   "category": "large_instrument",
-  "model": "L-25H/35H/45H series, FANUC",
+  "model": "数控车床",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -15,18 +15,18 @@
   "riskLevel": "high",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "CNC horizontal lathe for metal cutting. Materials cover startup, shutdown, X/Z tool setting, program copying, and FANUC safety instructions.",
-    "overviewCN": "数控卧式车床，用于金属切削。资料覆盖开机、关机、X/Z 轴对刀、程序拷贝和 FANUC 系统安全说明。",
-    "risksEN": "车床用于金属切削，主轴、卡盘和刀具运动风险高。; 对刀错误、程序错误或工件装夹不当可能造成撞刀或飞出。; 说明书强调只有经过专业培训的人员才可操作。",
-    "risksCN": "车床用于金属切削，主轴、卡盘和刀具运动风险高。；对刀错误、程序错误或工件装夹不当可能造成撞刀或飞出。；说明书强调只有经过专业培训的人员才可操作。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "开始操作前确保所有安全装置就位并有效。; 拷贝程序目的地必须命名，否则可能出现无名且无法删除的文件。; 对刀时按轴向和纸张接触步骤谨慎操作。; 未培训人员不得操作。",
-    "precautionsCN": "开始操作前确保所有安全装置就位并有效。；拷贝程序目的地必须命名，否则可能出现无名且无法删除的文件。；对刀时按轴向和纸张接触步骤谨慎操作。；未培训人员不得操作。",
-    "emergencyEN": "发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。",
-    "emergencyCN": "发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。",
+    "overviewCN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。；学生需要理解开关机、X/Z 对刀、程序传输和加工监控。；车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。",
+    "risksEN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。; 长条工件伸出过长会甩动，造成打击伤。; 切屑锋利且可能高温，徒手清理容易割伤或烫伤。; X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
+    "risksCN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。；长条工件伸出过长会甩动，造成打击伤。；切屑锋利且可能高温，徒手清理容易割伤或烫伤。；X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
+    "operationEN": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。; 装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。; 按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。; 试运行或单段运行时观察刀具路径、声音和切屑状态。; 结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
+    "operationCN": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。；装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。；按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。；试运行或单段运行时观察刀具路径、声音和切屑状态。；结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
+    "precautionsEN": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。; 不得用手触摸旋转工件、卡盘或切屑。; 卡盘扳手使用后必须立即取下，不得留在卡盘上。; 程序、夹持、对刀不确定时不得启动自动加工。",
+    "precautionsCN": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。；不得用手触摸旋转工件、卡盘或切屑。；卡盘扳手使用后必须立即取下，不得留在卡盘上。；程序、夹持、对刀不确定时不得启动自动加工。",
+    "emergencyEN": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。; 按急停后不要伸手处理旋转件，必须等待完全停稳。; 切屑缠绕或刀具异常由老师处理，学生不得自行排故。; 割伤或烫伤时远离设备并按急救流程处理。",
+    "emergencyCN": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。；按急停后不要伸手处理旋转件，必须等待完全停稳。；切屑缠绕或刀具异常由老师处理，学生不得自行排故。；割伤或烫伤时远离设备并按急救流程处理。",
+    "usageGuideEN": "Learn the required safe-use workflow for CNC Lathe.",
+    "usageGuideCN": "学习数控车床的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/车床/开机.pdf",
@@ -41,5 +41,288 @@
   ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for CNC Lathe.",
+      "summaryCN": "本模块用于学习数控车床的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。",
+          "bodyCN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解开关机、X/Z 对刀、程序传输和加工监控。",
+          "bodyCN": "学生需要理解开关机、X/Z 对刀、程序传输和加工监控。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。",
+          "bodyCN": "车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for CNC Lathe.",
+      "summaryCN": "本模块用于学习数控车床的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。",
+          "bodyCN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "长条工件伸出过长会甩动，造成打击伤。",
+          "bodyCN": "长条工件伸出过长会甩动，造成打击伤。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "切屑锋利且可能高温，徒手清理容易割伤或烫伤。",
+          "bodyCN": "切屑锋利且可能高温，徒手清理容易割伤或烫伤。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
+          "bodyCN": "X/Z 对刀错误或程序错误会导致撞刀和工件飞出。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for CNC Lathe.",
+      "summaryCN": "本模块用于学习数控车床的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+          "bodyCN": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。",
+          "bodyCN": "装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。",
+          "bodyCN": "按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "试运行或单段运行时观察刀具路径、声音和切屑状态。",
+          "bodyCN": "试运行或单段运行时观察刀具路径、声音和切屑状态。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
+          "bodyCN": "结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for CNC Lathe.",
+      "summaryCN": "本模块用于学习数控车床的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。",
+          "bodyCN": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得用手触摸旋转工件、卡盘或切屑。",
+          "bodyCN": "不得用手触摸旋转工件、卡盘或切屑。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "卡盘扳手使用后必须立即取下，不得留在卡盘上。",
+          "bodyCN": "卡盘扳手使用后必须立即取下，不得留在卡盘上。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "程序、夹持、对刀不确定时不得启动自动加工。",
+          "bodyCN": "程序、夹持、对刀不确定时不得启动自动加工。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for CNC Lathe.",
+      "summaryCN": "本模块用于学习数控车床的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。",
+          "bodyCN": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "按急停后不要伸手处理旋转件，必须等待完全停稳。",
+          "bodyCN": "按急停后不要伸手处理旋转件，必须等待完全停稳。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "切屑缠绕或刀具异常由老师处理，学生不得自行排故。",
+          "bodyCN": "切屑缠绕或刀具异常由老师处理，学生不得自行排故。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "割伤或烫伤时远离设备并按急救流程处理。",
+          "bodyCN": "割伤或烫伤时远离设备并按急救流程处理。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "source_1",
+      "title": "开机.pdf",
+      "titleCN": "开机.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/开机.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/source_1/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_2",
+      "title": "关机.pdf",
+      "titleCN": "关机.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/关机.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/source_2/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "x_3",
+      "title": "X轴对刀.pdf",
+      "titleCN": "X轴对刀.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/X轴对刀.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/x_3/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "z_4",
+      "title": "Z轴对刀.pdf",
+      "titleCN": "Z轴对刀.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/Z轴对刀.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/z_4/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "u_5",
+      "title": "拷贝程序（U盘到设备）.pdf",
+      "titleCN": "拷贝程序（U盘到设备）.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/拷贝程序（U盘到设备）.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/u_5/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "u_6",
+      "title": "拷贝程序 (设备到U盘).pdf",
+      "titleCN": "拷贝程序 (设备到U盘).pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/拷贝程序 (设备到U盘).pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/u_6/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "l_25h_35h_45h_2022_3_22_110020283_1_7",
+      "title": "L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf",
+      "titleCN": "L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_001",
+        "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_002",
+        "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_003",
+        "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_004",
+        "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_005",
+        "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_006"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_8",
+      "title": "编程说明书.PDF",
+      "titleCN": "编程说明书.PDF",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/编程说明书.PDF",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/source_8/page_001",
+        "SourceAssets/lathe_001/source_8/page_002",
+        "SourceAssets/lathe_001/source_8/page_003",
+        "SourceAssets/lathe_001/source_8/page_004",
+        "SourceAssets/lathe_001/source_8/page_005",
+        "SourceAssets/lathe_001/source_8/page_006"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "operation_manmual_9",
+      "title": "operation manmual.pdf",
+      "titleCN": "operation manmual.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/operation manmual.pdf",
+      "pageRange": "133-149",
+      "pageImageResources": [
+        "SourceAssets/lathe_001/operation_manmual_9/page_133",
+        "SourceAssets/lathe_001/operation_manmual_9/page_134",
+        "SourceAssets/lathe_001/operation_manmual_9/page_135",
+        "SourceAssets/lathe_001/operation_manmual_9/page_136",
+        "SourceAssets/lathe_001/operation_manmual_9/page_137",
+        "SourceAssets/lathe_001/operation_manmual_9/page_138"
+      ],
+      "assetType": "pdfPages"
+    }
+  ]
 }

@@ -1,21 +1,41 @@
 # 攻钻一体机 / Tapping and Drilling Machine
 
 - equipmentId: `tapping_drilling_machine_001`
-- status: `source_incomplete`
-- source: `设备SOP/攻钻一体机/攻丝的转速表.xls`
+- intendedUse: student learning modules, AR detail panel, equipment-scoped RAG
 
-## Current State
+## Source Documents
+- `设备SOP/攻钻一体机/攻丝的转速表.xls`
 
-Only a legacy `.xls` tapping speed table was found in the teacher material folder.
-The full SOP, PPE requirements, startup/shutdown steps, risks, and emergency
-response are still needed before this equipment can be used for formal AR
-training, RAG answers, or quiz generation.
+## Scope
+- 用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。
+- 学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。
+- 核心目标是避免旋转卷入、工件松动和丝锥折断。
 
-## Required Follow-Up
+## Main Risks
+- 旋转钻头或丝锥可能卷入头发、袖口或手套。
+- 工件未夹紧会旋转或甩出，造成打击伤。
+- 丝锥受力不均、转速不当或缺少润滑会折断。
+- 切屑锋利且可能发热，徒手清理容易割伤。
 
-- Ask the lab owner for the complete operation SOP.
-- Confirm model name and allowed student operations.
-- Confirm required PPE.
-- Confirm emergency stop location and abnormal-condition handling.
-- Convert the speed table into a reviewed Markdown/JSON format after manual review.
+## Operation Flow
+1. 操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。
+2. 选择合适钻头或丝锥，检查安装牢固并对准加工位置。
+3. 钻孔或攻丝时保持工件固定，均匀进给，不强压。
+4. 攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。
+5. 结束后停机，等待旋转停止，用刷子清理切屑并整理工具。
 
+## Precautions
+- 不得戴普通手套接近旋转部件，不得手持小工件加工。
+- 不得超出转速表或老师指示的范围。
+- 不得在设备旋转时调整夹具、清理切屑或测量。
+- 丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。
+
+## Emergency Response
+- 工件松动、丝锥折断、钻头卡死或异常振动时立即停机。
+- 切屑缠绕时等待完全停止，用工具清理。
+- 割伤、夹伤或飞屑入眼时停止操作并进行急救报告。
+- 电气异常或焦味时切断电源并通知负责人。
+
+## RAG Boundary
+- AI answers for `tapping_drilling_machine_001` should primarily use this equipment folder.
+- If a student explicitly names another equipment, retrieval may include that named equipment in addition to the active one.

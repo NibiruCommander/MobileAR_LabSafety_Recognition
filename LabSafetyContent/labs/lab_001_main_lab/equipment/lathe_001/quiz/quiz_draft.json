@@ -1,102 +1,97 @@
 [
   {
     "id": "lathe_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "开机.pdf",
-    "questionCN": "数控车床开机后应将模式切到哪里？",
-    "questionEN": "After startup, which mode should the CNC lathe be switched to?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "手动",
-      "自动连续加工",
-      "关机模式"
+      "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "Manual",
-      "Automatic continuous machining",
-      "Shutdown mode"
+      "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "开机 SOP 第 4 步是将模式打到“手动”。",
-    "explanationEN": "Startup SOP step 4 is switching the mode to Manual."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "lathe_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "拷贝程序.pdf",
-    "questionCN": "拷贝程序时目的地为什么必须命名？",
-    "questionEN": "Why must the destination be named when copying a program?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "否则可能出现没有名字且无法删除的文件",
-      "为了改变机床颜色",
-      "为了让主轴更快"
+      "严禁戴普通手套接近旋转部件，长发和袖口必须固定。",
+      "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "Otherwise an unnamed undeletable file may appear",
-      "To change machine color",
-      "To make the spindle faster"
+      "严禁戴普通手套接近旋转部件，长发和袖口必须固定。",
+      "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "程序拷贝 SOP 明确提示目的地必须命名。",
-    "explanationEN": "The program-copying SOP explicitly notes the destination must be named."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "lathe_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "关机.pdf",
-    "questionCN": "关机成功通过什么确认？",
-    "questionEN": "How is successful shutdown confirmed?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "运行灯不亮",
-      "主轴开始转动",
-      "屏幕出现程序列表"
+      "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "Running light is off",
-      "Spindle starts rotating",
-      "Program list appears"
+      "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "关机 SOP 要求确认设备运行灯不亮。",
-    "explanationEN": "Shutdown SOP requires confirming the running light is off."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
   },
   {
     "id": "lathe_001_q4",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "operation manmual.pdf pp. 136-143",
-    "questionCN": "数控车床软件流程中，生成刀路后应先做什么检查？",
-    "questionEN": "In the CNC lathe software workflow, what should be checked after generating the toolpath?",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
     "optionsCN": [
-      "通过仿真检查刀路是否有明显问题",
-      "直接拆下工件",
-      "关闭总电源"
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
     ],
     "optionsEN": [
-      "Use simulation to check whether the toolpath has obvious issues",
-      "Remove the workpiece immediately",
-      "Turn off the main power"
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "总手册车床软件培训部分说明生成刀路轨迹并模拟，检查刀路是否有问题。",
-    "explanationEN": "The lathe software section states to generate and simulate the toolpath to check for issues."
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
   },
   {
     "id": "lathe_001_q5",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "operation manmual.pdf pp. 144-149",
-    "questionCN": "数控车床对刀时，手轮轴选择 X 轴后要移动刀尖到哪里？",
-    "questionEN": "During CNC lathe tool setting, after selecting the X-axis for the handwheel, where should the tool tip be moved?",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
     "optionsCN": [
-      "工件 X 轴表面",
-      "地面",
-      "急停按钮上"
+      "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
     ],
     "optionsEN": [
-      "To the workpiece X-axis surface",
-      "To the floor",
-      "Onto the emergency stop button"
+      "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "总手册实操培训写明选择 X 轴后，通过手轮倍率和手脉摇动刀尖至工件 X 轴表面。",
-    "explanationEN": "The practical section states that after selecting the X-axis, the tool tip is moved to the workpiece X-axis surface using handwheel controls."
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

@@ -8,12 +8,13 @@ public class TrainingProgressManager : MonoBehaviour
     public const string OverviewItem = "Overview";
     public const string RiskItem = "Risk";
     public const string OperationItem = "Operation";
+    public const string SafetyRulesItem = "SafetyRules";
     public const string EmergencyItem = "Emergency";
     public const string QuizItem = "Quiz";
 
     private const string PlayerPrefsKey = "LabSafety.RequiredLearningProgress";
     private const string PlayerPrefsVersionKey = "LabSafety.RequiredLearningProgress.Version";
-    private const int CurrentProgressDataVersion = 2;
+    private const int CurrentProgressDataVersion = 3;
 
     public static event Action ProgressChanged;
 
@@ -31,6 +32,7 @@ public class TrainingProgressManager : MonoBehaviour
         OverviewItem,
         RiskItem,
         OperationItem,
+        SafetyRulesItem,
         EmergencyItem,
         QuizItem
     };
@@ -121,8 +123,9 @@ public class TrainingProgressManager : MonoBehaviour
             return 0f;
         }
 
-        int completedRequiredCount = RequiredItems.Count(record.completedItems.Contains);
-        return completedRequiredCount / (float)RequiredItems.Length;
+        int completedRequiredCount = GetCompletedRequiredCount(equipmentId);
+        int requiredCount = GetRequiredLearningItems(null).Count;
+        return requiredCount <= 0 ? 0f : completedRequiredCount / (float)requiredCount;
     }
 
     public int GetCompletedRequiredCount(string equipmentId)
@@ -134,6 +137,37 @@ public class TrainingProgressManager : MonoBehaviour
         }
 
         return RequiredItems.Count(record.completedItems.Contains);
+    }
+
+    public IReadOnlyList<string> GetRequiredLearningItems(EquipmentData equipment)
+    {
+        return RequiredItems;
+    }
+
+    public bool IsProgressRequiredItem(string itemId)
+    {
+        return RequiredItems.Contains(itemId);
+    }
+
+    public int GetCompletedRequiredItemCount(EquipmentData equipment)
+    {
+        return equipment == null ? 0 : GetCompletedRequiredCount(equipment.Id);
+    }
+
+    public float GetEquipmentProgressPercent(EquipmentData equipment)
+    {
+        if (equipment == null)
+        {
+            return 0f;
+        }
+
+        int requiredCount = GetRequiredLearningItems(equipment).Count;
+        if (requiredCount <= 0)
+        {
+            return 0f;
+        }
+
+        return Mathf.Clamp01(GetCompletedRequiredItemCount(equipment) / (float)requiredCount) * 100f;
     }
 
     public void MarkEquipmentCompleted(string equipmentId)
@@ -157,7 +191,7 @@ public class TrainingProgressManager : MonoBehaviour
             return 0f;
         }
 
-        float totalProgress = trackedEquipments.Sum(equipment => GetEquipmentProgress(equipment.Id));
+        float totalProgress = trackedEquipments.Sum(equipment => GetEquipmentProgressPercent(equipment) / 100f);
         return totalProgress / trackedEquipments.Count;
     }
 
@@ -168,12 +202,12 @@ public class TrainingProgressManager : MonoBehaviour
 
     public int GetOverallCompletedRequiredCount(List<EquipmentData> equipments)
     {
-        return GetTrackedEquipments(equipments).Sum(equipment => GetCompletedRequiredCount(equipment.Id));
+        return GetTrackedEquipments(equipments).Sum(GetCompletedRequiredItemCount);
     }
 
     public int GetOverallRequiredCount(List<EquipmentData> equipments)
     {
-        return GetTrackedEquipments(equipments).Count * RequiredItems.Length;
+        return GetTrackedEquipments(equipments).Sum(equipment => GetRequiredLearningItems(equipment).Count);
     }
 
     [ContextMenu("Reset Training Progress")]

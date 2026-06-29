@@ -20,6 +20,49 @@ public class QuizQuestion
 }
 
 [Serializable]
+public class LearningPoint
+{
+    public string title;
+    public string titleCN;
+    public string body;
+    public string bodyCN;
+    public string severity;
+
+    public string DisplayTitle => LocalizationManager.Choose(title, titleCN);
+    public string DisplayBody => LocalizationManager.Choose(body, bodyCN);
+}
+
+[Serializable]
+public class LearningModuleContent
+{
+    public string moduleId;
+    public string title;
+    public string titleCN;
+    public string summary;
+    public string summaryCN;
+    public List<LearningPoint> points = new List<LearningPoint>();
+
+    public string DisplayTitle => LocalizationManager.Choose(title, titleCN);
+    public string DisplaySummary => LocalizationManager.Choose(summary, summaryCN);
+}
+
+[Serializable]
+public class SourceAssetData
+{
+    public string assetId;
+    public string assetType;
+    public string title;
+    public string titleCN;
+    public string filePath;
+    public string resourcesPath;
+    public string url;
+    public string pageRange;
+    public List<string> pageImageResources = new List<string>();
+
+    public string DisplayTitle => LocalizationManager.Choose(title, titleCN);
+}
+
+[Serializable]
 public class EquipmentData
 {
     public string deviceId;
@@ -49,6 +92,8 @@ public class EquipmentData
     public string sourceSummary;
     public string sourceSummaryCN;
     public List<string> sourceDocuments = new List<string>();
+    public List<LearningModuleContent> learningModules = new List<LearningModuleContent>();
+    public List<SourceAssetData> sourceAssets = new List<SourceAssetData>();
     public bool isDemoPlaceholder;
     public bool isReferenceOnly;
     public List<string> targetNames = new List<string>();

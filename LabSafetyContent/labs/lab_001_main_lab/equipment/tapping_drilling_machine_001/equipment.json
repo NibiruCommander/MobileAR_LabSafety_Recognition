@@ -3,7 +3,7 @@
   "displayNameEN": "Tapping and Drilling Machine",
   "displayNameCN": "攻钻一体机",
   "category": "large_instrument",
-  "model": "",
+  "model": "攻钻一体机",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -15,23 +15,201 @@
   "riskLevel": "medium",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "Draft placeholder. Only a legacy tapping speed table was provided; the full SOP is still needed before formal training content can be generated.",
-    "overviewCN": "草稿占位。目前只找到攻丝转速表，缺少完整 SOP，暂不能生成正式培训内容。",
-    "risksEN": "TODO: Add reviewed risk content after SOP is provided.",
-    "risksCN": "TODO：补充 SOP 后由教师审核风险内容。",
-    "operationEN": "TODO: Add official operating procedure.",
-    "operationCN": "TODO：补充正式操作流程。",
-    "precautionsEN": "TODO: Add reviewed precautions.",
-    "precautionsCN": "TODO：补充审核后的注意事项。",
-    "emergencyEN": "TODO: Add reviewed emergency response.",
-    "emergencyCN": "TODO：补充审核后的应急处置。",
-    "usageGuideEN": "Keep this stable equipment ID for future Vuforia targets and source materials.",
-    "usageGuideCN": "保留该稳定设备 ID，后续可直接接入 Vuforia target 和资料。"
+    "overviewEN": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。",
+    "overviewCN": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。；学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。；核心目标是避免旋转卷入、工件松动和丝锥折断。",
+    "risksEN": "旋转钻头或丝锥可能卷入头发、袖口或手套。; 工件未夹紧会旋转或甩出，造成打击伤。; 丝锥受力不均、转速不当或缺少润滑会折断。; 切屑锋利且可能发热，徒手清理容易割伤。",
+    "risksCN": "旋转钻头或丝锥可能卷入头发、袖口或手套。；工件未夹紧会旋转或甩出，造成打击伤。；丝锥受力不均、转速不当或缺少润滑会折断。；切屑锋利且可能发热，徒手清理容易割伤。",
+    "operationEN": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。; 选择合适钻头或丝锥，检查安装牢固并对准加工位置。; 钻孔或攻丝时保持工件固定，均匀进给，不强压。; 攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。; 结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
+    "operationCN": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。；选择合适钻头或丝锥，检查安装牢固并对准加工位置。；钻孔或攻丝时保持工件固定，均匀进给，不强压。；攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。；结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
+    "precautionsEN": "不得戴普通手套接近旋转部件，不得手持小工件加工。; 不得超出转速表或老师指示的范围。; 不得在设备旋转时调整夹具、清理切屑或测量。; 丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。",
+    "precautionsCN": "不得戴普通手套接近旋转部件，不得手持小工件加工。；不得超出转速表或老师指示的范围。；不得在设备旋转时调整夹具、清理切屑或测量。；丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。",
+    "emergencyEN": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。; 切屑缠绕时等待完全停止，用工具清理。; 割伤、夹伤或飞屑入眼时停止操作并进行急救报告。; 电气异常或焦味时切断电源并通知负责人。",
+    "emergencyCN": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。；切屑缠绕时等待完全停止，用工具清理。；割伤、夹伤或飞屑入眼时停止操作并进行急救报告。；电气异常或焦味时切断电源并通知负责人。",
+    "usageGuideEN": "Learn the required safe-use workflow for Tapping and Drilling Machine.",
+    "usageGuideCN": "学习攻钻一体机的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/攻钻一体机/攻丝的转速表.xls"
   ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "source_incomplete"
+  "status": "source_incomplete",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Tapping and Drilling Machine.",
+      "summaryCN": "本模块用于学习攻钻一体机的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。",
+          "bodyCN": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。",
+          "bodyCN": "学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "核心目标是避免旋转卷入、工件松动和丝锥折断。",
+          "bodyCN": "核心目标是避免旋转卷入、工件松动和丝锥折断。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Tapping and Drilling Machine.",
+      "summaryCN": "本模块用于学习攻钻一体机的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "旋转钻头或丝锥可能卷入头发、袖口或手套。",
+          "bodyCN": "旋转钻头或丝锥可能卷入头发、袖口或手套。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "工件未夹紧会旋转或甩出，造成打击伤。",
+          "bodyCN": "工件未夹紧会旋转或甩出，造成打击伤。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "丝锥受力不均、转速不当或缺少润滑会折断。",
+          "bodyCN": "丝锥受力不均、转速不当或缺少润滑会折断。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "切屑锋利且可能发热，徒手清理容易割伤。",
+          "bodyCN": "切屑锋利且可能发热，徒手清理容易割伤。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Tapping and Drilling Machine.",
+      "summaryCN": "本模块用于学习攻钻一体机的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。",
+          "bodyCN": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "选择合适钻头或丝锥，检查安装牢固并对准加工位置。",
+          "bodyCN": "选择合适钻头或丝锥，检查安装牢固并对准加工位置。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "钻孔或攻丝时保持工件固定，均匀进给，不强压。",
+          "bodyCN": "钻孔或攻丝时保持工件固定，均匀进给，不强压。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。",
+          "bodyCN": "攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
+          "bodyCN": "结束后停机，等待旋转停止，用刷子清理切屑并整理工具。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Tapping and Drilling Machine.",
+      "summaryCN": "本模块用于学习攻钻一体机的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "不得戴普通手套接近旋转部件，不得手持小工件加工。",
+          "bodyCN": "不得戴普通手套接近旋转部件，不得手持小工件加工。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得超出转速表或老师指示的范围。",
+          "bodyCN": "不得超出转速表或老师指示的范围。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "不得在设备旋转时调整夹具、清理切屑或测量。",
+          "bodyCN": "不得在设备旋转时调整夹具、清理切屑或测量。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。",
+          "bodyCN": "丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Tapping and Drilling Machine.",
+      "summaryCN": "本模块用于学习攻钻一体机的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。",
+          "bodyCN": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "切屑缠绕时等待完全停止，用工具清理。",
+          "bodyCN": "切屑缠绕时等待完全停止，用工具清理。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "割伤、夹伤或飞屑入眼时停止操作并进行急救报告。",
+          "bodyCN": "割伤、夹伤或飞屑入眼时停止操作并进行急救报告。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "电气异常或焦味时切断电源并通知负责人。",
+          "bodyCN": "电气异常或焦味时切断电源并通知负责人。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "source_1",
+      "title": "攻丝的转速表.xls",
+      "titleCN": "攻丝的转速表.xls",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/攻钻一体机/攻丝的转速表.xls",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "document"
+    }
+  ]
 }

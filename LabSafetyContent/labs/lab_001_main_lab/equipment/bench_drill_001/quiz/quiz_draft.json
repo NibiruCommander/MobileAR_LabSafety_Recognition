@@ -1,62 +1,97 @@
 [
   {
     "id": "bench_drill_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "台钻SOP.pdf",
-    "questionCN": "台钻操作前需要佩戴什么？",
-    "questionEN": "What PPE is required before using the bench drill?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "护目镜",
-      "墨镜",
-      "无需防护"
+      "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "Safety goggles",
-      "Sunglasses",
-      "No PPE"
+      "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "台钻 SOP 第一项为佩戴护目镜。",
-    "explanationEN": "Bench drill SOP first requires safety goggles."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "bench_drill_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "台钻SOP.pdf",
-    "questionCN": "钻头应如何固定？",
-    "questionEN": "How should the drill bit be secured?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "用钻夹头钥匙顺时针旋紧",
-      "用手轻轻插入即可",
-      "用胶带固定"
+      "严禁戴普通手套靠近旋转钻头。",
+      "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "Tighten clockwise with the chuck key",
-      "Insert it lightly by hand only",
-      "Use tape"
+      "严禁戴普通手套靠近旋转钻头。",
+      "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 要求用钻夹头钥匙顺时针方向旋紧。",
-    "explanationEN": "The SOP requires tightening clockwise with the chuck key."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "bench_drill_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "台钻SOP.pdf",
-    "questionCN": "关闭台钻电源应按哪个按钮？",
-    "questionEN": "Which button turns off the bench drill?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "红色按钮",
-      "绿色按钮",
-      "脚踏板"
+      "工件旋转、钻头卡死、断裂或异常振动时立即停机。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "Red button",
-      "Green button",
-      "Foot pedal"
+      "工件旋转、钻头卡死、断裂或异常振动时立即停机。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "SOP 最后一步为按红色按钮关闭电源。",
-    "explanationEN": "The final SOP step is pressing the red button to turn off power."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
+  },
+  {
+    "id": "bench_drill_001_q4",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
+    "optionsCN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "optionsEN": [
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+  },
+  {
+    "id": "bench_drill_001_q5",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
+    "optionsCN": [
+      "钻头旋转会卷入头发、袖口、手套或细长材料。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "optionsEN": [
+      "钻头旋转会卷入头发、袖口、手套或细长材料。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

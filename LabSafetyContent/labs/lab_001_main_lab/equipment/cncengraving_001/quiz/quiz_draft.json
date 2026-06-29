@@ -1,102 +1,97 @@
 [
   {
     "id": "cncengraving_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "程序加载.pdf",
-    "questionCN": "程序加载后需要重点确认哪两个数值是否一致？",
-    "questionEN": "After loading a program, which two values should be checked for consistency?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "T 和 H",
-      "X 和 Y",
-      "电压和温度"
+      "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "T and H",
-      "X and Y",
-      "Voltage and temperature"
+      "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "程序加载 SOP 要求确认刀补和刀长，即 T 与 H 后面的数值。",
-    "explanationEN": "The program loading SOP requires checking the tool compensation and tool length values, T and H."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "cncengraving_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "吸盘清洗.pdf",
-    "questionCN": "数控雕刻机使用后为什么要清洗吸盘？",
-    "questionEN": "Why must the vacuum table/suction cups be cleaned after use?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "保证后续工件能再次吸紧",
-      "让设备颜色更好看",
-      "减少屏幕亮度"
+      "必须佩戴护目镜，必要时佩戴防尘或听力防护。",
+      "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "To ensure later workpieces can be held securely",
-      "To improve the machine color",
-      "To reduce screen brightness"
+      "必须佩戴护目镜，必要时佩戴防尘或听力防护。",
+      "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "吸盘清洗 SOP 写明不清洗会影响再次吸紧并造成损失。",
-    "explanationEN": "The suction cleaning SOP states cleaning is needed so the workpiece can be held securely again."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "cncengraving_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "关机.pdf",
-    "questionCN": "关机流程中最后应确认什么？",
-    "questionEN": "What should be confirmed at the end of shutdown?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "设备运行灯不亮",
-      "U盘还插着",
-      "主轴继续旋转"
+      "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "The running indicator is off",
-      "The USB drive remains inserted",
-      "The spindle continues rotating"
+      "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "关机 SOP 要求确认设备运行灯不亮即关机成功。",
-    "explanationEN": "The shutdown SOP confirms power-off by checking the running indicator is off."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
   },
   {
     "id": "cncengraving_001_q4",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "operation manmual.pdf pp. 31-36, 66-72, 101-106",
-    "questionCN": "数控雕刻机实操中设置 G54 原点时，需要确认哪些轴的数值？",
-    "questionEN": "During CNC engraving practical training, which G54 axis values should be confirmed when setting the origin?",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
     "optionsCN": [
-      "X、Y、Z 轴",
-      "只有电压",
-      "只有屏幕亮度"
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
     ],
     "optionsEN": [
-      "X, Y, and Z axes",
-      "Voltage only",
-      "Screen brightness only"
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "总手册实操部分多次提到选中 G54 的 XYZ 轴数值并进行原点设置。",
-    "explanationEN": "The practical sections repeatedly mention selecting the G54 X/Y/Z values when setting the origin."
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
   },
   {
     "id": "cncengraving_001_q5",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "operation manmual.pdf pp. 31-36, 66-72, 101-106",
-    "questionCN": "数控雕刻机加载程序后，为什么要确认 T 和 H 后面的数值一致？",
-    "questionEN": "Why should the values after T and H be checked after loading a CNC engraving program?",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
     "optionsCN": [
-      "为了确认刀补和刀长匹配",
-      "为了改变材料颜色",
-      "为了关闭照明"
+      "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
     ],
     "optionsEN": [
-      "To confirm tool compensation and tool length match",
-      "To change material color",
-      "To turn off lighting"
+      "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "总手册程序加载部分明确要求确认程序的刀补和刀长，即 T 和 H 后面的数值是否一致。",
-    "explanationEN": "The manual program-loading section requires verifying tool compensation and tool length by checking whether the values after T and H match."
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

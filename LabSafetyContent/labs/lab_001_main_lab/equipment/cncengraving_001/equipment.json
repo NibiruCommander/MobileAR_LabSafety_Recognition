@@ -3,7 +3,7 @@
   "displayNameEN": "CNC Engraving Machine",
   "displayNameCN": "数控雕刻机",
   "category": "large_instrument",
-  "model": "",
+  "model": "数控雕刻机",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -46,18 +46,18 @@
     }
   ],
   "sections": {
-    "overviewEN": "CNC engraving equipment covering power-on, homing, program loading, tool change, tool setting, origin setting, warm-up, and vacuum table cleaning.",
-    "overviewCN": "用于数控雕刻加工，涉及上电、回零、程序加载、换刀、对刀、原点设置、暖机和吸盘清洗等流程。",
-    "risksEN": "主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。; 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。; 吸盘未清洗或吸附不足可能导致工件松动。",
-    "risksCN": "主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。；程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。；吸盘未清洗或吸附不足可能导致工件松动。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "程序加载后必须核对刀补和刀长 T/H 数值。; 换刀和对刀流程必须按设备 SOP 执行。; 所有轴回零和加工指示灯状态需确认。; 未经培训不得独立操作。",
-    "precautionsCN": "程序加载后必须核对刀补和刀长 T/H 数值。；换刀和对刀流程必须按设备 SOP 执行。；所有轴回零和加工指示灯状态需确认。；未经培训不得独立操作。",
-    "emergencyEN": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
-    "emergencyCN": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。",
+    "overviewCN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。；学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。；学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。",
+    "risksEN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。; 吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。; 原点、分中或对刀错误会让刀具切入错误位置。; 粉尘、噪声和碎屑会影响呼吸、听力和视线。",
+    "risksCN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。；吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。；原点、分中或对刀错误会让刀具切入错误位置。；粉尘、噪声和碎屑会影响呼吸、听力和视线。",
+    "operationEN": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。; 根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。; 换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。; 程序加载后先预览路径，确认加工范围不会越界，再低速试运行。; 加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
+    "operationCN": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。；根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。；换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。；程序加载后先预览路径，确认加工范围不会越界，再低速试运行。；加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
+    "precautionsEN": "必须佩戴护目镜，必要时佩戴防尘或听力防护。; 不得在主轴旋转时换刀、伸手、清洁或移动工件。; 不得跳过吸附/夹持检查，不得加工未确认适配的材料。; 程序、原点和刀具参数不确定时必须停止并请老师确认。",
+    "precautionsCN": "必须佩戴护目镜，必要时佩戴防尘或听力防护。；不得在主轴旋转时换刀、伸手、清洁或移动工件。；不得跳过吸附/夹持检查，不得加工未确认适配的材料。；程序、原点和刀具参数不确定时必须停止并请老师确认。",
+    "emergencyEN": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。; 发生粉尘异常、烟味或材料过热时停止加工并保持距离。; 急停后保留现场，不要自行重新启动或继续运行原程序。; 人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
+    "emergencyCN": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。；发生粉尘异常、烟味或材料过热时停止加工并保持距离。；急停后保留现场，不要自行重新启动或继续运行原程序。；人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
+    "usageGuideEN": "Learn the required safe-use workflow for CNC Engraving Machine.",
+    "usageGuideCN": "学习数控雕刻机的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/雕刻机/开机.pdf",
@@ -81,5 +81,305 @@
     "images/recognition/cncengraving_001_left02.jpg",
     "images/recognition/cncengraving_001_right.jpg"
   ],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for CNC Engraving Machine.",
+      "summaryCN": "本模块用于学习数控雕刻机的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。",
+          "bodyCN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。",
+          "bodyCN": "学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。",
+          "bodyCN": "学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for CNC Engraving Machine.",
+      "summaryCN": "本模块用于学习数控雕刻机的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。",
+          "bodyCN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。",
+          "bodyCN": "吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "原点、分中或对刀错误会让刀具切入错误位置。",
+          "bodyCN": "原点、分中或对刀错误会让刀具切入错误位置。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "粉尘、噪声和碎屑会影响呼吸、听力和视线。",
+          "bodyCN": "粉尘、噪声和碎屑会影响呼吸、听力和视线。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for CNC Engraving Machine.",
+      "summaryCN": "本模块用于学习数控雕刻机的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+          "bodyCN": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。",
+          "bodyCN": "根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。",
+          "bodyCN": "换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "程序加载后先预览路径，确认加工范围不会越界，再低速试运行。",
+          "bodyCN": "程序加载后先预览路径，确认加工范围不会越界，再低速试运行。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
+          "bodyCN": "加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for CNC Engraving Machine.",
+      "summaryCN": "本模块用于学习数控雕刻机的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "必须佩戴护目镜，必要时佩戴防尘或听力防护。",
+          "bodyCN": "必须佩戴护目镜，必要时佩戴防尘或听力防护。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得在主轴旋转时换刀、伸手、清洁或移动工件。",
+          "bodyCN": "不得在主轴旋转时换刀、伸手、清洁或移动工件。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "不得跳过吸附/夹持检查，不得加工未确认适配的材料。",
+          "bodyCN": "不得跳过吸附/夹持检查，不得加工未确认适配的材料。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "程序、原点和刀具参数不确定时必须停止并请老师确认。",
+          "bodyCN": "程序、原点和刀具参数不确定时必须停止并请老师确认。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for CNC Engraving Machine.",
+      "summaryCN": "本模块用于学习数控雕刻机的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。",
+          "bodyCN": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "发生粉尘异常、烟味或材料过热时停止加工并保持距离。",
+          "bodyCN": "发生粉尘异常、烟味或材料过热时停止加工并保持距离。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "急停后保留现场，不要自行重新启动或继续运行原程序。",
+          "bodyCN": "急停后保留现场，不要自行重新启动或继续运行原程序。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
+          "bodyCN": "人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "source_1",
+      "title": "开机.pdf",
+      "titleCN": "开机.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/开机.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_1/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_2",
+      "title": "关机.pdf",
+      "titleCN": "关机.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/关机.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_2/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_3",
+      "title": "程序加载.pdf",
+      "titleCN": "程序加载.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/程序加载.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_3/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_4",
+      "title": "换刀.pdf",
+      "titleCN": "换刀.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/换刀.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_4/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_5",
+      "title": "对刀.pdf",
+      "titleCN": "对刀.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/对刀.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_5/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_6",
+      "title": "原点设置.pdf",
+      "titleCN": "原点设置.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/原点设置.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_6/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_7",
+      "title": "分中.pdf",
+      "titleCN": "分中.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/分中.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_7/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_8",
+      "title": "暖机.pdf",
+      "titleCN": "暖机.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/暖机.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_8/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_9",
+      "title": "吸盘清洗.pdf",
+      "titleCN": "吸盘清洗.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/吸盘清洗.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_9/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "source_10",
+      "title": "数控雕刻机使用说明书.pdf",
+      "titleCN": "数控雕刻机使用说明书.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/数控雕刻机使用说明书.pdf",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/source_10/page_001",
+        "SourceAssets/cncengraving_001/source_10/page_002",
+        "SourceAssets/cncengraving_001/source_10/page_003",
+        "SourceAssets/cncengraving_001/source_10/page_004",
+        "SourceAssets/cncengraving_001/source_10/page_005",
+        "SourceAssets/cncengraving_001/source_10/page_006"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "operation_manmual_11",
+      "title": "operation manmual.pdf",
+      "titleCN": "operation manmual.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/operation manmual.pdf",
+      "pageRange": "6-106",
+      "pageImageResources": [
+        "SourceAssets/cncengraving_001/operation_manmual_11/page_006",
+        "SourceAssets/cncengraving_001/operation_manmual_11/page_007",
+        "SourceAssets/cncengraving_001/operation_manmual_11/page_008",
+        "SourceAssets/cncengraving_001/operation_manmual_11/page_009",
+        "SourceAssets/cncengraving_001/operation_manmual_11/page_010",
+        "SourceAssets/cncengraving_001/operation_manmual_11/page_011"
+      ],
+      "assetType": "pdfPages"
+    }
+  ]
 }

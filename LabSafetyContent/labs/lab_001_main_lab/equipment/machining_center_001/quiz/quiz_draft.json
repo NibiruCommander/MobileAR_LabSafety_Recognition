@@ -1,102 +1,97 @@
 [
   {
     "id": "machining_center_001_q1",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "开机.pdf",
-    "questionCN": "加工中心开机后解除急停报警需要按哪个键？",
-    "questionEN": "Which key resets the emergency-stop alarm after startup?",
+    "source": "structured_learning_modules",
+    "questionCN": "使用该设备前，第一步最应该确认什么？",
+    "questionEN": "What should be confirmed first before using this equipment?",
     "optionsCN": [
-      "Reset 键",
-      "Start 键",
-      "照明键"
+      "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "optionsEN": [
-      "Reset key",
-      "Start key",
-      "Light key"
+      "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+      "只看设备外观即可",
+      "可以直接启动，无需检查"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "开机 SOP 第 4 步为按 Reset 复位急停报警。",
-    "explanationEN": "Startup SOP step 4 is pressing Reset to clear the emergency-stop alarm."
+    "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。",
+    "explanationEN": "操作前确认防护、工件/材料、工具和环境状态。"
   },
   {
     "id": "machining_center_001_q2",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "对刀.pdf",
-    "questionCN": "对刀程序启动前必须确认什么？",
-    "questionEN": "What must be confirmed before starting the tool-setting program?",
+    "source": "structured_learning_modules",
+    "questionCN": "哪个行为属于禁止行为？",
+    "questionEN": "Which action is forbidden?",
     "optionsCN": [
-      "前门关闭",
-      "电柜门打开",
-      "工件移出机床"
+      "佩戴护目镜，长发、挂绳和宽松袖口必须收好。",
+      "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+      "先确认风险再操作"
     ],
     "optionsEN": [
-      "The front door is closed",
-      "The electrical cabinet door is open",
-      "The workpiece is removed"
+      "佩戴护目镜，长发、挂绳和宽松袖口必须收好。",
+      "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+      "先确认风险再操作"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "对刀 SOP 第 3 步为关闭前门。",
-    "explanationEN": "Tool-setting SOP step 3 is closing the front door."
+    "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。",
+    "explanationEN": "禁止行为通常会绕过防护或让身体进入危险区。"
   },
   {
     "id": "machining_center_001_q3",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "关机.pdf",
-    "questionCN": "关机成功应通过什么状态确认？",
-    "questionEN": "How is successful shutdown confirmed?",
+    "source": "structured_learning_modules",
+    "questionCN": "出现异常声音、振动或报警时应如何处理？",
+    "questionEN": "What should you do if abnormal noise, vibration, or alarm occurs?",
     "optionsCN": [
-      "设备运行灯不亮",
-      "主轴开始旋转",
-      "屏幕亮度升高"
+      "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "optionsEN": [
-      "Running indicator is off",
-      "Spindle starts rotating",
-      "Screen brightness increases"
+      "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。",
+      "继续观察一会儿",
+      "提高速度让设备稳定"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "关机 SOP 写明运行灯不亮即关机成功。",
-    "explanationEN": "Shutdown SOP confirms success when the running indicator is off."
+    "explanationCN": "异常是停止信号，应先停止并报告。",
+    "explanationEN": "异常是停止信号，应先停止并报告。"
   },
   {
     "id": "machining_center_001_q4",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "operation manmual.pdf pp. 126-132",
-    "questionCN": "加工中心导出 NC 程序后，下一步应做什么？",
-    "questionEN": "After exporting an NC program for the machining center, what should be done next?",
+    "source": "structured_learning_modules",
+    "questionCN": "为什么必须保持工件稳定或夹紧？",
+    "questionEN": "Why must the workpiece be stable or clamped?",
     "optionsCN": [
-      "检查并修改程序细节",
-      "立即离开设备",
-      "删除所有刀具信息"
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
     ],
     "optionsEN": [
-      "Check and modify program details",
-      "Leave the machine immediately",
-      "Delete all tool information"
+      "避免工件移动、弹出或导致工具/刀具损坏",
+      "为了让设备更响",
+      "为了缩短清理时间"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "总手册加工中心部分说明导出 NC 程序后需要检查细节问题并进行必要修改。",
-    "explanationEN": "The machining-center section states that after exporting the NC program, details should be checked and modified as needed."
+    "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+    "explanationEN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
   },
   {
     "id": "machining_center_001_q5",
-    "reviewStatus": "ai_draft_teacher_review_required",
-    "source": "operation manmual.pdf pp. 128-132",
-    "questionCN": "加工中心从 U 盘拷贝程序到设备时，需要输入什么？",
-    "questionEN": "When copying a program from USB to the machining center, what must be entered?",
+    "source": "structured_learning_modules",
+    "questionCN": "本设备最需要重点防范的风险是什么？",
+    "questionEN": "What is the key risk to control for this equipment?",
     "optionsCN": [
-      "拷贝至设备的程序名",
-      "学生手机号",
-      "材料颜色"
+      "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
     ],
     "optionsEN": [
-      "The program name to be copied to the device",
-      "The student phone number",
-      "The material color"
+      "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。",
+      "设备颜色是否统一",
+      "按钮标签是否好看"
     ],
     "correctOptionIndex": 0,
-    "explanationCN": "总手册实操培训写明输入拷贝至设备的程序名，例如 O00002，然后粘贴。",
-    "explanationEN": "The practical section states to enter the program name to be copied to the device, for example O00002, then paste."
+    "explanationCN": "题目对应本设备最核心的危险源。",
+    "explanationEN": "题目对应本设备最核心的危险源。"
   }
 ]

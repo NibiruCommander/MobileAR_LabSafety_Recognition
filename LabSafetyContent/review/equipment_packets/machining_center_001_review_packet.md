@@ -5,10 +5,10 @@
 - labId: `lab_001_main_lab`
 - contentStatus: `draft_teacher_review_required`
 - riskLevel: `high`
-- quizDraftCount: `3`
+- quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
@@ -17,102 +17,141 @@
 - `设备SOP/加工中心/原点设置.pdf`
 - `设备SOP/加工中心/对刀.pdf`
 - `设备SOP/加工中心/加工中心操作手册.pdf`
+- `operation manmual.pdf pp. 107-132 (CNC machining center tutorial)`
 
 ## Extracted SOP Content for Review
 
 ### Scope
 
-用于数控铣削/加工，当前资料覆盖开机、急停复位、原点设置、对刀、关机和设备安全须知。
-
-### Required PPE
-
-- 护目镜、防护鞋、防割手套按实验室要求确认
-
-### Operation Flow
-
-1. 开机：背面总电源打到 ON，按设备 ON 键，顺时针旋转急停按钮解除急停并按 Reset。
-2. 原点设置：进入手轮模式，主轴正转并按需要调整速度，摇动手轮到建模原点，进入 OFT/SET 工件坐标系设置 G54 的 X/Y/Z。
-3. 对刀：进入单动，输入对刀程序，关闭前门，程序启动，随后在 OFT/SET 确认刀长信息。
-4. 关机：按紧急停止，点击 OFF，在电柜处总电源打到 OFF，确认运行灯不亮。
+- 用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。
+- 学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。
+- 核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。
 
 ### Main Risks
 
-- 主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。
-- 前门未关闭或程序错误可能导致设备和人员风险。
-- 原点、刀长或坐标系错误可能造成撞刀。
+- 高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。
+- 主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。
+- 程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。
+- 切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。
+
+### Operation Flow
+
+1. 操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。
+2. 按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。
+3. 对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。
+4. 加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。
+5. 结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。
 
 ### Precautions
 
-- 对刀程序启动前必须关闭前门。
-- G54 坐标和刀长信息必须确认。
-- 急停解除后必须复位报警。
-- 未经培训不得独立运行程序。
+- 佩戴护目镜，长发、挂绳和宽松袖口必须收好。
+- 不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。
+- 未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。
+- 取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。
 
 ### Emergency Response
 
-出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。
+- 出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。
+- 按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。
+- 如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。
+- 发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。
 
 ### RAG Boundary
 
-- AI answers for `machining_center_001` should only use this equipment folder and reviewed source documents unless the user explicitly switches equipment.
-- If a question asks about another machine, the tutor should say that the current tag only covers this machine and ask the student to scan/select the correct equipment.
-- This file is a draft extraction. Teacher review is required before formal student assessment.
+- AI answers for `machining_center_001` should primarily use this equipment folder.
+- If a student explicitly names another equipment, retrieval may include that named equipment in addition to the active one.
 
 ## Draft Quiz Questions
 
-### Q1. 加工中心开机后解除急停报警需要按哪个键？
+### Q1. 使用该设备前，第一步最应该确认什么？
 
 - status: `ai_draft_teacher_review_required`
-- EN: Which key resets the emergency-stop alarm after startup?
-- source: `开机.pdf`
+- EN: What should be confirmed first before using this equipment?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | Reset 键 | Reset key | yes |
-| 1 | Start 键 | Start key |  |
-| 2 | 照明键 | Light key |  |
+| 0 | 操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。 | 操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。 | yes |
+| 1 | 只看设备外观即可 | 只看设备外观即可 |  |
+| 2 | 可以直接启动，无需检查 | 可以直接启动，无需检查 |  |
 
 **Draft explanation**
 
-- CN: 开机 SOP 第 4 步为按 Reset 复位急停报警。
-- EN: Startup SOP step 4 is pressing Reset to clear the emergency-stop alarm.
+- CN: 操作前确认防护、工件/材料、工具和环境状态。
+- EN: 操作前确认防护、工件/材料、工具和环境状态。
 
-### Q2. 对刀程序启动前必须确认什么？
+### Q2. 哪个行为属于禁止行为？
 
 - status: `ai_draft_teacher_review_required`
-- EN: What must be confirmed before starting the tool-setting program?
-- source: `对刀.pdf`
+- EN: Which action is forbidden?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 前门关闭 | The front door is closed | yes |
-| 1 | 电柜门打开 | The electrical cabinet door is open |  |
-| 2 | 工件移出机床 | The workpiece is removed |  |
+| 0 | 佩戴护目镜，长发、挂绳和宽松袖口必须收好。 | 佩戴护目镜，长发、挂绳和宽松袖口必须收好。 | yes |
+| 1 | 操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。 | 操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。 |  |
+| 2 | 先确认风险再操作 | 先确认风险再操作 |  |
 
 **Draft explanation**
 
-- CN: 对刀 SOP 第 3 步为关闭前门。
-- EN: Tool-setting SOP step 3 is closing the front door.
+- CN: 禁止行为通常会绕过防护或让身体进入危险区。
+- EN: 禁止行为通常会绕过防护或让身体进入危险区。
 
-### Q3. 关机成功应通过什么状态确认？
+### Q3. 出现异常声音、振动或报警时应如何处理？
 
 - status: `ai_draft_teacher_review_required`
-- EN: How is successful shutdown confirmed?
-- source: `关机.pdf`
+- EN: What should you do if abnormal noise, vibration, or alarm occurs?
+- source: `structured_learning_modules`
 - suggestedAnswerIndex: `0`
 
 | Option | 中文 | English | Suggested Correct |
 |---:|---|---|---|
-| 0 | 设备运行灯不亮 | Running indicator is off | yes |
-| 1 | 主轴开始旋转 | Spindle starts rotating |  |
-| 2 | 屏幕亮度升高 | Screen brightness increases |  |
+| 0 | 出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。 | 出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。 | yes |
+| 1 | 继续观察一会儿 | 继续观察一会儿 |  |
+| 2 | 提高速度让设备稳定 | 提高速度让设备稳定 |  |
 
 **Draft explanation**
 
-- CN: 关机 SOP 写明运行灯不亮即关机成功。
-- EN: Shutdown SOP confirms success when the running indicator is off.
+- CN: 异常是停止信号，应先停止并报告。
+- EN: 异常是停止信号，应先停止并报告。
+
+### Q4. 为什么必须保持工件稳定或夹紧？
+
+- status: `ai_draft_teacher_review_required`
+- EN: Why must the workpiece be stable or clamped?
+- source: `structured_learning_modules`
+- suggestedAnswerIndex: `0`
+
+| Option | 中文 | English | Suggested Correct |
+|---:|---|---|---|
+| 0 | 避免工件移动、弹出或导致工具/刀具损坏 | 避免工件移动、弹出或导致工具/刀具损坏 | yes |
+| 1 | 为了让设备更响 | 为了让设备更响 |  |
+| 2 | 为了缩短清理时间 | 为了缩短清理时间 |  |
+
+**Draft explanation**
+
+- CN: 工件稳定是防止夹伤、飞出和加工事故的基础。
+- EN: 工件稳定是防止夹伤、飞出和加工事故的基础。
+
+### Q5. 本设备最需要重点防范的风险是什么？
+
+- status: `ai_draft_teacher_review_required`
+- EN: What is the key risk to control for this equipment?
+- source: `structured_learning_modules`
+- suggestedAnswerIndex: `0`
+
+| Option | 中文 | English | Suggested Correct |
+|---:|---|---|---|
+| 0 | 高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。 | 高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。 | yes |
+| 1 | 设备颜色是否统一 | 设备颜色是否统一 |  |
+| 2 | 按钮标签是否好看 | 按钮标签是否好看 |  |
+
+**Draft explanation**
+
+- CN: 题目对应本设备最核心的危险源。
+- EN: 题目对应本设备最核心的危险源。
 
 ## Teacher Approval Checklist
 

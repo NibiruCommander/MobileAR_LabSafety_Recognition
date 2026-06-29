@@ -5,210 +5,6 @@
   "studentIdentifier": "Login not connected",
   "equipments": [
     {
-      "deviceId": "centrifuge_01",
-      "equipmentId": "centrifuge_01",
-      "deviceName": "Centrifuge",
-      "name": "Centrifuge",
-      "nameCN": "离心机",
-      "riskLevel": "High",
-      "riskLevelCN": "高",
-      "risk": "High-speed rotation, tube imbalance, aerosol exposure, and sample leakage.",
-      "riskDescription": "High-speed rotation can cause rotor vibration, tube breakage, sample leakage, and aerosol exposure. The lid must stay closed until the rotor fully stops.",
-      "riskDescriptionCN": "高速旋转可能导致转子振动、试管破裂、样品泄漏和气溶胶暴露。转子完全停止前必须保持机盖关闭。",
-      "operationRule": "Balance tubes before running, inspect the rotor, close the lid securely, and use only approved tubes and speed settings.",
-      "operationGuide": "Before operation: confirm tube symmetry, inspect tube condition, verify rotor placement, and close the lid. During operation: do not open the lid or move the device. After operation: wait until rotation fully stops before removing samples.",
-      "operationGuideCN": "操作前确认试管对称配平、检查试管和转子状态并锁紧机盖；运行中不得开盖或移动设备；转子完全停止后再取出样品。",
-      "precautions": "Do not run unbalanced tubes. Do not exceed rated speed. Do not open the lid while spinning. Wear appropriate PPE and clean spills according to laboratory SOP.",
-      "precautionsCN": "不得使用未配平试管，不得超过额定转速，旋转过程中不得开盖；按要求佩戴防护用品并依照实验室规程处理泄漏。",
-      "emergencyAction": "Stop immediately if abnormal vibration, noise, odor, or leakage occurs.",
-      "emergencyResponse": "Press stop, keep the lid closed until rotation fully stops, notify the supervisor, isolate suspected spills, and follow the biological or chemical spill procedure for the sample type.",
-      "emergencyResponseCN": "按下停止键并保持机盖关闭直至转子完全停止，通知实验室负责人，隔离疑似泄漏区域，并按样品类型执行生物或化学泄漏处置流程。",
-      "trainingTip": "The most important first check is tube balance. A balanced load reduces vibration and leakage risk.",
-      "trainingTipCN": "启动前最重要的检查是试管配平，平衡负载可降低振动和泄漏风险。",
-      "assessmentPlaceholder": "What should be checked before starting the centrifuge?",
-      "assessmentPlaceholderCN": "启动离心机前应检查什么？",
-      "aiContextNote": "Answer as a safety tutor. Keep advice within the reviewed centrifuge safety content and remind users to follow local SOP.",
-      "isDemoPlaceholder": false,
-      "targetNames": [
-        "book_face",
-        "book_back"
-      ],
-      "quizQuestions": [
-        {
-          "question": "What should be checked before starting the centrifuge?",
-          "questionCN": "启动离心机前应检查什么？",
-          "options": [
-            "Tube balance and rotor condition",
-            "Only the room temperature",
-            "The color of the bench"
-          ],
-          "optionsCN": [
-            "试管配平和转子状态",
-            "只检查室温",
-            "检查实验台颜色"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "Centrifuge tubes must be balanced and the rotor must be inspected before operation.",
-          "explanationCN": "运行前必须配平离心管并检查转子状态。"
-        },
-        {
-          "question": "What should you do if abnormal vibration occurs?",
-          "questionCN": "出现异常振动时应怎么做？",
-          "options": [
-            "Stop immediately and keep the lid closed until rotation stops",
-            "Open the lid at once",
-            "Increase the speed to stabilize the rotor"
-          ],
-          "optionsCN": [
-            "立即停止并保持机盖关闭直至转子停止",
-            "立刻打开机盖",
-            "提高转速使其稳定"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "Abnormal vibration can indicate imbalance or rotor problems. Stop the run and wait until the rotor fully stops.",
-          "explanationCN": "异常振动可能表示配平或转子存在问题，应停止运行并等待转子完全停止。"
-        }
-      ],
-      "sourceDocuments": [],
-      "contentReviewStatus": "demo_or_draft"
-    },
-    {
-      "deviceId": "bottle_01",
-      "equipmentId": "bottle_01",
-      "deviceName": "Bottle Test Target",
-      "name": "Bottle Test Target",
-      "nameCN": "瓶体测试目标",
-      "riskLevel": "Medium",
-      "riskLevelCN": "中",
-      "risk": "Stand-in target for recognition testing on a small labeled object.",
-      "riskDescription": "This is a demo target used to test recognition on a small object. In a real lab, this entry can be replaced with a reagent bottle, sample bottle, or chemical container.",
-      "riskDescriptionCN": "这是用于测试小型物体识别的演示目标。进入真实实验室后可替换为试剂瓶、样品瓶或化学品容器。",
-      "operationRule": "Use the printed label area as the Image Target and keep lighting even.",
-      "operationGuide": "Place the label toward the camera, avoid glare, and keep the bottle stable. For a real reagent bottle, verify label, hazard class, storage rule, and disposal rule before handling.",
-      "operationGuideCN": "将标签朝向摄像头，避免眩光并保持瓶体稳定。真实试剂瓶在操作前还需确认标签、危险类别、储存和废弃规则。",
-      "precautions": "Avoid glare and reflections. Do not treat this demo bottle as a real chemical SOP until verified content is provided.",
-      "precautionsCN": "避免眩光和反射。在获得审核后的实验室内容前，不得将本演示信息视为真实化学品操作规程。",
-      "emergencyAction": "Move the bottle back into view if tracking is lost.",
-      "emergencyResponse": "For demo tracking loss, move the bottle back into view. For a real reagent spill, follow the lab spill response procedure and notify the supervisor.",
-      "emergencyResponseCN": "演示跟踪丢失时将瓶体重新移入画面；真实试剂泄漏时应遵守实验室泄漏处置流程并通知负责人。",
-      "trainingTip": "Labels with text, logos, and varied colors track better than plain reflective surfaces.",
-      "trainingTipCN": "包含文字、图案和颜色变化的标签通常比纯色反光表面更容易稳定跟踪。",
-      "assessmentPlaceholder": "Which bottle area should be used for stable recognition?",
-      "assessmentPlaceholderCN": "瓶体哪个区域更适合稳定识别？",
-      "aiContextNote": "Make clear that this bottle is a demo placeholder unless real reagent data has been provided.",
-      "isDemoPlaceholder": false,
-      "targetNames": [
-        "bottle_face",
-        "bottle_back"
-      ],
-      "quizQuestions": [
-        {
-          "question": "Which bottle area is best for Image Target recognition?",
-          "questionCN": "瓶体哪个区域最适合作为 Image Target？",
-          "options": [
-            "Detailed printed label",
-            "Transparent side",
-            "Plain cap"
-          ],
-          "optionsCN": [
-            "细节丰富的印刷标签",
-            "透明侧面",
-            "纯色瓶盖"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "A detailed printed label provides stable natural feature points for image tracking.",
-          "explanationCN": "细节丰富的印刷标签可为图像跟踪提供稳定的自然特征点。"
-        },
-        {
-          "question": "What should you reduce when tracking a bottle label?",
-          "questionCN": "跟踪瓶身标签时应尽量减少什么？",
-          "options": [
-            "Glare and reflection",
-            "Printed text",
-            "Camera distance only"
-          ],
-          "optionsCN": [
-            "眩光和反射",
-            "印刷文字",
-            "只减少摄像头距离"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "Glare and reflection reduce visible feature points, making tracking less stable.",
-          "explanationCN": "眩光和反射会减少可见特征点，使跟踪稳定性下降。"
-        }
-      ],
-      "sourceDocuments": [],
-      "contentReviewStatus": "demo_or_draft"
-    },
-    {
-      "deviceId": "umbrella_01",
-      "equipmentId": "umbrella_01",
-      "deviceName": "Umbrella Test Target",
-      "name": "Umbrella Test Target",
-      "nameCN": "雨伞测试目标",
-      "riskLevel": "Low",
-      "riskLevelCN": "低",
-      "risk": "Demo placeholder for testing recognition under curved shapes and varied textures.",
-      "riskDescription": "This target is not a real lab asset. It is used to test whether the AR flow can handle additional targets before the real equipment list is confirmed.",
-      "riskDescriptionCN": "该目标不是真实实验室设备，仅用于在资产清单确认前测试 AR 流程是否支持更多识别目标。",
-      "operationRule": "Use a textured label, tag, or package image rather than a plain curved surface.",
-      "operationGuide": "Keep the visible feature area flat, detailed, and well lit. Replace this content with real equipment SOP after the lab asset list is confirmed.",
-      "operationGuideCN": "保持可见特征区域平整、细节丰富且光照良好；实验室设备清单确认后应替换为真实操作规程。",
-      "precautions": "Avoid plain, curved, reflective, or repetitive surfaces.",
-      "precautionsCN": "避免纯色、弯曲、反光或重复纹理表面。",
-      "emergencyAction": "Move the target back into view if tracking is lost.",
-      "emergencyResponse": "This is a demo placeholder. Real emergency content must be provided by the laboratory before deployment.",
-      "emergencyResponseCN": "这是演示占位内容，正式部署前必须由实验室提供真实应急处置要求。",
-      "trainingTip": "Prefer flat, detailed areas for Image Target testing.",
-      "trainingTipCN": "Image Target 测试应优先选择平整且细节丰富的区域。",
-      "assessmentPlaceholder": "Which part of the object is best for Image Target recognition?",
-      "assessmentPlaceholderCN": "物体哪个区域更适合作为 Image Target？",
-      "aiContextNote": "Tell users this is placeholder recognition content and should be replaced with reviewed laboratory material.",
-      "isDemoPlaceholder": true,
-      "targetNames": [
-        "umbrella_face",
-        "umbrella_back",
-        "umbrella_top",
-        "umbrella_bottom"
-      ],
-      "quizQuestions": [],
-      "sourceDocuments": [],
-      "contentReviewStatus": "demo_placeholder"
-    },
-    {
-      "deviceId": "cup_01",
-      "equipmentId": "cup_01",
-      "deviceName": "Cup Test Target",
-      "name": "Cup Test Target",
-      "nameCN": "杯子测试目标",
-      "riskLevel": "Low",
-      "riskLevelCN": "低",
-      "risk": "Demo placeholder for small-object recognition and tracking stability.",
-      "riskDescription": "This target is used only for recognition testing. It should be replaced with a real equipment or hazard object when the laboratory list is finalized.",
-      "riskDescriptionCN": "该目标仅用于识别测试，实验室清单确定后应替换为真实设备或危险物。",
-      "operationRule": "Use the cup label or a textured printed area as the Image Target.",
-      "operationGuide": "Use printed texture, avoid transparent or reflective surfaces, and test distance and lighting on iPhone.",
-      "operationGuideCN": "使用印刷纹理区域，避免透明或反光表面，并在 iPhone 上测试距离和光照。",
-      "precautions": "Avoid plain, reflective, or transparent cup surfaces.",
-      "precautionsCN": "避免纯色、反光或透明的杯体表面。",
-      "emergencyAction": "Improve lighting or reduce reflection if recognition is unstable.",
-      "emergencyResponse": "This is a demo placeholder and has no real emergency procedure.",
-      "emergencyResponseCN": "这是演示占位目标，目前没有真实应急流程。",
-      "trainingTip": "Small objects need clear feature points and stable camera distance.",
-      "trainingTipCN": "小物体需要清晰特征点和稳定的摄像头距离。",
-      "assessmentPlaceholder": "What surface is most suitable for recognition?",
-      "assessmentPlaceholderCN": "哪种表面最适合识别？",
-      "aiContextNote": "Explain that this is placeholder tracking content, not formal safety training material.",
-      "isDemoPlaceholder": true,
-      "targetNames": [
-        "cup_face",
-        "cup_back"
-      ],
-      "quizQuestions": [],
-      "sourceDocuments": [],
-      "contentReviewStatus": "demo_placeholder"
-    },
-    {
       "deviceId": "machining_center_001",
       "equipmentId": "machining_center_001",
       "deviceName": "Machining Center",
@@ -216,23 +12,277 @@
       "nameCN": "加工中心",
       "riskLevel": "High",
       "riskLevelCN": "高",
-      "risk": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。; 前门未关闭或程序错误可能导致设备和人员风险。; 原点、刀长或坐标系错误可能造成撞刀。",
-      "riskDescription": "主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。; 前门未关闭或程序错误可能导致设备和人员风险。; 原点、刀长或坐标系错误可能造成撞刀。",
-      "riskDescriptionCN": "• 主轴和刀具高速旋转，存在切削、飞屑和夹伤风险。\n• 前门未关闭或程序错误可能导致设备和人员风险。\n• 原点、刀长或坐标系错误可能造成撞刀。",
-      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-      "operationGuideCN": "1. 开机：背面总电源打到 ON，按设备 ON 键，顺时针旋转急停按钮解除急停并按 Reset。\n2. 原点设置：进入手轮模式，主轴正转并按需要调整速度，摇动手轮到建模原点，进入 OFT/SET 工件坐标系设置 G54 的 X/Y/Z。\n3. 对刀：进入单动，输入对刀程序，关闭前门，程序启动，随后在 OFT/SET 确认刀长信息。\n4. 关机：按紧急停止，点击 OFF，在电柜处总电源打到 OFF，确认运行灯不亮。",
-      "precautions": "对刀程序启动前必须关闭前门。; G54 坐标和刀长信息必须确认。; 急停解除后必须复位报警。; 未经培训不得独立运行程序。",
-      "precautionsCN": "• 对刀程序启动前必须关闭前门。\n• G54 坐标和刀长信息必须确认。\n• 急停解除后必须复位报警。\n• 未经培训不得独立运行程序。",
-      "emergencyAction": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
-      "emergencyResponse": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
-      "emergencyResponseCN": "出现撞刀、异常振动、异响、报警或人员靠近危险区域时，立即急停并通知负责人。",
-      "trainingTip": "This equipment reuses the early four-axis_001 recognition targets; all recognized views open the Machining Center training module.",
-      "trainingTipCN": "该设备沿用早期 four-axis_001 识别 target；学生扫描这些角度时统一进入“加工中心”培训模块。",
-      "assessmentPlaceholder": "Which key resets the emergency-stop alarm after startup?",
-      "assessmentPlaceholderCN": "加工中心开机后解除急停报警需要按哪个键？",
-      "aiContextNote": "Use only content for equipmentId machining_center_001. This runtime export is a draft until teacher review is complete.",
+      "risk": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。; 主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。; 程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。; 切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
+      "riskDescription": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。; 主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。; 程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。; 切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
+      "riskDescriptionCN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。；主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。；程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。；切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
+      "operationRule": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。; 按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。; 对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。; 加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。; 结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
+      "operationGuide": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。; 按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。; 对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。; 加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。; 结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
+      "operationGuideCN": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。；按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。；对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。；加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。；结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
+      "precautions": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。; 不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。; 未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。; 取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。",
+      "precautionsCN": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。；不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。；未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。；取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。",
+      "emergencyAction": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。; 按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。; 如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。; 发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
+      "emergencyResponse": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。; 按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。; 如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。; 发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
+      "emergencyResponseCN": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。；按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。；如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。；发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
+      "trainingTip": "Learn the required safe-use workflow for Machining Center.",
+      "trainingTipCN": "学习加工中心的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId machining_center_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/加工中心/开机.pdf",
+        "设备SOP/加工中心/关机.pdf",
+        "设备SOP/加工中心/原点设置.pdf",
+        "设备SOP/加工中心/对刀.pdf",
+        "设备SOP/加工中心/加工中心操作手册.pdf",
+        "operation manmual.pdf pp. 107-132 (CNC machining center tutorial)"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Machining Center.",
+          "summaryCN": "本模块用于学习加工中心的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。",
+              "bodyCN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。",
+              "bodyCN": "学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。",
+              "bodyCN": "核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Machining Center.",
+          "summaryCN": "本模块用于学习加工中心的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。",
+              "bodyCN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。",
+              "bodyCN": "主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。",
+              "bodyCN": "程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
+              "bodyCN": "切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Machining Center.",
+          "summaryCN": "本模块用于学习加工中心的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+              "bodyCN": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。",
+              "bodyCN": "按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。",
+              "bodyCN": "对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。",
+              "bodyCN": "加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
+              "bodyCN": "结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Machining Center.",
+          "summaryCN": "本模块用于学习加工中心的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。",
+              "bodyCN": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。",
+              "bodyCN": "不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。",
+              "bodyCN": "未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。",
+              "bodyCN": "取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Machining Center.",
+          "summaryCN": "本模块用于学习加工中心的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。",
+              "bodyCN": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。",
+              "bodyCN": "按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。",
+              "bodyCN": "如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
+              "bodyCN": "发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "source_1",
+          "title": "开机.pdf",
+          "titleCN": "开机.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/开机.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/machining_center_001/source_1/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_2",
+          "title": "关机.pdf",
+          "titleCN": "关机.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/关机.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/machining_center_001/source_2/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_3",
+          "title": "原点设置.pdf",
+          "titleCN": "原点设置.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/原点设置.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/machining_center_001/source_3/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_4",
+          "title": "对刀.pdf",
+          "titleCN": "对刀.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/对刀.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/machining_center_001/source_4/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_5",
+          "title": "加工中心操作手册.pdf",
+          "titleCN": "加工中心操作手册.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/加工中心/加工中心操作手册.pdf",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/machining_center_001/source_5/page_001",
+            "SourceAssets/machining_center_001/source_5/page_002",
+            "SourceAssets/machining_center_001/source_5/page_003",
+            "SourceAssets/machining_center_001/source_5/page_004",
+            "SourceAssets/machining_center_001/source_5/page_005",
+            "SourceAssets/machining_center_001/source_5/page_006"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "operation_manmual_6",
+          "title": "operation manmual.pdf",
+          "titleCN": "operation manmual.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/operation manmual.pdf",
+          "pageRange": "107-132",
+          "pageImageResources": [
+            "SourceAssets/machining_center_001/operation_manmual_6/page_107",
+            "SourceAssets/machining_center_001/operation_manmual_6/page_108",
+            "SourceAssets/machining_center_001/operation_manmual_6/page_109",
+            "SourceAssets/machining_center_001/operation_manmual_6/page_110",
+            "SourceAssets/machining_center_001/operation_manmual_6/page_111",
+            "SourceAssets/machining_center_001/operation_manmual_6/page_112"
+          ],
+          "assetType": "pdfPages"
+        }
+      ],
       "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
       "targetNames": [
         "four-axis_001_face1",
         "four-axis_001_left2",
@@ -241,207 +291,95 @@
         "four-axis_001_right2",
         "four-axis_001_right",
         "four-axis_001_face2",
-        "four-axis_001_front",
-        "four_axis_001_face1",
-        "four_axis_001_left2",
-        "four_axis_001_left1",
-        "four_axis_001_back",
-        "four_axis_001_right2",
-        "four_axis_001_right",
-        "four_axis_001_face2",
-        "four_axis_001_front"
+        "four-axis_001_front"
       ],
       "quizQuestions": [
         {
-          "question": "Which key resets the emergency-stop alarm after startup?",
-          "questionCN": "加工中心开机后解除急停报警需要按哪个键？",
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
           "options": [
-            "Reset key",
-            "Start key",
-            "Light key"
+            "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
           ],
           "optionsCN": [
-            "Reset 键",
-            "Start 键",
-            "照明键"
+            "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
           ],
           "correctOptionIndex": 0,
-          "explanation": "Startup SOP step 4 is pressing Reset to clear the emergency-stop alarm.",
-          "explanationCN": "开机 SOP 第 4 步为按 Reset 复位急停报警。"
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
         },
         {
-          "question": "What must be confirmed before starting the tool-setting program?",
-          "questionCN": "对刀程序启动前必须确认什么？",
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
           "options": [
-            "The front door is closed",
-            "The electrical cabinet door is open",
-            "The workpiece is removed"
+            "佩戴护目镜，长发、挂绳和宽松袖口必须收好。",
+            "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+            "先确认风险再操作"
           ],
           "optionsCN": [
-            "前门关闭",
-            "电柜门打开",
-            "工件移出机床"
+            "佩戴护目镜，长发、挂绳和宽松袖口必须收好。",
+            "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+            "先确认风险再操作"
           ],
           "correctOptionIndex": 0,
-          "explanation": "Tool-setting SOP step 3 is closing the front door.",
-          "explanationCN": "对刀 SOP 第 3 步为关闭前门。"
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
         },
         {
-          "question": "How is successful shutdown confirmed?",
-          "questionCN": "关机成功应通过什么状态确认？",
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
           "options": [
-            "Running indicator is off",
-            "Spindle starts rotating",
-            "Screen brightness increases"
+            "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
           ],
           "optionsCN": [
-            "设备运行灯不亮",
-            "主轴开始旋转",
-            "屏幕亮度升高"
+            "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
           ],
           "correctOptionIndex": 0,
-          "explanation": "Shutdown SOP confirms success when the running indicator is off.",
-          "explanationCN": "关机 SOP 写明运行灯不亮即关机成功。"
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
         },
         {
-          "question": "After exporting an NC program for the machining center, what should be done next?",
-          "questionCN": "加工中心导出 NC 程序后，下一步应做什么？",
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
           "options": [
-            "Check and modify program details",
-            "Leave the machine immediately",
-            "Delete all tool information"
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
           ],
           "optionsCN": [
-            "检查并修改程序细节",
-            "立即离开设备",
-            "删除所有刀具信息"
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
           ],
           "correctOptionIndex": 0,
-          "explanation": "The machining-center section states that after exporting the NC program, details should be checked and modified as needed.",
-          "explanationCN": "总手册加工中心部分说明导出 NC 程序后需要检查细节问题并进行必要修改。"
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
         },
         {
-          "question": "When copying a program from USB to the machining center, what must be entered?",
-          "questionCN": "加工中心从 U 盘拷贝程序到设备时，需要输入什么？",
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
           "options": [
-            "The program name to be copied to the device",
-            "The student phone number",
-            "The material color"
+            "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
           ],
           "optionsCN": [
-            "拷贝至设备的程序名",
-            "学生手机号",
-            "材料颜色"
+            "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
           ],
           "correctOptionIndex": 0,
-          "explanation": "The practical section states to enter the program name to be copied to the device, for example O00002, then paste.",
-          "explanationCN": "总手册实操培训写明输入拷贝至设备的程序名，例如 O00002，然后粘贴。"
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
         }
-      ],
-      "isReferenceOnly": false,
-      "contentReviewStatus": "draft_teacher_review_pending",
-      "sourceDocuments": [
-        "设备SOP/加工中心/开机.pdf",
-        "设备SOP/加工中心/关机.pdf",
-        "设备SOP/加工中心/原点设置.pdf",
-        "设备SOP/加工中心/对刀.pdf",
-        "设备SOP/加工中心/加工中心操作手册.pdf"
-      ],
-      "sourceSummaryCN": "加工中心使用原 four-axis_001 多角度识别 target 接入 AR 流程；正式名称、SOP、RAG 知识库和题库均按加工中心资料管理。",
-      "sourceSummary": "Machining Center uses the legacy four-axis_001 multi-angle recognition targets for AR scanning. Runtime display, SOP content, RAG grounding, and quiz drafts now use the standard machining_center_001 equipment record."
-    },
-    {
-      "deviceId": "beltsanding_001",
-      "equipmentId": "beltsanding_001",
-      "deviceName": "Belt Sander",
-      "name": "Belt Sander",
-      "nameCN": "砂带机",
-      "riskLevel": "Medium",
-      "riskLevelCN": "中",
-      "risk": "砂带高速运动可能卷入手指、衣物或松散物品。; 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。; 工件未握稳可能被砂带带走或弹出。",
-      "riskDescription": "砂带高速运动可能卷入手指、衣物或松散物品。; 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。; 工件未握稳可能被砂带带走或弹出。",
-      "riskDescriptionCN": "• 砂带高速运动可能卷入手指、衣物或松散物品。\n• 打磨产生粉尘、飞屑和火花，可能伤眼或引发吸入风险。\n• 工件未握稳可能被砂带带走或弹出。",
-      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-      "operationGuideCN": "1. 佩戴护目镜。\n2. 将电源开关打到 ON。\n3. 自由打磨时站在设备侧面，双手拿牢工件进行打磨。\n4. 固定打磨时先调整角度调节器到所需角度。\n5. 固定打磨时人员站在设备侧面，将工件放在工作台上实施打磨。\n6. 结束后将开关打到 OFF。",
-      "precautions": "不要正对砂带站立，优先站在设备侧面。; 打磨前确认工件可稳定握持或稳定放置。; 避免手指靠近砂带运动区域。; 长发、宽松袖口和挂绳应收紧。",
-      "precautionsCN": "• 不要正对砂带站立，优先站在设备侧面。\n• 打磨前确认工件可稳定握持或稳定放置。\n• 避免手指靠近砂带运动区域。\n• 长发、宽松袖口和挂绳应收紧。",
-      "emergencyAction": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
-      "emergencyResponse": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
-      "emergencyResponseCN": "发现异常振动、异响、工件失控或人员受伤时，立即关闭电源并通知实验室负责人。",
-      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
-      "assessmentPlaceholder": "What PPE is required before using the belt sander?",
-      "assessmentPlaceholderCN": "使用砂带机前必须佩戴哪类防护用品？",
-      "aiContextNote": "Use only content for equipmentId beltsanding_001. This runtime export is a draft until teacher review is complete.",
-      "isDemoPlaceholder": false,
-      "targetNames": [
-        "beltsanding_001_face",
-        "beltsanding_001_left",
-        "beltsanding_001_back",
-        "beltsanding_001_right",
-        "beltsanding_001_up"
-      ],
-      "quizQuestions": [
-        {
-          "question": "What PPE is required before using the belt sander?",
-          "questionCN": "使用砂带机前必须佩戴哪类防护用品？",
-          "options": [
-            "Safety goggles",
-            "Disposable gloves only",
-            "Headphones"
-          ],
-          "optionsCN": [
-            "护目镜",
-            "一次性手套即可",
-            "耳机"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The SOP requires safety goggles.",
-          "explanationCN": "SOP 明确要求佩戴护目镜。"
-        },
-        {
-          "question": "Where should the operator stand during freehand sanding?",
-          "questionCN": "自由打磨时人员应站在哪里？",
-          "options": [
-            "At the side of the machine",
-            "Directly in front of the belt",
-            "Far behind the machine"
-          ],
-          "optionsCN": [
-            "设备侧面",
-            "砂带正前方",
-            "设备后方越远越好"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The SOP states the operator should stand at the side and hold the workpiece firmly.",
-          "explanationCN": "SOP 写明自由打磨时站在设备侧面并拿牢工件。"
-        },
-        {
-          "question": "How should the machine be shut down after use?",
-          "questionCN": "结束使用后应如何关闭设备？",
-          "options": [
-            "Turn the switch to OFF",
-            "Pull any cable",
-            "Leave the belt running"
-          ],
-          "optionsCN": [
-            "将开关打到 OFF",
-            "拔掉任意线缆",
-            "让砂带自然一直运行"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The final SOP step is switching the machine OFF.",
-          "explanationCN": "SOP 最后一步是将开关打到 OFF。"
-        }
-      ],
-      "isReferenceOnly": false,
-      "contentReviewStatus": "draft_teacher_review_pending",
-      "sourceDocuments": [
-        "设备SOP/砂带机/砂带机SOP.pdf"
-      ],
-      "sourceSummaryCN": "砂带机 已整理为设备级教学内容、RAG 知识块和题目草稿；当前已接入 Vuforia target，可用于扫描培训演示，正式准入前仍需教师审核。",
-      "sourceSummary": "Belt Sander has organized teaching content, RAG chunks, draft quiz items, and Vuforia targets. It is scan-ready for pilot demos, but teacher review is still required before formal admission use."
+      ]
     },
     {
       "deviceId": "cncengraving_001",
@@ -451,120 +389,22 @@
       "nameCN": "数控雕刻机",
       "riskLevel": "High",
       "riskLevelCN": "高",
-      "risk": "主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。; 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。; 吸盘未清洗或吸附不足可能导致工件松动。",
-      "riskDescription": "主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。; 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。; 吸盘未清洗或吸附不足可能导致工件松动。",
-      "riskDescriptionCN": "• 主轴、刀具和运动轴可能造成夹伤、割伤或碰撞。\n• 程序、刀补或刀长错误可能导致撞刀、损坏工件或设备。\n• 吸盘未清洗或吸附不足可能导致工件松动。",
-      "operationRule": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-      "operationGuide": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-      "operationGuideCN": "1. 开机：总电源上电，打开控制系统并登录，旋转主机电源钥匙，依次执行回参考点、正压吹气、照明、自动冷却、ALL。\n2. 暖机：进入 MDI 和参数化编程，选择暖机程序并设置参数后启动。\n3. 程序加载：插入 U 盘，在编辑模式打开程序文件，选择 NC 格式，核对 T 与 H 数值后编译。\n4. 换刀：点动模式下按松拉刀按钮装刀，在弹框输入目标刀位，并通过 MDI/F7/E2 执行预设换刀程序。\n5. 对刀/原点设置：按 SOP 进入触碰式对刀或手轮模式，记录刀长和 G54 原点。\n6. 关机：退出系统，关闭电脑，切断设备总电源，确认运行灯熄灭。\n7. 使用后按流程清洗吸盘，否则可能造成设备损失。",
-      "precautions": "程序加载后必须核对刀补和刀长 T/H 数值。; 换刀和对刀流程必须按设备 SOP 执行。; 所有轴回零和加工指示灯状态需确认。; 未经培训不得独立操作。",
-      "precautionsCN": "• 程序加载后必须核对刀补和刀长 T/H 数值。\n• 换刀和对刀流程必须按设备 SOP 执行。\n• 所有轴回零和加工指示灯状态需确认。\n• 未经培训不得独立操作。",
-      "emergencyAction": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
-      "emergencyResponse": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
-      "emergencyResponseCN": "出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。",
-      "trainingTip": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-      "trainingTipCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。",
-      "assessmentPlaceholder": "After loading a program, which two values should be checked for consistency?",
-      "assessmentPlaceholderCN": "程序加载后需要重点确认哪两个数值是否一致？",
-      "aiContextNote": "Use only content for equipmentId cncengraving_001. This runtime export is a draft until teacher review is complete.",
-      "isDemoPlaceholder": false,
-      "targetNames": [
-        "cncengraving_001_left02",
-        "cncengraving_001_left",
-        "cncengraving_001_back",
-        "cncengraving_001_right",
-        "cncengraving_001_face",
-        "cncengraving_001_front"
-      ],
-      "quizQuestions": [
-        {
-          "question": "After loading a program, which two values should be checked for consistency?",
-          "questionCN": "程序加载后需要重点确认哪两个数值是否一致？",
-          "options": [
-            "T and H",
-            "X and Y",
-            "Voltage and temperature"
-          ],
-          "optionsCN": [
-            "T 和 H",
-            "X 和 Y",
-            "电压和温度"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The program loading SOP requires checking the tool compensation and tool length values, T and H.",
-          "explanationCN": "程序加载 SOP 要求确认刀补和刀长，即 T 与 H 后面的数值。"
-        },
-        {
-          "question": "Why must the vacuum table/suction cups be cleaned after use?",
-          "questionCN": "数控雕刻机使用后为什么要清洗吸盘？",
-          "options": [
-            "To ensure later workpieces can be held securely",
-            "To improve the machine color",
-            "To reduce screen brightness"
-          ],
-          "optionsCN": [
-            "保证后续工件能再次吸紧",
-            "让设备颜色更好看",
-            "减少屏幕亮度"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The suction cleaning SOP states cleaning is needed so the workpiece can be held securely again.",
-          "explanationCN": "吸盘清洗 SOP 写明不清洗会影响再次吸紧并造成损失。"
-        },
-        {
-          "question": "What should be confirmed at the end of shutdown?",
-          "questionCN": "关机流程中最后应确认什么？",
-          "options": [
-            "The running indicator is off",
-            "The USB drive remains inserted",
-            "The spindle continues rotating"
-          ],
-          "optionsCN": [
-            "设备运行灯不亮",
-            "U盘还插着",
-            "主轴继续旋转"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The shutdown SOP confirms power-off by checking the running indicator is off.",
-          "explanationCN": "关机 SOP 要求确认设备运行灯不亮即关机成功。"
-        },
-        {
-          "question": "During CNC engraving practical training, which G54 axis values should be confirmed when setting the origin?",
-          "questionCN": "数控雕刻机实操中设置 G54 原点时，需要确认哪些轴的数值？",
-          "options": [
-            "X, Y, and Z axes",
-            "Voltage only",
-            "Screen brightness only"
-          ],
-          "optionsCN": [
-            "X、Y、Z 轴",
-            "只有电压",
-            "只有屏幕亮度"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The practical sections repeatedly mention selecting the G54 X/Y/Z values when setting the origin.",
-          "explanationCN": "总手册实操部分多次提到选中 G54 的 XYZ 轴数值并进行原点设置。"
-        },
-        {
-          "question": "Why should the values after T and H be checked after loading a CNC engraving program?",
-          "questionCN": "数控雕刻机加载程序后，为什么要确认 T 和 H 后面的数值一致？",
-          "options": [
-            "To confirm tool compensation and tool length match",
-            "To change material color",
-            "To turn off lighting"
-          ],
-          "optionsCN": [
-            "为了确认刀补和刀长匹配",
-            "为了改变材料颜色",
-            "为了关闭照明"
-          ],
-          "correctOptionIndex": 0,
-          "explanation": "The manual program-loading section requires verifying tool compensation and tool length by checking whether the values after T and H match.",
-          "explanationCN": "总手册程序加载部分明确要求确认程序的刀补和刀长，即 T 和 H 后面的数值是否一致。"
-        }
-      ],
-      "isReferenceOnly": false,
-      "contentReviewStatus": "draft_teacher_review_pending",
+      "risk": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。; 吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。; 原点、分中或对刀错误会让刀具切入错误位置。; 粉尘、噪声和碎屑会影响呼吸、听力和视线。",
+      "riskDescription": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。; 吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。; 原点、分中或对刀错误会让刀具切入错误位置。; 粉尘、噪声和碎屑会影响呼吸、听力和视线。",
+      "riskDescriptionCN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。；吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。；原点、分中或对刀错误会让刀具切入错误位置。；粉尘、噪声和碎屑会影响呼吸、听力和视线。",
+      "operationRule": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。; 根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。; 换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。; 程序加载后先预览路径，确认加工范围不会越界，再低速试运行。; 加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
+      "operationGuide": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。; 根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。; 换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。; 程序加载后先预览路径，确认加工范围不会越界，再低速试运行。; 加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
+      "operationGuideCN": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。；根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。；换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。；程序加载后先预览路径，确认加工范围不会越界，再低速试运行。；加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
+      "precautions": "必须佩戴护目镜，必要时佩戴防尘或听力防护。; 不得在主轴旋转时换刀、伸手、清洁或移动工件。; 不得跳过吸附/夹持检查，不得加工未确认适配的材料。; 程序、原点和刀具参数不确定时必须停止并请老师确认。",
+      "precautionsCN": "必须佩戴护目镜，必要时佩戴防尘或听力防护。；不得在主轴旋转时换刀、伸手、清洁或移动工件。；不得跳过吸附/夹持检查，不得加工未确认适配的材料。；程序、原点和刀具参数不确定时必须停止并请老师确认。",
+      "emergencyAction": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。; 发生粉尘异常、烟味或材料过热时停止加工并保持距离。; 急停后保留现场，不要自行重新启动或继续运行原程序。; 人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
+      "emergencyResponse": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。; 发生粉尘异常、烟味或材料过热时停止加工并保持距离。; 急停后保留现场，不要自行重新启动或继续运行原程序。; 人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
+      "emergencyResponseCN": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。；发生粉尘异常、烟味或材料过热时停止加工并保持距离。；急停后保留现场，不要自行重新启动或继续运行原程序。；人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
+      "trainingTip": "Learn the required safe-use workflow for CNC Engraving Machine.",
+      "trainingTipCN": "学习数控雕刻机的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId cncengraving_001 unless the user explicitly names another equipment.",
       "sourceDocuments": [
         "设备SOP/雕刻机/开机.pdf",
         "设备SOP/雕刻机/关机.pdf",
@@ -575,10 +415,3679 @@
         "设备SOP/雕刻机/分中.pdf",
         "设备SOP/雕刻机/暖机.pdf",
         "设备SOP/雕刻机/吸盘清洗.pdf",
-        "设备SOP/雕刻机/数控雕刻机使用说明书.pdf"
+        "设备SOP/雕刻机/数控雕刻机使用说明书.pdf",
+        "operation manmual.pdf pp. 6-106 (CNC engraving tutorials)"
       ],
-      "sourceSummaryCN": "数控雕刻机 已整理为设备级教学内容、RAG 知识块和题目草稿；当前已接入 Vuforia target，可用于扫描培训演示，正式准入前仍需教师审核。",
-      "sourceSummary": "CNC Engraving Machine has organized teaching content, RAG chunks, draft quiz items, and Vuforia targets. It is scan-ready for pilot demos, but teacher review is still required before formal admission use."
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for CNC Engraving Machine.",
+          "summaryCN": "本模块用于学习数控雕刻机的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。",
+              "bodyCN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。",
+              "bodyCN": "学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。",
+              "bodyCN": "学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for CNC Engraving Machine.",
+          "summaryCN": "本模块用于学习数控雕刻机的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。",
+              "bodyCN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。",
+              "bodyCN": "吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "原点、分中或对刀错误会让刀具切入错误位置。",
+              "bodyCN": "原点、分中或对刀错误会让刀具切入错误位置。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "粉尘、噪声和碎屑会影响呼吸、听力和视线。",
+              "bodyCN": "粉尘、噪声和碎屑会影响呼吸、听力和视线。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for CNC Engraving Machine.",
+          "summaryCN": "本模块用于学习数控雕刻机的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+              "bodyCN": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。",
+              "bodyCN": "根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。",
+              "bodyCN": "换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "程序加载后先预览路径，确认加工范围不会越界，再低速试运行。",
+              "bodyCN": "程序加载后先预览路径，确认加工范围不会越界，再低速试运行。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
+              "bodyCN": "加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for CNC Engraving Machine.",
+          "summaryCN": "本模块用于学习数控雕刻机的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "必须佩戴护目镜，必要时佩戴防尘或听力防护。",
+              "bodyCN": "必须佩戴护目镜，必要时佩戴防尘或听力防护。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得在主轴旋转时换刀、伸手、清洁或移动工件。",
+              "bodyCN": "不得在主轴旋转时换刀、伸手、清洁或移动工件。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "不得跳过吸附/夹持检查，不得加工未确认适配的材料。",
+              "bodyCN": "不得跳过吸附/夹持检查，不得加工未确认适配的材料。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "程序、原点和刀具参数不确定时必须停止并请老师确认。",
+              "bodyCN": "程序、原点和刀具参数不确定时必须停止并请老师确认。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for CNC Engraving Machine.",
+          "summaryCN": "本模块用于学习数控雕刻机的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。",
+              "bodyCN": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "发生粉尘异常、烟味或材料过热时停止加工并保持距离。",
+              "bodyCN": "发生粉尘异常、烟味或材料过热时停止加工并保持距离。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "急停后保留现场，不要自行重新启动或继续运行原程序。",
+              "bodyCN": "急停后保留现场，不要自行重新启动或继续运行原程序。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
+              "bodyCN": "人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "source_1",
+          "title": "开机.pdf",
+          "titleCN": "开机.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/开机.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_1/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_2",
+          "title": "关机.pdf",
+          "titleCN": "关机.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/关机.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_2/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_3",
+          "title": "程序加载.pdf",
+          "titleCN": "程序加载.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/程序加载.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_3/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_4",
+          "title": "换刀.pdf",
+          "titleCN": "换刀.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/换刀.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_4/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_5",
+          "title": "对刀.pdf",
+          "titleCN": "对刀.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/对刀.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_5/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_6",
+          "title": "原点设置.pdf",
+          "titleCN": "原点设置.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/原点设置.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_6/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_7",
+          "title": "分中.pdf",
+          "titleCN": "分中.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/分中.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_7/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_8",
+          "title": "暖机.pdf",
+          "titleCN": "暖机.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/暖机.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_8/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_9",
+          "title": "吸盘清洗.pdf",
+          "titleCN": "吸盘清洗.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/吸盘清洗.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_9/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_10",
+          "title": "数控雕刻机使用说明书.pdf",
+          "titleCN": "数控雕刻机使用说明书.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/雕刻机/数控雕刻机使用说明书.pdf",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/source_10/page_001",
+            "SourceAssets/cncengraving_001/source_10/page_002",
+            "SourceAssets/cncengraving_001/source_10/page_003",
+            "SourceAssets/cncengraving_001/source_10/page_004",
+            "SourceAssets/cncengraving_001/source_10/page_005",
+            "SourceAssets/cncengraving_001/source_10/page_006"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "operation_manmual_11",
+          "title": "operation manmual.pdf",
+          "titleCN": "operation manmual.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/operation manmual.pdf",
+          "pageRange": "6-106",
+          "pageImageResources": [
+            "SourceAssets/cncengraving_001/operation_manmual_11/page_006",
+            "SourceAssets/cncengraving_001/operation_manmual_11/page_007",
+            "SourceAssets/cncengraving_001/operation_manmual_11/page_008",
+            "SourceAssets/cncengraving_001/operation_manmual_11/page_009",
+            "SourceAssets/cncengraving_001/operation_manmual_11/page_010",
+            "SourceAssets/cncengraving_001/operation_manmual_11/page_011"
+          ],
+          "assetType": "pdfPages"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [
+        "cncengraving_001_left02",
+        "cncengraving_001_left",
+        "cncengraving_001_back",
+        "cncengraving_001_right",
+        "cncengraving_001_face",
+        "cncengraving_001_front"
+      ],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "必须佩戴护目镜，必要时佩戴防尘或听力防护。",
+            "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "必须佩戴护目镜，必要时佩戴防尘或听力防护。",
+            "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "lathe_001",
+      "equipmentId": "lathe_001",
+      "deviceName": "CNC Lathe",
+      "name": "CNC Lathe",
+      "nameCN": "数控车床",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。; 长条工件伸出过长会甩动，造成打击伤。; 切屑锋利且可能高温，徒手清理容易割伤或烫伤。; X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
+      "riskDescription": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。; 长条工件伸出过长会甩动，造成打击伤。; 切屑锋利且可能高温，徒手清理容易割伤或烫伤。; X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
+      "riskDescriptionCN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。；长条工件伸出过长会甩动，造成打击伤。；切屑锋利且可能高温，徒手清理容易割伤或烫伤。；X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
+      "operationRule": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。; 装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。; 按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。; 试运行或单段运行时观察刀具路径、声音和切屑状态。; 结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
+      "operationGuide": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。; 装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。; 按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。; 试运行或单段运行时观察刀具路径、声音和切屑状态。; 结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
+      "operationGuideCN": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。；装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。；按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。；试运行或单段运行时观察刀具路径、声音和切屑状态。；结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
+      "precautions": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。; 不得用手触摸旋转工件、卡盘或切屑。; 卡盘扳手使用后必须立即取下，不得留在卡盘上。; 程序、夹持、对刀不确定时不得启动自动加工。",
+      "precautionsCN": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。；不得用手触摸旋转工件、卡盘或切屑。；卡盘扳手使用后必须立即取下，不得留在卡盘上。；程序、夹持、对刀不确定时不得启动自动加工。",
+      "emergencyAction": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。; 按急停后不要伸手处理旋转件，必须等待完全停稳。; 切屑缠绕或刀具异常由老师处理，学生不得自行排故。; 割伤或烫伤时远离设备并按急救流程处理。",
+      "emergencyResponse": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。; 按急停后不要伸手处理旋转件，必须等待完全停稳。; 切屑缠绕或刀具异常由老师处理，学生不得自行排故。; 割伤或烫伤时远离设备并按急救流程处理。",
+      "emergencyResponseCN": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。；按急停后不要伸手处理旋转件，必须等待完全停稳。；切屑缠绕或刀具异常由老师处理，学生不得自行排故。；割伤或烫伤时远离设备并按急救流程处理。",
+      "trainingTip": "Learn the required safe-use workflow for CNC Lathe.",
+      "trainingTipCN": "学习数控车床的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId lathe_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/车床/开机.pdf",
+        "设备SOP/车床/关机.pdf",
+        "设备SOP/车床/X轴对刀.pdf",
+        "设备SOP/车床/Z轴对刀.pdf",
+        "设备SOP/车床/拷贝程序（U盘到设备）.pdf",
+        "设备SOP/车床/拷贝程序 (设备到U盘).pdf",
+        "设备SOP/车床/L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf",
+        "设备SOP/车床/编程说明书.PDF",
+        "operation manmual.pdf pp. 133-149 (CNC lathe tutorial)"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for CNC Lathe.",
+          "summaryCN": "本模块用于学习数控车床的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。",
+              "bodyCN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解开关机、X/Z 对刀、程序传输和加工监控。",
+              "bodyCN": "学生需要理解开关机、X/Z 对刀、程序传输和加工监控。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。",
+              "bodyCN": "车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for CNC Lathe.",
+          "summaryCN": "本模块用于学习数控车床的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。",
+              "bodyCN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "长条工件伸出过长会甩动，造成打击伤。",
+              "bodyCN": "长条工件伸出过长会甩动，造成打击伤。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "切屑锋利且可能高温，徒手清理容易割伤或烫伤。",
+              "bodyCN": "切屑锋利且可能高温，徒手清理容易割伤或烫伤。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
+              "bodyCN": "X/Z 对刀错误或程序错误会导致撞刀和工件飞出。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for CNC Lathe.",
+          "summaryCN": "本模块用于学习数控车床的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+              "bodyCN": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。",
+              "bodyCN": "装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。",
+              "bodyCN": "按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "试运行或单段运行时观察刀具路径、声音和切屑状态。",
+              "bodyCN": "试运行或单段运行时观察刀具路径、声音和切屑状态。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
+              "bodyCN": "结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for CNC Lathe.",
+          "summaryCN": "本模块用于学习数控车床的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。",
+              "bodyCN": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得用手触摸旋转工件、卡盘或切屑。",
+              "bodyCN": "不得用手触摸旋转工件、卡盘或切屑。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "卡盘扳手使用后必须立即取下，不得留在卡盘上。",
+              "bodyCN": "卡盘扳手使用后必须立即取下，不得留在卡盘上。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "程序、夹持、对刀不确定时不得启动自动加工。",
+              "bodyCN": "程序、夹持、对刀不确定时不得启动自动加工。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for CNC Lathe.",
+          "summaryCN": "本模块用于学习数控车床的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。",
+              "bodyCN": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "按急停后不要伸手处理旋转件，必须等待完全停稳。",
+              "bodyCN": "按急停后不要伸手处理旋转件，必须等待完全停稳。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "切屑缠绕或刀具异常由老师处理，学生不得自行排故。",
+              "bodyCN": "切屑缠绕或刀具异常由老师处理，学生不得自行排故。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "割伤或烫伤时远离设备并按急救流程处理。",
+              "bodyCN": "割伤或烫伤时远离设备并按急救流程处理。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "source_1",
+          "title": "开机.pdf",
+          "titleCN": "开机.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/开机.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/source_1/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_2",
+          "title": "关机.pdf",
+          "titleCN": "关机.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/关机.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/source_2/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "x_3",
+          "title": "X轴对刀.pdf",
+          "titleCN": "X轴对刀.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/X轴对刀.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/x_3/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "z_4",
+          "title": "Z轴对刀.pdf",
+          "titleCN": "Z轴对刀.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/Z轴对刀.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/z_4/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "u_5",
+          "title": "拷贝程序（U盘到设备）.pdf",
+          "titleCN": "拷贝程序（U盘到设备）.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/拷贝程序（U盘到设备）.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/u_5/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "u_6",
+          "title": "拷贝程序 (设备到U盘).pdf",
+          "titleCN": "拷贝程序 (设备到U盘).pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/拷贝程序 (设备到U盘).pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/u_6/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "l_25h_35h_45h_2022_3_22_110020283_1_7",
+          "title": "L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf",
+          "titleCN": "L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/L-25H-35H-45H数控车床使用说明书（发那科）2022.3.22（110020283）(1).pdf",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_001",
+            "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_002",
+            "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_003",
+            "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_004",
+            "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_005",
+            "SourceAssets/lathe_001/l_25h_35h_45h_2022_3_22_110020283_1_7/page_006"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_8",
+          "title": "编程说明书.PDF",
+          "titleCN": "编程说明书.PDF",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/车床/编程说明书.PDF",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/source_8/page_001",
+            "SourceAssets/lathe_001/source_8/page_002",
+            "SourceAssets/lathe_001/source_8/page_003",
+            "SourceAssets/lathe_001/source_8/page_004",
+            "SourceAssets/lathe_001/source_8/page_005",
+            "SourceAssets/lathe_001/source_8/page_006"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "operation_manmual_9",
+          "title": "operation manmual.pdf",
+          "titleCN": "operation manmual.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/operation manmual.pdf",
+          "pageRange": "133-149",
+          "pageImageResources": [
+            "SourceAssets/lathe_001/operation_manmual_9/page_133",
+            "SourceAssets/lathe_001/operation_manmual_9/page_134",
+            "SourceAssets/lathe_001/operation_manmual_9/page_135",
+            "SourceAssets/lathe_001/operation_manmual_9/page_136",
+            "SourceAssets/lathe_001/operation_manmual_9/page_137",
+            "SourceAssets/lathe_001/operation_manmual_9/page_138"
+          ],
+          "assetType": "pdfPages"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "严禁戴普通手套接近旋转部件，长发和袖口必须固定。",
+            "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "严禁戴普通手套接近旋转部件，长发和袖口必须固定。",
+            "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "beltsanding_001",
+      "equipmentId": "beltsanding_001",
+      "deviceName": "Belt Sander",
+      "name": "Belt Sander",
+      "nameCN": "砂带机",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "砂带高速运动可卷入手指、头发、袖口或挂绳。; 工件未握稳会被带走、弹出或突然改变方向。; 粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。; 长时间打磨会产生热量，工件边缘可能烫手或割手。",
+      "riskDescription": "砂带高速运动可卷入手指、头发、袖口或挂绳。; 工件未握稳会被带走、弹出或突然改变方向。; 粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。; 长时间打磨会产生热量，工件边缘可能烫手或割手。",
+      "riskDescriptionCN": "砂带高速运动可卷入手指、头发、袖口或挂绳。；工件未握稳会被带走、弹出或突然改变方向。；粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。；长时间打磨会产生热量，工件边缘可能烫手或割手。",
+      "operationRule": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。; 开启设备后等待砂带稳定运行，再将工件平稳接触砂带。; 自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。; 固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。; 结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
+      "operationGuide": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。; 开启设备后等待砂带稳定运行，再将工件平稳接触砂带。; 自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。; 固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。; 结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
+      "operationGuideCN": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。；开启设备后等待砂带稳定运行，再将工件平稳接触砂带。；自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。；固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。；结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
+      "precautions": "不得正对砂带站立，不得把手指靠近砂带接触区。; 不得打磨过小、过薄或无法稳定握持的工件。; 不得戴松散手套、挂绳或宽松袖口操作。; 出现砂带跑偏、异响或工件失控时立即关闭设备。",
+      "precautionsCN": "不得正对砂带站立，不得把手指靠近砂带接触区。；不得打磨过小、过薄或无法稳定握持的工件。；不得戴松散手套、挂绳或宽松袖口操作。；出现砂带跑偏、异响或工件失控时立即关闭设备。",
+      "emergencyAction": "工件被卷入或弹出时立即关闭电源并后退。; 砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。; 粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。; 人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
+      "emergencyResponse": "工件被卷入或弹出时立即关闭电源并后退。; 砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。; 粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。; 人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
+      "emergencyResponseCN": "工件被卷入或弹出时立即关闭电源并后退。；砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。；粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。；人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
+      "trainingTip": "Learn the required safe-use workflow for Belt Sander.",
+      "trainingTipCN": "学习砂带机的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId beltsanding_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/砂带机/砂带机SOP.pdf",
+        "设备SOP/砂带机/Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Belt Sander.",
+          "summaryCN": "本模块用于学习砂带机的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。",
+              "bodyCN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。",
+              "bodyCN": "学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。",
+              "bodyCN": "核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Belt Sander.",
+          "summaryCN": "本模块用于学习砂带机的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "砂带高速运动可卷入手指、头发、袖口或挂绳。",
+              "bodyCN": "砂带高速运动可卷入手指、头发、袖口或挂绳。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "工件未握稳会被带走、弹出或突然改变方向。",
+              "bodyCN": "工件未握稳会被带走、弹出或突然改变方向。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。",
+              "bodyCN": "粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "长时间打磨会产生热量，工件边缘可能烫手或割手。",
+              "bodyCN": "长时间打磨会产生热量，工件边缘可能烫手或割手。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Belt Sander.",
+          "summaryCN": "本模块用于学习砂带机的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+              "bodyCN": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "开启设备后等待砂带稳定运行，再将工件平稳接触砂带。",
+              "bodyCN": "开启设备后等待砂带稳定运行，再将工件平稳接触砂带。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。",
+              "bodyCN": "自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。",
+              "bodyCN": "固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
+              "bodyCN": "结束后关闭开关，等待砂带停止，再清理粉尘和工件。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Belt Sander.",
+          "summaryCN": "本模块用于学习砂带机的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "不得正对砂带站立，不得把手指靠近砂带接触区。",
+              "bodyCN": "不得正对砂带站立，不得把手指靠近砂带接触区。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得打磨过小、过薄或无法稳定握持的工件。",
+              "bodyCN": "不得打磨过小、过薄或无法稳定握持的工件。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "不得戴松散手套、挂绳或宽松袖口操作。",
+              "bodyCN": "不得戴松散手套、挂绳或宽松袖口操作。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "出现砂带跑偏、异响或工件失控时立即关闭设备。",
+              "bodyCN": "出现砂带跑偏、异响或工件失控时立即关闭设备。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Belt Sander.",
+          "summaryCN": "本模块用于学习砂带机的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "工件被卷入或弹出时立即关闭电源并后退。",
+              "bodyCN": "工件被卷入或弹出时立即关闭电源并后退。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。",
+              "bodyCN": "砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。",
+              "bodyCN": "粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
+              "bodyCN": "人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "sop_1",
+          "title": "砂带机SOP.pdf",
+          "titleCN": "砂带机SOP.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/砂带机/砂带机SOP.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/beltsanding_001/sop_1/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "y2mate_is_unboxing_and_using_my_new_luxter_disc_and_belt_san_2",
+          "title": "Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4",
+          "titleCN": "Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4",
+          "filePath": "LabSafetySources/beltsanding_001/y2mate_is_unboxing_and_using_my_new_luxter_disc_and_belt_sander_2ibnbxvnlxm_1080.mp4",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "video"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [
+        "beltsanding_001_face",
+        "beltsanding_001_left",
+        "beltsanding_001_back",
+        "beltsanding_001_right",
+        "beltsanding_001_up"
+      ],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "不得正对砂带站立，不得把手指靠近砂带接触区。",
+            "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "不得正对砂带站立，不得把手指靠近砂带接触区。",
+            "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "工件被卷入或弹出时立即关闭电源并后退。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "工件被卷入或弹出时立即关闭电源并后退。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "砂带高速运动可卷入手指、头发、袖口或挂绳。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "砂带高速运动可卷入手指、头发、袖口或挂绳。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "bench_drill_001",
+      "equipmentId": "bench_drill_001",
+      "deviceName": "Bench Drill",
+      "name": "Bench Drill",
+      "nameCN": "台钻",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "钻头旋转会卷入头发、袖口、手套或细长材料。; 工件未夹紧可能随钻头旋转并打伤操作者。; 钻屑锋利且可能发热，徒手清理容易割伤。; 钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
+      "riskDescription": "钻头旋转会卷入头发、袖口、手套或细长材料。; 工件未夹紧可能随钻头旋转并打伤操作者。; 钻屑锋利且可能发热，徒手清理容易割伤。; 钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
+      "riskDescriptionCN": "钻头旋转会卷入头发、袖口、手套或细长材料。；工件未夹紧可能随钻头旋转并打伤操作者。；钻屑锋利且可能发热，徒手清理容易割伤。；钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
+      "operationRule": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。; 将工件用台钳或夹具固定，不用手直接握持工件钻孔。; 启动后让钻头稳定旋转，垂直、均匀进给，不强压。; 钻孔过程中观察声音、振动和切屑，必要时退刀排屑。; 停机后等待钻头停止，用刷子清理钻屑并整理工位。",
+      "operationGuide": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。; 将工件用台钳或夹具固定，不用手直接握持工件钻孔。; 启动后让钻头稳定旋转，垂直、均匀进给，不强压。; 钻孔过程中观察声音、振动和切屑，必要时退刀排屑。; 停机后等待钻头停止，用刷子清理钻屑并整理工位。",
+      "operationGuideCN": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。；将工件用台钳或夹具固定，不用手直接握持工件钻孔。；启动后让钻头稳定旋转，垂直、均匀进给，不强压。；钻孔过程中观察声音、振动和切屑，必要时退刀排屑。；停机后等待钻头停止，用刷子清理钻屑并整理工位。",
+      "precautions": "严禁戴普通手套靠近旋转钻头。; 不得用手清理钻屑，不得边旋转边调整工件。; 钻夹头钥匙使用后必须取下。; 材料、钻头、转速或夹持方式不确定时先请老师确认。",
+      "precautionsCN": "严禁戴普通手套靠近旋转钻头。；不得用手清理钻屑，不得边旋转边调整工件。；钻夹头钥匙使用后必须取下。；材料、钻头、转速或夹持方式不确定时先请老师确认。",
+      "emergencyAction": "工件旋转、钻头卡死、断裂或异常振动时立即停机。; 停机后等待完全停止，再处理卡滞或取出工件。; 飞屑入眼或割伤时停止操作并按急救流程处理。; 设备异味、冒烟或电气异常时切断电源并报告。",
+      "emergencyResponse": "工件旋转、钻头卡死、断裂或异常振动时立即停机。; 停机后等待完全停止，再处理卡滞或取出工件。; 飞屑入眼或割伤时停止操作并按急救流程处理。; 设备异味、冒烟或电气异常时切断电源并报告。",
+      "emergencyResponseCN": "工件旋转、钻头卡死、断裂或异常振动时立即停机。；停机后等待完全停止，再处理卡滞或取出工件。；飞屑入眼或割伤时停止操作并按急救流程处理。；设备异味、冒烟或电气异常时切断电源并报告。",
+      "trainingTip": "Learn the required safe-use workflow for Bench Drill.",
+      "trainingTipCN": "学习台钻的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId bench_drill_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/台钻/台钻SOP.pdf",
+        "设备SOP/台钻/台钻.pdf"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Bench Drill.",
+          "summaryCN": "本模块用于学习台钻的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。",
+              "bodyCN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。",
+              "bodyCN": "学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "台钻看似简单，但旋转钻头和未夹紧工件是主要危险。",
+              "bodyCN": "台钻看似简单，但旋转钻头和未夹紧工件是主要危险。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Bench Drill.",
+          "summaryCN": "本模块用于学习台钻的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "钻头旋转会卷入头发、袖口、手套或细长材料。",
+              "bodyCN": "钻头旋转会卷入头发、袖口、手套或细长材料。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "工件未夹紧可能随钻头旋转并打伤操作者。",
+              "bodyCN": "工件未夹紧可能随钻头旋转并打伤操作者。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "钻屑锋利且可能发热，徒手清理容易割伤。",
+              "bodyCN": "钻屑锋利且可能发热，徒手清理容易割伤。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
+              "bodyCN": "钻头选择或转速不当会导致钻头折断、飞出或卡滞。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Bench Drill.",
+          "summaryCN": "本模块用于学习台钻的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+              "bodyCN": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "将工件用台钳或夹具固定，不用手直接握持工件钻孔。",
+              "bodyCN": "将工件用台钳或夹具固定，不用手直接握持工件钻孔。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "启动后让钻头稳定旋转，垂直、均匀进给，不强压。",
+              "bodyCN": "启动后让钻头稳定旋转，垂直、均匀进给，不强压。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "钻孔过程中观察声音、振动和切屑，必要时退刀排屑。",
+              "bodyCN": "钻孔过程中观察声音、振动和切屑，必要时退刀排屑。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "停机后等待钻头停止，用刷子清理钻屑并整理工位。",
+              "bodyCN": "停机后等待钻头停止，用刷子清理钻屑并整理工位。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Bench Drill.",
+          "summaryCN": "本模块用于学习台钻的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "严禁戴普通手套靠近旋转钻头。",
+              "bodyCN": "严禁戴普通手套靠近旋转钻头。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得用手清理钻屑，不得边旋转边调整工件。",
+              "bodyCN": "不得用手清理钻屑，不得边旋转边调整工件。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "钻夹头钥匙使用后必须取下。",
+              "bodyCN": "钻夹头钥匙使用后必须取下。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "材料、钻头、转速或夹持方式不确定时先请老师确认。",
+              "bodyCN": "材料、钻头、转速或夹持方式不确定时先请老师确认。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Bench Drill.",
+          "summaryCN": "本模块用于学习台钻的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "工件旋转、钻头卡死、断裂或异常振动时立即停机。",
+              "bodyCN": "工件旋转、钻头卡死、断裂或异常振动时立即停机。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "停机后等待完全停止，再处理卡滞或取出工件。",
+              "bodyCN": "停机后等待完全停止，再处理卡滞或取出工件。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "飞屑入眼或割伤时停止操作并按急救流程处理。",
+              "bodyCN": "飞屑入眼或割伤时停止操作并按急救流程处理。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "设备异味、冒烟或电气异常时切断电源并报告。",
+              "bodyCN": "设备异味、冒烟或电气异常时切断电源并报告。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "sop_1",
+          "title": "台钻SOP.pdf",
+          "titleCN": "台钻SOP.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/台钻/台钻SOP.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/bench_drill_001/sop_1/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "source_2",
+          "title": "台钻.pdf",
+          "titleCN": "台钻.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/台钻/台钻.pdf",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/bench_drill_001/source_2/page_001",
+            "SourceAssets/bench_drill_001/source_2/page_002",
+            "SourceAssets/bench_drill_001/source_2/page_003",
+            "SourceAssets/bench_drill_001/source_2/page_004",
+            "SourceAssets/bench_drill_001/source_2/page_005",
+            "SourceAssets/bench_drill_001/source_2/page_006"
+          ],
+          "assetType": "pdfPages"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "严禁戴普通手套靠近旋转钻头。",
+            "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "严禁戴普通手套靠近旋转钻头。",
+            "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "工件旋转、钻头卡死、断裂或异常振动时立即停机。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "工件旋转、钻头卡死、断裂或异常振动时立即停机。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "钻头旋转会卷入头发、袖口、手套或细长材料。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "钻头旋转会卷入头发、袖口、手套或细长材料。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "shearing_machine_001",
+      "equipmentId": "shearing_machine_001",
+      "deviceName": "Shearing Machine",
+      "name": "Shearing Machine",
+      "nameCN": "剪板机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。; 板材边缘锋利，搬运和定位时可能割伤。; 压料机构和后挡料运动可能夹伤手。; 多人协作时口令不清会导致误踩、误启动或板材失控。",
+      "riskDescription": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。; 板材边缘锋利，搬运和定位时可能割伤。; 压料机构和后挡料运动可能夹伤手。; 多人协作时口令不清会导致误踩、误启动或板材失控。",
+      "riskDescriptionCN": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。；板材边缘锋利，搬运和定位时可能割伤。；压料机构和后挡料运动可能夹伤手。；多人协作时口令不清会导致误踩、误启动或板材失控。",
+      "operationRule": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。; 按尺寸设置挡料，确认板材放置平整并与剪切线对齐。; 手离开危险区后再启动剪切，必要时由一人统一口令。; 剪切过程中观察板材移动，不用手伸入刀口或压料区。; 结束后清理边角料和锋利废料，关闭设备并整理工作区。",
+      "operationGuide": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。; 按尺寸设置挡料，确认板材放置平整并与剪切线对齐。; 手离开危险区后再启动剪切，必要时由一人统一口令。; 剪切过程中观察板材移动，不用手伸入刀口或压料区。; 结束后清理边角料和锋利废料，关闭设备并整理工作区。",
+      "operationGuideCN": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。；按尺寸设置挡料，确认板材放置平整并与剪切线对齐。；手离开危险区后再启动剪切，必要时由一人统一口令。；剪切过程中观察板材移动，不用手伸入刀口或压料区。；结束后清理边角料和锋利废料，关闭设备并整理工作区。",
+      "precautions": "不得绕过护栏或把手伸入压料、刀口区域。; 不得剪切超过设备能力或材料要求的板材。; 不得在口令不清、人员站位不安全时启动。; 搬运板材必须注意边缘锋利，必要时佩戴防割手套。",
+      "precautionsCN": "不得绕过护栏或把手伸入压料、刀口区域。；不得剪切超过设备能力或材料要求的板材。；不得在口令不清、人员站位不安全时启动。；搬运板材必须注意边缘锋利，必要时佩戴防割手套。",
+      "emergencyAction": "误启动、卡料、异常响声或板材偏移时立即停止。; 夹伤或割伤时停止设备，保持现场并呼叫老师处理。; 卡料不得强行拉拽，应由负责人按设备流程释放。; 电气或液压异常时切断电源并报告。",
+      "emergencyResponse": "误启动、卡料、异常响声或板材偏移时立即停止。; 夹伤或割伤时停止设备，保持现场并呼叫老师处理。; 卡料不得强行拉拽，应由负责人按设备流程释放。; 电气或液压异常时切断电源并报告。",
+      "emergencyResponseCN": "误启动、卡料、异常响声或板材偏移时立即停止。；夹伤或割伤时停止设备，保持现场并呼叫老师处理。；卡料不得强行拉拽，应由负责人按设备流程释放。；电气或液压异常时切断电源并报告。",
+      "trainingTip": "Learn the required safe-use workflow for Shearing Machine.",
+      "trainingTipCN": "学习剪板机的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId shearing_machine_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/剪板机/剪板机SOP.pdf",
+        "设备SOP/剪板机/4-1600剪板机使用说明书.pdf",
+        "设备SOP/剪板机/E21S使用说明.pdf"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Shearing Machine.",
+          "summaryCN": "本模块用于学习剪板机的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于板材直线剪切，依靠压料和刀口完成材料分离。",
+              "bodyCN": "用于板材直线剪切，依靠压料和刀口完成材料分离。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。",
+              "bodyCN": "学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "核心学习目标是保持手远离剪切线并确认板材定位。",
+              "bodyCN": "核心学习目标是保持手远离剪切线并确认板材定位。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Shearing Machine.",
+          "summaryCN": "本模块用于学习剪板机的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。",
+              "bodyCN": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "板材边缘锋利，搬运和定位时可能割伤。",
+              "bodyCN": "板材边缘锋利，搬运和定位时可能割伤。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "压料机构和后挡料运动可能夹伤手。",
+              "bodyCN": "压料机构和后挡料运动可能夹伤手。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "多人协作时口令不清会导致误踩、误启动或板材失控。",
+              "bodyCN": "多人协作时口令不清会导致误踩、误启动或板材失控。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Shearing Machine.",
+          "summaryCN": "本模块用于学习剪板机的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+              "bodyCN": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "按尺寸设置挡料，确认板材放置平整并与剪切线对齐。",
+              "bodyCN": "按尺寸设置挡料，确认板材放置平整并与剪切线对齐。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "手离开危险区后再启动剪切，必要时由一人统一口令。",
+              "bodyCN": "手离开危险区后再启动剪切，必要时由一人统一口令。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "剪切过程中观察板材移动，不用手伸入刀口或压料区。",
+              "bodyCN": "剪切过程中观察板材移动，不用手伸入刀口或压料区。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "结束后清理边角料和锋利废料，关闭设备并整理工作区。",
+              "bodyCN": "结束后清理边角料和锋利废料，关闭设备并整理工作区。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Shearing Machine.",
+          "summaryCN": "本模块用于学习剪板机的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "不得绕过护栏或把手伸入压料、刀口区域。",
+              "bodyCN": "不得绕过护栏或把手伸入压料、刀口区域。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得剪切超过设备能力或材料要求的板材。",
+              "bodyCN": "不得剪切超过设备能力或材料要求的板材。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "不得在口令不清、人员站位不安全时启动。",
+              "bodyCN": "不得在口令不清、人员站位不安全时启动。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "搬运板材必须注意边缘锋利，必要时佩戴防割手套。",
+              "bodyCN": "搬运板材必须注意边缘锋利，必要时佩戴防割手套。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Shearing Machine.",
+          "summaryCN": "本模块用于学习剪板机的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "误启动、卡料、异常响声或板材偏移时立即停止。",
+              "bodyCN": "误启动、卡料、异常响声或板材偏移时立即停止。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "夹伤或割伤时停止设备，保持现场并呼叫老师处理。",
+              "bodyCN": "夹伤或割伤时停止设备，保持现场并呼叫老师处理。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "卡料不得强行拉拽，应由负责人按设备流程释放。",
+              "bodyCN": "卡料不得强行拉拽，应由负责人按设备流程释放。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "电气或液压异常时切断电源并报告。",
+              "bodyCN": "电气或液压异常时切断电源并报告。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "sop_1",
+          "title": "剪板机SOP.pdf",
+          "titleCN": "剪板机SOP.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/剪板机/剪板机SOP.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/shearing_machine_001/sop_1/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "4_1600_2",
+          "title": "4-1600剪板机使用说明书.pdf",
+          "titleCN": "4-1600剪板机使用说明书.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/剪板机/4-1600剪板机使用说明书.pdf",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/shearing_machine_001/4_1600_2/page_001",
+            "SourceAssets/shearing_machine_001/4_1600_2/page_002",
+            "SourceAssets/shearing_machine_001/4_1600_2/page_003",
+            "SourceAssets/shearing_machine_001/4_1600_2/page_004",
+            "SourceAssets/shearing_machine_001/4_1600_2/page_005",
+            "SourceAssets/shearing_machine_001/4_1600_2/page_006"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "e21s_3",
+          "title": "E21S使用说明.pdf",
+          "titleCN": "E21S使用说明.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/剪板机/E21S使用说明.pdf",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/shearing_machine_001/e21s_3/page_001",
+            "SourceAssets/shearing_machine_001/e21s_3/page_002",
+            "SourceAssets/shearing_machine_001/e21s_3/page_003",
+            "SourceAssets/shearing_machine_001/e21s_3/page_004",
+            "SourceAssets/shearing_machine_001/e21s_3/page_005",
+            "SourceAssets/shearing_machine_001/e21s_3/page_006"
+          ],
+          "assetType": "pdfPages"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "不得绕过护栏或把手伸入压料、刀口区域。",
+            "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "不得绕过护栏或把手伸入压料、刀口区域。",
+            "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "误启动、卡料、异常响声或板材偏移时立即停止。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "误启动、卡料、异常响声或板材偏移时立即停止。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "press_brake_001",
+      "equipmentId": "press_brake_001",
+      "deviceName": "Press Brake",
+      "name": "Press Brake",
+      "nameCN": "折弯机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "上下模闭合会造成严重夹伤或压伤。; 板材折弯过程中可能上翘或回弹，打到手臂或身体。; 后挡料运动和板材定位可能夹伤手指。; 模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
+      "riskDescription": "上下模闭合会造成严重夹伤或压伤。; 板材折弯过程中可能上翘或回弹，打到手臂或身体。; 后挡料运动和板材定位可能夹伤手指。; 模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
+      "riskDescriptionCN": "上下模闭合会造成严重夹伤或压伤。；板材折弯过程中可能上翘或回弹，打到手臂或身体。；后挡料运动和板材定位可能夹伤手指。；模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
+      "operationRule": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。; 根据图纸或老师指令设置折弯参数和后挡料位置。; 放置板材时保持手离开模具闭合区，确认支撑稳定。; 启动折弯时观察板材上翘方向，不站在危险回弹路径上。; 完成后取出工件，检查角度，清理工作区并关闭设备。",
+      "operationGuide": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。; 根据图纸或老师指令设置折弯参数和后挡料位置。; 放置板材时保持手离开模具闭合区，确认支撑稳定。; 启动折弯时观察板材上翘方向，不站在危险回弹路径上。; 完成后取出工件，检查角度，清理工作区并关闭设备。",
+      "operationGuideCN": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。；根据图纸或老师指令设置折弯参数和后挡料位置。；放置板材时保持手离开模具闭合区，确认支撑稳定。；启动折弯时观察板材上翘方向，不站在危险回弹路径上。；完成后取出工件，检查角度，清理工作区并关闭设备。",
+      "precautions": "不得把手放在上下模之间，不得绕过光栅或防护。; 不得独自调整模具或关键参数。; 多人扶板时必须统一口令，未确认站位不得启动。; 材料厚度、模具或角度不确定时必须请老师确认。",
+      "precautionsCN": "不得把手放在上下模之间，不得绕过光栅或防护。；不得独自调整模具或关键参数。；多人扶板时必须统一口令，未确认站位不得启动。；材料厚度、模具或角度不确定时必须请老师确认。",
+      "emergencyAction": "夹手、板材失控、模具异常或报警时立即急停。; 急停后不要自行复位，应等待负责人检查。; 人员受伤时保持设备停止，协助脱离危险并报告。; 液压、电气或异味异常时切断电源并停止使用。",
+      "emergencyResponse": "夹手、板材失控、模具异常或报警时立即急停。; 急停后不要自行复位，应等待负责人检查。; 人员受伤时保持设备停止，协助脱离危险并报告。; 液压、电气或异味异常时切断电源并停止使用。",
+      "emergencyResponseCN": "夹手、板材失控、模具异常或报警时立即急停。；急停后不要自行复位，应等待负责人检查。；人员受伤时保持设备停止，协助脱离危险并报告。；液压、电气或异味异常时切断电源并停止使用。",
+      "trainingTip": "Learn the required safe-use workflow for Press Brake.",
+      "trainingTipCN": "学习折弯机的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId press_brake_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/折弯机/折弯机SOP.pdf",
+        "设备SOP/折弯机/中文安装操作说明书(1).pdf",
+        "设备SOP/折弯机/Dingtalk_20240415094244.jpg",
+        "设备SOP/折弯机/WeChat_20230209161432.mp4",
+        "设备SOP/折弯机/WeChat_20230209161439.mp4"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Press Brake.",
+          "summaryCN": "本模块用于学习折弯机的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。",
+              "bodyCN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。",
+              "bodyCN": "学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "重点是手部位置、板材支撑和启动口令。",
+              "bodyCN": "重点是手部位置、板材支撑和启动口令。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Press Brake.",
+          "summaryCN": "本模块用于学习折弯机的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "上下模闭合会造成严重夹伤或压伤。",
+              "bodyCN": "上下模闭合会造成严重夹伤或压伤。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "板材折弯过程中可能上翘或回弹，打到手臂或身体。",
+              "bodyCN": "板材折弯过程中可能上翘或回弹，打到手臂或身体。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "后挡料运动和板材定位可能夹伤手指。",
+              "bodyCN": "后挡料运动和板材定位可能夹伤手指。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
+              "bodyCN": "模具、参数或材料厚度不匹配会导致工件失控或设备损伤。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Press Brake.",
+          "summaryCN": "本模块用于学习折弯机的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+              "bodyCN": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "根据图纸或老师指令设置折弯参数和后挡料位置。",
+              "bodyCN": "根据图纸或老师指令设置折弯参数和后挡料位置。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "放置板材时保持手离开模具闭合区，确认支撑稳定。",
+              "bodyCN": "放置板材时保持手离开模具闭合区，确认支撑稳定。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "启动折弯时观察板材上翘方向，不站在危险回弹路径上。",
+              "bodyCN": "启动折弯时观察板材上翘方向，不站在危险回弹路径上。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "完成后取出工件，检查角度，清理工作区并关闭设备。",
+              "bodyCN": "完成后取出工件，检查角度，清理工作区并关闭设备。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Press Brake.",
+          "summaryCN": "本模块用于学习折弯机的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "不得把手放在上下模之间，不得绕过光栅或防护。",
+              "bodyCN": "不得把手放在上下模之间，不得绕过光栅或防护。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得独自调整模具或关键参数。",
+              "bodyCN": "不得独自调整模具或关键参数。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "多人扶板时必须统一口令，未确认站位不得启动。",
+              "bodyCN": "多人扶板时必须统一口令，未确认站位不得启动。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "材料厚度、模具或角度不确定时必须请老师确认。",
+              "bodyCN": "材料厚度、模具或角度不确定时必须请老师确认。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Press Brake.",
+          "summaryCN": "本模块用于学习折弯机的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "夹手、板材失控、模具异常或报警时立即急停。",
+              "bodyCN": "夹手、板材失控、模具异常或报警时立即急停。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "急停后不要自行复位，应等待负责人检查。",
+              "bodyCN": "急停后不要自行复位，应等待负责人检查。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "人员受伤时保持设备停止，协助脱离危险并报告。",
+              "bodyCN": "人员受伤时保持设备停止，协助脱离危险并报告。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "液压、电气或异味异常时切断电源并停止使用。",
+              "bodyCN": "液压、电气或异味异常时切断电源并停止使用。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "sop_1",
+          "title": "折弯机SOP.pdf",
+          "titleCN": "折弯机SOP.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/折弯机/折弯机SOP.pdf",
+          "pageRange": "1",
+          "pageImageResources": [
+            "SourceAssets/press_brake_001/sop_1/page_001"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "1_2",
+          "title": "中文安装操作说明书(1).pdf",
+          "titleCN": "中文安装操作说明书(1).pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/折弯机/中文安装操作说明书(1).pdf",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/press_brake_001/1_2/page_001",
+            "SourceAssets/press_brake_001/1_2/page_002",
+            "SourceAssets/press_brake_001/1_2/page_003",
+            "SourceAssets/press_brake_001/1_2/page_004",
+            "SourceAssets/press_brake_001/1_2/page_005",
+            "SourceAssets/press_brake_001/1_2/page_006"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "dingtalk_20240415094244_3",
+          "title": "Dingtalk_20240415094244.jpg",
+          "titleCN": "Dingtalk_20240415094244.jpg",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/折弯机/Dingtalk_20240415094244.jpg",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "image",
+          "resourcesPath": "SourceAssets/press_brake_001/dingtalk_20240415094244"
+        },
+        {
+          "assetId": "wechat_20230209161432_4",
+          "title": "WeChat_20230209161432.mp4",
+          "titleCN": "WeChat_20230209161432.mp4",
+          "filePath": "LabSafetySources/press_brake_001/wechat_20230209161432.mp4",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "video"
+        },
+        {
+          "assetId": "wechat_20230209161439_5",
+          "title": "WeChat_20230209161439.mp4",
+          "titleCN": "WeChat_20230209161439.mp4",
+          "filePath": "LabSafetySources/press_brake_001/wechat_20230209161439.mp4",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "video"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "不得把手放在上下模之间，不得绕过光栅或防护。",
+            "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "不得把手放在上下模之间，不得绕过光栅或防护。",
+            "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "夹手、板材失控、模具异常或报警时立即急停。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "夹手、板材失控、模具异常或报警时立即急停。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "上下模闭合会造成严重夹伤或压伤。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "上下模闭合会造成严重夹伤或压伤。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "die_cutting_machine_001",
+      "equipmentId": "die_cutting_machine_001",
+      "deviceName": "Die Cutting Machine",
+      "name": "Die Cutting Machine",
+      "nameCN": "模切机",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "压合区域存在夹伤、压伤风险。; 刀模或材料边缘锋利，取放时可能割伤。; 压力、模具或材料不匹配会导致模具损坏或材料飞出。; 误触启动按钮可能造成手部进入危险区域时动作。",
+      "riskDescription": "压合区域存在夹伤、压伤风险。; 刀模或材料边缘锋利，取放时可能割伤。; 压力、模具或材料不匹配会导致模具损坏或材料飞出。; 误触启动按钮可能造成手部进入危险区域时动作。",
+      "riskDescriptionCN": "压合区域存在夹伤、压伤风险。；刀模或材料边缘锋利，取放时可能割伤。；压力、模具或材料不匹配会导致模具损坏或材料飞出。；误触启动按钮可能造成手部进入危险区域时动作。",
+      "operationRule": "开机前检查急停、防护、工作台、刀模和材料位置。; 确认模具安装牢固，材料平整放置并完成定位。; 启动前双手离开压合区，观察设备动作是否平稳。; 加工后等待机构复位，再取出材料和废料。; 结束后按关机流程关闭并清理刀模、边角料和工作台。",
+      "operationGuide": "开机前检查急停、防护、工作台、刀模和材料位置。; 确认模具安装牢固，材料平整放置并完成定位。; 启动前双手离开压合区，观察设备动作是否平稳。; 加工后等待机构复位，再取出材料和废料。; 结束后按关机流程关闭并清理刀模、边角料和工作台。",
+      "operationGuideCN": "开机前检查急停、防护、工作台、刀模和材料位置。；确认模具安装牢固，材料平整放置并完成定位。；启动前双手离开压合区，观察设备动作是否平稳。；加工后等待机构复位，再取出材料和废料。；结束后按关机流程关闭并清理刀模、边角料和工作台。",
+      "precautions": "不得把手伸入压合区或在设备动作时调整材料。; 不得使用破损刀模或不适配材料。; 不得绕过双手/防护/急停等安全装置。; 清理废料前必须确认设备停止并复位。",
+      "precautionsCN": "不得把手伸入压合区或在设备动作时调整材料。；不得使用破损刀模或不适配材料。；不得绕过双手/防护/急停等安全装置。；清理废料前必须确认设备停止并复位。",
+      "emergencyAction": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。; 卡料不得强拉，应由负责人确认释放方式。; 割伤或压伤时停止设备并进行急救报告。; 电气异常或焦味时切断电源并停止使用。",
+      "emergencyResponse": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。; 卡料不得强拉，应由负责人确认释放方式。; 割伤或压伤时停止设备并进行急救报告。; 电气异常或焦味时切断电源并停止使用。",
+      "emergencyResponseCN": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。；卡料不得强拉，应由负责人确认释放方式。；割伤或压伤时停止设备并进行急救报告。；电气异常或焦味时切断电源并停止使用。",
+      "trainingTip": "Learn the required safe-use workflow for Die Cutting Machine.",
+      "trainingTipCN": "学习模切机的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId die_cutting_machine_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/模切机/模切机SOP.pdf",
+        "设备SOP/模切机/Open.xlsx",
+        "设备SOP/模切机/Close.xlsx"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Die Cutting Machine.",
+          "summaryCN": "本模块用于学习模切机的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。",
+              "bodyCN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解开机、定位、模具/材料检查和关机流程。",
+              "bodyCN": "学生需要理解开机、定位、模具/材料检查和关机流程。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "核心目标是远离压合区域并避免误启动。",
+              "bodyCN": "核心目标是远离压合区域并避免误启动。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Die Cutting Machine.",
+          "summaryCN": "本模块用于学习模切机的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "压合区域存在夹伤、压伤风险。",
+              "bodyCN": "压合区域存在夹伤、压伤风险。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "刀模或材料边缘锋利，取放时可能割伤。",
+              "bodyCN": "刀模或材料边缘锋利，取放时可能割伤。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "压力、模具或材料不匹配会导致模具损坏或材料飞出。",
+              "bodyCN": "压力、模具或材料不匹配会导致模具损坏或材料飞出。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "误触启动按钮可能造成手部进入危险区域时动作。",
+              "bodyCN": "误触启动按钮可能造成手部进入危险区域时动作。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Die Cutting Machine.",
+          "summaryCN": "本模块用于学习模切机的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "开机前检查急停、防护、工作台、刀模和材料位置。",
+              "bodyCN": "开机前检查急停、防护、工作台、刀模和材料位置。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "确认模具安装牢固，材料平整放置并完成定位。",
+              "bodyCN": "确认模具安装牢固，材料平整放置并完成定位。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "启动前双手离开压合区，观察设备动作是否平稳。",
+              "bodyCN": "启动前双手离开压合区，观察设备动作是否平稳。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "加工后等待机构复位，再取出材料和废料。",
+              "bodyCN": "加工后等待机构复位，再取出材料和废料。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "结束后按关机流程关闭并清理刀模、边角料和工作台。",
+              "bodyCN": "结束后按关机流程关闭并清理刀模、边角料和工作台。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Die Cutting Machine.",
+          "summaryCN": "本模块用于学习模切机的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "不得把手伸入压合区或在设备动作时调整材料。",
+              "bodyCN": "不得把手伸入压合区或在设备动作时调整材料。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得使用破损刀模或不适配材料。",
+              "bodyCN": "不得使用破损刀模或不适配材料。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "不得绕过双手/防护/急停等安全装置。",
+              "bodyCN": "不得绕过双手/防护/急停等安全装置。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "清理废料前必须确认设备停止并复位。",
+              "bodyCN": "清理废料前必须确认设备停止并复位。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Die Cutting Machine.",
+          "summaryCN": "本模块用于学习模切机的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。",
+              "bodyCN": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "卡料不得强拉，应由负责人确认释放方式。",
+              "bodyCN": "卡料不得强拉，应由负责人确认释放方式。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "割伤或压伤时停止设备并进行急救报告。",
+              "bodyCN": "割伤或压伤时停止设备并进行急救报告。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "电气异常或焦味时切断电源并停止使用。",
+              "bodyCN": "电气异常或焦味时切断电源并停止使用。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "sop_1",
+          "title": "模切机SOP.pdf",
+          "titleCN": "模切机SOP.pdf",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/模切机/模切机SOP.pdf",
+          "pageRange": "1-6",
+          "pageImageResources": [
+            "SourceAssets/die_cutting_machine_001/sop_1/page_001",
+            "SourceAssets/die_cutting_machine_001/sop_1/page_002",
+            "SourceAssets/die_cutting_machine_001/sop_1/page_003",
+            "SourceAssets/die_cutting_machine_001/sop_1/page_004",
+            "SourceAssets/die_cutting_machine_001/sop_1/page_005",
+            "SourceAssets/die_cutting_machine_001/sop_1/page_006"
+          ],
+          "assetType": "pdfPages"
+        },
+        {
+          "assetId": "open_2",
+          "title": "Open.xlsx",
+          "titleCN": "Open.xlsx",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/模切机/Open.xlsx",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "document"
+        },
+        {
+          "assetId": "close_3",
+          "title": "Close.xlsx",
+          "titleCN": "Close.xlsx",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/模切机/Close.xlsx",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "document"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "开机前检查急停、防护、工作台、刀模和材料位置。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "开机前检查急停、防护、工作台、刀模和材料位置。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "不得把手伸入压合区或在设备动作时调整材料。",
+            "开机前检查急停、防护、工作台、刀模和材料位置。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "不得把手伸入压合区或在设备动作时调整材料。",
+            "开机前检查急停、防护、工作台、刀模和材料位置。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "材料卡住、模具错位、异常声响或人员夹伤时立即急停。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "材料卡住、模具错位、异常声响或人员夹伤时立即急停。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "压合区域存在夹伤、压伤风险。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "压合区域存在夹伤、压伤风险。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "laser_marking_machine_001",
+      "equipmentId": "laser_marking_machine_001",
+      "deviceName": "Laser Marking Machine",
+      "name": "Laser Marking Machine",
+      "nameCN": "激光刻印机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "激光直射或反射可能伤害眼睛和皮肤。; 不适配材料可能产生有毒烟雾、异味或燃烧。; 焦距、功率或速度设置错误会导致标记失败或材料过热。; 排烟不足会让烟雾聚集在操作区域。",
+      "riskDescription": "激光直射或反射可能伤害眼睛和皮肤。; 不适配材料可能产生有毒烟雾、异味或燃烧。; 焦距、功率或速度设置错误会导致标记失败或材料过热。; 排烟不足会让烟雾聚集在操作区域。",
+      "riskDescriptionCN": "激光直射或反射可能伤害眼睛和皮肤。；不适配材料可能产生有毒烟雾、异味或燃烧。；焦距、功率或速度设置错误会导致标记失败或材料过热。；排烟不足会让烟雾聚集在操作区域。",
+      "operationRule": "操作前检查防护罩、排烟、急停、平台和材料类型。; 放置材料并调整焦距，导入或确认刻印文件。; 先低功率或小范围测试，确认位置、尺寸和效果。; 加工时保持防护关闭，观察烟雾、火星和材料状态。; 结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
+      "operationGuide": "操作前检查防护罩、排烟、急停、平台和材料类型。; 放置材料并调整焦距，导入或确认刻印文件。; 先低功率或小范围测试，确认位置、尺寸和效果。; 加工时保持防护关闭，观察烟雾、火星和材料状态。; 结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
+      "operationGuideCN": "操作前检查防护罩、排烟、急停、平台和材料类型。；放置材料并调整焦距，导入或确认刻印文件。；先低功率或小范围测试，确认位置、尺寸和效果。；加工时保持防护关闭，观察烟雾、火星和材料状态。；结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
+      "precautions": "不得直视激光光路，不得绕过防护罩或联锁。; 不得加工未知、含氯或可能产生有毒气体的材料。; 不得在无人看管时运行激光。; 发现烟雾异常、火星或异味时立即停止。",
+      "precautionsCN": "不得直视激光光路，不得绕过防护罩或联锁。；不得加工未知、含氯或可能产生有毒气体的材料。；不得在无人看管时运行激光。；发现烟雾异常、火星或异味时立即停止。",
+      "emergencyAction": "出现火星、明火、烟雾异常或设备报警时立即停止激光。; 小火源按实验室规定使用合适灭火器，人员保持安全距离。; 眼睛不适或疑似激光暴露时立即停止并报告。; 排烟或电气异常时切断设备并通知负责人。",
+      "emergencyResponse": "出现火星、明火、烟雾异常或设备报警时立即停止激光。; 小火源按实验室规定使用合适灭火器，人员保持安全距离。; 眼睛不适或疑似激光暴露时立即停止并报告。; 排烟或电气异常时切断设备并通知负责人。",
+      "emergencyResponseCN": "出现火星、明火、烟雾异常或设备报警时立即停止激光。；小火源按实验室规定使用合适灭火器，人员保持安全距离。；眼睛不适或疑似激光暴露时立即停止并报告。；排烟或电气异常时切断设备并通知负责人。",
+      "trainingTip": "Learn the required safe-use workflow for Laser Marking Machine.",
+      "trainingTipCN": "学习激光刻印机的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId laser_marking_machine_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/激光刻印机/要点.docx",
+        "设备SOP/激光刻印机/Open.xlsx",
+        "设备SOP/激光刻印机/Close.xlsx"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Laser Marking Machine.",
+          "summaryCN": "本模块用于学习激光刻印机的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于在材料表面进行激光标记、刻印或编码。",
+              "bodyCN": "用于在材料表面进行激光标记、刻印或编码。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解激光防护、焦距/平台设置、材料适配和排烟。",
+              "bodyCN": "学生需要理解激光防护、焦距/平台设置、材料适配和排烟。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "核心目标是防止眼部暴露、烟雾吸入和材料燃烧。",
+              "bodyCN": "核心目标是防止眼部暴露、烟雾吸入和材料燃烧。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Laser Marking Machine.",
+          "summaryCN": "本模块用于学习激光刻印机的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "激光直射或反射可能伤害眼睛和皮肤。",
+              "bodyCN": "激光直射或反射可能伤害眼睛和皮肤。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "不适配材料可能产生有毒烟雾、异味或燃烧。",
+              "bodyCN": "不适配材料可能产生有毒烟雾、异味或燃烧。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "焦距、功率或速度设置错误会导致标记失败或材料过热。",
+              "bodyCN": "焦距、功率或速度设置错误会导致标记失败或材料过热。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "排烟不足会让烟雾聚集在操作区域。",
+              "bodyCN": "排烟不足会让烟雾聚集在操作区域。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Laser Marking Machine.",
+          "summaryCN": "本模块用于学习激光刻印机的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "操作前检查防护罩、排烟、急停、平台和材料类型。",
+              "bodyCN": "操作前检查防护罩、排烟、急停、平台和材料类型。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "放置材料并调整焦距，导入或确认刻印文件。",
+              "bodyCN": "放置材料并调整焦距，导入或确认刻印文件。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "先低功率或小范围测试，确认位置、尺寸和效果。",
+              "bodyCN": "先低功率或小范围测试，确认位置、尺寸和效果。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "加工时保持防护关闭，观察烟雾、火星和材料状态。",
+              "bodyCN": "加工时保持防护关闭，观察烟雾、火星和材料状态。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
+              "bodyCN": "结束后等待烟雾排出，取出材料并关闭激光和排烟系统。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Laser Marking Machine.",
+          "summaryCN": "本模块用于学习激光刻印机的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "不得直视激光光路，不得绕过防护罩或联锁。",
+              "bodyCN": "不得直视激光光路，不得绕过防护罩或联锁。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得加工未知、含氯或可能产生有毒气体的材料。",
+              "bodyCN": "不得加工未知、含氯或可能产生有毒气体的材料。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "不得在无人看管时运行激光。",
+              "bodyCN": "不得在无人看管时运行激光。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "发现烟雾异常、火星或异味时立即停止。",
+              "bodyCN": "发现烟雾异常、火星或异味时立即停止。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Laser Marking Machine.",
+          "summaryCN": "本模块用于学习激光刻印机的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "出现火星、明火、烟雾异常或设备报警时立即停止激光。",
+              "bodyCN": "出现火星、明火、烟雾异常或设备报警时立即停止激光。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "小火源按实验室规定使用合适灭火器，人员保持安全距离。",
+              "bodyCN": "小火源按实验室规定使用合适灭火器，人员保持安全距离。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "眼睛不适或疑似激光暴露时立即停止并报告。",
+              "bodyCN": "眼睛不适或疑似激光暴露时立即停止并报告。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "排烟或电气异常时切断设备并通知负责人。",
+              "bodyCN": "排烟或电气异常时切断设备并通知负责人。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "source_1",
+          "title": "要点.docx",
+          "titleCN": "要点.docx",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/激光刻印机/要点.docx",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "document"
+        },
+        {
+          "assetId": "open_2",
+          "title": "Open.xlsx",
+          "titleCN": "Open.xlsx",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/激光刻印机/Open.xlsx",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "document"
+        },
+        {
+          "assetId": "close_3",
+          "title": "Close.xlsx",
+          "titleCN": "Close.xlsx",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/激光刻印机/Close.xlsx",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "document"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "操作前检查防护罩、排烟、急停、平台和材料类型。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "操作前检查防护罩、排烟、急停、平台和材料类型。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "不得直视激光光路，不得绕过防护罩或联锁。",
+            "操作前检查防护罩、排烟、急停、平台和材料类型。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "不得直视激光光路，不得绕过防护罩或联锁。",
+            "操作前检查防护罩、排烟、急停、平台和材料类型。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "出现火星、明火、烟雾异常或设备报警时立即停止激光。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "出现火星、明火、烟雾异常或设备报警时立即停止激光。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "激光直射或反射可能伤害眼睛和皮肤。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "激光直射或反射可能伤害眼睛和皮肤。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "dust_collector_001",
+      "equipmentId": "dust_collector_001",
+      "deviceName": "Industrial Dust Collector / Vacuum",
+      "name": "Industrial Dust Collector / Vacuum",
+      "nameCN": "工业集尘器 / 吸尘器",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。; 滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。; 吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。; 电源线、软管和地面杂物可能造成绊倒。",
+      "riskDescription": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。; 滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。; 吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。; 电源线、软管和地面杂物可能造成绊倒。",
+      "riskDescriptionCN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。；滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。；吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。；电源线、软管和地面杂物可能造成绊倒。",
+      "operationRule": "使用前检查电源线、软管、滤芯、集尘桶和连接口。; 确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。; 启动后观察吸力和异常噪声，保持软管顺畅不堵塞。; 使用过程中避免软管缠绕脚下或靠近运动部件。; 结束后关闭设备，清理集尘桶或滤芯并整理软管。",
+      "operationGuide": "使用前检查电源线、软管、滤芯、集尘桶和连接口。; 确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。; 启动后观察吸力和异常噪声，保持软管顺畅不堵塞。; 使用过程中避免软管缠绕脚下或靠近运动部件。; 结束后关闭设备，清理集尘桶或滤芯并整理软管。",
+      "operationGuideCN": "使用前检查电源线、软管、滤芯、集尘桶和连接口。；确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。；启动后观察吸力和异常噪声，保持软管顺畅不堵塞。；使用过程中避免软管缠绕脚下或靠近运动部件。；结束后关闭设备，清理集尘桶或滤芯并整理软管。",
+      "precautions": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。; 不得在滤芯缺失、破损或桶满时继续使用。; 清理粉尘时佩戴合适防护，避免二次扬尘。; 设备异常发热、异味或吸力明显下降时停止使用。",
+      "precautionsCN": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。；不得在滤芯缺失、破损或桶满时继续使用。；清理粉尘时佩戴合适防护，避免二次扬尘。；设备异常发热、异味或吸力明显下降时停止使用。",
+      "emergencyAction": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。; 粉尘大量外泄时停止相关加工并通风清理。; 人员吸入不适或眼部刺激时离开现场并报告。; 疑似火源时远离设备并按实验室消防流程处理。",
+      "emergencyResponse": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。; 粉尘大量外泄时停止相关加工并通风清理。; 人员吸入不适或眼部刺激时离开现场并报告。; 疑似火源时远离设备并按实验室消防流程处理。",
+      "emergencyResponseCN": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。；粉尘大量外泄时停止相关加工并通风清理。；人员吸入不适或眼部刺激时离开现场并报告。；疑似火源时远离设备并按实验室消防流程处理。",
+      "trainingTip": "Learn the required safe-use workflow for Industrial Dust Collector / Vacuum.",
+      "trainingTipCN": "学习工业集尘器 / 吸尘器的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId dust_collector_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/吸尘器/欧曼克集尘器FC说明书 .doc",
+        "设备SOP/吸尘器/欧曼克5400F吸尘器说明书.doc",
+        "设备SOP/吸尘器/WeChat_20230209160407.mp4",
+        "设备SOP/吸尘器/WeChat_20230209160412.mp4"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Industrial Dust Collector / Vacuum.",
+          "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。",
+              "bodyCN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。",
+              "bodyCN": "学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。",
+              "bodyCN": "核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Industrial Dust Collector / Vacuum.",
+          "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。",
+              "bodyCN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。",
+              "bodyCN": "滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。",
+              "bodyCN": "吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "电源线、软管和地面杂物可能造成绊倒。",
+              "bodyCN": "电源线、软管和地面杂物可能造成绊倒。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Industrial Dust Collector / Vacuum.",
+          "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "使用前检查电源线、软管、滤芯、集尘桶和连接口。",
+              "bodyCN": "使用前检查电源线、软管、滤芯、集尘桶和连接口。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。",
+              "bodyCN": "确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "启动后观察吸力和异常噪声，保持软管顺畅不堵塞。",
+              "bodyCN": "启动后观察吸力和异常噪声，保持软管顺畅不堵塞。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "使用过程中避免软管缠绕脚下或靠近运动部件。",
+              "bodyCN": "使用过程中避免软管缠绕脚下或靠近运动部件。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "结束后关闭设备，清理集尘桶或滤芯并整理软管。",
+              "bodyCN": "结束后关闭设备，清理集尘桶或滤芯并整理软管。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Industrial Dust Collector / Vacuum.",
+          "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。",
+              "bodyCN": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得在滤芯缺失、破损或桶满时继续使用。",
+              "bodyCN": "不得在滤芯缺失、破损或桶满时继续使用。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "清理粉尘时佩戴合适防护，避免二次扬尘。",
+              "bodyCN": "清理粉尘时佩戴合适防护，避免二次扬尘。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "设备异常发热、异味或吸力明显下降时停止使用。",
+              "bodyCN": "设备异常发热、异味或吸力明显下降时停止使用。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Industrial Dust Collector / Vacuum.",
+          "summaryCN": "本模块用于学习工业集尘器 / 吸尘器的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。",
+              "bodyCN": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "粉尘大量外泄时停止相关加工并通风清理。",
+              "bodyCN": "粉尘大量外泄时停止相关加工并通风清理。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "人员吸入不适或眼部刺激时离开现场并报告。",
+              "bodyCN": "人员吸入不适或眼部刺激时离开现场并报告。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "疑似火源时远离设备并按实验室消防流程处理。",
+              "bodyCN": "疑似火源时远离设备并按实验室消防流程处理。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "fc_1",
+          "title": "欧曼克集尘器FC说明书 .doc",
+          "titleCN": "欧曼克集尘器FC说明书 .doc",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/吸尘器/欧曼克集尘器FC说明书 .doc",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "document"
+        },
+        {
+          "assetId": "5400f_2",
+          "title": "欧曼克5400F吸尘器说明书.doc",
+          "titleCN": "欧曼克5400F吸尘器说明书.doc",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/吸尘器/欧曼克5400F吸尘器说明书.doc",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "document"
+        },
+        {
+          "assetId": "wechat_20230209160407_3",
+          "title": "WeChat_20230209160407.mp4",
+          "titleCN": "WeChat_20230209160407.mp4",
+          "filePath": "LabSafetySources/dust_collector_001/wechat_20230209160407.mp4",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "video"
+        },
+        {
+          "assetId": "wechat_20230209160412_4",
+          "title": "WeChat_20230209160412.mp4",
+          "titleCN": "WeChat_20230209160412.mp4",
+          "filePath": "LabSafetySources/dust_collector_001/wechat_20230209160412.mp4",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "video"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "使用前检查电源线、软管、滤芯、集尘桶和连接口。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "使用前检查电源线、软管、滤芯、集尘桶和连接口。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。",
+            "使用前检查电源线、软管、滤芯、集尘桶和连接口。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。",
+            "使用前检查电源线、软管、滤芯、集尘桶和连接口。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "tapping_drilling_machine_001",
+      "equipmentId": "tapping_drilling_machine_001",
+      "deviceName": "Tapping and Drilling Machine",
+      "name": "Tapping and Drilling Machine",
+      "nameCN": "攻钻一体机",
+      "riskLevel": "Medium",
+      "riskLevelCN": "中",
+      "risk": "旋转钻头或丝锥可能卷入头发、袖口或手套。; 工件未夹紧会旋转或甩出，造成打击伤。; 丝锥受力不均、转速不当或缺少润滑会折断。; 切屑锋利且可能发热，徒手清理容易割伤。",
+      "riskDescription": "旋转钻头或丝锥可能卷入头发、袖口或手套。; 工件未夹紧会旋转或甩出，造成打击伤。; 丝锥受力不均、转速不当或缺少润滑会折断。; 切屑锋利且可能发热，徒手清理容易割伤。",
+      "riskDescriptionCN": "旋转钻头或丝锥可能卷入头发、袖口或手套。；工件未夹紧会旋转或甩出，造成打击伤。；丝锥受力不均、转速不当或缺少润滑会折断。；切屑锋利且可能发热，徒手清理容易割伤。",
+      "operationRule": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。; 选择合适钻头或丝锥，检查安装牢固并对准加工位置。; 钻孔或攻丝时保持工件固定，均匀进给，不强压。; 攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。; 结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
+      "operationGuide": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。; 选择合适钻头或丝锥，检查安装牢固并对准加工位置。; 钻孔或攻丝时保持工件固定，均匀进给，不强压。; 攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。; 结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
+      "operationGuideCN": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。；选择合适钻头或丝锥，检查安装牢固并对准加工位置。；钻孔或攻丝时保持工件固定，均匀进给，不强压。；攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。；结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
+      "precautions": "不得戴普通手套接近旋转部件，不得手持小工件加工。; 不得超出转速表或老师指示的范围。; 不得在设备旋转时调整夹具、清理切屑或测量。; 丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。",
+      "precautionsCN": "不得戴普通手套接近旋转部件，不得手持小工件加工。；不得超出转速表或老师指示的范围。；不得在设备旋转时调整夹具、清理切屑或测量。；丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。",
+      "emergencyAction": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。; 切屑缠绕时等待完全停止，用工具清理。; 割伤、夹伤或飞屑入眼时停止操作并进行急救报告。; 电气异常或焦味时切断电源并通知负责人。",
+      "emergencyResponse": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。; 切屑缠绕时等待完全停止，用工具清理。; 割伤、夹伤或飞屑入眼时停止操作并进行急救报告。; 电气异常或焦味时切断电源并通知负责人。",
+      "emergencyResponseCN": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。；切屑缠绕时等待完全停止，用工具清理。；割伤、夹伤或飞屑入眼时停止操作并进行急救报告。；电气异常或焦味时切断电源并通知负责人。",
+      "trainingTip": "Learn the required safe-use workflow for Tapping and Drilling Machine.",
+      "trainingTipCN": "学习攻钻一体机的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId tapping_drilling_machine_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/攻钻一体机/攻丝的转速表.xls"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Tapping and Drilling Machine.",
+          "summaryCN": "本模块用于学习攻钻一体机的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。",
+              "bodyCN": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。",
+              "bodyCN": "学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "核心目标是避免旋转卷入、工件松动和丝锥折断。",
+              "bodyCN": "核心目标是避免旋转卷入、工件松动和丝锥折断。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Tapping and Drilling Machine.",
+          "summaryCN": "本模块用于学习攻钻一体机的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "旋转钻头或丝锥可能卷入头发、袖口或手套。",
+              "bodyCN": "旋转钻头或丝锥可能卷入头发、袖口或手套。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "工件未夹紧会旋转或甩出，造成打击伤。",
+              "bodyCN": "工件未夹紧会旋转或甩出，造成打击伤。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "丝锥受力不均、转速不当或缺少润滑会折断。",
+              "bodyCN": "丝锥受力不均、转速不当或缺少润滑会折断。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "切屑锋利且可能发热，徒手清理容易割伤。",
+              "bodyCN": "切屑锋利且可能发热，徒手清理容易割伤。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Tapping and Drilling Machine.",
+          "summaryCN": "本模块用于学习攻钻一体机的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。",
+              "bodyCN": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "选择合适钻头或丝锥，检查安装牢固并对准加工位置。",
+              "bodyCN": "选择合适钻头或丝锥，检查安装牢固并对准加工位置。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "钻孔或攻丝时保持工件固定，均匀进给，不强压。",
+              "bodyCN": "钻孔或攻丝时保持工件固定，均匀进给，不强压。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。",
+              "bodyCN": "攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
+              "bodyCN": "结束后停机，等待旋转停止，用刷子清理切屑并整理工具。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Tapping and Drilling Machine.",
+          "summaryCN": "本模块用于学习攻钻一体机的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "不得戴普通手套接近旋转部件，不得手持小工件加工。",
+              "bodyCN": "不得戴普通手套接近旋转部件，不得手持小工件加工。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得超出转速表或老师指示的范围。",
+              "bodyCN": "不得超出转速表或老师指示的范围。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "不得在设备旋转时调整夹具、清理切屑或测量。",
+              "bodyCN": "不得在设备旋转时调整夹具、清理切屑或测量。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。",
+              "bodyCN": "丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Tapping and Drilling Machine.",
+          "summaryCN": "本模块用于学习攻钻一体机的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。",
+              "bodyCN": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "切屑缠绕时等待完全停止，用工具清理。",
+              "bodyCN": "切屑缠绕时等待完全停止，用工具清理。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "割伤、夹伤或飞屑入眼时停止操作并进行急救报告。",
+              "bodyCN": "割伤、夹伤或飞屑入眼时停止操作并进行急救报告。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "电气异常或焦味时切断电源并通知负责人。",
+              "bodyCN": "电气异常或焦味时切断电源并通知负责人。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "source_1",
+          "title": "攻丝的转速表.xls",
+          "titleCN": "攻丝的转速表.xls",
+          "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/攻钻一体机/攻丝的转速表.xls",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "document"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "不得戴普通手套接近旋转部件，不得手持小工件加工。",
+            "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "不得戴普通手套接近旋转部件，不得手持小工件加工。",
+            "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "旋转钻头或丝锥可能卷入头发、袖口或手套。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "旋转钻头或丝锥可能卷入头发、袖口或手套。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
+    },
+    {
+      "deviceId": "angle_grinder_001",
+      "equipmentId": "angle_grinder_001",
+      "deviceName": "Angle Grinder",
+      "name": "Angle Grinder",
+      "nameCN": "角磨机",
+      "riskLevel": "High",
+      "riskLevelCN": "高",
+      "risk": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。; 反弹会让工具突然失控，造成割伤或打击伤。; 火花、粉尘和噪声会影响眼睛、呼吸和听力。; 电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
+      "riskDescription": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。; 反弹会让工具突然失控，造成割伤或打击伤。; 火花、粉尘和噪声会影响眼睛、呼吸和听力。; 电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
+      "riskDescriptionCN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。；反弹会让工具突然失控，造成割伤或打击伤。；火花、粉尘和噪声会影响眼睛、呼吸和听力。；电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
+      "operationRule": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。; 确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。; 固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。; 双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。; 切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
+      "operationGuide": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。; 确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。; 固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。; 双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。; 切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
+      "operationGuideCN": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。；确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。；固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。；双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。；切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
+      "precautions": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。; 不得手持小工件切割，不得站在砂轮正前方。; 不得用切割片侧面打磨或用错误方向强行推进。; 不得在潮湿、有易燃物或旁人靠近火花方向时操作。",
+      "precautionsCN": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。；不得手持小工件切割，不得站在砂轮正前方。；不得用切割片侧面打磨或用错误方向强行推进。；不得在潮湿、有易燃物或旁人靠近火花方向时操作。",
+      "emergencyAction": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。; 砂轮未停稳前不得触碰或放下工具。; 发生割伤、飞溅入眼或疑似触电时立即停止并呼救。; 火花引燃材料时按消防流程处置，禁止冒险继续操作。",
+      "emergencyResponse": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。; 砂轮未停稳前不得触碰或放下工具。; 发生割伤、飞溅入眼或疑似触电时立即停止并呼救。; 火花引燃材料时按消防流程处置，禁止冒险继续操作。",
+      "emergencyResponseCN": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。；砂轮未停稳前不得触碰或放下工具。；发生割伤、飞溅入眼或疑似触电时立即停止并呼救。；火花引燃材料时按消防流程处置，禁止冒险继续操作。",
+      "trainingTip": "Learn the required safe-use workflow for Angle Grinder.",
+      "trainingTipCN": "学习角磨机的安全使用流程。",
+      "assessmentPlaceholder": "What should be confirmed first before using this equipment?",
+      "assessmentPlaceholderCN": "使用该设备前，第一步最应该确认什么？",
+      "aiContextNote": "Use only content for equipmentId angle_grinder_001 unless the user explicitly names another equipment.",
+      "sourceDocuments": [
+        "设备SOP/角磨机/角磨机的基础知识、砂轮、安全使用方法和应用.mp4"
+      ],
+      "learningModules": [
+        {
+          "moduleId": "overview",
+          "title": "Equipment Basics",
+          "titleCN": "设备认知",
+          "summary": "This module explains equipment basics for Angle Grinder.",
+          "summaryCN": "本模块用于学习角磨机的设备认知。",
+          "points": [
+            {
+              "title": "学习目标 1",
+              "titleCN": "学习目标 1",
+              "body": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。",
+              "bodyCN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。"
+            },
+            {
+              "title": "学习目标 2",
+              "titleCN": "学习目标 2",
+              "body": "学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。",
+              "bodyCN": "学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。"
+            },
+            {
+              "title": "学习目标 3",
+              "titleCN": "学习目标 3",
+              "body": "核心目标是防止砂轮爆裂、反弹、飞溅和触电。",
+              "bodyCN": "核心目标是防止砂轮爆裂、反弹、飞溅和触电。"
+            }
+          ]
+        },
+        {
+          "moduleId": "risks",
+          "title": "Risk Recognition",
+          "titleCN": "风险识别",
+          "summary": "This module explains risk recognition for Angle Grinder.",
+          "summaryCN": "本模块用于学习角磨机的风险识别。",
+          "points": [
+            {
+              "title": "主要风险 1",
+              "titleCN": "主要风险 1",
+              "body": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。",
+              "bodyCN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。"
+            },
+            {
+              "title": "主要风险 2",
+              "titleCN": "主要风险 2",
+              "body": "反弹会让工具突然失控，造成割伤或打击伤。",
+              "bodyCN": "反弹会让工具突然失控，造成割伤或打击伤。"
+            },
+            {
+              "title": "主要风险 3",
+              "titleCN": "主要风险 3",
+              "body": "火花、粉尘和噪声会影响眼睛、呼吸和听力。",
+              "bodyCN": "火花、粉尘和噪声会影响眼睛、呼吸和听力。"
+            },
+            {
+              "title": "主要风险 4",
+              "titleCN": "主要风险 4",
+              "body": "电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
+              "bodyCN": "电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。"
+            }
+          ]
+        },
+        {
+          "moduleId": "workflow",
+          "title": "Workflow",
+          "titleCN": "操作流程",
+          "summary": "This module explains workflow for Angle Grinder.",
+          "summaryCN": "本模块用于学习角磨机的操作流程。",
+          "points": [
+            {
+              "title": "操作步骤 1",
+              "titleCN": "操作步骤 1",
+              "body": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+              "bodyCN": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。"
+            },
+            {
+              "title": "操作步骤 2",
+              "titleCN": "操作步骤 2",
+              "body": "确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。",
+              "bodyCN": "确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。"
+            },
+            {
+              "title": "操作步骤 3",
+              "titleCN": "操作步骤 3",
+              "body": "固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。",
+              "bodyCN": "固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。"
+            },
+            {
+              "title": "操作步骤 4",
+              "titleCN": "操作步骤 4",
+              "body": "双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。",
+              "bodyCN": "双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。"
+            },
+            {
+              "title": "操作步骤 5",
+              "titleCN": "操作步骤 5",
+              "body": "切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
+              "bodyCN": "切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。"
+            }
+          ]
+        },
+        {
+          "moduleId": "safety_rules",
+          "title": "Safety Rules",
+          "titleCN": "安全规则",
+          "summary": "This module explains safety rules for Angle Grinder.",
+          "summaryCN": "本模块用于学习角磨机的安全规则。",
+          "points": [
+            {
+              "title": "安全规则 1",
+              "titleCN": "安全规则 1",
+              "body": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。",
+              "bodyCN": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。"
+            },
+            {
+              "title": "安全规则 2",
+              "titleCN": "安全规则 2",
+              "body": "不得手持小工件切割，不得站在砂轮正前方。",
+              "bodyCN": "不得手持小工件切割，不得站在砂轮正前方。"
+            },
+            {
+              "title": "安全规则 3",
+              "titleCN": "安全规则 3",
+              "body": "不得用切割片侧面打磨或用错误方向强行推进。",
+              "bodyCN": "不得用切割片侧面打磨或用错误方向强行推进。"
+            },
+            {
+              "title": "安全规则 4",
+              "titleCN": "安全规则 4",
+              "body": "不得在潮湿、有易燃物或旁人靠近火花方向时操作。",
+              "bodyCN": "不得在潮湿、有易燃物或旁人靠近火花方向时操作。"
+            }
+          ]
+        },
+        {
+          "moduleId": "emergency",
+          "title": "Emergency Response",
+          "titleCN": "应急处置",
+          "summary": "This module explains emergency response for Angle Grinder.",
+          "summaryCN": "本模块用于学习角磨机的应急处置。",
+          "points": [
+            {
+              "title": "应急处置 1",
+              "titleCN": "应急处置 1",
+              "body": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。",
+              "bodyCN": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。"
+            },
+            {
+              "title": "应急处置 2",
+              "titleCN": "应急处置 2",
+              "body": "砂轮未停稳前不得触碰或放下工具。",
+              "bodyCN": "砂轮未停稳前不得触碰或放下工具。"
+            },
+            {
+              "title": "应急处置 3",
+              "titleCN": "应急处置 3",
+              "body": "发生割伤、飞溅入眼或疑似触电时立即停止并呼救。",
+              "bodyCN": "发生割伤、飞溅入眼或疑似触电时立即停止并呼救。"
+            },
+            {
+              "title": "应急处置 4",
+              "titleCN": "应急处置 4",
+              "body": "火花引燃材料时按消防流程处置，禁止冒险继续操作。",
+              "bodyCN": "火花引燃材料时按消防流程处置，禁止冒险继续操作。"
+            }
+          ]
+        }
+      ],
+      "sourceAssets": [
+        {
+          "assetId": "source_1",
+          "title": "角磨机的基础知识、砂轮、安全使用方法和应用.mp4",
+          "titleCN": "角磨机的基础知识、砂轮、安全使用方法和应用.mp4",
+          "filePath": "LabSafetySources/angle_grinder_001/video.mp4",
+          "pageRange": "",
+          "pageImageResources": [],
+          "assetType": "video"
+        }
+      ],
+      "isDemoPlaceholder": false,
+      "isReferenceOnly": false,
+      "targetNames": [],
+      "quizQuestions": [
+        {
+          "question": "What should be confirmed first before using this equipment?",
+          "questionCN": "使用该设备前，第一步最应该确认什么？",
+          "options": [
+            "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "optionsCN": [
+            "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+            "只看设备外观即可",
+            "可以直接启动，无需检查"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "操作前确认防护、工件/材料、工具和环境状态。",
+          "explanationCN": "操作前确认防护、工件/材料、工具和环境状态。"
+        },
+        {
+          "question": "Which action is forbidden?",
+          "questionCN": "哪个行为属于禁止行为？",
+          "options": [
+            "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。",
+            "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+            "先确认风险再操作"
+          ],
+          "optionsCN": [
+            "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。",
+            "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+            "先确认风险再操作"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "禁止行为通常会绕过防护或让身体进入危险区。",
+          "explanationCN": "禁止行为通常会绕过防护或让身体进入危险区。"
+        },
+        {
+          "question": "What should you do if abnormal noise, vibration, or alarm occurs?",
+          "questionCN": "出现异常声音、振动或报警时应如何处理？",
+          "options": [
+            "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "optionsCN": [
+            "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。",
+            "继续观察一会儿",
+            "提高速度让设备稳定"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "异常是停止信号，应先停止并报告。",
+          "explanationCN": "异常是停止信号，应先停止并报告。"
+        },
+        {
+          "question": "Why must the workpiece be stable or clamped?",
+          "questionCN": "为什么必须保持工件稳定或夹紧？",
+          "options": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "optionsCN": [
+            "避免工件移动、弹出或导致工具/刀具损坏",
+            "为了让设备更响",
+            "为了缩短清理时间"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "工件稳定是防止夹伤、飞出和加工事故的基础。",
+          "explanationCN": "工件稳定是防止夹伤、飞出和加工事故的基础。"
+        },
+        {
+          "question": "What is the key risk to control for this equipment?",
+          "questionCN": "本设备最需要重点防范的风险是什么？",
+          "options": [
+            "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "optionsCN": [
+            "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。",
+            "设备颜色是否统一",
+            "按钮标签是否好看"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "题目对应本设备最核心的危险源。",
+          "explanationCN": "题目对应本设备最核心的危险源。"
+        }
+      ]
     }
   ]
 }

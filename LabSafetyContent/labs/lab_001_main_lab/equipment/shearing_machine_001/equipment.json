@@ -1,9 +1,9 @@
 {
   "id": "shearing_machine_001",
-  "displayNameEN": "Hydraulic Shearing Machine",
+  "displayNameEN": "Shearing Machine",
   "displayNameCN": "剪板机",
   "category": "large_instrument",
-  "model": "QC11K 4x1600 / E21S controller",
+  "model": "4-1600 剪板机",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -15,18 +15,18 @@
   "riskLevel": "high",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "Hydraulic shearing machine for sheet metal cutting with blade clearance adjustment, E21S backgauge setting, oil pump startup, and foot-pedal cutting.",
-    "overviewCN": "用于金属板材剪切，包含刀片间隙调整、数控后挡料宽度输入、油泵启动和脚踏剪切。",
-    "risksEN": "刀口和压料机构可能造成严重夹伤或切割伤。; 刀片间隙与板厚不匹配会影响剪切质量并增加设备风险。; 脚踏误触可能导致非预期剪切。",
-    "risksCN": "刀口和压料机构可能造成严重夹伤或切割伤。；刀片间隙与板厚不匹配会影响剪切质量并增加设备风险。；脚踏误触可能导致非预期剪切。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "调整刀片间隙时必须谨慎，避免手进入危险区域。; 确认材料厚度在设备允许范围内：SOP 提到不锈钢 2mm、A3 板 4mm、铝合金和铜 6mm。; 脚踏板区域应避免无关人员靠近。",
-    "precautionsCN": "调整刀片间隙时必须谨慎，避免手进入危险区域。；确认材料厚度在设备允许范围内：SOP 提到不锈钢 2mm、A3 板 4mm、铝合金和铜 6mm。；脚踏板区域应避免无关人员靠近。",
-    "emergencyEN": "发生误触、夹伤、异常噪声或剪切卡滞时，立即按急停，停止油泵，通知负责人。",
-    "emergencyCN": "发生误触、夹伤、异常噪声或剪切卡滞时，立即按急停，停止油泵，通知负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于板材直线剪切，依靠压料和刀口完成材料分离。",
+    "overviewCN": "用于板材直线剪切，依靠压料和刀口完成材料分离。；学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。；核心学习目标是保持手远离剪切线并确认板材定位。",
+    "risksEN": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。; 板材边缘锋利，搬运和定位时可能割伤。; 压料机构和后挡料运动可能夹伤手。; 多人协作时口令不清会导致误踩、误启动或板材失控。",
+    "risksCN": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。；板材边缘锋利，搬运和定位时可能割伤。；压料机构和后挡料运动可能夹伤手。；多人协作时口令不清会导致误踩、误启动或板材失控。",
+    "operationEN": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。; 按尺寸设置挡料，确认板材放置平整并与剪切线对齐。; 手离开危险区后再启动剪切，必要时由一人统一口令。; 剪切过程中观察板材移动，不用手伸入刀口或压料区。; 结束后清理边角料和锋利废料，关闭设备并整理工作区。",
+    "operationCN": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。；按尺寸设置挡料，确认板材放置平整并与剪切线对齐。；手离开危险区后再启动剪切，必要时由一人统一口令。；剪切过程中观察板材移动，不用手伸入刀口或压料区。；结束后清理边角料和锋利废料，关闭设备并整理工作区。",
+    "precautionsEN": "不得绕过护栏或把手伸入压料、刀口区域。; 不得剪切超过设备能力或材料要求的板材。; 不得在口令不清、人员站位不安全时启动。; 搬运板材必须注意边缘锋利，必要时佩戴防割手套。",
+    "precautionsCN": "不得绕过护栏或把手伸入压料、刀口区域。；不得剪切超过设备能力或材料要求的板材。；不得在口令不清、人员站位不安全时启动。；搬运板材必须注意边缘锋利，必要时佩戴防割手套。",
+    "emergencyEN": "误启动、卡料、异常响声或板材偏移时立即停止。; 夹伤或割伤时停止设备，保持现场并呼叫老师处理。; 卡料不得强行拉拽，应由负责人按设备流程释放。; 电气或液压异常时切断电源并报告。",
+    "emergencyCN": "误启动、卡料、异常响声或板材偏移时立即停止。；夹伤或割伤时停止设备，保持现场并呼叫老师处理。；卡料不得强行拉拽，应由负责人按设备流程释放。；电气或液压异常时切断电源并报告。",
+    "usageGuideEN": "Learn the required safe-use workflow for Shearing Machine.",
+    "usageGuideCN": "学习剪板机的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/剪板机/剪板机SOP.pdf",
@@ -35,5 +35,217 @@
   ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Shearing Machine.",
+      "summaryCN": "本模块用于学习剪板机的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于板材直线剪切，依靠压料和刀口完成材料分离。",
+          "bodyCN": "用于板材直线剪切，依靠压料和刀口完成材料分离。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。",
+          "bodyCN": "学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "核心学习目标是保持手远离剪切线并确认板材定位。",
+          "bodyCN": "核心学习目标是保持手远离剪切线并确认板材定位。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Shearing Machine.",
+      "summaryCN": "本模块用于学习剪板机的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。",
+          "bodyCN": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "板材边缘锋利，搬运和定位时可能割伤。",
+          "bodyCN": "板材边缘锋利，搬运和定位时可能割伤。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "压料机构和后挡料运动可能夹伤手。",
+          "bodyCN": "压料机构和后挡料运动可能夹伤手。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "多人协作时口令不清会导致误踩、误启动或板材失控。",
+          "bodyCN": "多人协作时口令不清会导致误踩、误启动或板材失控。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Shearing Machine.",
+      "summaryCN": "本模块用于学习剪板机的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+          "bodyCN": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "按尺寸设置挡料，确认板材放置平整并与剪切线对齐。",
+          "bodyCN": "按尺寸设置挡料，确认板材放置平整并与剪切线对齐。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "手离开危险区后再启动剪切，必要时由一人统一口令。",
+          "bodyCN": "手离开危险区后再启动剪切，必要时由一人统一口令。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "剪切过程中观察板材移动，不用手伸入刀口或压料区。",
+          "bodyCN": "剪切过程中观察板材移动，不用手伸入刀口或压料区。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "结束后清理边角料和锋利废料，关闭设备并整理工作区。",
+          "bodyCN": "结束后清理边角料和锋利废料，关闭设备并整理工作区。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Shearing Machine.",
+      "summaryCN": "本模块用于学习剪板机的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "不得绕过护栏或把手伸入压料、刀口区域。",
+          "bodyCN": "不得绕过护栏或把手伸入压料、刀口区域。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得剪切超过设备能力或材料要求的板材。",
+          "bodyCN": "不得剪切超过设备能力或材料要求的板材。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "不得在口令不清、人员站位不安全时启动。",
+          "bodyCN": "不得在口令不清、人员站位不安全时启动。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "搬运板材必须注意边缘锋利，必要时佩戴防割手套。",
+          "bodyCN": "搬运板材必须注意边缘锋利，必要时佩戴防割手套。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Shearing Machine.",
+      "summaryCN": "本模块用于学习剪板机的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "误启动、卡料、异常响声或板材偏移时立即停止。",
+          "bodyCN": "误启动、卡料、异常响声或板材偏移时立即停止。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "夹伤或割伤时停止设备，保持现场并呼叫老师处理。",
+          "bodyCN": "夹伤或割伤时停止设备，保持现场并呼叫老师处理。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "卡料不得强行拉拽，应由负责人按设备流程释放。",
+          "bodyCN": "卡料不得强行拉拽，应由负责人按设备流程释放。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "电气或液压异常时切断电源并报告。",
+          "bodyCN": "电气或液压异常时切断电源并报告。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "sop_1",
+      "title": "剪板机SOP.pdf",
+      "titleCN": "剪板机SOP.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/剪板机/剪板机SOP.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/shearing_machine_001/sop_1/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "4_1600_2",
+      "title": "4-1600剪板机使用说明书.pdf",
+      "titleCN": "4-1600剪板机使用说明书.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/剪板机/4-1600剪板机使用说明书.pdf",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/shearing_machine_001/4_1600_2/page_001",
+        "SourceAssets/shearing_machine_001/4_1600_2/page_002",
+        "SourceAssets/shearing_machine_001/4_1600_2/page_003",
+        "SourceAssets/shearing_machine_001/4_1600_2/page_004",
+        "SourceAssets/shearing_machine_001/4_1600_2/page_005",
+        "SourceAssets/shearing_machine_001/4_1600_2/page_006"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "e21s_3",
+      "title": "E21S使用说明.pdf",
+      "titleCN": "E21S使用说明.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/剪板机/E21S使用说明.pdf",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/shearing_machine_001/e21s_3/page_001",
+        "SourceAssets/shearing_machine_001/e21s_3/page_002",
+        "SourceAssets/shearing_machine_001/e21s_3/page_003",
+        "SourceAssets/shearing_machine_001/e21s_3/page_004",
+        "SourceAssets/shearing_machine_001/e21s_3/page_005",
+        "SourceAssets/shearing_machine_001/e21s_3/page_006"
+      ],
+      "assetType": "pdfPages"
+    }
+  ]
 }

@@ -8,6 +8,9 @@ This report lists what still blocks production-quality AR training, AI tutor gro
 
 | Equipment ID | Gap | Why It Matters | Next Action |
 |---|---|---|---|
+| `angle_grinder_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
+| `angle_grinder_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
+| `angle_grinder_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 | `beltsanding_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 | `bench_drill_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `bench_drill_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
@@ -35,6 +38,7 @@ This report lists what still blocks production-quality AR training, AI tutor gro
 | `tapping_drilling_machine_001` | Full SOP missing | Cannot safely generate formal operation/risk/emergency content. | Ask lab owner for complete SOP and photos. |
 | `tapping_drilling_machine_001` | Vuforia target mapping missing | AR scan cannot open this equipment entry until target names are added. | Upload recognition photos to Vuforia and record target names in equipment.json. |
 | `tapping_drilling_machine_001` | Recognition image archive missing | Future database rebuilds will be hard to audit. | Copy selected final recognition photos into images/recognition with stable names. |
+| `tapping_drilling_machine_001` | Quiz not reviewed | Draft questions should not be used as formal assessment. | Teacher reviews and moves accepted items into quiz_reviewed.json. |
 
 ## Missing Source Categories Found During Import
 

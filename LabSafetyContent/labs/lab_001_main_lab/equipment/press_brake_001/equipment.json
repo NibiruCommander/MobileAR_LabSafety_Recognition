@@ -1,9 +1,9 @@
 {
   "id": "press_brake_001",
-  "displayNameEN": "Magnetic Sheet Metal Bending Machine",
+  "displayNameEN": "Press Brake",
   "displayNameCN": "折弯机",
   "category": "large_instrument",
-  "model": "MAGNA BEND 1250E",
+  "model": "折弯机",
   "manufacturer": "",
   "location": {
     "labId": "lab_001_main_lab",
@@ -15,18 +15,18 @@
   "riskLevel": "high",
   "vuforiaTargets": [],
   "sections": {
-    "overviewEN": "Electromagnetic sheet metal bending machine that clamps sheet metal with an electromagnet and forms bends by lifting the handle.",
-    "overviewCN": "电磁手动折弯机利用电磁铁夹紧钣金件，通过抬起把柄完成折弯。",
-    "risksEN": "夹紧和折弯过程可能造成夹伤。; 板材边缘锋利，可能割伤手部。; 磁性夹紧未稳定时工件可能移位。",
-    "risksCN": "夹紧和折弯过程可能造成夹伤。；板材边缘锋利，可能割伤手部。；磁性夹紧未稳定时工件可能移位。",
-    "operationEN": "Draft operation sequence from provided SOP. See knowledge/chunks.md for step details.",
-    "operationCN": "根据现有 SOP 整理的草稿流程，详细步骤见 knowledge/chunks.md。",
-    "precautionsEN": "必须持续按住 START 或脚踏开关确保工件吸稳。; 折弯前确认停止环角度和折弯间隙。; 双手抬把柄时保持身体和手指离开夹紧危险区。",
-    "precautionsCN": "必须持续按住 START 或脚踏开关确保工件吸稳。；折弯前确认停止环角度和折弯间隙。；双手抬把柄时保持身体和手指离开夹紧危险区。",
-    "emergencyEN": "发生夹伤、工件移位、无法释放或电磁异常时，立即释放操作，断电并通知负责人。",
-    "emergencyCN": "发生夹伤、工件移位、无法释放或电磁异常时，立即释放操作，断电并通知负责人。",
-    "usageGuideEN": "Use this entry for AR labels, detail panels, RAG grounding, and teacher-reviewed quiz content.",
-    "usageGuideCN": "该条目用于 AR 标签、详情面板、RAG 知识库和教师审核后的题库。"
+    "overviewEN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。",
+    "overviewCN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。；学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。；重点是手部位置、板材支撑和启动口令。",
+    "risksEN": "上下模闭合会造成严重夹伤或压伤。; 板材折弯过程中可能上翘或回弹，打到手臂或身体。; 后挡料运动和板材定位可能夹伤手指。; 模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
+    "risksCN": "上下模闭合会造成严重夹伤或压伤。；板材折弯过程中可能上翘或回弹，打到手臂或身体。；后挡料运动和板材定位可能夹伤手指。；模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
+    "operationEN": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。; 根据图纸或老师指令设置折弯参数和后挡料位置。; 放置板材时保持手离开模具闭合区，确认支撑稳定。; 启动折弯时观察板材上翘方向，不站在危险回弹路径上。; 完成后取出工件，检查角度，清理工作区并关闭设备。",
+    "operationCN": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。；根据图纸或老师指令设置折弯参数和后挡料位置。；放置板材时保持手离开模具闭合区，确认支撑稳定。；启动折弯时观察板材上翘方向，不站在危险回弹路径上。；完成后取出工件，检查角度，清理工作区并关闭设备。",
+    "precautionsEN": "不得把手放在上下模之间，不得绕过光栅或防护。; 不得独自调整模具或关键参数。; 多人扶板时必须统一口令，未确认站位不得启动。; 材料厚度、模具或角度不确定时必须请老师确认。",
+    "precautionsCN": "不得把手放在上下模之间，不得绕过光栅或防护。；不得独自调整模具或关键参数。；多人扶板时必须统一口令，未确认站位不得启动。；材料厚度、模具或角度不确定时必须请老师确认。",
+    "emergencyEN": "夹手、板材失控、模具异常或报警时立即急停。; 急停后不要自行复位，应等待负责人检查。; 人员受伤时保持设备停止，协助脱离危险并报告。; 液压、电气或异味异常时切断电源并停止使用。",
+    "emergencyCN": "夹手、板材失控、模具异常或报警时立即急停。；急停后不要自行复位，应等待负责人检查。；人员受伤时保持设备停止，协助脱离危险并报告。；液压、电气或异味异常时切断电源并停止使用。",
+    "usageGuideEN": "Learn the required safe-use workflow for Press Brake.",
+    "usageGuideCN": "学习折弯机的安全使用流程。"
   },
   "sourceDocuments": [
     "设备SOP/折弯机/折弯机SOP.pdf",
@@ -37,5 +37,229 @@
   ],
   "galleryImages": [],
   "recognitionImages": [],
-  "status": "draft_teacher_review_required"
+  "status": "draft_teacher_review_required",
+  "learningModules": [
+    {
+      "moduleId": "overview",
+      "title": "Equipment Basics",
+      "titleCN": "设备认知",
+      "summary": "This module explains equipment basics for Press Brake.",
+      "summaryCN": "本模块用于学习折弯机的设备认知。",
+      "points": [
+        {
+          "title": "学习目标 1",
+          "titleCN": "学习目标 1",
+          "body": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。",
+          "bodyCN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。"
+        },
+        {
+          "title": "学习目标 2",
+          "titleCN": "学习目标 2",
+          "body": "学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。",
+          "bodyCN": "学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。"
+        },
+        {
+          "title": "学习目标 3",
+          "titleCN": "学习目标 3",
+          "body": "重点是手部位置、板材支撑和启动口令。",
+          "bodyCN": "重点是手部位置、板材支撑和启动口令。"
+        }
+      ]
+    },
+    {
+      "moduleId": "risks",
+      "title": "Risk Recognition",
+      "titleCN": "风险识别",
+      "summary": "This module explains risk recognition for Press Brake.",
+      "summaryCN": "本模块用于学习折弯机的风险识别。",
+      "points": [
+        {
+          "title": "主要风险 1",
+          "titleCN": "主要风险 1",
+          "body": "上下模闭合会造成严重夹伤或压伤。",
+          "bodyCN": "上下模闭合会造成严重夹伤或压伤。"
+        },
+        {
+          "title": "主要风险 2",
+          "titleCN": "主要风险 2",
+          "body": "板材折弯过程中可能上翘或回弹，打到手臂或身体。",
+          "bodyCN": "板材折弯过程中可能上翘或回弹，打到手臂或身体。"
+        },
+        {
+          "title": "主要风险 3",
+          "titleCN": "主要风险 3",
+          "body": "后挡料运动和板材定位可能夹伤手指。",
+          "bodyCN": "后挡料运动和板材定位可能夹伤手指。"
+        },
+        {
+          "title": "主要风险 4",
+          "titleCN": "主要风险 4",
+          "body": "模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
+          "bodyCN": "模具、参数或材料厚度不匹配会导致工件失控或设备损伤。"
+        }
+      ]
+    },
+    {
+      "moduleId": "workflow",
+      "title": "Workflow",
+      "titleCN": "操作流程",
+      "summary": "This module explains workflow for Press Brake.",
+      "summaryCN": "本模块用于学习折弯机的操作流程。",
+      "points": [
+        {
+          "title": "操作步骤 1",
+          "titleCN": "操作步骤 1",
+          "body": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+          "bodyCN": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。"
+        },
+        {
+          "title": "操作步骤 2",
+          "titleCN": "操作步骤 2",
+          "body": "根据图纸或老师指令设置折弯参数和后挡料位置。",
+          "bodyCN": "根据图纸或老师指令设置折弯参数和后挡料位置。"
+        },
+        {
+          "title": "操作步骤 3",
+          "titleCN": "操作步骤 3",
+          "body": "放置板材时保持手离开模具闭合区，确认支撑稳定。",
+          "bodyCN": "放置板材时保持手离开模具闭合区，确认支撑稳定。"
+        },
+        {
+          "title": "操作步骤 4",
+          "titleCN": "操作步骤 4",
+          "body": "启动折弯时观察板材上翘方向，不站在危险回弹路径上。",
+          "bodyCN": "启动折弯时观察板材上翘方向，不站在危险回弹路径上。"
+        },
+        {
+          "title": "操作步骤 5",
+          "titleCN": "操作步骤 5",
+          "body": "完成后取出工件，检查角度，清理工作区并关闭设备。",
+          "bodyCN": "完成后取出工件，检查角度，清理工作区并关闭设备。"
+        }
+      ]
+    },
+    {
+      "moduleId": "safety_rules",
+      "title": "Safety Rules",
+      "titleCN": "安全规则",
+      "summary": "This module explains safety rules for Press Brake.",
+      "summaryCN": "本模块用于学习折弯机的安全规则。",
+      "points": [
+        {
+          "title": "安全规则 1",
+          "titleCN": "安全规则 1",
+          "body": "不得把手放在上下模之间，不得绕过光栅或防护。",
+          "bodyCN": "不得把手放在上下模之间，不得绕过光栅或防护。"
+        },
+        {
+          "title": "安全规则 2",
+          "titleCN": "安全规则 2",
+          "body": "不得独自调整模具或关键参数。",
+          "bodyCN": "不得独自调整模具或关键参数。"
+        },
+        {
+          "title": "安全规则 3",
+          "titleCN": "安全规则 3",
+          "body": "多人扶板时必须统一口令，未确认站位不得启动。",
+          "bodyCN": "多人扶板时必须统一口令，未确认站位不得启动。"
+        },
+        {
+          "title": "安全规则 4",
+          "titleCN": "安全规则 4",
+          "body": "材料厚度、模具或角度不确定时必须请老师确认。",
+          "bodyCN": "材料厚度、模具或角度不确定时必须请老师确认。"
+        }
+      ]
+    },
+    {
+      "moduleId": "emergency",
+      "title": "Emergency Response",
+      "titleCN": "应急处置",
+      "summary": "This module explains emergency response for Press Brake.",
+      "summaryCN": "本模块用于学习折弯机的应急处置。",
+      "points": [
+        {
+          "title": "应急处置 1",
+          "titleCN": "应急处置 1",
+          "body": "夹手、板材失控、模具异常或报警时立即急停。",
+          "bodyCN": "夹手、板材失控、模具异常或报警时立即急停。"
+        },
+        {
+          "title": "应急处置 2",
+          "titleCN": "应急处置 2",
+          "body": "急停后不要自行复位，应等待负责人检查。",
+          "bodyCN": "急停后不要自行复位，应等待负责人检查。"
+        },
+        {
+          "title": "应急处置 3",
+          "titleCN": "应急处置 3",
+          "body": "人员受伤时保持设备停止，协助脱离危险并报告。",
+          "bodyCN": "人员受伤时保持设备停止，协助脱离危险并报告。"
+        },
+        {
+          "title": "应急处置 4",
+          "titleCN": "应急处置 4",
+          "body": "液压、电气或异味异常时切断电源并停止使用。",
+          "bodyCN": "液压、电气或异味异常时切断电源并停止使用。"
+        }
+      ]
+    }
+  ],
+  "sourceAssets": [
+    {
+      "assetId": "sop_1",
+      "title": "折弯机SOP.pdf",
+      "titleCN": "折弯机SOP.pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/折弯机/折弯机SOP.pdf",
+      "pageRange": "1",
+      "pageImageResources": [
+        "SourceAssets/press_brake_001/sop_1/page_001"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "1_2",
+      "title": "中文安装操作说明书(1).pdf",
+      "titleCN": "中文安装操作说明书(1).pdf",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/折弯机/中文安装操作说明书(1).pdf",
+      "pageRange": "1-6",
+      "pageImageResources": [
+        "SourceAssets/press_brake_001/1_2/page_001",
+        "SourceAssets/press_brake_001/1_2/page_002",
+        "SourceAssets/press_brake_001/1_2/page_003",
+        "SourceAssets/press_brake_001/1_2/page_004",
+        "SourceAssets/press_brake_001/1_2/page_005",
+        "SourceAssets/press_brake_001/1_2/page_006"
+      ],
+      "assetType": "pdfPages"
+    },
+    {
+      "assetId": "dingtalk_20240415094244_3",
+      "title": "Dingtalk_20240415094244.jpg",
+      "titleCN": "Dingtalk_20240415094244.jpg",
+      "filePath": "LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/设备SOP/折弯机/Dingtalk_20240415094244.jpg",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "image",
+      "resourcesPath": "SourceAssets/press_brake_001/dingtalk_20240415094244"
+    },
+    {
+      "assetId": "wechat_20230209161432_4",
+      "title": "WeChat_20230209161432.mp4",
+      "titleCN": "WeChat_20230209161432.mp4",
+      "filePath": "LabSafetySources/press_brake_001/wechat_20230209161432.mp4",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "video"
+    },
+    {
+      "assetId": "wechat_20230209161439_5",
+      "title": "WeChat_20230209161439.mp4",
+      "titleCN": "WeChat_20230209161439.mp4",
+      "filePath": "LabSafetySources/press_brake_001/wechat_20230209161439.mp4",
+      "pageRange": "",
+      "pageImageResources": [],
+      "assetType": "video"
+    }
+  ]
 }
