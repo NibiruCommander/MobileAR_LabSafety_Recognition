@@ -1,0 +1,4 @@
+equipmentId,officialNameCN,officialNameEN,model,serialOrAssetNo,owner,area,accessLevel,sourceDocsReady,recognitionPhotosReady,recognitionPhotoCount,vuforiaDatabase,targetNames,vuforiaTargetsReady,unityCatalogReady,runtimeActive,referenceOnly,quizDraftReady,quizReviewed,teacherReviewer,contentReviewStatus,nextAction
+four_axis_001,四轴设备,Four-Axis Equipment,,,TBD,TBD,pilot,true,true,8,Lab001_CoreTargets,"four_axis_001_*",true,true,true,false,true,false,TBD,draft_teacher_review_pending,Confirm official SOP and reviewed quiz
+beltsanding_001,砂带机,Belt Sander,,,TBD,TBD,pilot,true,false,0,Lab001_CoreTargets,,false,true,false,true,true,false,TBD,draft_teacher_review_pending,Upload Vuforia targets and teacher-review quiz
+cncengraving_001,数控雕刻机,CNC Engraving Machine,,,TBD,TBD,pilot,true,false,0,Lab001_CoreTargets,,false,true,false,true,true,false,TBD,draft_teacher_review_pending,Upload Vuforia targets and teacher-review quiz

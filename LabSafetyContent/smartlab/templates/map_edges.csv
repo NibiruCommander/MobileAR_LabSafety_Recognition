@@ -1,0 +1,6 @@
+fromNodeId,toNodeId,distanceMeters,walkable,routePriority,notes
+entrance,corridor,4,true,normal,Replace with measured distance
+corridor,exit_a,5,true,preferred_escape,Replace with measured distance
+corridor,exit_b,6,true,alternate_escape,Add if exit_b exists
+corridor,equipment_zone_a,3,true,normal,Replace with measured distance
+equipment_zone_a,exit_a,7,true,emergency_demo,Use for hazard-avoidance scenario if confirmed

@@ -19,6 +19,7 @@ public class LabHomeDashboardUI : MonoBehaviour
     public TMP_Text languageButtonText;
     public CertificateButtonController certificateButtonController;
     public CertificatePanelUI certificatePanelUI;
+    public AdminTrainingExportService adminExportService;
 
     private static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.97f);
     private static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 1f);
@@ -258,6 +259,9 @@ public class LabHomeDashboardUI : MonoBehaviour
         certificatePanelUI.Build(panel.transform);
         certificateButtonController = gameObject.GetComponent<CertificateButtonController>() ?? gameObject.AddComponent<CertificateButtonController>();
         certificateButtonController.Initialize(certificateButton, certificatePanelUI, progressManager, safetyContentManager);
+        adminExportService = gameObject.GetComponent<AdminTrainingExportService>() ?? gameObject.AddComponent<AdminTrainingExportService>();
+        adminExportService.contentManager = safetyContentManager;
+        adminExportService.progressManager = progressManager;
 
         Refresh();
     }

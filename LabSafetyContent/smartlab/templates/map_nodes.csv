@@ -1,0 +1,7 @@
+nodeId,displayNameCN,displayNameEN,nodeType,mapX,mapY,isWalkable,anchorTargetName,area,notes
+entrance,入口,Entrance,entrance,0,0,true,,main_entry,Replace with measured workshop coordinate
+corridor,主通道,Main Corridor,corridor,4,2,true,,main_corridor,Replace with measured workshop coordinate
+exit_a,安全出口A,Exit A,exit,8,4,true,,exit_zone,Replace with measured workshop coordinate
+exit_b,安全出口B,Exit B,exit,8,-2,true,,exit_zone,Add if the real lab has a second usable exit
+equipment_zone_a,设备区A,Equipment Zone A,equipment_area,3,4,true,,equipment_area,Replace with measured workshop coordinate
+blocked_area_01,不可通行区域01,Blocked Area 01,blocked_area,5,5,false,,restricted_area,Replace with measured workshop coordinate

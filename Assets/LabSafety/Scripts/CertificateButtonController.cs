@@ -17,6 +17,7 @@ public class CertificateButtonController : MonoBehaviour
         certificatePanel = panel;
         progressManager = progress;
         contentManager = content;
+        certificatePanel?.Initialize(contentManager, progressManager);
         if (certificateButton != null)
         {
             certificateButton.onClick.RemoveListener(OpenCertificate);

@@ -1,0 +1,7 @@
+facilityId,type,displayNameCN,displayNameEN,mapX,mapY,area,nearestNodeId,photoNeeded,recognitionTargetNeeded,usageGuideCN,usageGuideEN,responsibleOwner,reviewStatus
+exit_a,exit,安全出口A,Exit A,,,,exit_a,true,false,,,,draft
+fire_extinguisher_01,fire_extinguisher,灭火器01,Fire Extinguisher 01,,,,corridor,true,true,,,,draft
+first_aid_01,first_aid,急救箱01,First Aid Kit 01,,,,corridor,true,true,,,,draft
+aed_01,aed,AED,AED,,,,corridor,true,true,,,,draft
+eyewash_01,eyewash,洗眼器01,Eyewash Station 01,,,,equipment_zone_a,true,true,,,,draft
+emergency_stop_01,emergency_stop,紧急断电装置,Emergency Stop,,,,equipment_zone_a,true,true,,,,draft

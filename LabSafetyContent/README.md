@@ -83,3 +83,11 @@ Keep source content here. Copy only runtime-ready assets into Unity:
 - UI images that Unity must render: `Assets/LabSafety/Resources/` or a later
   dedicated content folder
 
+For the latest HKUST(GZ) Smart Lab implementation work, start with:
+
+- `smartlab/README.md`
+- `smartlab/teacher_sync_checklist.md`
+- `smartlab/implementation_gap_matrix.md`
+
+These files translate the proposal into actionable data collection, review, and
+admission-management tasks.
