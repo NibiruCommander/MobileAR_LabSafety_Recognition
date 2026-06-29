@@ -7,7 +7,7 @@ It is designed for the later OpenAI/API integration layer, not for direct Unity 
 
 - Lab: `lab_001_main_lab`
 - Equipment records: `12`
-- RAG chunks: `87`
+- RAG chunks: `84`
 - Runtime catalog draft: `LabSafetyContent/runtime_exports/lab_001_main_lab_equipment_catalog_draft.json`
 - Teacher review packets: `LabSafetyContent/review/equipment_packets/`
 
