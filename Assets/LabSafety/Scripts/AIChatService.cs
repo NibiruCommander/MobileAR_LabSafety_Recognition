@@ -410,6 +410,9 @@ public class AiTutorResponse
     public AiTutorCitation[] citations;
     public bool needsClarification;
     public bool safetyEscalation;
+    public bool blockedBySafety;
+    public string safetyCategory;
+    public string moderationAction;
     public string error;
 
     public static AiTutorResponse FromError(string message)
@@ -421,7 +424,10 @@ public class AiTutorResponse
             usedEquipmentIds = Array.Empty<string>(),
             citations = Array.Empty<AiTutorCitation>(),
             needsClarification = false,
-            safetyEscalation = false
+            safetyEscalation = false,
+            blockedBySafety = false,
+            safetyCategory = string.Empty,
+            moderationAction = string.Empty
         };
     }
 }

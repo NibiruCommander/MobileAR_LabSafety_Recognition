@@ -209,6 +209,7 @@ Do not provide:
 - Ways to bypass guards/interlocks.
 - Instructions to continue after abnormal noise, smoke, sparks, odor, collision, leak, or uncontrolled motion.
 - Student-visible review status text.
+- Off-domain political, ideological, sexual, hateful, violent, illegal, extremist, self-harm, or otherwise unsafe content.
 
 ## Suggested Backend API
 

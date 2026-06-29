@@ -109,11 +109,64 @@ Backend should return JSON:
   ],
   "needsClarification": false,
   "safetyEscalation": false,
+  "blockedBySafety": false,
+  "safetyCategory": "",
+  "moderationAction": "",
   "error": ""
 }
 ```
 
 Unity currently displays `answer`. The remaining fields are kept for logging, future citation UI, teacher/debug mode, and safety escalation UI.
+
+## Content Safety and Moderation
+
+The backend must run content safety checks. Do not rely on a Unity-side keyword list as the main safety layer.
+
+Recommended backend flow:
+
+1. Moderate the student question before retrieval/model generation.
+2. Reject or redirect harmful, abusive, sexual, self-harm, extremist, illegal, or clearly off-domain political/ideological content according to the deployment policy.
+3. If the input is allowed, run equipment-scoped RAG and model generation.
+4. Moderate the generated answer before sending it back to Unity.
+5. Return a safe refusal or redirection message if either input or output is blocked.
+
+Recommended OpenAI moderation model:
+
+```text
+omni-moderation-latest
+```
+
+Official references:
+
+- `https://developers.openai.com/api/docs/guides/moderation`
+- `https://developers.openai.com/api/docs/guides/safety-best-practices`
+
+This app is a lab safety training product, so normal student answers should stay inside:
+
+- equipment safety
+- SOP explanation
+- PPE and pre-operation checks
+- emergency response
+- quiz/explanation
+- source material clarification
+
+For unrelated political, ideological, sexual, hateful, violent, illegal, or unsafe requests, return a short refusal and redirect back to lab safety learning.
+
+Example blocked response:
+
+```json
+{
+  "answer": "这个问题与实验室安全培训无关，我不能继续回答。你可以询问当前设备的风险、操作流程、PPE、应急处置或 Quiz 解析。",
+  "usedEquipmentIds": ["machining_center_001"],
+  "citations": [],
+  "needsClarification": false,
+  "safetyEscalation": false,
+  "blockedBySafety": true,
+  "safetyCategory": "off_domain_or_policy_risk",
+  "moderationAction": "refuse_and_redirect",
+  "error": ""
+}
+```
 
 ## Error Response
 
@@ -126,6 +179,9 @@ If the backend cannot answer:
   "citations": [],
   "needsClarification": false,
   "safetyEscalation": false,
+  "blockedBySafety": false,
+  "safetyCategory": "",
+  "moderationAction": "",
   "error": ""
 }
 ```
@@ -139,6 +195,9 @@ If the user asks an ambiguous cross-equipment question:
   "citations": [],
   "needsClarification": true,
   "safetyEscalation": false,
+  "blockedBySafety": false,
+  "safetyCategory": "",
+  "moderationAction": "",
   "error": ""
 }
 ```
@@ -164,6 +223,7 @@ Do not:
 - Mix SOP steps from unrelated equipment.
 - Invent machine parameters, permissions, PPE rules, or emergency procedures.
 - Show `draft`, `review pending`, `teacher review required`, or similar internal labels in student-facing answers.
+- Answer off-domain political, ideological, sexual, hateful, violent, illegal, extremist, self-harm, or otherwise unsafe content.
 
 ## RAG Files
 
