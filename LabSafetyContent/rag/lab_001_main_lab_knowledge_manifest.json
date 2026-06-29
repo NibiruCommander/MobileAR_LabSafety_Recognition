@@ -1,7 +1,7 @@
 {
   "labId": "lab_001_main_lab",
   "generatedFrom": "LabSafetyContent/labs/lab_001_main_lab/equipment/*/knowledge/chunks.md",
-  "chunkCount": 83,
+  "chunkCount": 95,
   "equipmentCount": 11,
   "requiredRuntimeFilter": "equipmentId",
   "notes": [
@@ -20,8 +20,8 @@
       "knowledgeChunkCount": 8,
       "quizDraftCount": 3,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -44,12 +44,12 @@
       "displayNameEN": "CNC Engraving Machine",
       "status": "draft_teacher_review_required",
       "riskLevel": "high",
-      "sourceCount": 10,
-      "knowledgeChunkCount": 8,
-      "quizDraftCount": 3,
+      "sourceCount": 11,
+      "knowledgeChunkCount": 12,
+      "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -100,9 +100,9 @@
       "displayNameEN": "CNC Lathe",
       "status": "draft_teacher_review_required",
       "riskLevel": "high",
-      "sourceCount": 8,
-      "knowledgeChunkCount": 8,
-      "quizDraftCount": 3,
+      "sourceCount": 9,
+      "knowledgeChunkCount": 12,
+      "quizDraftCount": 5,
       "hasReviewedQuiz": false,
       "hasVuforiaTargets": false,
       "hasRecognitionImages": false,
@@ -114,12 +114,12 @@
       "displayNameEN": "Machining Center",
       "status": "draft_teacher_review_required",
       "riskLevel": "high",
-      "sourceCount": 5,
-      "knowledgeChunkCount": 8,
-      "quizDraftCount": 3,
+      "sourceCount": 6,
+      "knowledgeChunkCount": 12,
+      "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {

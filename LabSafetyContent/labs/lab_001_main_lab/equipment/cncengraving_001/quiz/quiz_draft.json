@@ -58,5 +58,45 @@
     "correctOptionIndex": 0,
     "explanationCN": "关机 SOP 要求确认设备运行灯不亮即关机成功。",
     "explanationEN": "The shutdown SOP confirms power-off by checking the running indicator is off."
+  },
+  {
+    "id": "cncengraving_001_q4",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "operation manmual.pdf pp. 31-36, 66-72, 101-106",
+    "questionCN": "数控雕刻机实操中设置 G54 原点时，需要确认哪些轴的数值？",
+    "questionEN": "During CNC engraving practical training, which G54 axis values should be confirmed when setting the origin?",
+    "optionsCN": [
+      "X、Y、Z 轴",
+      "只有电压",
+      "只有屏幕亮度"
+    ],
+    "optionsEN": [
+      "X, Y, and Z axes",
+      "Voltage only",
+      "Screen brightness only"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "总手册实操部分多次提到选中 G54 的 XYZ 轴数值并进行原点设置。",
+    "explanationEN": "The practical sections repeatedly mention selecting the G54 X/Y/Z values when setting the origin."
+  },
+  {
+    "id": "cncengraving_001_q5",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "operation manmual.pdf pp. 31-36, 66-72, 101-106",
+    "questionCN": "数控雕刻机加载程序后，为什么要确认 T 和 H 后面的数值一致？",
+    "questionEN": "Why should the values after T and H be checked after loading a CNC engraving program?",
+    "optionsCN": [
+      "为了确认刀补和刀长匹配",
+      "为了改变材料颜色",
+      "为了关闭照明"
+    ],
+    "optionsEN": [
+      "To confirm tool compensation and tool length match",
+      "To change material color",
+      "To turn off lighting"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "总手册程序加载部分明确要求确认程序的刀补和刀长，即 T 和 H 后面的数值是否一致。",
+    "explanationEN": "The manual program-loading section requires verifying tool compensation and tool length by checking whether the values after T and H match."
   }
 ]

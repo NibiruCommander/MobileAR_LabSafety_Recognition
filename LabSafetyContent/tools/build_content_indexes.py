@@ -17,6 +17,7 @@ from typing import Any
 
 
 SECTION_RE = re.compile(r"^##\s+(.+)$", re.MULTILINE)
+SOURCE_PAGE_RE = re.compile(r"\(pp\.\s*([^)]+)\)")
 DEFAULT_LAB_ID = "lab_001_main_lab"
 SKIP_EQUIPMENT_IDS = {"equipment_template"}
 
@@ -99,6 +100,20 @@ def split_markdown_sections(markdown: str) -> list[tuple[str, str]]:
     return sections
 
 
+def source_pages_from_section(section: str, body: str) -> list[dict[str, str]]:
+    combined = f"{section}\n{body}"
+    if "operation manmual.pdf" not in combined:
+        return []
+    match = SOURCE_PAGE_RE.search(section)
+    pages = match.group(1).strip() if match else ""
+    return [
+        {
+            "sourceDocument": "operation manmual.pdf",
+            "pages": pages,
+        }
+    ]
+
+
 def reviewed_quiz_has_questions(path: Path) -> bool:
     if not path.exists():
         return False
@@ -171,26 +186,28 @@ def build_rag_records(
             if not text or text.startswith("- equipmentId:"):
                 continue
             section_count += 1
-            records.append(
-                {
-                    "chunkId": f"{equipment_id}::{slug(section)}",
-                    "labId": lab_id,
-                    "equipmentId": equipment_id,
-                    "displayNameCN": equipment.get("displayNameCN", ""),
-                    "displayNameEN": equipment.get("displayNameEN", ""),
-                    "riskLevel": equipment.get("riskLevel", ""),
-                    "status": status,
-                    "section": section,
-                    "sourceDocuments": source_documents,
-                    "language": "zh-CN",
-                    "text": text,
-                    "retrievalPolicy": {
-                        "mustFilterByEquipmentId": True,
-                        "allowCrossEquipmentFallback": False,
-                        "teacherReviewRequired": status != "reviewed",
-                    },
-                }
-            )
+            record = {
+                "chunkId": f"{equipment_id}::{slug(section)}",
+                "labId": lab_id,
+                "equipmentId": equipment_id,
+                "displayNameCN": equipment.get("displayNameCN", ""),
+                "displayNameEN": equipment.get("displayNameEN", ""),
+                "riskLevel": equipment.get("riskLevel", ""),
+                "status": status,
+                "section": section,
+                "sourceDocuments": source_documents,
+                "language": "zh-CN",
+                "text": text,
+                "retrievalPolicy": {
+                    "mustFilterByEquipmentId": True,
+                    "allowCrossEquipmentFallback": False,
+                    "teacherReviewRequired": status != "reviewed",
+                },
+            }
+            source_pages = source_pages_from_section(section, text)
+            if source_pages:
+                record["sourcePages"] = source_pages
+            records.append(record)
 
         summaries.append(
             EquipmentSummary(
@@ -256,24 +273,30 @@ def write_rag_outputs(
             [
                 "# RAG Retrieval Policy for AR Equipment Tags",
                 "",
-                "This content library is designed for equipment-scoped AI answers. When a student opens an AR tag, the app must pass the active `equipmentId` into retrieval and only retrieve chunks with the same `equipmentId`.",
+                "This content library is designed for equipment-scoped AI answers. When a student opens an AR tag, the app must pass the active `equipmentId` into retrieval and only retrieve chunks with the same `equipmentId` by default.",
+                "",
+                "The only allowed cross-equipment behavior is explicit mention expansion. If the student clearly names another equipment item in the question, retrieval may use the active equipment plus the explicitly mentioned equipment. The app should not show a separate comparison mode or search the whole lab library.",
                 "",
                 "## Required Runtime Rule",
                 "",
                 "1. Active AR tag determines `equipmentId`.",
                 "2. Retrieval query must filter by `equipmentId == activeEquipmentId`.",
                 "3. If no matching chunk is found, answer that the current equipment has no reviewed content yet.",
-                "4. Do not answer from another machine unless the user explicitly switches equipment or scans another tag.",
-                "5. Do not use `quiz_draft.json` as final assessment content until teacher review is complete.",
+                "4. If the student explicitly names another equipment item, retrieve only `activeEquipmentId` plus the named equipment ID.",
+                "5. If the student says only \"another device\", \"that machine\", or similar vague wording, ask them to name the equipment.",
+                "6. Do not answer from another machine unless the user explicitly switches equipment, scans another tag, or names it in the question.",
+                "7. Do not use `quiz_draft.json` as final assessment content until teacher review is complete.",
+                "8. For workshop-level manuals, first map PDF page ranges to equipment IDs. Retrieve only pages belonging to the active or explicitly mentioned equipment.",
                 "",
                 "## Recommended Prompt Boundary",
                 "",
-                "You are the lab safety tutor for the currently selected equipment only. Use only the retrieved chunks whose `equipmentId` equals the active tag. If the student asks about another machine, tell them to scan or select that machine first. If the reviewed material does not contain the answer, say that the content is not available in the current equipment record and ask the student to consult the lab owner.",
+                "You are the lab safety tutor for the currently selected equipment. Use only the retrieved chunks whose `equipmentId` equals the active tag unless the student's question explicitly names another equipment item. In that case, use only the active equipment and the named equipment. If the reviewed material does not contain the answer, say that the content is not available in the relevant equipment record and ask the student to consult the lab owner.",
                 "",
                 "## Files",
                 "",
                 f"- `{lab_id}_knowledge.jsonl`: RAG-ready JSON Lines file.",
                 f"- `{lab_id}_knowledge_manifest.json`: chunk counts and equipment readiness summary.",
+                "- `../shared_sources/operation_manual_page_map.json`: page-range map for the workshop CNC operation manual.",
                 "",
             ]
         ),

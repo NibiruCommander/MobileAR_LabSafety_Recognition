@@ -58,5 +58,45 @@
     "correctOptionIndex": 0,
     "explanationCN": "关机 SOP 要求确认设备运行灯不亮。",
     "explanationEN": "Shutdown SOP requires confirming the running light is off."
+  },
+  {
+    "id": "lathe_001_q4",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "operation manmual.pdf pp. 136-143",
+    "questionCN": "数控车床软件流程中，生成刀路后应先做什么检查？",
+    "questionEN": "In the CNC lathe software workflow, what should be checked after generating the toolpath?",
+    "optionsCN": [
+      "通过仿真检查刀路是否有明显问题",
+      "直接拆下工件",
+      "关闭总电源"
+    ],
+    "optionsEN": [
+      "Use simulation to check whether the toolpath has obvious issues",
+      "Remove the workpiece immediately",
+      "Turn off the main power"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "总手册车床软件培训部分说明生成刀路轨迹并模拟，检查刀路是否有问题。",
+    "explanationEN": "The lathe software section states to generate and simulate the toolpath to check for issues."
+  },
+  {
+    "id": "lathe_001_q5",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "operation manmual.pdf pp. 144-149",
+    "questionCN": "数控车床对刀时，手轮轴选择 X 轴后要移动刀尖到哪里？",
+    "questionEN": "During CNC lathe tool setting, after selecting the X-axis for the handwheel, where should the tool tip be moved?",
+    "optionsCN": [
+      "工件 X 轴表面",
+      "地面",
+      "急停按钮上"
+    ],
+    "optionsEN": [
+      "To the workpiece X-axis surface",
+      "To the floor",
+      "Onto the emergency stop button"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "总手册实操培训写明选择 X 轴后，通过手轮倍率和手脉摇动刀尖至工件 X 轴表面。",
+    "explanationEN": "The practical section states that after selecting the X-axis, the tool tip is moved to the workpiece X-axis surface using handwheel controls."
   }
 ]

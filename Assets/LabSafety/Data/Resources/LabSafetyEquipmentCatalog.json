@@ -302,6 +302,40 @@
           "correctOptionIndex": 0,
           "explanation": "Shutdown SOP confirms success when the running indicator is off.",
           "explanationCN": "关机 SOP 写明运行灯不亮即关机成功。"
+        },
+        {
+          "question": "After exporting an NC program for the machining center, what should be done next?",
+          "questionCN": "加工中心导出 NC 程序后，下一步应做什么？",
+          "options": [
+            "Check and modify program details",
+            "Leave the machine immediately",
+            "Delete all tool information"
+          ],
+          "optionsCN": [
+            "检查并修改程序细节",
+            "立即离开设备",
+            "删除所有刀具信息"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The machining-center section states that after exporting the NC program, details should be checked and modified as needed.",
+          "explanationCN": "总手册加工中心部分说明导出 NC 程序后需要检查细节问题并进行必要修改。"
+        },
+        {
+          "question": "When copying a program from USB to the machining center, what must be entered?",
+          "questionCN": "加工中心从 U 盘拷贝程序到设备时，需要输入什么？",
+          "options": [
+            "The program name to be copied to the device",
+            "The student phone number",
+            "The material color"
+          ],
+          "optionsCN": [
+            "拷贝至设备的程序名",
+            "学生手机号",
+            "材料颜色"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The practical section states to enter the program name to be copied to the device, for example O00002, then paste.",
+          "explanationCN": "总手册实操培训写明输入拷贝至设备的程序名，例如 O00002，然后粘贴。"
         }
       ],
       "isReferenceOnly": false,
@@ -493,6 +527,40 @@
           "correctOptionIndex": 0,
           "explanation": "The shutdown SOP confirms power-off by checking the running indicator is off.",
           "explanationCN": "关机 SOP 要求确认设备运行灯不亮即关机成功。"
+        },
+        {
+          "question": "During CNC engraving practical training, which G54 axis values should be confirmed when setting the origin?",
+          "questionCN": "数控雕刻机实操中设置 G54 原点时，需要确认哪些轴的数值？",
+          "options": [
+            "X, Y, and Z axes",
+            "Voltage only",
+            "Screen brightness only"
+          ],
+          "optionsCN": [
+            "X、Y、Z 轴",
+            "只有电压",
+            "只有屏幕亮度"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The practical sections repeatedly mention selecting the G54 X/Y/Z values when setting the origin.",
+          "explanationCN": "总手册实操部分多次提到选中 G54 的 XYZ 轴数值并进行原点设置。"
+        },
+        {
+          "question": "Why should the values after T and H be checked after loading a CNC engraving program?",
+          "questionCN": "数控雕刻机加载程序后，为什么要确认 T 和 H 后面的数值一致？",
+          "options": [
+            "To confirm tool compensation and tool length match",
+            "To change material color",
+            "To turn off lighting"
+          ],
+          "optionsCN": [
+            "为了确认刀补和刀长匹配",
+            "为了改变材料颜色",
+            "为了关闭照明"
+          ],
+          "correctOptionIndex": 0,
+          "explanation": "The manual program-loading section requires verifying tool compensation and tool length by checking whether the values after T and H match.",
+          "explanationCN": "总手册程序加载部分明确要求确认程序的刀补和刀长，即 T 和 H 后面的数值是否一致。"
         }
       ],
       "isReferenceOnly": false,

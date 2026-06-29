@@ -41,6 +41,18 @@
 ## Emergency Response
 发生撞刀、工件松动、异常振动、报警或人员进入危险区域时，立即按急停，保持距离并通知负责人。
 
+## Operation Manual Scope (pp. 133-149)
+来源：`operation manmual.pdf` 第 133-149 页。该范围是“以花瓶为例的数控车床操作使用教程”，覆盖数控车床介绍、材料和成品、软件培训、刀路仿真、后处理、实操培训、装夹、X/Z 轴对刀、程序拷贝和设备内存切换。该页码范围用于 `lathe_001`，不要与数控雕刻机或加工中心混用。
+
+## Operation Manual Software Workflow (pp. 136-143)
+软件流程包括：插入实体密钥并打开软件；选择对应机器为车床；修改耗材属性；生成刀路并仿真检查；后处理导出 txt 文件；打开导出的程序并删除或修改冗余细节；导入 CIMCO 进行仿真模拟检查。来源：`operation manmual.pdf` 第 136-143 页。
+
+## Operation Manual Practical Workflow (pp. 144-149)
+实操流程包括：装夹工件；选择 X 轴并通过手轮倍率和手脉移动刀尖至工件 X 轴表面；点击测量完成 X 轴对刀；继续进行 Z 轴对刀并输入 Z0；选择 USB；复制目标程序；返回 CNC MEM。该部分可用于回答学生关于对刀、程序拷贝和设备内存切换的问题。来源：`operation manmual.pdf` 第 144-149 页。
+
+## Operation Manual Quiz Cues (pp. 134, 137-149)
+可生成草稿题的知识点包括：车床作为对应机器的选择；刀路仿真检查；程序后处理和冗余细节修改；X/Z 轴对刀；USB 与 CNC MEM 切换；目标程序复制。所有题目仍需老师审核后才能进入正式准入题库。来源：`operation manmual.pdf` 第 134、137-149 页。
+
 ## RAG Boundary
 - AI answers for `lathe_001` should only use this equipment folder and reviewed source documents unless the user explicitly switches equipment.
 - If a question asks about another machine, the tutor should say that the current tag only covers this machine and ask the student to scan/select the correct equipment.

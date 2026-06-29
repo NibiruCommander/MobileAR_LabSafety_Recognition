@@ -46,6 +46,18 @@
 ## Emergency Response
 出现撞刀、异常声音、轴运动异常、吸附失效或报警时，立即停止程序，远离运动部件并联系负责人。
 
+## Operation Manual Scope (pp. 6-106)
+来源：`operation manmual.pdf` 第 6-106 页。该范围覆盖数控雕刻机的三个教学项目：杯垫、平面四杆机构、书签。内容包括设备简介、材料准备、软件建模、加工向导、实操培训、装夹、原点设置、对刀、程序加载、加工后处理等。回答学生问题时，应优先引用当前设备页码，不要把加工中心或车床页码混入数控雕刻机答案。
+
+## Operation Manual Software Workflow (pp. 9-30, 39-65, 76-100)
+软件流程主要包括：插入实体密钥并打开软件，新建精密加工项目，完成 2D 绘图、3D 绘图、图形聚中、加工向导、刀具选择、加工参数设置、刀路生成和程序导出。杯垫、四杆机构和书签示例的具体建模对象不同，但共同强调加工前需要检查几何尺寸、图形间距、刀具编号和刀路设置。来源：`operation manmual.pdf` 第 9-30、39-65、76-100 页。
+
+## Operation Manual Practical Workflow (pp. 31-36, 66-72, 101-106)
+实操流程反复强调以下关键步骤：装夹工件；通过 F7/E3 输入转速；切换手轮模式；设置或确认 G54 的 XYZ 原点；进行对刀并复制刀具外形 L 长数值；插入 U 盘并在编辑模式加载程序；确认程序中的 T 和 H 后面的数值一致；加工后对工件进行必要的打磨和后处理。来源：`operation manmual.pdf` 第 31-36、66-72、101-106 页。
+
+## Operation Manual Quiz Cues (pp. 7, 31-36, 66-72, 101-106)
+可生成草稿题的知识点包括：数控雕刻机用途和参数；装夹前检查；G54 原点设置；对刀时外形 L 长复制；程序加载后确认 T/H 数值一致；加工后处理和毛刺去除。所有题目仍需老师审核后才能进入正式准入题库。来源：`operation manmual.pdf` 第 7、31-36、66-72、101-106 页。
+
 ## RAG Boundary
 - AI answers for `cncengraving_001` should only use this equipment folder and reviewed source documents unless the user explicitly switches equipment.
 - If a question asks about another machine, the tutor should say that the current tag only covers this machine and ask the student to scan/select the correct equipment.

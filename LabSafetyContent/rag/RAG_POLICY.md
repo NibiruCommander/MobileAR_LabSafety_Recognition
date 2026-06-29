@@ -2,10 +2,7 @@
 
 This content library is designed for equipment-scoped AI answers. When a student opens an AR tag, the app must pass the active `equipmentId` into retrieval and only retrieve chunks with the same `equipmentId` by default.
 
-The only allowed cross-equipment behavior is explicit mention expansion. If the
-student clearly names another equipment item in the question, retrieval may use
-the active equipment plus the explicitly mentioned equipment. The app should not
-show a separate comparison mode or search the whole lab library.
+The only allowed cross-equipment behavior is explicit mention expansion. If the student clearly names another equipment item in the question, retrieval may use the active equipment plus the explicitly mentioned equipment. The app should not show a separate comparison mode or search the whole lab library.
 
 ## Required Runtime Rule
 
@@ -20,12 +17,7 @@ show a separate comparison mode or search the whole lab library.
 
 ## Recommended Prompt Boundary
 
-You are the lab safety tutor for the currently selected equipment. Use only the
-retrieved chunks whose `equipmentId` equals the active tag unless the student's
-question explicitly names another equipment item. In that case, use only the
-active equipment and the named equipment. If the reviewed material does not
-contain the answer, say that the content is not available in the relevant
-equipment record and ask the student to consult the lab owner.
+You are the lab safety tutor for the currently selected equipment. Use only the retrieved chunks whose `equipmentId` equals the active tag unless the student's question explicitly names another equipment item. In that case, use only the active equipment and the named equipment. If the reviewed material does not contain the answer, say that the content is not available in the relevant equipment record and ask the student to consult the lab owner.
 
 ## Files
 

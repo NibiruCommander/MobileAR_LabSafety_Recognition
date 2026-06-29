@@ -58,5 +58,45 @@
     "correctOptionIndex": 0,
     "explanationCN": "关机 SOP 写明运行灯不亮即关机成功。",
     "explanationEN": "Shutdown SOP confirms success when the running indicator is off."
+  },
+  {
+    "id": "machining_center_001_q4",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "operation manmual.pdf pp. 126-132",
+    "questionCN": "加工中心导出 NC 程序后，下一步应做什么？",
+    "questionEN": "After exporting an NC program for the machining center, what should be done next?",
+    "optionsCN": [
+      "检查并修改程序细节",
+      "立即离开设备",
+      "删除所有刀具信息"
+    ],
+    "optionsEN": [
+      "Check and modify program details",
+      "Leave the machine immediately",
+      "Delete all tool information"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "总手册加工中心部分说明导出 NC 程序后需要检查细节问题并进行必要修改。",
+    "explanationEN": "The machining-center section states that after exporting the NC program, details should be checked and modified as needed."
+  },
+  {
+    "id": "machining_center_001_q5",
+    "reviewStatus": "ai_draft_teacher_review_required",
+    "source": "operation manmual.pdf pp. 128-132",
+    "questionCN": "加工中心从 U 盘拷贝程序到设备时，需要输入什么？",
+    "questionEN": "When copying a program from USB to the machining center, what must be entered?",
+    "optionsCN": [
+      "拷贝至设备的程序名",
+      "学生手机号",
+      "材料颜色"
+    ],
+    "optionsEN": [
+      "The program name to be copied to the device",
+      "The student phone number",
+      "The material color"
+    ],
+    "correctOptionIndex": 0,
+    "explanationCN": "总手册实操培训写明输入拷贝至设备的程序名，例如 O00002，然后粘贴。",
+    "explanationEN": "The practical section states to enter the program name to be copied to the device, for example O00002, then paste."
   }
 ]
