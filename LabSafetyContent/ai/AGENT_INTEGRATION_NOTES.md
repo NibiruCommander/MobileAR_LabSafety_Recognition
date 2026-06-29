@@ -39,42 +39,39 @@ Current UI call site:
 - Current call:
 
 ```csharp
-responseText.text = aiChatService.Ask(currentEquipment, question, availableEquipments);
+StartCoroutine(aiChatService.AskAsync(currentEquipment, question, availableEquipments, OnComplete));
 ```
 
 Current service:
 
 - `Assets/LabSafety/Scripts/AIChatService.cs`
-- Public method:
+- Unity-facing async method:
 
 ```csharp
-public string Ask(
+public IEnumerator AskAsync(
     EquipmentData equipmentData,
     string question,
-    IReadOnlyList<EquipmentData> availableEquipments = null)
+    IReadOnlyList<EquipmentData> availableEquipments,
+    Action<AiTutorResponse> onComplete)
 ```
 
-Suggested replacement:
+Current behavior:
 
-- Keep `AIChatService` as the Unity-facing adapter.
-- Replace the current mock logic with an async API call.
-- Recommended future signature:
+- If `AIChatService.backendEndpoint` is empty, Unity uses the existing local mock response.
+- If `backendEndpoint` is set, Unity sends a POST request to the backend agent service.
+- Endpoint can be configured with:
 
 ```csharp
-Task<AiTutorResponse> AskAsync(
-    string activeEquipmentId,
-    string activeEquipmentName,
-    string question,
-    string language,
-    IReadOnlyList<string> availableEquipmentIds)
+AIChatService.EnsureInstance().SetBackendEndpoint("http://SERVER_IP:8000/api/ai/lab-safety-tutor");
 ```
 
-Unity can still pass `EquipmentData`; the adapter can extract IDs and names before calling the backend/agent.
+See `AI_TUTOR_API_CONTRACT.md` for request and response JSON.
 
 ## Source-of-Truth Files
 
 Agent / RAG rules:
 
+- `LabSafetyContent/ai/AI_TUTOR_API_CONTRACT.md`
 - `LabSafetyContent/ai/prompts/equipment_scoped_tutor_system_prompt.md`
 - `LabSafetyContent/ai/rag_runtime_contract.json`
 - `LabSafetyContent/ai/rag_metadata_schema.md`

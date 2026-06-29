@@ -74,6 +74,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private bool pendingQuizExitClosesPanel;
     private bool moduleScrolledToBottom;
     private int submittedQuizCount;
+    private Coroutine aiQuestionCoroutine;
 
     private void OnEnable()
     {
@@ -136,6 +137,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     public void Hide()
     {
+        StopPendingAIQuestion();
+
         if (panel != null)
         {
             panel.SetActive(false);
@@ -849,7 +852,31 @@ public class SafetyDetailPanelUI : MonoBehaviour
         IReadOnlyList<EquipmentData> availableEquipments = safetyContentManager == null
             ? null
             : safetyContentManager.equipments;
-        responseText.text = aiChatService.Ask(currentEquipment, question, availableEquipments);
+
+        StopPendingAIQuestion();
+        responseText.text = LocalizationManager.IsChinese ? "AI 导师正在生成回答..." : "AI tutor is preparing an answer...";
+        aiQuestionCoroutine = StartCoroutine(aiChatService.AskAsync(
+            currentEquipment,
+            question,
+            availableEquipments,
+            response =>
+            {
+                aiQuestionCoroutine = null;
+                responseText.text = response == null || string.IsNullOrWhiteSpace(response.answer)
+                    ? (LocalizationManager.IsChinese ? "AI 服务没有返回可显示的回答。" : "AI service returned no displayable answer.")
+                    : response.answer;
+            }));
+    }
+
+    private void StopPendingAIQuestion()
+    {
+        if (aiQuestionCoroutine == null)
+        {
+            return;
+        }
+
+        StopCoroutine(aiQuestionCoroutine);
+        aiQuestionCoroutine = null;
     }
 
     private string GetMaterialsContent()

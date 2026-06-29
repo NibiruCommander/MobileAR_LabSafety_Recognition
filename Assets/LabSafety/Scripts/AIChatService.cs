@@ -1,9 +1,21 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using UnityEngine;
+using UnityEngine.Networking;
 
 public class AIChatService : MonoBehaviour
 {
+    private const string EndpointPlayerPrefsKey = "LabSafety.AITutor.Endpoint";
+    private const string DefaultLabId = "lab_001_main_lab";
+
+    [Tooltip("Leave empty to use the local mock tutor. Set this to the backend endpoint when the agent service is ready.")]
+    public string backendEndpoint = string.Empty;
+    public int requestTimeoutSeconds = 30;
+    public bool forceLocalMock;
+
     public static AIChatService EnsureInstance()
     {
         AIChatService service = FindObjectOfType<AIChatService>();
@@ -14,6 +26,131 @@ public class AIChatService : MonoBehaviour
 
         GameObject serviceObject = new GameObject("AIChatService");
         return serviceObject.AddComponent<AIChatService>();
+    }
+
+    private void Awake()
+    {
+        if (string.IsNullOrWhiteSpace(backendEndpoint))
+        {
+            backendEndpoint = PlayerPrefs.GetString(EndpointPlayerPrefsKey, string.Empty);
+        }
+    }
+
+    public void SetBackendEndpoint(string endpoint)
+    {
+        backendEndpoint = string.IsNullOrWhiteSpace(endpoint) ? string.Empty : endpoint.Trim();
+        PlayerPrefs.SetString(EndpointPlayerPrefsKey, backendEndpoint);
+        PlayerPrefs.Save();
+    }
+
+    public IEnumerator AskAsync(
+        EquipmentData equipmentData,
+        string question,
+        IReadOnlyList<EquipmentData> availableEquipments,
+        Action<AiTutorResponse> onComplete)
+    {
+        if (equipmentData == null)
+        {
+            onComplete?.Invoke(AiTutorResponse.FromError(LocalizationManager.IsChinese ? "请先选择一个已识别设备。" : "Please select a recognized equipment first."));
+            yield break;
+        }
+
+        if (string.IsNullOrWhiteSpace(question))
+        {
+            onComplete?.Invoke(AiTutorResponse.FromError(LocalizationManager.IsChinese ? "请先输入问题。" : "Please enter a question first."));
+            yield break;
+        }
+
+        if (forceLocalMock || string.IsNullOrWhiteSpace(backendEndpoint))
+        {
+            onComplete?.Invoke(new AiTutorResponse
+            {
+                answer = Ask(equipmentData, question, availableEquipments),
+                usedEquipmentIds = new[] { equipmentData.Id },
+                needsClarification = false,
+                safetyEscalation = false
+            });
+            yield break;
+        }
+
+        AiTutorRequest request = BuildRequest(equipmentData, question, availableEquipments);
+        string payload = JsonUtility.ToJson(request);
+        byte[] body = Encoding.UTF8.GetBytes(payload);
+
+        using (UnityWebRequest webRequest = new UnityWebRequest(backendEndpoint, UnityWebRequest.kHttpVerbPOST))
+        {
+            webRequest.uploadHandler = new UploadHandlerRaw(body);
+            webRequest.downloadHandler = new DownloadHandlerBuffer();
+            webRequest.timeout = requestTimeoutSeconds;
+            webRequest.SetRequestHeader("Content-Type", "application/json");
+            webRequest.SetRequestHeader("Accept", "application/json");
+
+            yield return webRequest.SendWebRequest();
+
+            if (webRequest.result != UnityWebRequest.Result.Success)
+            {
+                string message = LocalizationManager.IsChinese
+                    ? $"AI 服务暂时不可用：{webRequest.error}"
+                    : $"AI service is unavailable: {webRequest.error}";
+                onComplete?.Invoke(AiTutorResponse.FromError(message));
+                yield break;
+            }
+
+            AiTutorResponse response;
+            try
+            {
+                response = JsonUtility.FromJson<AiTutorResponse>(webRequest.downloadHandler.text);
+            }
+            catch (Exception exception)
+            {
+                string message = LocalizationManager.IsChinese
+                    ? $"AI 返回格式无法解析：{exception.Message}"
+                    : $"AI response could not be parsed: {exception.Message}";
+                onComplete?.Invoke(AiTutorResponse.FromError(message));
+                yield break;
+            }
+
+            if (response == null || string.IsNullOrWhiteSpace(response.answer))
+            {
+                string message = LocalizationManager.IsChinese
+                    ? "AI 服务没有返回可显示的回答。"
+                    : "AI service returned no displayable answer.";
+                onComplete?.Invoke(AiTutorResponse.FromError(message));
+                yield break;
+            }
+
+            onComplete?.Invoke(response);
+        }
+    }
+
+    private AiTutorRequest BuildRequest(
+        EquipmentData equipmentData,
+        string question,
+        IReadOnlyList<EquipmentData> availableEquipments)
+    {
+        List<EquipmentData> mentionedEquipments = ResolveMentionedEquipments(equipmentData, question, availableEquipments);
+        string[] availableIds = availableEquipments == null
+            ? Array.Empty<string>()
+            : availableEquipments
+                .Where(equipment => equipment != null && !string.IsNullOrWhiteSpace(equipment.Id))
+                .Select(equipment => equipment.Id)
+                .ToArray();
+
+        return new AiTutorRequest
+        {
+            labId = DefaultLabId,
+            activeEquipmentId = equipmentData.Id,
+            activeEquipmentName = equipmentData.LocalizedDisplayName,
+            question = question,
+            language = LocalizationManager.IsChinese ? "zh-CN" : "en-US",
+            mentionedEquipmentIds = mentionedEquipments.Select(equipment => equipment.Id).ToArray(),
+            availableEquipmentIds = availableIds,
+            clientContext = new AiTutorClientContext
+            {
+                scene = "ARTraining",
+                source = "equipment_detail_panel"
+            }
+        };
     }
 
     public string Ask(
@@ -243,4 +380,57 @@ public class AIChatService : MonoBehaviour
 
         return $"Using the active equipment record for {activeEquipment.LocalizedDisplayName}, plus explicitly mentioned equipment: {equipmentList}.\n\nActive equipment:\nRisk: {activeEquipment.LocalizedRiskDescription}\nOperation: {activeEquipment.LocalizedOperationGuide}\nEmergency: {activeEquipment.LocalizedEmergencyResponse}\n\nMentioned equipment:\n{details}\n\nBoundary: this answer only uses the active equipment and equipment explicitly named in the question.";
     }
+}
+
+[Serializable]
+public class AiTutorRequest
+{
+    public string labId;
+    public string activeEquipmentId;
+    public string activeEquipmentName;
+    public string question;
+    public string language;
+    public string[] mentionedEquipmentIds;
+    public string[] availableEquipmentIds;
+    public AiTutorClientContext clientContext;
+}
+
+[Serializable]
+public class AiTutorClientContext
+{
+    public string scene;
+    public string source;
+}
+
+[Serializable]
+public class AiTutorResponse
+{
+    public string answer;
+    public string[] usedEquipmentIds;
+    public AiTutorCitation[] citations;
+    public bool needsClarification;
+    public bool safetyEscalation;
+    public string error;
+
+    public static AiTutorResponse FromError(string message)
+    {
+        return new AiTutorResponse
+        {
+            answer = message,
+            error = message,
+            usedEquipmentIds = Array.Empty<string>(),
+            citations = Array.Empty<AiTutorCitation>(),
+            needsClarification = false,
+            safetyEscalation = false
+        };
+    }
+}
+
+[Serializable]
+public class AiTutorCitation
+{
+    public string equipmentId;
+    public string sourceDocument;
+    public int page;
+    public string section;
 }
