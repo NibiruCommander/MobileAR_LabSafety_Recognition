@@ -49,6 +49,59 @@ This is the preferred target for the real version because route planning can sta
 
 Use this if the Bluetooth scanner can provide several beacon ids and RSSI values. Unity can blend the known beacon anchor positions into a user position estimate.
 
+Recommended for the real lab map: put the physical beacon anchors in `Assets/LabSafety/Data/Resources/LabMaps/lab_001_main_lab_map_draft.json` under `beaconAnchors`. Unity loads these anchors automatically with the map, so the scanner only needs to send readings.
+
+Beacon anchor with a custom stable id:
+
+```json
+{
+  "beaconAnchors": [
+    {
+      "beaconId": "beacon-exit-1",
+      "mapX": 6.1,
+      "mapY": 1.6,
+      "hasMapPosition": true
+    }
+  ]
+}
+```
+
+Beacon anchor with iBeacon fields:
+
+```json
+{
+  "beaconAnchors": [
+    {
+      "uuid": "FDA50693-A4E2-4FB1-AFCF-C6EB07647825",
+      "major": 1001,
+      "minor": 1,
+      "mapX": 6.1,
+      "mapY": 1.6,
+      "hasMapPosition": true
+    }
+  ]
+}
+```
+
+Beacon anchor linked to a coarse map node:
+
+```json
+{
+  "beaconAnchors": [
+    {
+      "uuid": "FDA50693-A4E2-4FB1-AFCF-C6EB07647825",
+      "major": 1001,
+      "minor": 2,
+      "nodeId": "mock_center_area"
+    }
+  ]
+}
+```
+
+Use map coordinates when the installed position is known. Use `nodeId` only as a temporary coarse-location fallback.
+
+Manual code registration is still available for plugin experiments:
+
 ```csharp
 beaconLocalizationBridge.RegisterBeaconAnchor("beacon-east-exit", 14.2f, 3.1f);
 beaconLocalizationBridge.RegisterBeaconAnchor("beacon-center", 7.8f, 6.4f);
@@ -99,6 +152,22 @@ Raw RSSI payload:
   "readings": [
     { "beaconId": "beacon-center", "rssi": -55, "confidence": 0.9 },
     { "beaconId": "beacon-east-exit", "rssi": -72, "confidence": 0.7 }
+  ]
+}
+```
+
+iBeacon RSSI payload:
+
+```json
+{
+  "readings": [
+    {
+      "uuid": "FDA50693-A4E2-4FB1-AFCF-C6EB07647825",
+      "major": 1001,
+      "minor": 1,
+      "rssi": -55,
+      "confidence": 0.9
+    }
   ]
 }
 ```
