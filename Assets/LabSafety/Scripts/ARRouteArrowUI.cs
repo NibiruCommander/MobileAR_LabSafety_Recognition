@@ -89,15 +89,19 @@ public class ARRouteArrowUI : MonoBehaviour
         Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentMapPosition;
         float targetBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPose.GetCurrentHeadingDegrees(), targetBearing);
-        float absolute = Mathf.Abs(relativeAngle);
-        string directionKey;
-        if (absolute <= 25f) directionKey = "navigation.forward";
-        else if (absolute >= 145f) directionKey = "navigation.around";
-        else directionKey = relativeAngle < 0f ? "navigation.left" : "navigation.right";
+        string directionKey = GetDirectionLocalizationKey(relativeAngle);
 
         routeGraphic.turnAmount = GroundRouteMeshBuilder.GetVisualTurnAmount(relativeAngle);
         routeGraphic.SetVerticesDirty();
         instructionText.text = LocalizationManager.T("navigation.nextStep") + ": " + LocalizationManager.T(directionKey) + "\n" + LocalizationManager.T("navigation.fallback");
+    }
+
+    private static string GetDirectionLocalizationKey(float relativeAngle)
+    {
+        float absolute = Mathf.Abs(relativeAngle);
+        if (absolute <= 25f) return "navigation.forward";
+        if (absolute >= 145f) return "navigation.around";
+        return relativeAngle < 0f ? "navigation.left" : "navigation.right";
     }
 }
 

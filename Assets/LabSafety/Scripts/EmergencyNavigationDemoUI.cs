@@ -30,6 +30,9 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public Button previousLocationButton;
     public Button nextLocationButton;
     public Button rotateHeadingButton;
+    public GameObject routeGuidanceRoot;
+    public TMP_Text routeGuidanceTitle;
+    public TMP_Text routeGuidanceBody;
 
     private LabHomeDashboardUI returnDashboard;
     private LabNode[] mockLocationNodes = Array.Empty<LabNode>();
@@ -198,6 +201,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.12f, 0.80f), new Vector2(0.88f, 0.885f), LabSafetyUIFactory.CardWhite);
         LabSafetyUIFactory.AddSoftShadow(statusCard, new Vector2(0f, -8f), 0.13f);
         statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 18, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
+        BuildRouteGuidanceCard(navigationChromeRoot.transform);
 
         miniMapController.Initialize(mapData, userPoseProvider, navigationManager, facilityManager);
         miniMapController.HazardsChanged += navigationManager.SetDynamicHazards;
@@ -227,6 +231,14 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         navigationManager.NavigationChanged += RefreshStatus;
         groundRouteController.StateChanged += RefreshStatus;
         RefreshStatus();
+    }
+
+    private void BuildRouteGuidanceCard(Transform parent)
+    {
+        routeGuidanceRoot = LabSafetyUIFactory.Panel(parent, "RouteGuidanceCard", new Vector2(0.34f, 0.665f), new Vector2(0.76f, 0.775f), new Color(1f, 1f, 1f, 0.96f));
+        LabSafetyUIFactory.AddSoftShadow(routeGuidanceRoot, new Vector2(0f, -8f), 0.13f);
+        routeGuidanceTitle = LabSafetyUIFactory.LocalizedTextElement(routeGuidanceRoot.transform, "RouteGuidanceTitle", "navigation.routeGuidance", 16, new Vector2(0.05f, 0.68f), new Vector2(0.95f, 0.92f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        routeGuidanceBody = LabSafetyUIFactory.Text(routeGuidanceRoot.transform, "RouteGuidanceBody", 21, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.66f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
     }
 
     private void HandleExpandedMapVisibilityChanged(bool expanded)
@@ -359,7 +371,68 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         groundRouteController?.RefreshRoute();
         miniMapController?.Refresh();
         RefreshLocationSelector();
+        RefreshRouteGuidanceCard();
         RefreshNavigationActionButtons();
+    }
+
+    private void RefreshRouteGuidanceCard()
+    {
+        if (routeGuidanceRoot == null || routeGuidanceBody == null || navigationManager == null || userPoseProvider == null)
+        {
+            return;
+        }
+
+        bool navigating = navigationManager.state == EmergencyNavigationState.NavigatingToExit ||
+            navigationManager.state == EmergencyNavigationState.NavigatingToTool ||
+            navigationManager.state == EmergencyNavigationState.Arrived ||
+            navigationManager.state == EmergencyNavigationState.NoSafeRoute;
+        routeGuidanceRoot.SetActive(navigating);
+
+        if (!navigating)
+        {
+            return;
+        }
+
+        if (navigationManager.state == EmergencyNavigationState.NoSafeRoute)
+        {
+            routeGuidanceBody.text = LocalizationManager.T("navigation.noRoute");
+            return;
+        }
+
+        if (navigationManager.state == EmergencyNavigationState.Arrived)
+        {
+            routeGuidanceBody.text = LocalizationManager.T("navigation.arrived");
+            return;
+        }
+
+        LabNode next = navigationManager.NextNode;
+        if (next == null)
+        {
+            routeGuidanceBody.text = LocalizationManager.T("navigation.ready");
+            return;
+        }
+
+        Vector2 delta = next.mapPosition - userPoseProvider.CurrentMapPosition;
+        float targetBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
+        float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPoseProvider.GetCurrentHeadingDegrees(), targetBearing);
+        string directionKey = GetDirectionLocalizationKey(relativeAngle);
+        string targetName = navigationManager.CurrentTarget != null ? navigationManager.CurrentTarget.DisplayName : string.Empty;
+        string angle = userPoseProvider.isHeadingCalibrated
+            ? $"{Mathf.RoundToInt(Mathf.Abs(relativeAngle))}°"
+            : LocalizationManager.T("navigation.calibrationRequired");
+
+        routeGuidanceBody.text =
+            $"{LocalizationManager.T("navigation.nextStep")}: {LocalizationManager.T(directionKey)} · {angle}\n" +
+            $"{LocalizationManager.T("navigation.distance")}: {navigationManager.CurrentPathDistance:0.0} m" +
+            (string.IsNullOrWhiteSpace(targetName) ? string.Empty : $" · {LocalizationManager.T("navigation.target")}: {targetName}");
+    }
+
+    private static string GetDirectionLocalizationKey(float relativeAngle)
+    {
+        float absolute = Mathf.Abs(relativeAngle);
+        if (absolute <= 25f) return "navigation.forward";
+        if (absolute >= 145f) return "navigation.around";
+        return relativeAngle < 0f ? "navigation.left" : "navigation.right";
     }
 
     private string BuildPositionStatus()
