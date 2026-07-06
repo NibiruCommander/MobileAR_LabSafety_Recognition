@@ -538,7 +538,7 @@ public class MiniMapController : MonoBehaviour
             return LocalizationManager.T("localization.manualMap");
         }
 
-        return LocalizationManager.T("localization.manual");
+        return string.IsNullOrWhiteSpace(source) ? LocalizationManager.T("localization.manual") : source;
     }
 
     private void CreateFacilityRouteList(RectTransform surface)

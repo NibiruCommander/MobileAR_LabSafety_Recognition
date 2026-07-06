@@ -111,6 +111,17 @@ public class UserPoseProvider : MonoBehaviour
         PoseChanged?.Invoke();
     }
 
+    public void MarkLocalizationConfidence(string source, float confidence)
+    {
+        if (!string.IsNullOrWhiteSpace(source))
+        {
+            lastLocalizationSource = source;
+        }
+
+        localizationConfidence = Mathf.Clamp01(confidence);
+        PoseChanged?.Invoke();
+    }
+
     public void OnLocationAnchorDetected(string nodeId)
     {
         SetCurrentNode(nodeId);

@@ -9,10 +9,15 @@ public class BeaconLocalizationBridge : MonoBehaviour
     public LabMapData mapData;
     public bool autoRegisterMockNodeAnchors = true;
     public string mockBeaconIdPrefix = "mock-beacon-";
+    [Min(0.5f)] public float staleTimeoutSeconds = 8f;
+    [Range(0f, 1f)] public float staleConfidence = 0.2f;
     public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
     public BeaconLocalizationEstimate lastEstimate;
 
     public event Action<BeaconLocalizationEstimate> EstimateReceived;
+
+    private float lastEstimateRealtime = -1f;
+    private bool staleApplied;
 
     private void Awake()
     {
@@ -27,6 +32,34 @@ public class BeaconLocalizationBridge : MonoBehaviour
         }
 
         EnsureDefaultBeaconAnchors();
+    }
+
+    private void Update()
+    {
+        if (lastEstimateRealtime < 0f || staleApplied || staleTimeoutSeconds <= 0f)
+        {
+            return;
+        }
+
+        if (Time.realtimeSinceStartup - lastEstimateRealtime < staleTimeoutSeconds)
+        {
+            return;
+        }
+
+        if (userPoseProvider == null)
+        {
+            userPoseProvider = FindObjectOfType<UserPoseProvider>();
+        }
+
+        if (userPoseProvider != null && IsCurrentBeaconSource(userPoseProvider.lastLocalizationSource))
+        {
+            string staleSource = string.IsNullOrWhiteSpace(lastEstimate.source)
+                ? "Beacon"
+                : lastEstimate.source + " Stale";
+            userPoseProvider.MarkLocalizationConfidence(staleSource, staleConfidence);
+        }
+
+        staleApplied = true;
     }
 
     public void Initialize(UserPoseProvider poseProvider, LabMapData data)
@@ -329,6 +362,8 @@ public class BeaconLocalizationBridge : MonoBehaviour
     public void ApplyEstimate(BeaconLocalizationEstimate estimate)
     {
         lastEstimate = estimate;
+        lastEstimateRealtime = Time.realtimeSinceStartup;
+        staleApplied = false;
         if (userPoseProvider == null)
         {
             userPoseProvider = FindObjectOfType<UserPoseProvider>();
@@ -347,6 +382,22 @@ public class BeaconLocalizationBridge : MonoBehaviour
         }
 
         EstimateReceived?.Invoke(estimate);
+    }
+
+    private bool IsCurrentBeaconSource(string source)
+    {
+        if (string.IsNullOrWhiteSpace(source))
+        {
+            return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(lastEstimate.source) &&
+            string.Equals(source, lastEstimate.source, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        return source.IndexOf("Beacon", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     private void EnsureMapData()

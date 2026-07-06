@@ -173,6 +173,8 @@ The scan update does not need to be extremely fast. A practical first target is 
 
 The demo should also report when a beacon has not been seen recently, so Unity does not keep using stale readings for too long during evacuation guidance.
 
+Unity also has a fallback stale-signal guard. `BeaconLocalizationBridge.staleTimeoutSeconds` defaults to 8 seconds. If no new Beacon estimate arrives within that window, the app keeps the last position but lowers localization confidence and marks the source as stale. This prevents the navigation UI from presenting an old Bluetooth estimate as fresh.
+
 ## Suggested Beacon Placement Strategy
 
 For this project, beacons are mainly for coarse indoor positioning during emergency navigation. AR recognition and camera markers can improve facility confirmation, but Bluetooth should not be expected to place the user exactly on a route arrow by itself.
