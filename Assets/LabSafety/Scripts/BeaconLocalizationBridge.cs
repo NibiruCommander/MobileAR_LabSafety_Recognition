@@ -158,6 +158,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
         }
 
         int added = 0;
+        added += RegisterMapDataBeaconAnchors();
         foreach (LabNode node in mapData.nodes.Where(node => node != null && node.nodeType == LabNodeType.MockLocation))
         {
             string beaconId = mockBeaconIdPrefix + node.id;
@@ -167,6 +168,28 @@ public class BeaconLocalizationBridge : MonoBehaviour
             }
 
             RegisterBeaconAnchor(beaconId, node.id);
+            added++;
+        }
+
+        return added;
+    }
+
+    private int RegisterMapDataBeaconAnchors()
+    {
+        if (mapData == null || mapData.beaconAnchors == null)
+        {
+            return 0;
+        }
+
+        int added = 0;
+        foreach (BeaconAnchorDefinition anchor in mapData.beaconAnchors.Where(anchor => anchor != null && !string.IsNullOrWhiteSpace(anchor.beaconId)))
+        {
+            if (FindAnchor(anchor.beaconId) != null)
+            {
+                continue;
+            }
+
+            RegisterBeaconAnchor(anchor.beaconId, anchor.nodeId, anchor.mapPosition, anchor.hasMapPosition);
             added++;
         }
 

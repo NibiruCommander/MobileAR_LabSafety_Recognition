@@ -133,6 +133,7 @@ public class LabMapData : ScriptableObject
     public List<LabEdge> edges = new List<LabEdge>();
     public List<EmergencyPoint> emergencyPoints = new List<EmergencyPoint>();
     public List<MapObstacle> obstacles = new List<MapObstacle>();
+    public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
 
     private void OnEnable()
     {
@@ -202,6 +203,8 @@ public class LabMapData : ScriptableObject
             new MapObstacle { id = "bench_block", center = new Vector2(4.6f, 3.5f), size = new Vector2(2.2f, 1.4f) },
             new MapObstacle { id = "storage_block", center = new Vector2(9.3f, 3.4f), size = new Vector2(1.5f, 1.8f) }
         };
+
+        beaconAnchors = new List<BeaconAnchorDefinition>();
     }
 
     private static LabNode Node(string id, string en, string cn, LabNodeType type, float x, float y)

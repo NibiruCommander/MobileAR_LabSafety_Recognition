@@ -96,6 +96,7 @@ public static class LabMapJsonLoader
         data.obstacles = ConvertObstacles(root.obstacles);
         data.nodes = BuildNavigationNodes(root, data.mapSize);
         data.emergencyPoints = BuildEmergencyPoints(root, data.nodes);
+        data.beaconAnchors = ConvertBeaconAnchors(root.beaconAnchors);
         data.edges = new List<LabEdge>();
         return data;
     }
@@ -118,6 +119,35 @@ public static class LabMapJsonLoader
                 obstacleType = item.type,
                 center = new Vector2(item.x + item.width * 0.5f, item.y + item.height * 0.5f),
                 size = new Vector2(item.width, item.height)
+            });
+        }
+
+        return result;
+    }
+
+    private static List<BeaconAnchorDefinition> ConvertBeaconAnchors(List<LabMapJsonBeaconAnchor> source)
+    {
+        List<BeaconAnchorDefinition> result = new List<BeaconAnchorDefinition>();
+        if (source == null)
+        {
+            return result;
+        }
+
+        foreach (LabMapJsonBeaconAnchor item in source.Where(item => item != null))
+        {
+            string beaconId = BuildBeaconKey(item);
+            if (string.IsNullOrWhiteSpace(beaconId))
+            {
+                continue;
+            }
+
+            bool hasMapPosition = item.hasMapPosition || item.x > 0f || item.y > 0f || item.mapX > 0f || item.mapY > 0f;
+            result.Add(new BeaconAnchorDefinition
+            {
+                beaconId = beaconId,
+                nodeId = item.nodeId,
+                mapPosition = new Vector2(item.mapX != 0f ? item.mapX : item.x, item.mapY != 0f ? item.mapY : item.y),
+                hasMapPosition = hasMapPosition
             });
         }
 
@@ -279,6 +309,27 @@ public static class LabMapJsonLoader
         return string.Join(" ", words.Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1)));
     }
 
+    private static string BuildBeaconKey(LabMapJsonBeaconAnchor item)
+    {
+        if (item == null)
+        {
+            return string.Empty;
+        }
+
+        if (!string.IsNullOrWhiteSpace(item.beaconId))
+        {
+            return item.beaconId.Trim().ToLowerInvariant();
+        }
+
+        string uuid = !string.IsNullOrWhiteSpace(item.uuid) ? item.uuid : item.proximityUuid;
+        if (string.IsNullOrWhiteSpace(uuid))
+        {
+            return string.Empty;
+        }
+
+        return $"{uuid}-{item.major}-{item.minor}".Trim().ToLowerInvariant();
+    }
+
     [Serializable]
     private class LabMapJsonRoot
     {
@@ -288,6 +339,7 @@ public static class LabMapJsonLoader
         public List<LabMapJsonDoor> doors;
         public List<LabMapJsonObstacle> obstacles;
         public List<LabMapJsonSafetyFacility> safetyFacilities;
+        public List<LabMapJsonBeaconAnchor> beaconAnchors;
     }
 
     [Serializable]
@@ -337,5 +389,21 @@ public static class LabMapJsonLoader
         public string type;
         public float x;
         public float y;
+    }
+
+    [Serializable]
+    private class LabMapJsonBeaconAnchor
+    {
+        public string beaconId;
+        public string uuid;
+        public string proximityUuid;
+        public int major;
+        public int minor;
+        public string nodeId;
+        public float x;
+        public float y;
+        public float mapX;
+        public float mapY;
+        public bool hasMapPosition;
     }
 }
