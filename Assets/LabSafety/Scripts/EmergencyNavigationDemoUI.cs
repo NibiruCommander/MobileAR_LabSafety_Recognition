@@ -472,7 +472,37 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             confidenceText += $" · {LocalizationManager.T("navigation.distance")}: {navigationManager.CurrentPathDistance:0.0} m";
         }
 
+        string anchorStatus = BuildBeaconAnchorStatus();
+        if (!string.IsNullOrWhiteSpace(anchorStatus))
+        {
+            confidenceText += "\n" + anchorStatus;
+        }
+
         return positionText + "\n" + confidenceText;
+    }
+
+    private string BuildBeaconAnchorStatus()
+    {
+        if (beaconLocalizationBridge == null)
+        {
+            return string.Empty;
+        }
+
+        int mapAnchorCount = mapData != null && mapData.beaconAnchors != null ? mapData.beaconAnchors.Count : 0;
+        bool isBeaconSource = userPoseProvider != null && !string.IsNullOrWhiteSpace(userPoseProvider.lastLocalizationSource) &&
+            userPoseProvider.lastLocalizationSource.IndexOf("Beacon", StringComparison.OrdinalIgnoreCase) >= 0;
+        if (mapAnchorCount <= 0 && !isBeaconSource)
+        {
+            return string.Empty;
+        }
+
+        int activeAnchorCount = beaconLocalizationBridge.beaconAnchors != null ? beaconLocalizationBridge.beaconAnchors.Count : 0;
+        if (mapAnchorCount > 0)
+        {
+            return $"{LocalizationManager.T("localization.mapAnchors")}: {mapAnchorCount} · {LocalizationManager.T("localization.activeAnchors")}: {activeAnchorCount}";
+        }
+
+        return $"{LocalizationManager.T("localization.activeAnchors")}: {activeAnchorCount}";
     }
 
     private static string LocalizeLocalizationSource(string source)
