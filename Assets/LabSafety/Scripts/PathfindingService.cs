@@ -417,6 +417,27 @@ public class PathfindingService
         return true;
     }
 
+    public bool TryProjectToNearestWalkablePosition(Vector2 mapPosition, out Vector2 walkablePosition)
+    {
+        walkablePosition = mapPosition;
+        if (mapData == null)
+        {
+            return false;
+        }
+
+        float cellSize = Mathf.Clamp(mapData.gridCellSize, 0.1f, 1f);
+        int columns = Mathf.Max(1, Mathf.CeilToInt(mapData.mapSize.x / cellSize));
+        int rows = Mathf.Max(1, Mathf.CeilToInt(mapData.mapSize.y / cellSize));
+        bool[] walkable = BuildWalkabilityGrid(columns, rows, cellSize);
+        if (!TryFindNearestWalkableCell(mapPosition, walkable, columns, rows, cellSize, out int index))
+        {
+            return false;
+        }
+
+        walkablePosition = CellCenter(index, columns, cellSize);
+        return true;
+    }
+
     private static List<int> RunGridAStar(int startIndex, int targetIndex, bool[] walkable, int columns, int rows, float cellSize)
     {
         int total = columns * rows;

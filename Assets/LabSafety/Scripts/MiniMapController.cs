@@ -158,8 +158,11 @@ public class MiniMapController : MonoBehaviour
         if (setPositionMode)
         {
             setPositionMode = false;
-            expandedHint.text = string.Empty;
-            userPose?.ApplyBeaconEstimate(UIToMapPosition(localPosition, expandedSurface), 1f, "Manual Map Selection");
+            Vector2 requestedPosition = UIToMapPosition(localPosition, expandedSurface);
+            Vector2 finalPosition = GetNearestWalkablePosition(requestedPosition);
+            bool adjusted = Vector2.Distance(requestedPosition, finalPosition) > 0.05f;
+            expandedHint.text = adjusted ? LocalizationManager.T("map.positionAdjusted") : string.Empty;
+            userPose?.ApplyBeaconEstimate(finalPosition, 1f, "Manual Map Selection");
             Refresh();
             return;
         }
@@ -183,6 +186,24 @@ public class MiniMapController : MonoBehaviour
             HazardsChanged?.Invoke(dynamicHazards);
             Refresh();
         }
+    }
+
+    private Vector2 GetNearestWalkablePosition(Vector2 requestedPosition)
+    {
+        if (navigation != null && navigation.Pathfinding != null &&
+            navigation.Pathfinding.TryProjectToNearestWalkablePosition(requestedPosition, out Vector2 walkablePosition))
+        {
+            return walkablePosition;
+        }
+
+        if (mapData == null)
+        {
+            return requestedPosition;
+        }
+
+        return new Vector2(
+            Mathf.Clamp(requestedPosition.x, 0f, mapData.mapSize.x),
+            Mathf.Clamp(requestedPosition.y, 0f, mapData.mapSize.y));
     }
 
     private void ClearHazards()

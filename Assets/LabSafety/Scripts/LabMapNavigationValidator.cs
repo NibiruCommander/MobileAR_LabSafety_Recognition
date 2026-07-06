@@ -21,6 +21,7 @@ public static class LabMapNavigationValidator
 
         ValidateMapContent(mapData, report);
         ValidateRoutes(mapData, report);
+        ValidateWalkableProjection(mapData, report);
         ValidateDynamicHazardRerouting(mapData, report);
         ValidateBeaconLocalization(mapData, report);
         return report;
@@ -76,6 +77,24 @@ public static class LabMapNavigationValidator
                 $"Map content: {mapData.nodes.Count} nodes, {mapData.obstacles.Count} measured obstacles, {exitCount} exits, {extinguisherCount} extinguishers, {firstAidCount} first-aid point(s), {facilities.Count} facilities.",
                 LabMapValidationCheckCategory.MapContent);
         }
+    }
+
+    private static void ValidateWalkableProjection(LabMapData mapData, LabMapNavigationValidationReport report)
+    {
+        PathfindingService pathfinding = new PathfindingService(mapData);
+        MapObstacle obstacle = mapData.obstacles.FirstOrDefault(item => item != null);
+        Vector2 requested = obstacle != null ? obstacle.center : mapData.mapSize * 0.5f;
+        if (!pathfinding.TryProjectToNearestWalkablePosition(requested, out Vector2 projected))
+        {
+            report.Fail("Manual map position projection could not find a walkable point.");
+            return;
+        }
+
+        Require(report, pathfinding.IsMapPositionWalkable(projected),
+            $"Manual map position projection returned a blocked point at ({projected.x:0.00}, {projected.y:0.00}).");
+        report.Pass(
+            $"Manual map position projection: ({requested.x:0.00}, {requested.y:0.00}) -> ({projected.x:0.00}, {projected.y:0.00}).",
+            LabMapValidationCheckCategory.MapContent);
     }
 
     private static void ValidateRoutes(LabMapData mapData, LabMapNavigationValidationReport report)
