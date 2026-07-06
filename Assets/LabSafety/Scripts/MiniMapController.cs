@@ -27,6 +27,7 @@ public class MiniMapController : MonoBehaviour
     private bool setPositionMode;
     private TMP_Text expandedHint;
     private TMP_Text expandedLanguageButtonText;
+    private string expandedHintLocalizationKey;
     private int hazardSequence;
     private static Sprite hazardCircleSprite;
 
@@ -122,6 +123,7 @@ public class MiniMapController : MonoBehaviour
     private void HandleLanguageChanged()
     {
         RefreshLanguageButton();
+        RefreshExpandedHint();
         Refresh();
     }
 
@@ -145,7 +147,7 @@ public class MiniMapController : MonoBehaviour
         expandedMapRoot.transform.SetAsLastSibling();
         markHazardMode = false;
         setPositionMode = false;
-        expandedHint.text = string.Empty;
+        SetExpandedHint("map.tapFacility");
         ExpandedMapVisibilityChanged?.Invoke(true);
         Refresh();
     }
@@ -155,6 +157,7 @@ public class MiniMapController : MonoBehaviour
         markHazardMode = false;
         setPositionMode = false;
         expandedMapRoot.SetActive(false);
+        expandedHintLocalizationKey = string.Empty;
         ExpandedMapVisibilityChanged?.Invoke(false);
     }
 
@@ -162,14 +165,14 @@ public class MiniMapController : MonoBehaviour
     {
         markHazardMode = true;
         setPositionMode = false;
-        expandedHint.text = LocalizationManager.T("map.tapHazard");
+        SetExpandedHint("map.tapHazard");
     }
 
     private void BeginSetPosition()
     {
         setPositionMode = true;
         markHazardMode = false;
-        expandedHint.text = LocalizationManager.T("map.tapPosition");
+        SetExpandedHint("map.tapPosition");
     }
 
     private void HandleExpandedMapClick(Vector2 localPosition)
@@ -185,7 +188,15 @@ public class MiniMapController : MonoBehaviour
             Vector2 requestedPosition = UIToMapPosition(localPosition, expandedSurface);
             Vector2 finalPosition = GetNearestWalkablePosition(requestedPosition);
             bool adjusted = Vector2.Distance(requestedPosition, finalPosition) > 0.05f;
-            expandedHint.text = adjusted ? LocalizationManager.T("map.positionAdjusted") : string.Empty;
+            if (adjusted)
+            {
+                SetExpandedHintText(LocalizationManager.T("map.positionAdjusted"));
+            }
+            else
+            {
+                SetExpandedHint("map.tapFacility");
+            }
+
             userPose?.ApplyBeaconEstimate(finalPosition, 1f, "Manual Map Selection");
             Refresh();
             return;
@@ -206,10 +217,60 @@ public class MiniMapController : MonoBehaviour
                 displayNameEN = hazardNameEN,
                 displayNameCN = hazardNameCN
             });
-            expandedHint.text = LocalizationManager.T("map.hazardAdded") + ": " + (LocalizationManager.IsChinese ? hazardNameCN : hazardNameEN);
+            SetExpandedHintText(LocalizationManager.T("map.hazardAdded") + ": " + (LocalizationManager.IsChinese ? hazardNameCN : hazardNameEN));
             HazardsChanged?.Invoke(dynamicHazards);
             Refresh();
+            return;
         }
+
+        if (TryGetFacilityAtLocalPosition(localPosition, out FacilityData tappedFacility))
+        {
+            navigation?.StartRouteToPoint(tappedFacility.id);
+            SetExpandedHintText(LocalizationManager.T("navigation.routeUpdated") + " " + tappedFacility.DisplayName);
+            Refresh();
+        }
+    }
+
+    private bool TryGetFacilityAtLocalPosition(Vector2 localPosition, out FacilityData selectedFacility)
+    {
+        selectedFacility = null;
+        if (mapData == null || expandedSurface == null)
+        {
+            return false;
+        }
+
+        IReadOnlyList<FacilityData> facilities = facilityManager != null
+            ? facilityManager.Facilities
+            : BuildFacilitiesFromMapData();
+        if (facilities == null || facilities.Count == 0)
+        {
+            return false;
+        }
+
+        const float tapRadiusPixels = 48f;
+        float bestDistance = float.PositiveInfinity;
+        foreach (FacilityData facility in facilities)
+        {
+            if (facility == null)
+            {
+                continue;
+            }
+
+            LabNode node = mapData.GetNode(facility.nodeId);
+            if (node == null)
+            {
+                continue;
+            }
+
+            float distance = Vector2.Distance(localPosition, MapToUIPosition(node.mapPosition, expandedSurface));
+            if (distance < bestDistance && distance <= tapRadiusPixels)
+            {
+                bestDistance = distance;
+                selectedFacility = facility;
+            }
+        }
+
+        return selectedFacility != null;
     }
 
     private Vector2 GetNearestWalkablePosition(Vector2 requestedPosition)
@@ -235,9 +296,32 @@ public class MiniMapController : MonoBehaviour
         dynamicHazards.Clear();
         markHazardMode = false;
         setPositionMode = false;
-        expandedHint.text = LocalizationManager.T("map.hazardsCleared");
+        SetExpandedHintText(LocalizationManager.T("map.hazardsCleared"));
         HazardsChanged?.Invoke(dynamicHazards);
         Refresh();
+    }
+
+    private void SetExpandedHint(string localizationKey)
+    {
+        expandedHintLocalizationKey = localizationKey;
+        RefreshExpandedHint();
+    }
+
+    private void SetExpandedHintText(string text)
+    {
+        expandedHintLocalizationKey = string.Empty;
+        if (expandedHint != null)
+        {
+            expandedHint.text = text ?? string.Empty;
+        }
+    }
+
+    private void RefreshExpandedHint()
+    {
+        if (expandedHint != null && !string.IsNullOrWhiteSpace(expandedHintLocalizationKey))
+        {
+            expandedHint.text = LocalizationManager.T(expandedHintLocalizationKey);
+        }
     }
 
     private void RenderSurface(RectTransform surface, bool showLabels)

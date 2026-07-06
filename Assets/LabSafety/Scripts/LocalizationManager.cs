@@ -113,6 +113,7 @@ public class LocalizationManager : MonoBehaviour
         { "map.setPosition", E("Set Position", "设置位置") },
         { "map.tapPosition", E("Tap the map to set the current position.", "请点击地图设置当前位置。") },
         { "map.positionAdjusted", E("Position adjusted to nearest walkable area.", "位置已调整到最近可通行区域。") },
+        { "map.tapFacility", E("Tap an emergency marker or facility row to start a route.", "点击应急标记或设施列表即可开始导航。") },
         { "map.tapHazard", E("Tap the map to place one hazard.", "请点击地图放置一个危险源。") },
         { "map.hazardAdded", E("Hazard added", "已添加危险源") },
         { "map.clearHazards", E("Clear Hazards", "清除危险源") },
