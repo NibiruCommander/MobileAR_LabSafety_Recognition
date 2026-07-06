@@ -20,6 +20,7 @@ public static class LabMapNavigationValidator
         }
 
         ValidateMapContent(mapData, report);
+        ValidateBeaconAnchorJsonParsing(report);
         ValidateRoutes(mapData, report);
         ValidateWalkableProjection(mapData, report);
         ValidateDynamicHazardRerouting(mapData, report);
@@ -261,6 +262,41 @@ public static class LabMapNavigationValidator
                 UnityEngine.Object.DestroyImmediate(validationObject);
             }
         }
+    }
+
+    private static void ValidateBeaconAnchorJsonParsing(LabMapNavigationValidationReport report)
+    {
+        const string uuid = "FDA50693-A4E2-4FB1-AFCF-C6EB07647827";
+        string json = "{" +
+            "\"mapId\":\"validation_beacon_anchor_map\"," +
+            "\"mapSize\":{\"width\":20,\"height\":15.35}," +
+            "\"beaconAnchors\":[" +
+                "{\"beaconId\":\"Beacon-Custom-A\",\"mapX\":6.1,\"mapY\":1.6,\"hasMapPosition\":true}," +
+                "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":1,\"mapX\":9.8,\"mapY\":8.3,\"hasMapPosition\":true}," +
+                "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":2,\"nodeId\":\"mock_center_area\"}" +
+            "]" +
+        "}";
+        LabMapData parsed = LabMapJsonLoader.LoadFromJson(json, "Beacon Anchor Validation Map");
+        if (parsed == null)
+        {
+            report.Fail("Beacon anchor JSON validation map could not be parsed.");
+            return;
+        }
+
+        Require(report, parsed.beaconAnchors != null && parsed.beaconAnchors.Count == 3,
+            $"Beacon anchor JSON expected 3 anchors, found {parsed.beaconAnchors?.Count ?? 0}.");
+        Require(report, parsed.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == "beacon-custom-a" && anchor.hasMapPosition),
+            "Beacon anchor JSON custom beaconId was not normalized or parsed.");
+        string ibeaconKey = (uuid + "-3001-1").ToLowerInvariant();
+        BeaconAnchorDefinition ibeaconAnchor = parsed.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == ibeaconKey);
+        Require(report, ibeaconAnchor != null, "Beacon anchor JSON iBeacon uuid/major/minor key was not parsed.");
+        Require(report, ibeaconAnchor != null && ibeaconAnchor.hasMapPosition && Vector2.Distance(ibeaconAnchor.mapPosition, new Vector2(9.8f, 8.3f)) < 0.01f,
+            "Beacon anchor JSON iBeacon map position was not preserved.");
+        string nodeKey = (uuid + "-3001-2").ToLowerInvariant();
+        Require(report, parsed.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == nodeKey && anchor.nodeId == "mock_center_area" && !anchor.hasMapPosition),
+            "Beacon anchor JSON nodeId fallback anchor was not parsed.");
+
+        report.Pass("Beacon anchor JSON parsing: custom id, iBeacon key, map position, and node fallback are valid.", LabMapValidationCheckCategory.BeaconLocalization);
     }
 
     private static void EnsureValidationMapBeaconAnchor(LabMapData mapData, string uuid, int major, int minor, Vector2 mapPosition)
