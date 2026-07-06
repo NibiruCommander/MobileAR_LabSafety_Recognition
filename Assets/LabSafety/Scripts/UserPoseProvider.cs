@@ -125,11 +125,6 @@ public class UserPoseProvider : MonoBehaviour
             return;
         }
 
-        if (!isRelativePositionTracking && CurrentNode != null)
-        {
-            CurrentMapPosition = CurrentNode.mapPosition;
-        }
-
         trackingOriginWorldPosition = trackingCamera.transform.position;
         trackingOriginMapPosition = CurrentMapPosition;
         lastNotifiedMapPosition = CurrentMapPosition;

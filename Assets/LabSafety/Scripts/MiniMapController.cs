@@ -245,7 +245,7 @@ public class MiniMapController : MonoBehaviour
             CreateIcon(surface, "Hazard_" + hazard.id, hazard.mapPosition, "!", LabSafetyUIFactory.Red, showLabels ? hazard.DisplayName : string.Empty, 34f);
         }
 
-        if (userPose != null && userPose.CurrentNode != null)
+        if (userPose != null)
         {
             Color userColor = userPose.isHeadingCalibrated ? LabSafetyUIFactory.TechBlue : new Color(0.55f, 0.60f, 0.66f, 1f);
             GameObject userIcon = CreateIcon(surface, "UserPosition", userPose.CurrentMapPosition, "▲", userColor, showLabels ? LocalizationManager.T("map.user") : string.Empty, 30f);
