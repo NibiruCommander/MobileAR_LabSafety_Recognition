@@ -84,6 +84,10 @@ public class ARDirectionMarkerUI : MonoBehaviour
         if (label != null && color == LabSafetyUIFactory.CardWhite)
         {
             label.color = LabSafetyUIFactory.TechBlue;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 11f;
+            label.fontSizeMax = 19f;
+            label.overflowMode = TextOverflowModes.Ellipsis;
         }
         MarkerBinding binding = new MarkerBinding
         {
@@ -102,9 +106,10 @@ public class ARDirectionMarkerUI : MonoBehaviour
         EmergencyPointType pointType = FacilityData.ToEmergencyPointType(category);
         MarkerBinding marker = markers[pointType];
         FacilityData facility;
+        List<LabNode> route = null;
         if (facilityManager != null)
         {
-            if (!facilityManager.TryGetNearestReachableFacility(navigation.Pathfinding, userPose.CurrentMapPosition, new[] { category }, out facility, out _))
+            if (!facilityManager.TryGetNearestReachableFacility(navigation.Pathfinding, userPose.CurrentMapPosition, new[] { category }, out facility, out route))
             {
                 marker.button.gameObject.SetActive(false);
                 return;
@@ -112,7 +117,7 @@ public class ARDirectionMarkerUI : MonoBehaviour
         }
         else
         {
-            if (!navigation.Pathfinding.TryGetNearestReachablePath(userPose.CurrentMapPosition, new[] { pointType }, out _, out EmergencyPoint point))
+            if (!navigation.Pathfinding.TryGetNearestReachablePath(userPose.CurrentMapPosition, new[] { pointType }, out route, out EmergencyPoint point))
             {
                 marker.button.gameObject.SetActive(false);
                 return;
@@ -143,14 +148,21 @@ public class ARDirectionMarkerUI : MonoBehaviour
             ? Mathf.Lerp(0.20f, 0.80f, Mathf.InverseLerp(-halfFov, halfFov, relativeAngle))
             : relativeAngle < 0f ? 0.12f : 0.88f;
         string edge = inView ? string.Empty : relativeAngle < 0f ? "  ◀" : "  ▶";
+        float routeDistance = route != null ? navigation.Pathfinding.CalculatePathDistance(route) : delta.magnitude;
 
         marker.facility = facility;
-        marker.rect.anchorMin = new Vector2(centerX - 0.10f, marker.y - 0.03f);
-        marker.rect.anchorMax = new Vector2(centerX + 0.10f, marker.y + 0.03f);
+        marker.rect.anchorMin = new Vector2(centerX - 0.12f, marker.y - 0.032f);
+        marker.rect.anchorMax = new Vector2(centerX + 0.12f, marker.y + 0.032f);
         marker.rect.offsetMin = Vector2.zero;
         marker.rect.offsetMax = Vector2.zero;
-        marker.text.text = facility.DisplayName + edge;
+        marker.text.text = BuildMarkerText(facility, routeDistance, edge);
         marker.button.gameObject.SetActive(true);
+    }
+
+    private static string BuildMarkerText(FacilityData facility, float routeDistance, string edge)
+    {
+        string distance = routeDistance > 0.05f ? $" · {routeDistance:0.0} m" : string.Empty;
+        return facility.DisplayName + distance + edge;
     }
 
     private void SetMarkersVisible(bool visible)
