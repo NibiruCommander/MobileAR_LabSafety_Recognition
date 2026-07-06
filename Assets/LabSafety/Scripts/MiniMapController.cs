@@ -22,17 +22,19 @@ public class MiniMapController : MonoBehaviour
     private LabMapData mapData;
     private UserPoseProvider userPose;
     private NavigationManager navigation;
+    private FacilityManager facilityManager;
     private bool markHazardMode;
     private bool setPositionMode;
     private TMP_Text expandedHint;
     private int hazardSequence;
     private static Sprite hazardCircleSprite;
 
-    public void Initialize(LabMapData data, UserPoseProvider pose, NavigationManager navigationManager)
+    public void Initialize(LabMapData data, UserPoseProvider pose, NavigationManager navigationManager, FacilityManager manager = null)
     {
         mapData = data;
         userPose = pose;
         navigation = navigationManager;
+        facilityManager = manager;
         if (userPose != null)
         {
             userPose.PoseChanged += Refresh;
@@ -230,14 +232,15 @@ public class MiniMapController : MonoBehaviour
             }
         }
 
-        foreach (EmergencyPoint point in mapData.emergencyPoints)
+        IReadOnlyList<FacilityData> facilities = facilityManager != null
+            ? facilityManager.Facilities
+            : BuildFacilitiesFromMapData();
+        foreach (FacilityData facility in facilities)
         {
-            LabNode node = mapData.GetNode(point.nodeId);
+            LabNode node = mapData.GetNode(facility.nodeId);
             if (node != null)
             {
-                string label = point.pointType == EmergencyPointType.Exit ? "E" : point.pointType == EmergencyPointType.FireExtinguisher ? "F" : "+";
-                Color color = point.pointType == EmergencyPointType.Exit ? LabSafetyUIFactory.Gold : point.pointType == EmergencyPointType.FireExtinguisher ? LabSafetyUIFactory.Red : LabSafetyUIFactory.TechBlue;
-                CreateIcon(surface, "Point_" + point.id, node.mapPosition, label, color, showLabels ? point.DisplayName : string.Empty);
+                CreateIcon(surface, "Point_" + facility.id, node.mapPosition, facility.MapIconLabel, facility.MarkerColor, showLabels ? facility.DisplayName : string.Empty);
             }
         }
 
@@ -290,6 +293,26 @@ public class MiniMapController : MonoBehaviour
         if (type == "wall" || type == "wall_or_storage") return new Color(0.88f, 0.91f, 0.95f, 0.98f);
         if (type == "stair_or_platform" || type == "platform") return new Color(0.91f, 0.88f, 1f, 0.96f);
         return new Color(0.97f, 0.985f, 1f, 0.95f);
+    }
+
+    private IReadOnlyList<FacilityData> BuildFacilitiesFromMapData()
+    {
+        List<FacilityData> facilities = new List<FacilityData>();
+        if (mapData == null || mapData.emergencyPoints == null)
+        {
+            return facilities;
+        }
+
+        foreach (EmergencyPoint point in mapData.emergencyPoints)
+        {
+            FacilityData facility = FacilityData.FromEmergencyPoint(point, mapData.GetNode(point.nodeId));
+            if (facility != null)
+            {
+                facilities.Add(facility);
+            }
+        }
+
+        return facilities;
     }
 
     private void CreateHazardZone(RectTransform surface, HazardPoint hazard)

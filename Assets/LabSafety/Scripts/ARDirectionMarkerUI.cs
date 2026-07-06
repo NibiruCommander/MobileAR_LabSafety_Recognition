@@ -13,13 +13,15 @@ public class ARDirectionMarkerUI : MonoBehaviour
     private UserPoseProvider userPose;
     private NavigationManager navigation;
     private FacilityInfoPanel infoPanel;
+    private FacilityManager facilityManager;
 
-    public void Initialize(LabMapData data, UserPoseProvider pose, NavigationManager navigationManager, FacilityInfoPanel facilityInfoPanel)
+    public void Initialize(LabMapData data, UserPoseProvider pose, NavigationManager navigationManager, FacilityInfoPanel facilityInfoPanel, FacilityManager manager = null)
     {
         mapData = data;
         userPose = pose;
         navigation = navigationManager;
         infoPanel = facilityInfoPanel;
+        facilityManager = manager;
         if (userPose != null)
         {
             userPose.PoseChanged += Refresh;
@@ -50,9 +52,9 @@ public class ARDirectionMarkerUI : MonoBehaviour
 
     public void Build(Transform parent)
     {
-        CreateMarker(parent, EmergencyPointType.Exit, "ExitDirectionMarker", 0.61f, LabSafetyUIFactory.CardWhite);
-        CreateMarker(parent, EmergencyPointType.FireExtinguisher, "ExtinguisherDirectionMarker", 0.49f, LabSafetyUIFactory.CardWhite);
-        CreateMarker(parent, EmergencyPointType.FirstAidKit, "FirstAidDirectionMarker", 0.37f, LabSafetyUIFactory.CardWhite);
+        CreateMarker(parent, FacilityCategory.Exit, "ExitDirectionMarker", 0.61f, LabSafetyUIFactory.CardWhite);
+        CreateMarker(parent, FacilityCategory.FireExtinguisher, "ExtinguisherDirectionMarker", 0.49f, LabSafetyUIFactory.CardWhite);
+        CreateMarker(parent, FacilityCategory.FirstAidKit, "FirstAidDirectionMarker", 0.37f, LabSafetyUIFactory.CardWhite);
         Refresh();
     }
 
@@ -70,12 +72,12 @@ public class ARDirectionMarkerUI : MonoBehaviour
             return;
         }
 
-        UpdateMarker(EmergencyPointType.Exit);
-        UpdateMarker(EmergencyPointType.FireExtinguisher);
-        UpdateMarker(EmergencyPointType.FirstAidKit);
+        UpdateMarker(FacilityCategory.Exit);
+        UpdateMarker(FacilityCategory.FireExtinguisher);
+        UpdateMarker(FacilityCategory.FirstAidKit);
     }
 
-    private void CreateMarker(Transform parent, EmergencyPointType type, string name, float y, Color color)
+    private void CreateMarker(Transform parent, FacilityCategory type, string name, float y, Color color)
     {
         Button button = LabSafetyUIFactory.Button(parent, name, string.Empty, 19, new Vector2(0.36f, y - 0.035f), new Vector2(0.64f, y + 0.035f), color, Color.white);
         TMP_Text label = button.GetComponentInChildren<TMP_Text>();
@@ -91,20 +93,41 @@ public class ARDirectionMarkerUI : MonoBehaviour
             rect = button.GetComponent<RectTransform>(),
             text = button.GetComponentInChildren<TMP_Text>()
         };
-        button.onClick.AddListener(() => infoPanel?.Show(binding.point));
-        markers[type] = binding;
+        button.onClick.AddListener(() => infoPanel?.Show(binding.facility));
+        markers[FacilityData.ToEmergencyPointType(type)] = binding;
     }
 
-    private void UpdateMarker(EmergencyPointType type)
+    private void UpdateMarker(FacilityCategory category)
     {
-        MarkerBinding marker = markers[type];
-        if (!navigation.Pathfinding.TryGetNearestReachablePath(userPose.CurrentMapPosition, new[] { type }, out _, out EmergencyPoint point))
+        EmergencyPointType pointType = FacilityData.ToEmergencyPointType(category);
+        MarkerBinding marker = markers[pointType];
+        FacilityData facility;
+        if (facilityManager != null)
+        {
+            if (!facilityManager.TryGetNearestReachableFacility(navigation.Pathfinding, userPose.CurrentMapPosition, new[] { category }, out facility, out _))
+            {
+                marker.button.gameObject.SetActive(false);
+                return;
+            }
+        }
+        else
+        {
+            if (!navigation.Pathfinding.TryGetNearestReachablePath(userPose.CurrentMapPosition, new[] { pointType }, out _, out EmergencyPoint point))
+            {
+                marker.button.gameObject.SetActive(false);
+                return;
+            }
+
+            facility = FacilityData.FromEmergencyPoint(point, mapData.GetNode(point.nodeId));
+        }
+
+        if (facility == null)
         {
             marker.button.gameObject.SetActive(false);
             return;
         }
 
-        LabNode node = mapData.GetNode(point.nodeId);
+        LabNode node = mapData.GetNode(facility.nodeId);
         if (node == null)
         {
             marker.button.gameObject.SetActive(false);
@@ -121,12 +144,12 @@ public class ARDirectionMarkerUI : MonoBehaviour
             : relativeAngle < 0f ? 0.12f : 0.88f;
         string edge = inView ? string.Empty : relativeAngle < 0f ? "  ◀" : "  ▶";
 
-        marker.point = point;
+        marker.facility = facility;
         marker.rect.anchorMin = new Vector2(centerX - 0.10f, marker.y - 0.03f);
         marker.rect.anchorMax = new Vector2(centerX + 0.10f, marker.y + 0.03f);
         marker.rect.offsetMin = Vector2.zero;
         marker.rect.offsetMax = Vector2.zero;
-        marker.text.text = point.DisplayName + edge;
+        marker.text.text = facility.DisplayName + edge;
         marker.button.gameObject.SetActive(true);
     }
 
@@ -143,11 +166,11 @@ public class ARDirectionMarkerUI : MonoBehaviour
 
     private class MarkerBinding
     {
-        public EmergencyPointType type;
+        public FacilityCategory type;
         public float y;
         public Button button;
         public RectTransform rect;
         public TMP_Text text;
-        public EmergencyPoint point;
+        public FacilityData facility;
     }
 }

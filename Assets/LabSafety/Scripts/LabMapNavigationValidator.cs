@@ -35,12 +35,15 @@ public static class LabMapNavigationValidator
         int extinguisherCount = mapData.emergencyPoints.Count(point => point.pointType == EmergencyPointType.FireExtinguisher);
         int firstAidCount = mapData.emergencyPoints.Count(point => point.pointType == EmergencyPointType.FirstAidKit);
         int mockLocationCount = mapData.nodes.Count(node => node.nodeType == LabNodeType.MockLocation);
+        IReadOnlyList<FacilityData> facilities = FacilityManager.BuildFacilities(mapData);
 
         Require(report, exitCount >= 2, $"Expected at least 2 exits, found {exitCount}.");
         Require(report, extinguisherCount >= 2, $"Expected at least 2 fire extinguishers, found {extinguisherCount}.");
         Require(report, firstAidCount >= 1, $"Expected at least 1 first-aid point, found {firstAidCount}.");
         Require(report, mapData.obstacles.Count >= 30, $"Expected at least 30 measured obstacles, found {mapData.obstacles.Count}.");
         Require(report, mockLocationCount >= 4, $"Expected mock/manual localization nodes, found {mockLocationCount}.");
+        Require(report, facilities.Count == mapData.emergencyPoints.Count,
+            $"Facility index mismatch: expected {mapData.emergencyPoints.Count}, built {facilities.Count}.");
 
         foreach (EmergencyPoint point in mapData.emergencyPoints)
         {
@@ -54,6 +57,14 @@ public static class LabMapNavigationValidator
         {
             Require(report, !string.IsNullOrWhiteSpace(obstacle.displayNameEN) && !string.IsNullOrWhiteSpace(obstacle.displayNameCN),
                 $"Obstacle {obstacle.id} is missing bilingual labels.");
+        }
+
+        foreach (FacilityData facility in facilities)
+        {
+            Require(report, !string.IsNullOrWhiteSpace(facility.displayNameEN) && !string.IsNullOrWhiteSpace(facility.displayNameCN),
+                $"Facility {facility.id} is missing bilingual labels.");
+            Require(report, mapData.GetNode(facility.nodeId) != null,
+                $"Facility {facility.id} points to missing node {facility.nodeId}.");
         }
     }
 

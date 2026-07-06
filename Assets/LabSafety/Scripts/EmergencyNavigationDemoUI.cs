@@ -17,6 +17,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public ARRouteArrowUI routeArrowUI;
     public ARGroundRouteController groundRouteController;
     public FacilityInfoPanel facilityInfoPanel;
+    public FacilityManager facilityManager;
     public BeaconLocalizationBridge beaconLocalizationBridge;
     public GameObject navigationChromeRoot;
     public GameObject navigationActionsRoot;
@@ -157,9 +158,11 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         routeArrowUI = routeArrowUI != null ? routeArrowUI : gameObject.GetComponent<ARRouteArrowUI>() ?? gameObject.AddComponent<ARRouteArrowUI>();
         groundRouteController = groundRouteController != null ? groundRouteController : gameObject.GetComponent<ARGroundRouteController>() ?? gameObject.AddComponent<ARGroundRouteController>();
         facilityInfoPanel = facilityInfoPanel != null ? facilityInfoPanel : gameObject.GetComponent<FacilityInfoPanel>() ?? gameObject.AddComponent<FacilityInfoPanel>();
+        facilityManager = facilityManager != null ? facilityManager : gameObject.GetComponent<FacilityManager>() ?? gameObject.AddComponent<FacilityManager>();
         beaconLocalizationBridge = beaconLocalizationBridge != null ? beaconLocalizationBridge : gameObject.GetComponent<BeaconLocalizationBridge>() ?? gameObject.AddComponent<BeaconLocalizationBridge>();
 
         userPoseProvider.Initialize(mapData);
+        facilityManager.Initialize(mapData);
         beaconLocalizationBridge.userPoseProvider = userPoseProvider;
         navigationManager.Initialize(mapData, userPoseProvider);
         groundRouteController.Initialize(navigationManager, userPoseProvider, Camera.main);
@@ -189,7 +192,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         LabSafetyUIFactory.AddSoftShadow(statusCard, new Vector2(0f, -8f), 0.13f);
         statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 18, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
 
-        miniMapController.Initialize(mapData, userPoseProvider, navigationManager);
+        miniMapController.Initialize(mapData, userPoseProvider, navigationManager, facilityManager);
         miniMapController.HazardsChanged += navigationManager.SetDynamicHazards;
         miniMapController.ExpandedMapVisibilityChanged += HandleExpandedMapVisibilityChanged;
         miniMapController.Build(navigationChromeRoot.transform, panel.transform);
@@ -204,7 +207,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         emergencyKitRouteButton.onClick.AddListener(navigationManager.ToggleEmergencyKitRoute);
 
         facilityInfoPanel.Build(navigationChromeRoot.transform);
-        directionMarkerUI.Initialize(mapData, userPoseProvider, navigationManager, facilityInfoPanel);
+        directionMarkerUI.Initialize(mapData, userPoseProvider, navigationManager, facilityInfoPanel, facilityManager);
         directionMarkerUI.Build(navigationChromeRoot.transform);
         routeArrowUI.Initialize(navigationManager, userPoseProvider, groundRouteController);
         routeArrowUI.Build(navigationChromeRoot.transform);

@@ -8,14 +8,15 @@ public class FacilityInfoPanel : MonoBehaviour
     public TMP_Text titleText;
     public TMP_Text bodyText;
 
-    private EmergencyPoint currentPoint;
+    private FacilityData currentFacility;
 
     public void Build(Transform parent)
     {
-        panelRoot = LabSafetyUIFactory.Panel(parent, "FacilityInfoPanel", new Vector2(0.12f, 0.14f), new Vector2(0.72f, 0.38f), LabSafetyUIFactory.CardWhite);
-        titleText = LabSafetyUIFactory.Text(panelRoot.transform, "FacilityTitle", 28, new Vector2(0.06f, 0.72f), new Vector2(0.78f, 0.94f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
-        bodyText = LabSafetyUIFactory.Text(panelRoot.transform, "FacilityBody", 20, new Vector2(0.06f, 0.10f), new Vector2(0.94f, 0.70f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextDark);
-        Button close = LabSafetyUIFactory.LocalizedButton(panelRoot.transform, "CloseFacilityInfo", "common.close", 17, new Vector2(0.80f, 0.76f), new Vector2(0.95f, 0.93f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        panelRoot = LabSafetyUIFactory.Panel(parent, "FacilityInfoPanel", new Vector2(0.08f, 0.04f), new Vector2(0.74f, 0.25f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(panelRoot, new Vector2(0f, -8f), 0.14f);
+        titleText = LabSafetyUIFactory.Text(panelRoot.transform, "FacilityTitle", 28, new Vector2(0.06f, 0.70f), new Vector2(0.76f, 0.92f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        bodyText = LabSafetyUIFactory.Text(panelRoot.transform, "FacilityBody", 19, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.66f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextMuted);
+        Button close = LabSafetyUIFactory.LocalizedButton(panelRoot.transform, "CloseFacilityInfo", "common.close", 17, new Vector2(0.80f, 0.72f), new Vector2(0.95f, 0.92f), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
         close.onClick.AddListener(Hide);
         panelRoot.SetActive(false);
     }
@@ -32,8 +33,13 @@ public class FacilityInfoPanel : MonoBehaviour
 
     public void Show(EmergencyPoint point)
     {
-        currentPoint = point;
-        if (panelRoot == null || point == null)
+        Show(FacilityData.FromEmergencyPoint(point, null));
+    }
+
+    public void Show(FacilityData facility)
+    {
+        currentFacility = facility;
+        if (panelRoot == null || facility == null)
         {
             return;
         }
@@ -45,7 +51,7 @@ public class FacilityInfoPanel : MonoBehaviour
 
     public void Hide()
     {
-        currentPoint = null;
+        currentFacility = null;
         if (panelRoot != null)
         {
             panelRoot.SetActive(false);
@@ -54,15 +60,15 @@ public class FacilityInfoPanel : MonoBehaviour
 
     private void Refresh()
     {
-        if (currentPoint == null || titleText == null || bodyText == null)
+        if (currentFacility == null || titleText == null || bodyText == null)
         {
             return;
         }
 
-        titleText.text = currentPoint.DisplayName;
+        titleText.text = currentFacility.DisplayName;
         bodyText.text =
-            LocalizationManager.T("common.description") + ": " + currentPoint.Description + "\n\n" +
-            LocalizationManager.T("common.location") + ": " + currentPoint.Location + "\n\n" +
-            LocalizationManager.T("common.usageGuide") + ": " + currentPoint.UsageGuide;
+            LocalizationManager.T("common.description") + ": " + currentFacility.Description + "\n\n" +
+            LocalizationManager.T("common.location") + ": " + currentFacility.Location + "\n\n" +
+            LocalizationManager.T("common.usageGuide") + ": " + currentFacility.UsageGuide;
     }
 }
