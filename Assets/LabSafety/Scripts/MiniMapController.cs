@@ -255,6 +255,7 @@ public class MiniMapController : MonoBehaviour
 
         if (showLabels)
         {
+            CreateRouteSummary(surface);
             CreateHazardSummary(surface);
             CreateMapLegend(surface);
             CreateScaleBar(surface);
@@ -440,6 +441,82 @@ public class MiniMapController : MonoBehaviour
         LabSafetyUIFactory.Line(surface, "MapScaleBar", from, to, 5f, LabSafetyUIFactory.TextDark);
         TMP_Text label = LabSafetyUIFactory.Text(surface, "MapScaleLabel", 13, new Vector2(0.72f, 0.02f), new Vector2(0.98f, 0.10f), TextAlignmentOptions.Right, LabSafetyUIFactory.TextDark);
         label.text = $"{LocalizationManager.T("map.scale")}: {scaleMeters:0.#} m";
+    }
+
+    private void CreateRouteSummary(RectTransform surface)
+    {
+        GameObject summary = LabSafetyUIFactory.Panel(surface, "RouteSummary", new Vector2(0.015f, 0.805f), new Vector2(0.42f, 0.98f), new Color(1f, 1f, 1f, 0.95f));
+        LabSafetyUIFactory.AddSoftShadow(summary, new Vector2(0f, -5f), 0.10f);
+        TMP_Text title = LabSafetyUIFactory.LocalizedTextElement(summary.transform, "RouteSummaryTitle", "map.routeSummary", 13, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TechBlue);
+        TMP_Text body = LabSafetyUIFactory.Text(summary.transform, "RouteSummaryBody", 12, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.73f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        title.text = LocalizationManager.T("map.routeSummary");
+        body.text = BuildRouteSummaryText();
+    }
+
+    private string BuildRouteSummaryText()
+    {
+        if (navigation == null || navigation.CurrentPath == null || navigation.CurrentPath.Count <= 1)
+        {
+            return LocalizationManager.T("map.noActiveRoute");
+        }
+
+        string routeType = GetRouteTypeLabel();
+        string target = navigation.CurrentTarget != null ? navigation.CurrentTarget.DisplayName : LocalizationManager.T("navigation.target");
+        string distance = $"{navigation.CurrentPathDistance:0.0} m";
+        string hazards = dynamicHazards.Count.ToString();
+        string location = userPose != null
+            ? $"{LocalizeLocalizationSource(userPose.lastLocalizationSource)} · {Mathf.RoundToInt(userPose.localizationConfidence * 100f)}%"
+            : LocalizationManager.T("localization.manual");
+
+        return
+            $"{routeType} · {LocalizationManager.T("navigation.target")}: {target}\n" +
+            $"{LocalizationManager.T("navigation.distance")}: {distance} · {LocalizationManager.T("map.activeHazards")}: {hazards}\n" +
+            $"{LocalizationManager.T("navigation.localization")}: {location}";
+    }
+
+    private string GetRouteTypeLabel()
+    {
+        if (navigation == null)
+        {
+            return LocalizationManager.T("map.routeSummary");
+        }
+
+        if (navigation.ActiveRouteKind == NavigationRouteKind.Escape)
+        {
+            return LocalizationManager.T("map.routeEscape");
+        }
+
+        if (navigation.ActiveRouteKind == NavigationRouteKind.FireExtinguisher)
+        {
+            return LocalizationManager.T("map.routeFireExtinguisher");
+        }
+
+        if (navigation.ActiveRouteKind == NavigationRouteKind.EmergencyKit)
+        {
+            return LocalizationManager.T("map.routeFirstAid");
+        }
+
+        return LocalizationManager.T("map.routeSummary");
+    }
+
+    private static string LocalizeLocalizationSource(string source)
+    {
+        if (string.Equals(source, "Beacon", StringComparison.OrdinalIgnoreCase))
+        {
+            return LocalizationManager.T("localization.beacon");
+        }
+
+        if (string.Equals(source, "Beacon RSSI", StringComparison.OrdinalIgnoreCase))
+        {
+            return LocalizationManager.T("localization.beaconRssi");
+        }
+
+        if (string.Equals(source, "Manual Map Selection", StringComparison.OrdinalIgnoreCase))
+        {
+            return LocalizationManager.T("localization.manualMap");
+        }
+
+        return LocalizationManager.T("localization.manual");
     }
 
     private void CreateHazardSummary(RectTransform surface)
