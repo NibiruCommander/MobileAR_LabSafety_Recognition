@@ -205,6 +205,17 @@ public static class LabMapNavigationValidator
 
             Require(report, bridge.lastEstimate.hasMapPosition, "Beacon JSON payload did not produce a map position.");
             Require(report, !string.IsNullOrWhiteSpace(bridge.lastEstimate.strongestBeaconId), "Beacon JSON payload did not record the strongest beacon.");
+            string mapPositionPayload = "{\"hasMapPosition\":true,\"mapX\":" + primary.mapPosition.x.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+                ",\"mapY\":" + primary.mapPosition.y.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+                ",\"confidence\":0.8,\"source\":\"Beacon Visual Fusion\"}";
+            if (!bridge.ApplyBeaconJsonPayload(mapPositionPayload))
+            {
+                report.Fail("Beacon JSON map-position payload could not be applied.");
+                return;
+            }
+
+            Require(report, bridge.lastEstimate.hasMapPosition, "Beacon JSON map-position payload did not produce a map position.");
+            Require(report, bridge.lastEstimate.source == "Beacon Visual Fusion", "Beacon JSON map-position payload did not preserve the source label.");
             report.Pass(
                 $"Beacon RSSI mock estimate and JSON payload: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.",
                 LabMapValidationCheckCategory.BeaconLocalization);

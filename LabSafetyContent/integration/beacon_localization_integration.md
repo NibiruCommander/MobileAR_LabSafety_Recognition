@@ -125,7 +125,8 @@ Direct map-position payload:
   "hasMapPosition": true,
   "mapX": 8.5,
   "mapY": 6.2,
-  "confidence": 0.8
+  "confidence": 0.8,
+  "source": "Beacon Visual Fusion"
 }
 ```
 

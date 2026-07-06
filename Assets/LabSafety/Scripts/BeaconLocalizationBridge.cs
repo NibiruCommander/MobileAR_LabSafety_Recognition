@@ -55,9 +55,14 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
     public void ApplyMapPositionEstimate(float x, float y, float confidence)
     {
+        ApplyMapPositionEstimate(x, y, confidence, "Beacon");
+    }
+
+    public void ApplyMapPositionEstimate(float x, float y, float confidence, string source)
+    {
         BeaconLocalizationEstimate estimate = new BeaconLocalizationEstimate
         {
-            source = "Beacon",
+            source = string.IsNullOrWhiteSpace(source) ? "Beacon" : source,
             mapPosition = new Vector2(x, y),
             confidence = Mathf.Clamp01(confidence),
             hasMapPosition = true
@@ -202,7 +207,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
         if (payload.hasMapPosition)
         {
-            ApplyMapPositionEstimate(payload.mapX, payload.mapY, payload.confidence);
+            ApplyMapPositionEstimate(payload.mapX, payload.mapY, payload.confidence, payload.source);
             return true;
         }
 
