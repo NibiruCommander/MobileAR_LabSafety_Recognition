@@ -152,6 +152,17 @@ public class MiniMapController : MonoBehaviour
         Refresh();
     }
 
+    public void OpenPositionPicker()
+    {
+        if (expandedMapRoot == null)
+        {
+            return;
+        }
+
+        OpenExpandedMap();
+        BeginSetPosition();
+    }
+
     public void CloseExpandedMap()
     {
         markHazardMode = false;

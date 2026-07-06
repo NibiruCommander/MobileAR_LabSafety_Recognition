@@ -29,6 +29,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public TMP_Text locationSelectorText;
     public Button previousLocationButton;
     public Button nextLocationButton;
+    public Button pickMapPositionButton;
     public Button rotateHeadingButton;
     public GameObject routeGuidanceRoot;
     public TMP_Text routeGuidanceTitle;
@@ -259,16 +260,18 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
     private void BuildLocationSelector(Transform parent)
     {
-        locationSelectorRoot = LabSafetyUIFactory.Panel(parent, "MockLocationSelector", new Vector2(0.03f, 0.49f), new Vector2(0.31f, 0.60f), LabSafetyUIFactory.CardWhite);
+        locationSelectorRoot = LabSafetyUIFactory.Panel(parent, "ManualPositionSelector", new Vector2(0.03f, 0.45f), new Vector2(0.31f, 0.60f), LabSafetyUIFactory.CardWhite);
         LabSafetyUIFactory.AddSoftShadow(locationSelectorRoot, new Vector2(0f, -8f), 0.13f);
-        LabSafetyUIFactory.LocalizedTextElement(locationSelectorRoot.transform, "MockLocationTitle", "navigation.mockLocation", 15, new Vector2(0.06f, 0.68f), new Vector2(0.94f, 0.92f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
-        locationSelectorText = LabSafetyUIFactory.Text(locationSelectorRoot.transform, "MockLocationText", 17, new Vector2(0.06f, 0.36f), new Vector2(0.94f, 0.66f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        LabSafetyUIFactory.LocalizedTextElement(locationSelectorRoot.transform, "ManualPositionTitle", "navigation.mockLocation", 15, new Vector2(0.06f, 0.80f), new Vector2(0.94f, 0.94f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        locationSelectorText = LabSafetyUIFactory.Text(locationSelectorRoot.transform, "ManualPositionText", 17, new Vector2(0.06f, 0.58f), new Vector2(0.94f, 0.78f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
 
-        previousLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "PreviousMockLocationButton", "<", 18, new Vector2(0.06f, 0.08f), new Vector2(0.24f, 0.32f), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
+        pickMapPositionButton = LabSafetyUIFactory.LocalizedButton(locationSelectorRoot.transform, "PickMapPositionButton", "navigation.pickOnMap", 13, new Vector2(0.06f, 0.34f), new Vector2(0.94f, 0.54f), LabSafetyUIFactory.TechBlue, Color.white);
+        pickMapPositionButton.onClick.AddListener(() => miniMapController?.OpenPositionPicker());
+        previousLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "PreviousMockLocationButton", "<", 18, new Vector2(0.06f, 0.08f), new Vector2(0.23f, 0.28f), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
         previousLocationButton.onClick.AddListener(() => ApplyMockLocationOffset(-1));
-        nextLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "NextMockLocationButton", ">", 18, new Vector2(0.28f, 0.08f), new Vector2(0.46f, 0.32f), LabSafetyUIFactory.TechBlue, Color.white);
+        nextLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "NextMockLocationButton", ">", 18, new Vector2(0.27f, 0.08f), new Vector2(0.44f, 0.28f), LabSafetyUIFactory.TechBlue, Color.white);
         nextLocationButton.onClick.AddListener(() => ApplyMockLocationOffset(1));
-        rotateHeadingButton = LabSafetyUIFactory.LocalizedButton(locationSelectorRoot.transform, "RotateHeadingButton", "navigation.rotateHeading", 13, new Vector2(0.52f, 0.08f), new Vector2(0.94f, 0.32f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        rotateHeadingButton = LabSafetyUIFactory.LocalizedButton(locationSelectorRoot.transform, "RotateHeadingButton", "navigation.rotateHeading", 13, new Vector2(0.50f, 0.08f), new Vector2(0.94f, 0.28f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         rotateHeadingButton.onClick.AddListener(() =>
         {
             userPoseProvider.SetDebugHeading(userPoseProvider.rawDeviceYawDegrees + 45f);

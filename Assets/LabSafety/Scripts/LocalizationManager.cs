@@ -97,6 +97,7 @@ public class LocalizationManager : MonoBehaviour
         { "navigation.around", E("Turn Around", "掉头") },
         { "navigation.calibrate", E("Calibrate Direction", "校准朝向") },
         { "navigation.rotateHeading", E("Rotate 45°", "旋转45°") },
+        { "navigation.pickOnMap", E("Pick on Map", "地图选点") },
         { "navigation.calibrationRequired", E("Please calibrate direction first.", "请先校准朝向。") },
         { "navigation.calibrated", E("Direction calibrated.", "朝向已校准。") },
         { "navigation.detectingGround", E("Move phone to detect floor.", "请移动手机以检测地面。") },
