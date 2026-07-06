@@ -182,6 +182,7 @@ public static class LabMapNavigationValidator
             string mapBeaconKey = (mapBeaconUuid + "-2001-1").ToLowerInvariant();
             Require(report, bridge.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == mapBeaconKey),
                 "Map JSON beacon anchor was not auto-registered.");
+            ValidateMapBeaconRegistrationWithoutMockAnchors(mapData, mapBeaconUuid, report);
 
             BeaconSignalReading[] readings =
             {
@@ -250,6 +251,43 @@ public static class LabMapNavigationValidator
             report.Pass(
                 $"Beacon RSSI mock estimate and JSON payload: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.",
                 LabMapValidationCheckCategory.BeaconLocalization);
+        }
+        finally
+        {
+            if (Application.isPlaying)
+            {
+                UnityEngine.Object.Destroy(validationObject);
+            }
+            else
+            {
+                UnityEngine.Object.DestroyImmediate(validationObject);
+            }
+        }
+    }
+
+    private static void ValidateMapBeaconRegistrationWithoutMockAnchors(LabMapData mapData, string mapBeaconUuid, LabMapNavigationValidationReport report)
+    {
+        GameObject validationObject = new GameObject("Map Beacon Registration Without Mock Anchors");
+        try
+        {
+            BeaconLocalizationBridge bridge = validationObject.AddComponent<BeaconLocalizationBridge>();
+            bridge.mapData = mapData;
+            bridge.autoRegisterMockNodeAnchors = false;
+            int addedAnchors = bridge.EnsureDefaultBeaconAnchors();
+            string mapBeaconKey = (mapBeaconUuid + "-2001-1").ToLowerInvariant();
+            Require(report, addedAnchors >= 1, "Map beacon anchor registration added no anchors when mock anchors were disabled.");
+            Require(report, bridge.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == mapBeaconKey),
+                "Map beacon anchor did not register when mock anchors were disabled.");
+            if (!bridge.TryBuildEstimateFromReadings(new[]
+                {
+                    new BeaconSignalReading { uuid = mapBeaconUuid, major = 2001, minor = 1, rssi = -46f, confidence = 1f }
+                }, out BeaconLocalizationEstimate estimate))
+            {
+                report.Fail("Map beacon reading could not resolve when mock anchors were disabled.");
+                return;
+            }
+
+            Require(report, estimate.hasMapPosition, "Map beacon reading did not produce a map position when mock anchors were disabled.");
         }
         finally
         {

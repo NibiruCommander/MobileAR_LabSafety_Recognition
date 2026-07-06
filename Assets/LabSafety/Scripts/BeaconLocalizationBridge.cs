@@ -146,19 +146,19 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
     public int EnsureDefaultBeaconAnchors()
     {
-        if (!autoRegisterMockNodeAnchors)
-        {
-            return 0;
-        }
-
         EnsureMapData();
-        if (mapData == null || mapData.nodes == null)
+        if (mapData == null)
         {
             return 0;
         }
 
         int added = 0;
         added += RegisterMapDataBeaconAnchors();
+        if (!autoRegisterMockNodeAnchors || mapData.nodes == null)
+        {
+            return added;
+        }
+
         foreach (LabNode node in mapData.nodes.Where(node => node != null && node.nodeType == LabNodeType.MockLocation))
         {
             string beaconId = mockBeaconIdPrefix + node.id;
