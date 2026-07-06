@@ -130,6 +130,7 @@ public class LocalizationManager : MonoBehaviour
         { "map.routeAvoidsHazards", E("route avoids marked zones", "路线已避开标注区域") },
         { "map.scale", E("Scale", "比例尺") },
         { "map.routeSummary", E("Route Summary", "路线摘要") },
+        { "map.routeSteps", E("Route Steps", "路线步骤") },
         { "map.noActiveRoute", E("No active route. Select an emergency target to preview the path.", "暂无激活路线。请选择应急目标以预览路径。") },
         { "map.routeEscape", E("Escape route", "逃生路线") },
         { "map.routeFireExtinguisher", E("Fire extinguisher route", "灭火器路线") },

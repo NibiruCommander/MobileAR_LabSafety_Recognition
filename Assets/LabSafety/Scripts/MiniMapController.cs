@@ -405,6 +405,7 @@ public class MiniMapController : MonoBehaviour
         if (showLabels)
         {
             CreateRouteSummary(surface);
+            CreateRouteSteps(surface);
             CreateHazardSummary(surface);
             CreateFacilityRouteList(surface);
             CreateMapLegend(surface);
@@ -622,6 +623,71 @@ public class MiniMapController : MonoBehaviour
             $"{routeType} · {LocalizationManager.T("navigation.target")}: {target}\n" +
             $"{LocalizationManager.T("navigation.distance")}: {distance} · {LocalizationManager.T("map.activeHazards")}: {hazards}\n" +
             $"{LocalizationManager.T("navigation.localization")}: {location}";
+    }
+
+    private void CreateRouteSteps(RectTransform surface)
+    {
+        if (navigation == null || navigation.CurrentPath == null || navigation.CurrentPath.Count <= 1)
+        {
+            return;
+        }
+
+        GameObject steps = LabSafetyUIFactory.Panel(surface, "RouteSteps", new Vector2(0.27f, 0.015f), new Vector2(0.69f, 0.205f), new Color(1f, 1f, 1f, 0.94f));
+        LabSafetyUIFactory.AddSoftShadow(steps, new Vector2(0f, -5f), 0.10f);
+        LabSafetyUIFactory.LocalizedTextElement(steps.transform, "RouteStepsTitle", "map.routeSteps", 13, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TechBlue);
+        TMP_Text body = LabSafetyUIFactory.Text(steps.transform, "RouteStepsBody", 12, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.73f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        body.text = BuildRouteStepsText();
+    }
+
+    private string BuildRouteStepsText()
+    {
+        if (navigation == null || navigation.CurrentPath == null || navigation.CurrentPath.Count <= 1)
+        {
+            return LocalizationManager.T("map.noActiveRoute");
+        }
+
+        List<string> steps = new List<string>();
+        Vector2 previous = userPose != null ? userPose.CurrentMapPosition : navigation.CurrentPath[0].mapPosition;
+        float previousBearing = userPose != null && userPose.isHeadingCalibrated ? userPose.GetCurrentHeadingDegrees() : float.NaN;
+        int maxSteps = Mathf.Min(4, navigation.CurrentPath.Count - 1);
+        for (int i = 1; i < navigation.CurrentPath.Count && steps.Count < maxSteps; i++)
+        {
+            LabNode node = navigation.CurrentPath[i];
+            if (node == null)
+            {
+                continue;
+            }
+
+            Vector2 delta = node.mapPosition - previous;
+            if (delta.magnitude < 0.05f)
+            {
+                previous = node.mapPosition;
+                continue;
+            }
+
+            float bearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
+            float relativeAngle = float.IsNaN(previousBearing) ? 0f : GroundRouteMeshBuilder.GetRelativeTurnDegrees(previousBearing, bearing);
+            string direction = LocalizationManager.T(GetDirectionLocalizationKey(relativeAngle));
+            string angle = float.IsNaN(previousBearing) ? string.Empty : $" · {Mathf.RoundToInt(Mathf.Abs(relativeAngle))}°";
+            steps.Add($"{steps.Count + 1}. {direction}{angle} · {delta.magnitude:0.0} m");
+            previous = node.mapPosition;
+            previousBearing = bearing;
+        }
+
+        if (navigation.CurrentTarget != null && steps.Count < 4)
+        {
+            steps.Add($"{LocalizationManager.T("navigation.target")}: {navigation.CurrentTarget.DisplayName}");
+        }
+
+        return string.Join("\n", steps);
+    }
+
+    private static string GetDirectionLocalizationKey(float relativeAngle)
+    {
+        float absolute = Mathf.Abs(relativeAngle);
+        if (absolute <= 25f) return "navigation.forward";
+        if (absolute >= 145f) return "navigation.around";
+        return relativeAngle < 0f ? "navigation.left" : "navigation.right";
     }
 
     private string GetRouteTypeLabel()
