@@ -141,6 +141,7 @@ public static class LabMapNavigationValidator
             Require(report, target != null && target.id == point.id, $"Specific route from {start.id} returned the wrong target for {point.id}.");
             Require(report, path.Count >= 2, $"Specific route from {start.id} to {point.id} is too short.");
             Require(report, pathfinding.CalculatePathDistance(path) > 0.1f, $"Specific route from {start.id} to {point.id} has no meaningful distance.");
+            ValidateRouteStepGuidance(path, start.mapPosition, true, 0f, start.id, point.DisplayName, report);
             for (int i = 1; i < path.Count; i++)
             {
                 ValidateSegmentWalkability(pathfinding, path[i - 1].mapPosition, path[i].mapPosition, start.id, point.DisplayName, report);
@@ -366,6 +367,7 @@ public static class LabMapNavigationValidator
         Require(report, target != null, $"Route from {start.id} to {targetName} did not produce a target.");
         Require(report, path.Count >= 2, $"Route from {start.id} to {targetName} is too short.");
         Require(report, pathfinding.CalculatePathDistance(path) > 0.1f, $"Route from {start.id} to {targetName} has no meaningful distance.");
+        ValidateRouteStepGuidance(path, start.mapPosition, true, 0f, start.id, targetName, report);
 
         for (int i = 1; i < path.Count; i++)
         {
@@ -375,6 +377,42 @@ public static class LabMapNavigationValidator
         report.Pass(
             $"Route {start.id} -> {target?.id ?? targetName}: {path.Count} points, {pathfinding.CalculatePathDistance(path):0.0}m.",
             LabMapValidationCheckCategory.Route);
+    }
+
+    private static void ValidateRouteStepGuidance(
+        IReadOnlyList<LabNode> path,
+        Vector2 currentMapPosition,
+        bool hasHeading,
+        float headingDegrees,
+        string startId,
+        string targetName,
+        LabMapNavigationValidationReport report)
+    {
+        List<RouteStepInfo> steps = RouteStepFormatter.BuildSteps(path, currentMapPosition, hasHeading, headingDegrees, 4);
+        Require(report, steps.Count > 0, $"Route step guidance from {startId} to {targetName} generated no steps.");
+        for (int i = 0; i < steps.Count; i++)
+        {
+            RouteStepInfo step = steps[i];
+            Require(report, step.stepNumber == i + 1, $"Route step guidance from {startId} to {targetName} has a wrong step number at index {i}.");
+            Require(report, step.distanceMeters > 0.05f, $"Route step guidance from {startId} to {targetName} has a zero-length step.");
+            Require(report, IsValidDirectionKey(step.directionLocalizationKey),
+                $"Route step guidance from {startId} to {targetName} has invalid direction key {step.directionLocalizationKey}.");
+        }
+
+        if (steps.Count > 0)
+        {
+            report.Pass(
+                $"Route guidance {startId} -> {targetName}: {steps.Count} step(s), first {steps[0].directionLocalizationKey}, {steps[0].distanceMeters:0.0}m.",
+                LabMapValidationCheckCategory.RouteGuidance);
+        }
+    }
+
+    private static bool IsValidDirectionKey(string directionKey)
+    {
+        return directionKey == "navigation.forward" ||
+            directionKey == "navigation.left" ||
+            directionKey == "navigation.right" ||
+            directionKey == "navigation.around";
     }
 
     private static void ValidateSegmentWalkability(PathfindingService pathfinding, Vector2 from, Vector2 to, string startId, string targetName, LabMapNavigationValidationReport report)
@@ -449,6 +487,7 @@ public class LabMapNavigationValidationReport
         List<string> parts = new List<string>();
         AddCategorySummary(parts, LabMapValidationCheckCategory.MapContent, "map content");
         AddCategorySummary(parts, LabMapValidationCheckCategory.Route, "route");
+        AddCategorySummary(parts, LabMapValidationCheckCategory.RouteGuidance, "route guidance");
         AddCategorySummary(parts, LabMapValidationCheckCategory.DynamicHazard, "dynamic hazard");
         AddCategorySummary(parts, LabMapValidationCheckCategory.BeaconLocalization, "beacon");
         AddCategorySummary(parts, LabMapValidationCheckCategory.General, "general");
@@ -484,6 +523,7 @@ public enum LabMapValidationCheckCategory
     General,
     MapContent,
     Route,
+    RouteGuidance,
     DynamicHazard,
     BeaconLocalization
 }

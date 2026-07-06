@@ -646,48 +646,26 @@ public class MiniMapController : MonoBehaviour
             return LocalizationManager.T("map.noActiveRoute");
         }
 
-        List<string> steps = new List<string>();
-        Vector2 previous = userPose != null ? userPose.CurrentMapPosition : navigation.CurrentPath[0].mapPosition;
-        float previousBearing = userPose != null && userPose.isHeadingCalibrated ? userPose.GetCurrentHeadingDegrees() : float.NaN;
-        int maxSteps = Mathf.Min(4, navigation.CurrentPath.Count - 1);
-        for (int i = 1; i < navigation.CurrentPath.Count && steps.Count < maxSteps; i++)
+        List<RouteStepInfo> routeSteps = RouteStepFormatter.BuildSteps(
+            navigation.CurrentPath,
+            userPose != null ? userPose.CurrentMapPosition : navigation.CurrentPath[0].mapPosition,
+            userPose != null && userPose.isHeadingCalibrated,
+            userPose != null ? userPose.GetCurrentHeadingDegrees() : 0f,
+            4);
+        List<string> lines = new List<string>();
+        foreach (RouteStepInfo step in routeSteps)
         {
-            LabNode node = navigation.CurrentPath[i];
-            if (node == null)
-            {
-                continue;
-            }
-
-            Vector2 delta = node.mapPosition - previous;
-            if (delta.magnitude < 0.05f)
-            {
-                previous = node.mapPosition;
-                continue;
-            }
-
-            float bearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
-            float relativeAngle = float.IsNaN(previousBearing) ? 0f : GroundRouteMeshBuilder.GetRelativeTurnDegrees(previousBearing, bearing);
-            string direction = LocalizationManager.T(GetDirectionLocalizationKey(relativeAngle));
-            string angle = float.IsNaN(previousBearing) ? string.Empty : $" · {Mathf.RoundToInt(Mathf.Abs(relativeAngle))}°";
-            steps.Add($"{steps.Count + 1}. {direction}{angle} · {delta.magnitude:0.0} m");
-            previous = node.mapPosition;
-            previousBearing = bearing;
+            string direction = LocalizationManager.T(step.directionLocalizationKey);
+            string angle = step.hasRelativeAngle ? $" · {Mathf.RoundToInt(Mathf.Abs(step.relativeAngleDegrees))}°" : string.Empty;
+            lines.Add($"{step.stepNumber}. {direction}{angle} · {step.distanceMeters:0.0} m");
         }
 
-        if (navigation.CurrentTarget != null && steps.Count < 4)
+        if (navigation.CurrentTarget != null && lines.Count < 4)
         {
-            steps.Add($"{LocalizationManager.T("navigation.target")}: {navigation.CurrentTarget.DisplayName}");
+            lines.Add($"{LocalizationManager.T("navigation.target")}: {navigation.CurrentTarget.DisplayName}");
         }
 
-        return string.Join("\n", steps);
-    }
-
-    private static string GetDirectionLocalizationKey(float relativeAngle)
-    {
-        float absolute = Mathf.Abs(relativeAngle);
-        if (absolute <= 25f) return "navigation.forward";
-        if (absolute >= 145f) return "navigation.around";
-        return relativeAngle < 0f ? "navigation.left" : "navigation.right";
+        return string.Join("\n", lines);
     }
 
     private string GetRouteTypeLabel()
