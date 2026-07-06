@@ -127,6 +127,7 @@ public class MiniMapController : MonoBehaviour
     public void CloseExpandedMap()
     {
         markHazardMode = false;
+        setPositionMode = false;
         expandedMapRoot.SetActive(false);
         ExpandedMapVisibilityChanged?.Invoke(false);
     }

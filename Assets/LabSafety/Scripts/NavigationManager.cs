@@ -33,6 +33,7 @@ public class NavigationManager : MonoBehaviour
     public IReadOnlyList<LabNode> CurrentPath => currentPath;
     public EmergencyPoint CurrentTarget => MapData != null ? MapData.GetEmergencyPoint(targetPointId) : null;
     public LabNode NextNode => currentPath.Count > 1 ? currentPath[1] : currentPath.FirstOrDefault();
+    public float CurrentPathDistance => Pathfinding != null ? Pathfinding.CalculatePathDistance(currentPath) : 0f;
     public string StatusMessage { get; private set; }
     public NavigationRouteKind ActiveRouteKind { get; private set; }
 

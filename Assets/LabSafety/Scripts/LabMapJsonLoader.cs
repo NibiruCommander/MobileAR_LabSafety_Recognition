@@ -8,6 +8,47 @@ using UnityEngine;
 public static class LabMapJsonLoader
 {
     public const string DefaultResourcePath = "LabMaps/lab_001_main_lab_map_draft";
+    private static readonly Dictionary<string, string> EnglishLabels = new Dictionary<string, string>
+    {
+        { "safety_exit_1", "Emergency Exit 1" },
+        { "safety_exit_2", "Emergency Exit 2" },
+        { "storage_door", "Storage Room Door" },
+        { "electric_room_door", "Electrical Room Door" },
+        { "tool_wall_1", "Tool Wall 1" },
+        { "tool_wall_2", "Tool Wall 2" },
+        { "tool_wall_3", "Tool Wall 3" },
+        { "tool_wall_4", "Tool Wall 4" },
+        { "tool_wall_5", "Tool Wall 5" },
+        { "electric_storage_zone", "Electrical / Storage Restricted Zone" },
+        { "table_1_1", "Table 1-1" },
+        { "table_1_2", "Table 1-2" },
+        { "table_1_3", "Table 1-3" },
+        { "table_1_4", "Table 1-4" },
+        { "belt_sander_1", "Belt Sander 1" },
+        { "belt_sander_2", "Belt Sander 2" },
+        { "belt_sander_3", "Belt Sander 3" },
+        { "belt_sander_4", "Belt Sander 4" },
+        { "four_axis_cnc", "Four-Axis CNC Machining Center" },
+        { "cnc_engraver", "CNC Engraving Machine" },
+        { "drill_tap_1", "Bench Drilling and Tapping Machine 1" },
+        { "drill_tap_2", "Bench Drilling and Tapping Machine 2" },
+        { "drill_tap_3", "Bench Drilling and Tapping Machine 3" },
+        { "uv_laser_marker", "UV Laser Marking Machine" },
+        { "shearing_machine", "Shearing Machine" },
+        { "radial_drill_tap", "Radial Drilling and Tapping Machine" },
+        { "cnc_lathe", "CNC Lathe" },
+        { "smart_cutting", "Smart Cutting Machine" },
+        { "bending_machine", "Press Brake" },
+        { "stair_to_floor2", "Stair / Platform to Floor 2" },
+        { "measuring_platform", "Measurement Platform" },
+        { "computer_desk_2_1", "Computer Desk 2-1" },
+        { "computer_desk_2_2", "Computer Desk 2-2" },
+        { "computer_desk_2_3", "Computer Desk 2-3" },
+        { "middle_table_group", "Central Table Group" },
+        { "fire_extinguisher_1", "Fire Extinguisher 1" },
+        { "fire_extinguisher_2", "Fire Extinguisher 2" },
+        { "first_aid_1", "First Aid Kit" }
+    };
 
     public static LabMapData LoadDefaultMap()
     {
@@ -224,12 +265,18 @@ public static class LabMapJsonLoader
 
     private static string ToEnglishLabel(string id, string fallback)
     {
+        if (!string.IsNullOrWhiteSpace(id) && EnglishLabels.TryGetValue(id, out string label))
+        {
+            return label;
+        }
+
         if (string.IsNullOrWhiteSpace(id))
         {
             return string.IsNullOrWhiteSpace(fallback) ? "Map Item" : fallback;
         }
 
-        return id.Replace('_', ' ');
+        string[] words = id.Split(new[] { '_' }, StringSplitOptions.RemoveEmptyEntries);
+        return string.Join(" ", words.Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1)));
     }
 
     [Serializable]

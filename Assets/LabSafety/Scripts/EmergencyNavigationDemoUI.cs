@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -266,7 +267,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
 
         debugNodeIndex = (debugNodeIndex + 1) % mockNodes.Length;
-        userPoseProvider.SetCurrentNode(mockNodes[debugNodeIndex].id);
+        userPoseProvider.ApplyManualNodeSelection(mockNodes[debugNodeIndex].id);
     }
 
     private void RefreshStatus()
@@ -290,13 +291,53 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             groundStatus = LocalizationManager.T(groundRouteController.StatusLocalizationKey);
         }
 
-        string location = userPoseProvider.CurrentNode != null ? userPoseProvider.CurrentNode.DisplayName : string.Empty;
-        statusText.text = navigationManager.StatusMessage + "\n" + groundStatus + (string.IsNullOrEmpty(location) ? string.Empty : "  ·  " + location);
+        string location = BuildPositionStatus();
+        statusText.text = navigationManager.StatusMessage + "\n" + groundStatus + (string.IsNullOrEmpty(location) ? string.Empty : "\n" + location);
         directionMarkerUI?.Refresh();
         routeArrowUI?.Refresh();
         groundRouteController?.RefreshRoute();
         miniMapController?.Refresh();
         RefreshNavigationActionButtons();
+    }
+
+    private string BuildPositionStatus()
+    {
+        if (userPoseProvider == null)
+        {
+            return string.Empty;
+        }
+
+        string source = LocalizeLocalizationSource(userPoseProvider.lastLocalizationSource);
+        Vector2 position = userPoseProvider.CurrentMapPosition;
+        string positionText = $"{LocalizationManager.T("navigation.position")}: ({position.x:0.0}, {position.y:0.0}) m";
+        if (userPoseProvider.CurrentNode != null &&
+            Vector2.Distance(userPoseProvider.CurrentNode.mapPosition, userPoseProvider.CurrentMapPosition) <= Mathf.Max(0.1f, userPoseProvider.nodeArrivalRadius))
+        {
+            positionText += " · " + userPoseProvider.CurrentNode.DisplayName;
+        }
+
+        string confidenceText = $"{LocalizationManager.T("navigation.localization")}: {source} · {LocalizationManager.T("navigation.confidence")}: {Mathf.RoundToInt(userPoseProvider.localizationConfidence * 100f)}%";
+        if (navigationManager != null && navigationManager.CurrentPath != null && navigationManager.CurrentPath.Count > 1)
+        {
+            confidenceText += $" · {LocalizationManager.T("navigation.distance")}: {navigationManager.CurrentPathDistance:0.0} m";
+        }
+
+        return positionText + "\n" + confidenceText;
+    }
+
+    private static string LocalizeLocalizationSource(string source)
+    {
+        if (string.Equals(source, "Beacon", StringComparison.OrdinalIgnoreCase))
+        {
+            return LocalizationManager.T("localization.beacon");
+        }
+
+        if (string.Equals(source, "Manual Map Selection", StringComparison.OrdinalIgnoreCase))
+        {
+            return LocalizationManager.T("localization.manualMap");
+        }
+
+        return LocalizationManager.T("localization.manual");
     }
 
     private void RefreshNavigationActionButtons()

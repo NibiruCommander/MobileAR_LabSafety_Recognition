@@ -91,6 +91,13 @@ public class UserPoseProvider : MonoBehaviour
         SetCurrentNode(nodeId);
     }
 
+    public void ApplyManualNodeSelection(string nodeId)
+    {
+        localizationConfidence = 1f;
+        lastLocalizationSource = "Manual";
+        SetCurrentNode(nodeId);
+    }
+
     public void ApplyBeaconEstimate(Vector2 mapPosition, float confidence, string source = "Beacon")
     {
         localizationConfidence = Mathf.Clamp01(confidence);
@@ -98,6 +105,7 @@ public class UserPoseProvider : MonoBehaviour
         CurrentMapPosition = MapData != null
             ? new Vector2(Mathf.Clamp(mapPosition.x, 0f, MapData.mapSize.x), Mathf.Clamp(mapPosition.y, 0f, MapData.mapSize.y))
             : mapPosition;
+        UpdateNearestNodeReference();
         RebaseRelativeTracking();
         LocationChanged?.Invoke();
         PoseChanged?.Invoke();
@@ -280,6 +288,11 @@ public class UserPoseProvider : MonoBehaviour
 
     private void TryAdvanceNearestNode()
     {
+        UpdateNearestNodeReference(true);
+    }
+
+    private void UpdateNearestNodeReference(bool notifyWhenChanged = false)
+    {
         LabNode nearest = null;
         float nearestDistance = nodeArrivalRadius;
         foreach (LabNode node in MapData.nodes)
@@ -299,7 +312,12 @@ public class UserPoseProvider : MonoBehaviour
 
         if (nearest != null)
         {
-            SetCurrentNode(nearest.id);
+            bool changed = currentNodeId != nearest.id;
+            currentNodeId = nearest.id;
+            if (changed && notifyWhenChanged)
+            {
+                LocationChanged?.Invoke();
+            }
         }
     }
 }
