@@ -21,6 +21,7 @@ public static class LabMapNavigationValidator
 
         ValidateMapContent(mapData, report);
         ValidateRoutes(mapData, report);
+        ValidateDynamicHazardRerouting(mapData, report);
         ValidateBeaconLocalization(mapData, report);
         return report;
     }
@@ -136,6 +137,113 @@ public static class LabMapNavigationValidator
             else
             {
                 UnityEngine.Object.DestroyImmediate(validationObject);
+            }
+        }
+    }
+
+    private static void ValidateDynamicHazardRerouting(LabMapData mapData, LabMapNavigationValidationReport report)
+    {
+        PathfindingService pathfinding = new PathfindingService(mapData);
+        LabNode start = mapData.nodes.FirstOrDefault(node => node != null && node.id == "mock_center_area")
+            ?? mapData.nodes.FirstOrDefault(node => node != null && node.nodeType == LabNodeType.MockLocation);
+        if (start == null)
+        {
+            report.Fail("No mock start node available for dynamic hazard rerouting validation.");
+            return;
+        }
+
+        if (!pathfinding.TryGetNearestReachablePath(start.mapPosition, new[] { EmergencyPointType.Exit }, out List<LabNode> baselinePath, out EmergencyPoint baselineTarget) ||
+            baselinePath.Count < 3)
+        {
+            report.Fail("Could not build baseline escape route for dynamic hazard rerouting validation.");
+            return;
+        }
+
+        if (!TryFindHazardPointOnRoute(pathfinding, baselinePath, start.mapPosition, baselineTarget, mapData.hazardAvoidRadius, out Vector2 hazardPosition))
+        {
+            report.Fail("Could not place a validation hazard on the baseline escape route.");
+            return;
+        }
+
+        HazardPoint hazard = new HazardPoint
+        {
+            id = "validation_hazard",
+            mapPosition = hazardPosition,
+            radius = Mathf.Max(0.45f, mapData.hazardAvoidRadius),
+            createdByUser = true
+        };
+        pathfinding.SetDynamicHazards(new[] { hazard });
+
+        if (!pathfinding.TryGetNearestReachablePath(start.mapPosition, new[] { EmergencyPointType.Exit }, out List<LabNode> reroutedPath, out EmergencyPoint reroutedTarget))
+        {
+            report.Fail("Dynamic hazard blocked all escape routes from validation start.");
+            return;
+        }
+
+        Require(report, reroutedTarget != null, "Dynamic hazard reroute did not produce an exit target.");
+        Require(report, reroutedPath.Count >= 2, "Dynamic hazard reroute is too short.");
+        ValidateHazardClearance(reroutedPath, hazard, start.id, report);
+        report.Pass($"Dynamic hazard reroute {start.id} -> {reroutedTarget?.id ?? "exit"}: {reroutedPath.Count} points, hazard at ({hazardPosition.x:0.00}, {hazardPosition.y:0.00}).");
+    }
+
+    private static bool TryFindHazardPointOnRoute(PathfindingService pathfinding, IReadOnlyList<LabNode> path, Vector2 startPosition, EmergencyPoint target, float hazardRadius, out Vector2 hazardPosition)
+    {
+        hazardPosition = Vector2.zero;
+        if (path == null || path.Count < 3)
+        {
+            return false;
+        }
+
+        Vector2 targetPosition = path[path.Count - 1].mapPosition;
+        float minEndpointDistance = Mathf.Max(1.2f, hazardRadius * 2f);
+        for (int i = path.Count / 2; i < path.Count - 1; i++)
+        {
+            Vector2 candidate = Vector2.Lerp(path[i].mapPosition, path[i + 1].mapPosition, 0.5f);
+            if (Vector2.Distance(candidate, startPosition) < minEndpointDistance ||
+                Vector2.Distance(candidate, targetPosition) < minEndpointDistance)
+            {
+                continue;
+            }
+
+            if (pathfinding.IsMapPositionWalkable(candidate))
+            {
+                hazardPosition = candidate;
+                return true;
+            }
+        }
+
+        for (int i = 1; i < path.Count - 1; i++)
+        {
+            Vector2 candidate = path[i].mapPosition;
+            if (Vector2.Distance(candidate, startPosition) >= minEndpointDistance &&
+                Vector2.Distance(candidate, targetPosition) >= minEndpointDistance &&
+                pathfinding.IsMapPositionWalkable(candidate))
+            {
+                hazardPosition = candidate;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static void ValidateHazardClearance(IReadOnlyList<LabNode> path, HazardPoint hazard, string startId, LabMapNavigationValidationReport report)
+    {
+        float clearance = Mathf.Max(0.1f, hazard.radius);
+        for (int i = 1; i < path.Count; i++)
+        {
+            Vector2 from = path[i - 1].mapPosition;
+            Vector2 to = path[i].mapPosition;
+            float distance = Vector2.Distance(from, to);
+            int samples = Mathf.Max(1, Mathf.CeilToInt(distance / 0.18f));
+            for (int sample = 0; sample <= samples; sample++)
+            {
+                Vector2 point = Vector2.Lerp(from, to, sample / (float)samples);
+                if (Vector2.Distance(point, hazard.mapPosition) <= clearance)
+                {
+                    report.Fail($"Dynamic hazard reroute from {startId} crosses hazard radius near ({point.x:0.00}, {point.y:0.00}).");
+                    return;
+                }
             }
         }
     }
