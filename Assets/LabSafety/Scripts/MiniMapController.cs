@@ -551,27 +551,34 @@ public class MiniMapController : MonoBehaviour
             return;
         }
 
+        List<FacilityRouteListItem> items = BuildFacilityRouteItems(facilities);
+        if (items.Count == 0)
+        {
+            return;
+        }
+
         GameObject list = LabSafetyUIFactory.Panel(surface, "FacilityRouteList", new Vector2(0.72f, 0.23f), new Vector2(0.985f, 0.61f), new Color(1f, 1f, 1f, 0.94f));
         LabSafetyUIFactory.AddSoftShadow(list, new Vector2(0f, -5f), 0.10f);
         LabSafetyUIFactory.LocalizedTextElement(list.transform, "FacilityRouteListTitle", "map.facilities", 13, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.98f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
 
-        int count = Mathf.Min(6, facilities.Count);
+        int count = Mathf.Min(6, items.Count);
         float rowHeight = 0.78f / Mathf.Max(1, count);
         for (int i = 0; i < count; i++)
         {
-            FacilityData facility = facilities[i];
+            FacilityRouteListItem item = items[i];
+            FacilityData facility = item.facility;
             if (facility == null)
             {
                 continue;
             }
 
             bool active = navigation != null && navigation.CurrentTarget != null && navigation.CurrentTarget.id == facility.id;
-            bool reachable = TryGetFacilityRouteDistance(facility, out float routeDistance);
+            bool reachable = item.reachable;
             float rowTop = 0.84f - i * rowHeight;
             float rowBottom = Mathf.Max(0.04f, rowTop - rowHeight + 0.018f);
             Color background = active ? facility.MarkerColor : reachable ? LabSafetyUIFactory.CardWhite : new Color(0.90f, 0.92f, 0.95f, 1f);
             Color foreground = active ? Color.white : reachable ? LabSafetyUIFactory.TechBlue : LabSafetyUIFactory.TextMuted;
-            string distanceLabel = reachable ? $" · {routeDistance:0.0} m" : " · -";
+            string distanceLabel = reachable ? $" · {item.distance:0.0} m" : " · -";
             Button button = LabSafetyUIFactory.Button(list.transform, "FacilityRoute_" + facility.id, facility.MapIconLabel + "  " + facility.DisplayName + distanceLabel, 11, new Vector2(0.06f, rowBottom), new Vector2(0.94f, rowTop), background, foreground);
             TMP_Text label = button.GetComponentInChildren<TMP_Text>();
             if (label != null)
@@ -598,6 +605,38 @@ public class MiniMapController : MonoBehaviour
         }
     }
 
+    private List<FacilityRouteListItem> BuildFacilityRouteItems(IReadOnlyList<FacilityData> facilities)
+    {
+        List<FacilityRouteListItem> items = new List<FacilityRouteListItem>();
+        foreach (FacilityData facility in facilities)
+        {
+            if (facility == null)
+            {
+                continue;
+            }
+
+            bool reachable = TryGetFacilityRouteDistance(facility, out float distance);
+            items.Add(new FacilityRouteListItem
+            {
+                facility = facility,
+                reachable = reachable,
+                distance = reachable ? distance : float.PositiveInfinity
+            });
+        }
+
+        items.Sort((left, right) =>
+        {
+            int reachableComparison = right.reachable.CompareTo(left.reachable);
+            if (reachableComparison != 0) return reachableComparison;
+
+            int distanceComparison = left.distance.CompareTo(right.distance);
+            if (distanceComparison != 0) return distanceComparison;
+
+            return string.Compare(left.facility.DisplayName, right.facility.DisplayName, StringComparison.OrdinalIgnoreCase);
+        });
+        return items;
+    }
+
     private bool TryGetFacilityRouteDistance(FacilityData facility, out float distance)
     {
         distance = 0f;
@@ -613,6 +652,13 @@ public class MiniMapController : MonoBehaviour
 
         distance = navigation.Pathfinding.CalculatePathDistance(route);
         return route.Count > 1;
+    }
+
+    private struct FacilityRouteListItem
+    {
+        public FacilityData facility;
+        public bool reachable;
+        public float distance;
     }
 
     private void CreateHazardSummary(RectTransform surface)
