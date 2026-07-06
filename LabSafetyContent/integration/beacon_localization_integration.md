@@ -58,6 +58,8 @@ Beacon anchor with a custom stable id:
   "beaconAnchors": [
     {
       "beaconId": "beacon-exit-1",
+      "labelEN": "Exit 1 Beacon",
+      "labelCN": "一号出口信标",
       "mapX": 6.1,
       "mapY": 1.6,
       "hasMapPosition": true
@@ -75,6 +77,8 @@ Beacon anchor with iBeacon fields:
       "uuid": "FDA50693-A4E2-4FB1-AFCF-C6EB07647825",
       "major": 1001,
       "minor": 1,
+      "labelEN": "Center Beacon",
+      "labelCN": "中心区信标",
       "mapX": 6.1,
       "mapY": 1.6,
       "hasMapPosition": true
@@ -99,6 +103,8 @@ Beacon anchor linked to a coarse map node:
 ```
 
 Use map coordinates when the installed position is known. Use `nodeId` only as a temporary coarse-location fallback.
+
+`labelEN` and `labelCN` are optional but recommended. The expanded Mini Map uses these labels so the installed beacon can be checked visually without showing long UUID strings to the demo audience.
 
 Manual code registration is still available for plugin experiments:
 

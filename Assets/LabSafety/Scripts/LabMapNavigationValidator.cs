@@ -309,8 +309,8 @@ public static class LabMapNavigationValidator
             "\"mapId\":\"validation_beacon_anchor_map\"," +
             "\"mapSize\":{\"width\":20,\"height\":15.35}," +
             "\"beaconAnchors\":[" +
-                "{\"beaconId\":\"Beacon-Custom-A\",\"mapX\":6.1,\"mapY\":1.6,\"hasMapPosition\":true}," +
-                "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":1,\"mapX\":9.8,\"mapY\":8.3,\"hasMapPosition\":true}," +
+                "{\"beaconId\":\"Beacon-Custom-A\",\"labelEN\":\"Exit 1 Beacon\",\"labelCN\":\"一号出口信标\",\"mapX\":6.1,\"mapY\":1.6,\"hasMapPosition\":true}," +
+                "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":1,\"labelEN\":\"Center Beacon\",\"labelCN\":\"中心区信标\",\"mapX\":9.8,\"mapY\":8.3,\"hasMapPosition\":true}," +
                 "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":2,\"nodeId\":\"mock_center_area\"}" +
             "]" +
         "}";
@@ -325,6 +325,9 @@ public static class LabMapNavigationValidator
             $"Beacon anchor JSON expected 3 anchors, found {parsed.beaconAnchors?.Count ?? 0}.");
         Require(report, parsed.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == "beacon-custom-a" && anchor.hasMapPosition),
             "Beacon anchor JSON custom beaconId was not normalized or parsed.");
+        BeaconAnchorDefinition customAnchor = parsed.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == "beacon-custom-a");
+        Require(report, customAnchor != null && customAnchor.displayNameEN == "Exit 1 Beacon" && customAnchor.displayNameCN == "一号出口信标",
+            "Beacon anchor JSON bilingual display names were not preserved.");
         string ibeaconKey = (uuid + "-3001-1").ToLowerInvariant();
         BeaconAnchorDefinition ibeaconAnchor = parsed.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == ibeaconKey);
         Require(report, ibeaconAnchor != null, "Beacon anchor JSON iBeacon uuid/major/minor key was not parsed.");

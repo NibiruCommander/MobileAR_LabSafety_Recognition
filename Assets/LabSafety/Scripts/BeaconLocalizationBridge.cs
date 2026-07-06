@@ -190,6 +190,12 @@ public class BeaconLocalizationBridge : MonoBehaviour
             }
 
             RegisterBeaconAnchor(anchor.beaconId, anchor.nodeId, anchor.mapPosition, anchor.hasMapPosition);
+            BeaconAnchorDefinition registered = FindAnchor(anchor.beaconId);
+            if (registered != null)
+            {
+                registered.displayNameEN = anchor.displayNameEN;
+                registered.displayNameCN = anchor.displayNameCN;
+            }
             added++;
         }
 
@@ -611,6 +617,8 @@ public class BeaconAnchorDefinition
 {
     public string beaconId;
     public string nodeId;
+    public string displayNameEN;
+    public string displayNameCN;
     public Vector2 mapPosition;
     public bool hasMapPosition;
 }
@@ -650,6 +658,8 @@ public class BeaconAnchorPayload
     public int major;
     public int minor;
     public string nodeId;
+    public string displayNameEN;
+    public string displayNameCN;
     public float mapX;
     public float mapY;
     public bool hasMapPosition;

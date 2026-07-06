@@ -599,12 +599,31 @@ public class MiniMapController : MonoBehaviour
                 continue;
             }
 
-            string label = !string.IsNullOrWhiteSpace(anchor.beaconId)
-                ? LocalizationManager.T("map.beaconAnchor") + ": " + anchor.beaconId
-                : LocalizationManager.T("map.beaconAnchor");
+            string label = LocalizationManager.T("map.beaconAnchor") + ": " + GetBeaconAnchorDisplayName(anchor);
             CreateIcon(surface, "BeaconAnchor_" + index, position, "B", LabSafetyUIFactory.Green, label, 24f);
             index++;
         }
+    }
+
+    private static string GetBeaconAnchorDisplayName(BeaconAnchorDefinition anchor)
+    {
+        if (anchor == null)
+        {
+            return LocalizationManager.T("map.beaconAnchor");
+        }
+
+        if (LocalizationManager.IsChinese)
+        {
+            if (!string.IsNullOrWhiteSpace(anchor.displayNameCN)) return anchor.displayNameCN;
+            if (!string.IsNullOrWhiteSpace(anchor.displayNameEN)) return anchor.displayNameEN;
+        }
+        else
+        {
+            if (!string.IsNullOrWhiteSpace(anchor.displayNameEN)) return anchor.displayNameEN;
+            if (!string.IsNullOrWhiteSpace(anchor.displayNameCN)) return anchor.displayNameCN;
+        }
+
+        return !string.IsNullOrWhiteSpace(anchor.beaconId) ? anchor.beaconId : LocalizationManager.T("map.beaconAnchor");
     }
 
     private bool TryResolveBeaconAnchorPosition(BeaconAnchorDefinition anchor, out Vector2 position)

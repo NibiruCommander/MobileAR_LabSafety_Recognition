@@ -146,6 +146,8 @@ public static class LabMapJsonLoader
             {
                 beaconId = beaconId,
                 nodeId = item.nodeId,
+                displayNameEN = FirstNonEmpty(item.labelEN, item.displayNameEN, item.label),
+                displayNameCN = FirstNonEmpty(item.labelCN, item.displayNameCN, item.label),
                 mapPosition = new Vector2(item.mapX != 0f ? item.mapX : item.x, item.mapY != 0f ? item.mapY : item.y),
                 hasMapPosition = hasMapPosition
             });
@@ -330,6 +332,24 @@ public static class LabMapJsonLoader
         return $"{uuid}-{item.major}-{item.minor}".Trim().ToLowerInvariant();
     }
 
+    private static string FirstNonEmpty(params string[] values)
+    {
+        if (values == null)
+        {
+            return string.Empty;
+        }
+
+        foreach (string value in values)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                return value;
+            }
+        }
+
+        return string.Empty;
+    }
+
     [Serializable]
     private class LabMapJsonRoot
     {
@@ -400,6 +420,11 @@ public static class LabMapJsonLoader
         public int major;
         public int minor;
         public string nodeId;
+        public string label;
+        public string labelEN;
+        public string labelCN;
+        public string displayNameEN;
+        public string displayNameCN;
         public float x;
         public float y;
         public float mapX;
