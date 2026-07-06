@@ -92,8 +92,18 @@ public static class LabMapNavigationValidator
 
         Require(report, pathfinding.IsMapPositionWalkable(projected),
             $"Manual map position projection returned a blocked point at ({projected.x:0.00}, {projected.y:0.00}).");
+        if (!pathfinding.TryGetNearestReachablePath(requested, new[] { EmergencyPointType.Exit }, out List<LabNode> path, out EmergencyPoint target))
+        {
+            report.Fail("Route from an off-walkable projected start could not reach an exit.");
+            return;
+        }
+
+        Require(report, path.Count >= 2, "Route from an off-walkable projected start is too short.");
+        Require(report, pathfinding.IsMapPositionWalkable(path[0].mapPosition),
+            $"Route from an off-walkable projected start begins on a blocked point at ({path[0].mapPosition.x:0.00}, {path[0].mapPosition.y:0.00}).");
+        Require(report, target != null, "Route from an off-walkable projected start did not produce an exit target.");
         report.Pass(
-            $"Manual map position projection: ({requested.x:0.00}, {requested.y:0.00}) -> ({projected.x:0.00}, {projected.y:0.00}).",
+            $"Manual map position projection: ({requested.x:0.00}, {requested.y:0.00}) -> ({projected.x:0.00}, {projected.y:0.00}), exit route {path.Count} points.",
             LabMapValidationCheckCategory.MapContent);
     }
 

@@ -211,11 +211,17 @@ public class PathfindingService
             return new List<LabNode>();
         }
 
+        Vector2 projectedStart = IsMapPositionWalkable(startMapPosition) ? ClampToMap(startMapPosition) : CellCenter(startIndex, columns, cellSize);
+        Vector2 projectedTarget = IsMapPositionWalkable(targetMapPosition) ? ClampToMap(targetMapPosition) : CellCenter(targetIndex, columns, cellSize);
         List<Vector2> points = cellPath.Select(index => CellCenter(index, columns, cellSize)).ToList();
-        points.Insert(0, ClampToMap(startMapPosition));
-        if (IsMapPositionWalkable(targetMapPosition))
+        if (points.Count == 0 || Vector2.Distance(projectedStart, points[0]) > cellSize * 0.2f)
         {
-            points.Add(ClampToMap(targetMapPosition));
+            points.Insert(0, projectedStart);
+        }
+
+        if (points.Count == 0 || Vector2.Distance(projectedTarget, points[points.Count - 1]) > cellSize * 0.2f)
+        {
+            points.Add(projectedTarget);
         }
         points = SimplifyPolyline(points, cellSize * 0.75f);
 
