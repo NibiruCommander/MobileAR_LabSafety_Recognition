@@ -80,14 +80,21 @@ public class MiniMapController : MonoBehaviour
         MapClickHandler clickHandler = expandedSurface.gameObject.AddComponent<MapClickHandler>();
         clickHandler.Clicked += HandleExpandedMapClick;
 
-        Button markButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "MarkHazardButton", "map.markHazard", 18, new Vector2(0.05f, 0.04f), new Vector2(0.25f, 0.12f), LabSafetyUIFactory.Red, Color.white);
+        Button markButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "MarkHazardButton", "map.markHazard", 16, new Vector2(0.05f, 0.04f), new Vector2(0.22f, 0.12f), LabSafetyUIFactory.Red, Color.white);
         markButton.onClick.AddListener(BeginMarkHazard);
-        Button setPositionButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "SetPositionButton", "map.setPosition", 18, new Vector2(0.29f, 0.04f), new Vector2(0.49f, 0.12f), LabSafetyUIFactory.TechBlue, Color.white);
+        Button setPositionButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "SetPositionButton", "map.setPosition", 16, new Vector2(0.24f, 0.04f), new Vector2(0.41f, 0.12f), LabSafetyUIFactory.TechBlue, Color.white);
         setPositionButton.onClick.AddListener(BeginSetPosition);
-        Button clearButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "ClearHazardsButton", "map.clearHazards", 18, new Vector2(0.53f, 0.04f), new Vector2(0.73f, 0.12f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        Button undoButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "UndoHazardButton", "map.undoHazard", 16, new Vector2(0.43f, 0.04f), new Vector2(0.60f, 0.12f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        undoButton.onClick.AddListener(UndoLastHazard);
+        Button clearButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "ClearHazardsButton", "map.clearHazards", 16, new Vector2(0.62f, 0.04f), new Vector2(0.79f, 0.12f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         clearButton.onClick.AddListener(ClearHazards);
-        Button closeButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "CloseMapButton", "common.close", 18, new Vector2(0.77f, 0.04f), new Vector2(0.95f, 0.12f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        Button closeButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "CloseMapButton", "common.close", 16, new Vector2(0.81f, 0.04f), new Vector2(0.95f, 0.12f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         closeButton.onClick.AddListener(CloseExpandedMap);
+        ConfigureToolbarButtonText(markButton);
+        ConfigureToolbarButtonText(setPositionButton);
+        ConfigureToolbarButtonText(undoButton);
+        ConfigureToolbarButtonText(clearButton);
+        ConfigureToolbarButtonText(closeButton);
         expandedHint = LabSafetyUIFactory.Text(expandedMapRoot.transform, "MapHint", 18, new Vector2(0.34f, 0.90f), new Vector2(0.82f, 0.98f), TextAlignmentOptions.Right, LabSafetyUIFactory.Gold);
         Button languageButton = LabSafetyUIFactory.Button(expandedMapRoot.transform, "MapLanguageButton", LocalizationManager.IsChinese ? "EN" : "CN", 18, new Vector2(0.86f, 0.91f), new Vector2(0.95f, 0.97f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         LabSafetyUIFactory.AddSoftShadow(languageButton.gameObject, new Vector2(0f, -5f), 0.10f);
@@ -139,6 +146,25 @@ public class MiniMapController : MonoBehaviour
     {
         GameObject surface = LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, new Color(0.88f, 0.94f, 0.98f, 1f));
         return surface.GetComponent<RectTransform>();
+    }
+
+    private static void ConfigureToolbarButtonText(Button button)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+        if (label == null)
+        {
+            return;
+        }
+
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 9f;
+        label.fontSizeMax = 16f;
+        label.overflowMode = TextOverflowModes.Ellipsis;
     }
 
     public void OpenExpandedMap()
@@ -308,6 +334,23 @@ public class MiniMapController : MonoBehaviour
         markHazardMode = false;
         setPositionMode = false;
         SetExpandedHintText(LocalizationManager.T("map.hazardsCleared"));
+        HazardsChanged?.Invoke(dynamicHazards);
+        Refresh();
+    }
+
+    private void UndoLastHazard()
+    {
+        markHazardMode = false;
+        setPositionMode = false;
+        if (dynamicHazards.Count == 0)
+        {
+            SetExpandedHintText(LocalizationManager.T("map.noHazardsToUndo"));
+            Refresh();
+            return;
+        }
+
+        dynamicHazards.RemoveAt(dynamicHazards.Count - 1);
+        SetExpandedHintText(LocalizationManager.T("map.hazardUndone"));
         HazardsChanged?.Invoke(dynamicHazards);
         Refresh();
     }
