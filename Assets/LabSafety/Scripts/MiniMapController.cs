@@ -219,18 +219,7 @@ public class MiniMapController : MonoBehaviour
             }
         }
 
-        if (navigation != null && navigation.CurrentPath != null)
-        {
-            if (userPose != null && navigation.CurrentPath.Count > 1)
-            {
-                LabSafetyUIFactory.Line(surface, "RouteFromUser", MapToUIPosition(userPose.CurrentMapPosition, surface), MapToUIPosition(navigation.CurrentPath[1].mapPosition, surface), routeWidth, LabSafetyUIFactory.TechBlue);
-            }
-
-            for (int i = 2; i < navigation.CurrentPath.Count; i++)
-            {
-                LabSafetyUIFactory.Line(surface, "RouteSegment", MapToUIPosition(navigation.CurrentPath[i - 1].mapPosition, surface), MapToUIPosition(navigation.CurrentPath[i].mapPosition, surface), routeWidth, LabSafetyUIFactory.TechBlue);
-            }
-        }
+        DrawRoute(surface, showLabels);
 
         IReadOnlyList<FacilityData> facilities = facilityManager != null
             ? facilityManager.Facilities
@@ -271,6 +260,81 @@ public class MiniMapController : MonoBehaviour
         LabSafetyUIFactory.Line(surface, "MapBoundaryRight", MapToUIPosition(new Vector2(mapData.mapSize.x, 0f), surface), MapToUIPosition(mapData.mapSize, surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
         LabSafetyUIFactory.Line(surface, "MapBoundaryTop", MapToUIPosition(mapData.mapSize, surface), MapToUIPosition(new Vector2(0f, mapData.mapSize.y), surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
         LabSafetyUIFactory.Line(surface, "MapBoundaryLeft", MapToUIPosition(new Vector2(0f, mapData.mapSize.y), surface), MapToUIPosition(Vector2.zero, surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
+    }
+
+    private void DrawRoute(RectTransform surface, bool expanded)
+    {
+        if (surface == null || navigation == null || navigation.CurrentPath == null || navigation.CurrentPath.Count <= 1)
+        {
+            return;
+        }
+
+        Color routeColor = GetRouteColor();
+        float width = expanded ? routeWidth : Mathf.Max(5f, routeWidth * 0.72f);
+        Vector2 previous = userPose != null
+            ? MapToUIPosition(userPose.CurrentMapPosition, surface)
+            : MapToUIPosition(navigation.CurrentPath[0].mapPosition, surface);
+
+        for (int i = 1; i < navigation.CurrentPath.Count; i++)
+        {
+            Vector2 next = MapToUIPosition(navigation.CurrentPath[i].mapPosition, surface);
+            DrawRouteSegment(surface, previous, next, routeColor, width, i, expanded);
+            previous = next;
+        }
+    }
+
+    private void DrawRouteSegment(RectTransform surface, Vector2 from, Vector2 to, Color color, float width, int index, bool expanded)
+    {
+        if (Vector2.Distance(from, to) < 2f)
+        {
+            return;
+        }
+
+        LabSafetyUIFactory.Line(surface, "RouteSegment_" + index, from, to, width, color);
+        float arrowSize = expanded ? 20f : 13f;
+        float segmentLength = Vector2.Distance(from, to);
+        int arrowCount = expanded ? Mathf.Clamp(Mathf.FloorToInt(segmentLength / 92f), 1, 3) : 1;
+        for (int arrow = 0; arrow < arrowCount; arrow++)
+        {
+            float t = arrowCount == 1 ? 0.58f : Mathf.Lerp(0.34f, 0.74f, arrow / (float)(arrowCount - 1));
+            CreateRouteArrow(surface, "RouteArrow_" + index + "_" + arrow, Vector2.Lerp(from, to, t), to - from, color, arrowSize);
+        }
+    }
+
+    private void CreateRouteArrow(RectTransform surface, string name, Vector2 position, Vector2 direction, Color color, float size)
+    {
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            return;
+        }
+
+        GameObject arrow = LabSafetyUIFactory.Panel(surface, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), color);
+        RectTransform rect = arrow.GetComponent<RectTransform>();
+        rect.anchoredPosition = position;
+        rect.sizeDelta = new Vector2(size, size);
+        rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+        TMP_Text symbol = LabSafetyUIFactory.Text(arrow.transform, name + "Symbol", Mathf.RoundToInt(size * 0.64f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white);
+        symbol.text = "›";
+    }
+
+    private Color GetRouteColor()
+    {
+        if (navigation == null)
+        {
+            return LabSafetyUIFactory.TechBlue;
+        }
+
+        if (navigation.ActiveRouteKind == NavigationRouteKind.Escape)
+        {
+            return LabSafetyUIFactory.Gold;
+        }
+
+        if (navigation.ActiveRouteKind == NavigationRouteKind.FireExtinguisher)
+        {
+            return LabSafetyUIFactory.Red;
+        }
+
+        return LabSafetyUIFactory.TechBlue;
     }
 
     private void CreateObstacle(RectTransform surface, MapObstacle obstacle, bool showLabel)
