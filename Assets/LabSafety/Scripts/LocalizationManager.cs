@@ -129,6 +129,7 @@ public class LocalizationManager : MonoBehaviour
         { "localization.manualMap", E("Manual Map Selection", "地图手动选择") },
         { "localization.beacon", E("Beacon", "蓝牙信标") },
         { "localization.beaconRssi", E("Beacon RSSI", "蓝牙信标 RSSI") },
+        { "localization.strongestBeacon", E("Strongest", "最强信标") },
         { "certificate.title", E("Training Completion Certificate", "培训完成证书") },
         { "certificate.completion", E("Completion: 100%", "完成度：100%") },
         { "certificate.placeholder", E("QR Code Placeholder\nNot scannable", "二维码占位图\n不可扫描") },

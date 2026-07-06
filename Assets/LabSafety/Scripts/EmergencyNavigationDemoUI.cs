@@ -173,7 +173,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         userPoseProvider.Initialize(mapData);
         facilityManager.Initialize(mapData);
-        beaconLocalizationBridge.userPoseProvider = userPoseProvider;
+        beaconLocalizationBridge.Initialize(userPoseProvider, mapData);
         navigationManager.Initialize(mapData, userPoseProvider);
         groundRouteController.Initialize(navigationManager, userPoseProvider, Camera.main);
     }
@@ -452,6 +452,17 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
 
         string confidenceText = $"{LocalizationManager.T("navigation.localization")}: {source} · {LocalizationManager.T("navigation.confidence")}: {Mathf.RoundToInt(userPoseProvider.localizationConfidence * 100f)}%";
+        if (beaconLocalizationBridge != null &&
+            string.Equals(userPoseProvider.lastLocalizationSource, "Beacon RSSI", StringComparison.OrdinalIgnoreCase) &&
+            !string.IsNullOrWhiteSpace(beaconLocalizationBridge.lastEstimate.strongestBeaconId))
+        {
+            confidenceText += $" · {LocalizationManager.T("localization.strongestBeacon")}: {beaconLocalizationBridge.lastEstimate.strongestBeaconId}";
+            if (beaconLocalizationBridge.lastEstimate.strongestRssi < 0f)
+            {
+                confidenceText += $" {beaconLocalizationBridge.lastEstimate.strongestRssi:0} dBm";
+            }
+        }
+
         if (navigationManager != null && navigationManager.CurrentPath != null && navigationManager.CurrentPath.Count > 1)
         {
             confidenceText += $" · {LocalizationManager.T("navigation.distance")}: {navigationManager.CurrentPathDistance:0.0} m";

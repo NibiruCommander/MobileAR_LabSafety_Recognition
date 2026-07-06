@@ -7,6 +7,8 @@ public class BeaconLocalizationBridge : MonoBehaviour
 {
     public UserPoseProvider userPoseProvider;
     public LabMapData mapData;
+    public bool autoRegisterMockNodeAnchors = true;
+    public string mockBeaconIdPrefix = "mock-beacon-";
     public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
     public BeaconLocalizationEstimate lastEstimate;
 
@@ -23,6 +25,15 @@ public class BeaconLocalizationBridge : MonoBehaviour
         {
             mapData = userPoseProvider.MapData;
         }
+
+        EnsureDefaultBeaconAnchors();
+    }
+
+    public void Initialize(UserPoseProvider poseProvider, LabMapData data)
+    {
+        userPoseProvider = poseProvider != null ? poseProvider : userPoseProvider;
+        mapData = data != null ? data : mapData;
+        EnsureDefaultBeaconAnchors();
     }
 
     public void ApplyAreaEstimate(string nodeId, float confidence)
@@ -84,6 +95,35 @@ public class BeaconLocalizationBridge : MonoBehaviour
         existing.hasMapPosition = hasMapPosition;
     }
 
+    public int EnsureDefaultBeaconAnchors()
+    {
+        if (!autoRegisterMockNodeAnchors)
+        {
+            return 0;
+        }
+
+        EnsureMapData();
+        if (mapData == null || mapData.nodes == null)
+        {
+            return 0;
+        }
+
+        int added = 0;
+        foreach (LabNode node in mapData.nodes.Where(node => node != null && node.nodeType == LabNodeType.MockLocation))
+        {
+            string beaconId = mockBeaconIdPrefix + node.id;
+            if (FindAnchor(beaconId) != null)
+            {
+                continue;
+            }
+
+            RegisterBeaconAnchor(beaconId, node.id);
+            added++;
+        }
+
+        return added;
+    }
+
     public bool ApplyBeaconReadings(params BeaconSignalReading[] readings)
     {
         if (!TryBuildEstimateFromReadings(readings, out BeaconLocalizationEstimate estimate))
@@ -95,6 +135,28 @@ public class BeaconLocalizationBridge : MonoBehaviour
         return true;
     }
 
+    public bool ApplyBeaconRssiReadings(string[] beaconIds, float[] rssis)
+    {
+        if (beaconIds == null || rssis == null)
+        {
+            return false;
+        }
+
+        int count = Mathf.Min(beaconIds.Length, rssis.Length);
+        BeaconSignalReading[] readings = new BeaconSignalReading[count];
+        for (int i = 0; i < count; i++)
+        {
+            readings[i] = new BeaconSignalReading
+            {
+                beaconId = beaconIds[i],
+                rssi = rssis[i],
+                confidence = 1f
+            };
+        }
+
+        return ApplyBeaconReadings(readings);
+    }
+
     public bool TryBuildEstimateFromReadings(IReadOnlyList<BeaconSignalReading> readings, out BeaconLocalizationEstimate estimate)
     {
         estimate = default;
@@ -103,7 +165,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
             return false;
         }
 
-        EnsureMapData();
+        EnsureDefaultBeaconAnchors();
         List<WeightedBeaconPosition> weightedPositions = new List<WeightedBeaconPosition>();
         BeaconSignalReading strongestReading = default;
         BeaconAnchorDefinition strongestAnchor = null;
