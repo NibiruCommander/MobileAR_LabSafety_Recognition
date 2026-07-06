@@ -10,7 +10,8 @@ public enum LabNodeType
     WorkArea,
     Exit,
     FireExtinguisher,
-    FirstAidKit
+    FirstAidKit,
+    MockLocation
 }
 
 public enum EmergencyPointType
@@ -104,8 +105,20 @@ public class HazardPoint
 public class MapObstacle
 {
     public string id;
+    public string displayNameEN;
+    public string displayNameCN;
+    public string obstacleType;
     public Vector2 center;
     public Vector2 size = Vector2.one;
+
+    public string DisplayName => LocalizationManager.IsChinese
+        ? FirstNonEmpty(displayNameCN, displayNameEN, id)
+        : FirstNonEmpty(displayNameEN, displayNameCN, id);
+
+    private static string FirstNonEmpty(params string[] values)
+    {
+        return values.FirstOrDefault(value => !string.IsNullOrWhiteSpace(value)) ?? string.Empty;
+    }
 }
 
 [CreateAssetMenu(fileName = "MockLabMap", menuName = "Lab Safety/Lab Map Data")]
@@ -113,6 +126,9 @@ public class LabMapData : ScriptableObject
 {
     public Vector2 mapSize = new Vector2(12f, 8f);
     [Min(0.1f)] public float hazardAvoidRadius = 0.65f;
+    [Min(0.05f)] public float gridCellSize = 0.25f;
+    [Min(0.05f)] public float humanClearanceRadius = 0.35f;
+    [Min(0.05f)] public float minimumWalkableGap = 0.75f;
     public List<LabNode> nodes = new List<LabNode>();
     public List<LabEdge> edges = new List<LabEdge>();
     public List<EmergencyPoint> emergencyPoints = new List<EmergencyPoint>();

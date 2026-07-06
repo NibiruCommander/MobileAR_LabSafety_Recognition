@@ -178,7 +178,7 @@ public class ARGroundRouteController : MonoBehaviour
         bool navigating = navigation != null &&
             (navigation.state == EmergencyNavigationState.NavigatingToExit || navigation.state == EmergencyNavigationState.NavigatingToTool);
         if (!navigating || !groundAnchored || modalSuppressed || userPose == null || !userPose.isHeadingCalibrated ||
-            navigation.NextNode == null || userPose.CurrentNode == null)
+            navigation.NextNode == null)
         {
             SetRouteVisible(false);
             return;

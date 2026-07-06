@@ -16,6 +16,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public ARRouteArrowUI routeArrowUI;
     public ARGroundRouteController groundRouteController;
     public FacilityInfoPanel facilityInfoPanel;
+    public BeaconLocalizationBridge beaconLocalizationBridge;
     public GameObject navigationChromeRoot;
     public GameObject navigationActionsRoot;
     public Button escapeRouteButton;
@@ -87,6 +88,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
 
         panel.SetActive(true);
+        LabSafetyUIAnimator.FadeIn(this, panel, 0.18f);
         miniMapController.CloseExpandedMap();
         groundRouteController.BeginSession();
         if (recognitionManager == null)
@@ -104,6 +106,10 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         navigationManager.SetIdle();
         miniMapController.Refresh();
         RefreshStatus();
+        if (navigationActionsRoot != null)
+        {
+            LabSafetyUIAnimator.SlideIn(this, navigationActionsRoot.GetComponent<RectTransform>(), new Vector2(40f, 0f), 0.24f);
+        }
     }
 
     public void Hide(bool returnHome)
@@ -136,6 +142,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
     private void EnsureControllers()
     {
+        mapData = mapData != null ? mapData : LabMapJsonLoader.LoadDefaultMap();
         mapData = mapData != null ? mapData : Resources.Load<LabMapData>("MockLabMap");
         if (mapData == null)
         {
@@ -149,8 +156,10 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         routeArrowUI = routeArrowUI != null ? routeArrowUI : gameObject.GetComponent<ARRouteArrowUI>() ?? gameObject.AddComponent<ARRouteArrowUI>();
         groundRouteController = groundRouteController != null ? groundRouteController : gameObject.GetComponent<ARGroundRouteController>() ?? gameObject.AddComponent<ARGroundRouteController>();
         facilityInfoPanel = facilityInfoPanel != null ? facilityInfoPanel : gameObject.GetComponent<FacilityInfoPanel>() ?? gameObject.AddComponent<FacilityInfoPanel>();
+        beaconLocalizationBridge = beaconLocalizationBridge != null ? beaconLocalizationBridge : gameObject.GetComponent<BeaconLocalizationBridge>() ?? gameObject.AddComponent<BeaconLocalizationBridge>();
 
         userPoseProvider.Initialize(mapData);
+        beaconLocalizationBridge.userPoseProvider = userPoseProvider;
         navigationManager.Initialize(mapData, userPoseProvider);
         groundRouteController.Initialize(navigationManager, userPoseProvider, Camera.main);
     }
@@ -168,25 +177,29 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         chromeRect.offsetMin = Vector2.zero;
         chromeRect.offsetMax = Vector2.zero;
 
-        Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.89f), new Vector2(0.20f, 0.955f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.90f), new Vector2(0.20f, 0.96f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        LabSafetyUIFactory.AddSoftShadow(home.gameObject, new Vector2(0f, -6f), 0.12f);
         home.onClick.AddListener(() => Hide(true));
-        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 18, new Vector2(0.62f, 0.89f), new Vector2(0.97f, 0.955f), LabSafetyUIFactory.Green, Color.white);
+        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 18, new Vector2(0.68f, 0.90f), new Vector2(0.97f, 0.96f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        LabSafetyUIFactory.AddSoftShadow(calibrate.gameObject, new Vector2(0f, -6f), 0.12f);
         calibrate.onClick.AddListener(groundRouteController.CalibrateAndStartPlacement);
 
-        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.34f, 0.80f), new Vector2(0.73f, 0.88f), LabSafetyUIFactory.Navy);
-        statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 18, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, Color.white);
+        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.12f, 0.80f), new Vector2(0.88f, 0.885f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(statusCard, new Vector2(0f, -8f), 0.13f);
+        statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 18, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
 
         miniMapController.Initialize(mapData, userPoseProvider, navigationManager);
         miniMapController.HazardsChanged += navigationManager.SetDynamicHazards;
         miniMapController.ExpandedMapVisibilityChanged += HandleExpandedMapVisibilityChanged;
         miniMapController.Build(navigationChromeRoot.transform, panel.transform);
 
-        navigationActionsRoot = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.76f, 0.43f), new Vector2(0.97f, 0.73f), LabSafetyUIFactory.Navy);
-        escapeRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 17, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.92f), LabSafetyUIFactory.Red, Color.white);
+        navigationActionsRoot = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.78f, 0.42f), new Vector2(0.97f, 0.72f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(navigationActionsRoot, new Vector2(0f, -8f), 0.14f);
+        escapeRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 17, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.92f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         escapeRouteButton.onClick.AddListener(navigationManager.ToggleEscapeRoute);
-        extinguisherRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ExtinguisherRouteButton", "navigation.extinguisherRoute", 16, new Vector2(0.08f, 0.39f), new Vector2(0.92f, 0.62f), new Color(0.82f, 0.28f, 0.12f, 1f), Color.white);
+        extinguisherRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ExtinguisherRouteButton", "navigation.extinguisherRoute", 16, new Vector2(0.08f, 0.39f), new Vector2(0.92f, 0.62f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         extinguisherRouteButton.onClick.AddListener(navigationManager.ToggleFireExtinguisherRoute);
-        emergencyKitRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EmergencyKitRouteButton", "navigation.emergencyKitRoute", 16, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.31f), LabSafetyUIFactory.TechBlue, Color.white);
+        emergencyKitRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EmergencyKitRouteButton", "navigation.emergencyKitRoute", 16, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.31f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         emergencyKitRouteButton.onClick.AddListener(navigationManager.ToggleEmergencyKitRoute);
 
         facilityInfoPanel.Build(navigationChromeRoot.transform);
@@ -234,9 +247,26 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
     private void CycleCurrentNode()
     {
-        string[] demoNodes = { "entrance", "bench_area", "chemical_area", "corridor" };
-        debugNodeIndex = (debugNodeIndex + 1) % demoNodes.Length;
-        userPoseProvider.SetCurrentNode(demoNodes[debugNodeIndex]);
+        if (mapData == null || mapData.nodes == null || mapData.nodes.Count == 0)
+        {
+            return;
+        }
+
+        LabNode[] mockNodes = mapData.nodes
+            .FindAll(node => node != null && node.isWalkable && node.nodeType == LabNodeType.MockLocation)
+            .ToArray();
+        if (mockNodes.Length == 0)
+        {
+            mockNodes = mapData.nodes.FindAll(node => node != null && node.isWalkable).ToArray();
+        }
+
+        if (mockNodes.Length == 0)
+        {
+            return;
+        }
+
+        debugNodeIndex = (debugNodeIndex + 1) % mockNodes.Length;
+        userPoseProvider.SetCurrentNode(mockNodes[debugNodeIndex].id);
     }
 
     private void RefreshStatus()
@@ -277,6 +307,35 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             navigationManager.ActiveRouteKind == NavigationRouteKind.FireExtinguisher ? "navigation.stopExtinguisher" : "navigation.extinguisherRoute");
         SetNavigationButtonLabel(emergencyKitRouteButton,
             navigationManager.ActiveRouteKind == NavigationRouteKind.EmergencyKit ? "navigation.stopEmergencyKit" : "navigation.emergencyKitRoute");
+        SetNavigationButtonVisual(escapeRouteButton, navigationManager.ActiveRouteKind == NavigationRouteKind.Escape);
+        SetNavigationButtonVisual(extinguisherRouteButton, navigationManager.ActiveRouteKind == NavigationRouteKind.FireExtinguisher);
+        SetNavigationButtonVisual(emergencyKitRouteButton, navigationManager.ActiveRouteKind == NavigationRouteKind.EmergencyKit);
+    }
+
+    private static void SetNavigationButtonVisual(Button button, bool active)
+    {
+        if (button == null) return;
+
+        Color activeColor = LabSafetyUIFactory.TechBlue;
+        Color idleColor = LabSafetyUIFactory.CardWhite;
+        Image image = button.targetGraphic as Image;
+        if (image != null)
+        {
+            image.color = active ? activeColor : idleColor;
+        }
+
+        ColorBlock colors = button.colors;
+        colors.normalColor = active ? activeColor : idleColor;
+        colors.highlightedColor = Color.Lerp(colors.normalColor, Color.white, 0.08f);
+        colors.pressedColor = Color.Lerp(colors.normalColor, Color.black, 0.08f);
+        colors.selectedColor = colors.normalColor;
+        button.colors = colors;
+
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+        if (label != null)
+        {
+            label.color = active ? Color.white : activeColor;
+        }
     }
 
     private static void SetNavigationButtonLabel(Button button, string localizationKey)

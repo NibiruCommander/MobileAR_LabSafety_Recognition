@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 public class UserPoseProvider : MonoBehaviour
@@ -13,6 +14,8 @@ public class UserPoseProvider : MonoBehaviour
     public float calibratedHeadingDegrees;
     public float headingOffsetDegrees;
     public bool isHeadingCalibrated;
+    public string lastLocalizationSource = "Manual";
+    [Range(0f, 1f)] public float localizationConfidence = 1f;
 
     [Header("Relative position tracking")]
     public bool isRelativePositionTracking;
@@ -40,7 +43,11 @@ public class UserPoseProvider : MonoBehaviour
         headingOffsetDegrees = mapNorthYawOffset;
         if (CurrentNode == null && mapData != null && mapData.nodes.Count > 0)
         {
-            currentNodeId = mapData.nodes[0].id;
+            LabNode preferredNode = mapData.nodes.FirstOrDefault(node => node.nodeType == LabNodeType.MockLocation && node.id == "mock_center_area")
+                ?? mapData.nodes.FirstOrDefault(node => node.nodeType == LabNodeType.MockLocation)
+                ?? mapData.nodes.FirstOrDefault(node => node.nodeType == LabNodeType.WorkArea)
+                ?? mapData.nodes[0];
+            currentNodeId = preferredNode.id;
         }
 
         if (!isRelativePositionTracking && CurrentNode != null)
@@ -74,6 +81,25 @@ public class UserPoseProvider : MonoBehaviour
         {
             LocationChanged?.Invoke();
         }
+        PoseChanged?.Invoke();
+    }
+
+    public void ApplyBeaconEstimate(string nodeId, float confidence, string source = "Beacon")
+    {
+        localizationConfidence = Mathf.Clamp01(confidence);
+        lastLocalizationSource = string.IsNullOrWhiteSpace(source) ? "Beacon" : source;
+        SetCurrentNode(nodeId);
+    }
+
+    public void ApplyBeaconEstimate(Vector2 mapPosition, float confidence, string source = "Beacon")
+    {
+        localizationConfidence = Mathf.Clamp01(confidence);
+        lastLocalizationSource = string.IsNullOrWhiteSpace(source) ? "Beacon" : source;
+        CurrentMapPosition = MapData != null
+            ? new Vector2(Mathf.Clamp(mapPosition.x, 0f, MapData.mapSize.x), Mathf.Clamp(mapPosition.y, 0f, MapData.mapSize.y))
+            : mapPosition;
+        RebaseRelativeTracking();
+        LocationChanged?.Invoke();
         PoseChanged?.Invoke();
     }
 

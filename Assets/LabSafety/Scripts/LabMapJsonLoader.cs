@@ -1,0 +1,294 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+#pragma warning disable 0649
+
+public static class LabMapJsonLoader
+{
+    public const string DefaultResourcePath = "LabMaps/lab_001_main_lab_map_draft";
+
+    public static LabMapData LoadDefaultMap()
+    {
+        return LoadFromResources(DefaultResourcePath);
+    }
+
+    public static LabMapData LoadFromResources(string resourcePath)
+    {
+        TextAsset jsonAsset = Resources.Load<TextAsset>(resourcePath);
+        if (jsonAsset == null)
+        {
+            Debug.LogWarning("Lab map JSON was not found in Resources: " + resourcePath);
+            return null;
+        }
+
+        return LoadFromJson(jsonAsset.text, jsonAsset.name);
+    }
+
+    public static LabMapData LoadFromJson(string json, string mapName = "Runtime Lab Map")
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return null;
+        }
+
+        LabMapJsonRoot root = JsonUtility.FromJson<LabMapJsonRoot>(json);
+        if (root == null)
+        {
+            return null;
+        }
+
+        LabMapData data = ScriptableObject.CreateInstance<LabMapData>();
+        data.name = string.IsNullOrWhiteSpace(root.mapId) ? mapName : root.mapId;
+        data.mapSize = new Vector2(
+            root.mapSize != null && root.mapSize.width > 0f ? root.mapSize.width : 20f,
+            root.mapSize != null && root.mapSize.height > 0f ? root.mapSize.height : 15.35f);
+        if (root.walkability != null)
+        {
+            data.gridCellSize = root.walkability.gridCellSize > 0f ? root.walkability.gridCellSize : data.gridCellSize;
+            data.humanClearanceRadius = root.walkability.humanClearanceRadius > 0f ? root.walkability.humanClearanceRadius : data.humanClearanceRadius;
+            data.minimumWalkableGap = root.walkability.minimumWalkableGap > 0f ? root.walkability.minimumWalkableGap : data.minimumWalkableGap;
+        }
+
+        data.hazardAvoidRadius = Mathf.Max(0.5f, data.humanClearanceRadius * 1.8f);
+        data.obstacles = ConvertObstacles(root.obstacles);
+        data.nodes = BuildNavigationNodes(root, data.mapSize);
+        data.emergencyPoints = BuildEmergencyPoints(root, data.nodes);
+        data.edges = new List<LabEdge>();
+        return data;
+    }
+
+    private static List<MapObstacle> ConvertObstacles(List<LabMapJsonObstacle> source)
+    {
+        List<MapObstacle> result = new List<MapObstacle>();
+        if (source == null)
+        {
+            return result;
+        }
+
+        foreach (LabMapJsonObstacle item in source.Where(item => item != null && item.width > 0f && item.height > 0f))
+        {
+            result.Add(new MapObstacle
+            {
+                id = item.id,
+                displayNameCN = item.label,
+                displayNameEN = ToEnglishLabel(item.id, item.label),
+                obstacleType = item.type,
+                center = new Vector2(item.x + item.width * 0.5f, item.y + item.height * 0.5f),
+                size = new Vector2(item.width, item.height)
+            });
+        }
+
+        return result;
+    }
+
+    private static List<LabNode> BuildNavigationNodes(LabMapJsonRoot root, Vector2 mapSize)
+    {
+        List<LabNode> nodes = new List<LabNode>();
+        if (root == null)
+        {
+            return nodes;
+        }
+
+        if (root.doors != null)
+        {
+            foreach (LabMapJsonDoor door in root.doors.Where(IsUsableExit))
+            {
+                Vector2 position = DoorInteriorPosition(door, mapSize);
+                nodes.Add(Node(door.id, EnglishDoorName(door), door.label, LabNodeType.Exit, position));
+            }
+        }
+
+        if (root.safetyFacilities != null)
+        {
+            foreach (LabMapJsonSafetyFacility facility in root.safetyFacilities.Where(item => item != null))
+            {
+                LabNodeType nodeType = facility.type == "first_aid" ? LabNodeType.FirstAidKit : LabNodeType.FireExtinguisher;
+                nodes.Add(Node(facility.id, ToEnglishLabel(facility.id, facility.label), facility.label, nodeType, new Vector2(facility.x, facility.y)));
+            }
+        }
+
+        AddMockLocation(nodes, "mock_exit_1_area", "Exit 1 Area", "安全出口一区域", 6.1f, 1.6f, mapSize);
+        AddMockLocation(nodes, "mock_exit_2_area", "Exit 2 Area", "安全出口二区域", 15.4f, 1.6f, mapSize);
+        AddMockLocation(nodes, "mock_left_work_area", "Left Work Area", "左侧工位区", 3.2f, 6.0f, mapSize);
+        AddMockLocation(nodes, "mock_cnc_area", "CNC Area", "数控加工区", 4.2f, 12.4f, mapSize);
+        AddMockLocation(nodes, "mock_center_area", "Central Area", "中部通道区", 9.8f, 7.2f, mapSize);
+        AddMockLocation(nodes, "mock_right_facility_area", "Right Emergency Facility Area", "右侧应急设施区", 18.2f, 11.4f, mapSize);
+
+        return nodes;
+    }
+
+    private static List<EmergencyPoint> BuildEmergencyPoints(LabMapJsonRoot root, List<LabNode> nodes)
+    {
+        List<EmergencyPoint> points = new List<EmergencyPoint>();
+        if (root == null)
+        {
+            return points;
+        }
+
+        if (root.doors != null)
+        {
+            foreach (LabMapJsonDoor door in root.doors.Where(IsUsableExit))
+            {
+                points.Add(new EmergencyPoint
+                {
+                    id = door.id,
+                    pointType = EmergencyPointType.Exit,
+                    nodeId = door.id,
+                    displayNameEN = EnglishDoorName(door),
+                    displayNameCN = door.label,
+                    descriptionEN = "Verified emergency exit from the measured lab map.",
+                    descriptionCN = "来自实测实验室地图的确认安全出口。",
+                    locationEN = "On the lower wall of the main lab.",
+                    locationCN = "位于主实验室下边墙体。",
+                    usageGuideEN = "Follow the planned route and evacuate in order.",
+                    usageGuideCN = "沿规划路线有序撤离，请勿奔跑或逆行。"
+                });
+            }
+        }
+
+        if (root.safetyFacilities != null)
+        {
+            foreach (LabMapJsonSafetyFacility facility in root.safetyFacilities.Where(item => item != null))
+            {
+                bool firstAid = facility.type == "first_aid";
+                points.Add(new EmergencyPoint
+                {
+                    id = facility.id,
+                    pointType = firstAid ? EmergencyPointType.FirstAidKit : EmergencyPointType.FireExtinguisher,
+                    nodeId = facility.id,
+                    displayNameEN = ToEnglishLabel(facility.id, facility.label),
+                    displayNameCN = facility.label,
+                    descriptionEN = firstAid ? "First-aid supply point from the measured lab map." : "Fire extinguisher point from the measured lab map.",
+                    descriptionCN = firstAid ? "来自实测实验室地图的急救用品点位。" : "来自实测实验室地图的灭火器点位。",
+                    locationEN = $"Map coordinate ({facility.x:0.##}, {facility.y:0.##}) m.",
+                    locationCN = $"地图坐标（{facility.x:0.##}, {facility.y:0.##}）米。",
+                    usageGuideEN = firstAid ? "Call for assistance and use supplies according to trained procedures." : "Use only when safe. Pull the pin, aim at the base, squeeze and sweep.",
+                    usageGuideCN = firstAid ? "先呼叫支援，并按照受训流程使用急救用品。" : "仅在确保安全时使用。拔出保险销，对准火焰根部，压下手柄并左右扫射。"
+                });
+            }
+        }
+
+        return points.Where(point => nodes.Any(node => node.id == point.nodeId)).ToList();
+    }
+
+    private static bool IsUsableExit(LabMapJsonDoor door)
+    {
+        return door != null && !string.IsNullOrWhiteSpace(door.id) && door.id.StartsWith("safety_exit", StringComparison.OrdinalIgnoreCase) && door.width > 0f;
+    }
+
+    private static Vector2 DoorInteriorPosition(LabMapJsonDoor door, Vector2 mapSize)
+    {
+        float x = door.x + door.width * 0.5f;
+        float y = door.y;
+        if (door.wall == "bottom")
+        {
+            y = Mathf.Max(0.45f, y + 0.45f);
+        }
+        else if (door.wall == "top")
+        {
+            y = mapSize.y - 0.45f;
+        }
+
+        return new Vector2(Mathf.Clamp(x, 0.1f, mapSize.x - 0.1f), Mathf.Clamp(y, 0.1f, mapSize.y - 0.1f));
+    }
+
+    private static void AddMockLocation(List<LabNode> nodes, string id, string english, string chinese, float x, float y, Vector2 mapSize)
+    {
+        nodes.Add(Node(id, english, chinese, LabNodeType.MockLocation, new Vector2(Mathf.Clamp(x, 0.1f, mapSize.x - 0.1f), Mathf.Clamp(y, 0.1f, mapSize.y - 0.1f))));
+    }
+
+    private static LabNode Node(string id, string english, string chinese, LabNodeType type, Vector2 position)
+    {
+        return new LabNode
+        {
+            id = id,
+            displayNameEN = english,
+            displayNameCN = chinese,
+            nodeType = type,
+            mapPosition = position,
+            descriptionEN = english,
+            descriptionCN = chinese,
+            isWalkable = true
+        };
+    }
+
+    private static string EnglishDoorName(LabMapJsonDoor door)
+    {
+        if (door == null) return "Emergency Exit";
+        if (door.id == "safety_exit_1") return "Emergency Exit 1";
+        if (door.id == "safety_exit_2") return "Emergency Exit 2";
+        return ToEnglishLabel(door.id, door.label);
+    }
+
+    private static string ToEnglishLabel(string id, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return string.IsNullOrWhiteSpace(fallback) ? "Map Item" : fallback;
+        }
+
+        return id.Replace('_', ' ');
+    }
+
+    [Serializable]
+    private class LabMapJsonRoot
+    {
+        public string mapId;
+        public LabMapJsonMapSize mapSize;
+        public LabMapJsonWalkability walkability;
+        public List<LabMapJsonDoor> doors;
+        public List<LabMapJsonObstacle> obstacles;
+        public List<LabMapJsonSafetyFacility> safetyFacilities;
+    }
+
+    [Serializable]
+    private class LabMapJsonMapSize
+    {
+        public float width;
+        public float measuredWidth;
+        public float height;
+    }
+
+    [Serializable]
+    private class LabMapJsonWalkability
+    {
+        public float humanClearanceRadius;
+        public float minimumWalkableGap;
+        public float gridCellSize;
+    }
+
+    [Serializable]
+    private class LabMapJsonDoor
+    {
+        public string id;
+        public string label;
+        public string wall;
+        public float x;
+        public float y;
+        public float width;
+    }
+
+    [Serializable]
+    private class LabMapJsonObstacle
+    {
+        public string id;
+        public string label;
+        public string type;
+        public float x;
+        public float y;
+        public float width;
+        public float height;
+    }
+
+    [Serializable]
+    private class LabMapJsonSafetyFacility
+    {
+        public string id;
+        public string label;
+        public string type;
+        public float x;
+        public float y;
+    }
+}

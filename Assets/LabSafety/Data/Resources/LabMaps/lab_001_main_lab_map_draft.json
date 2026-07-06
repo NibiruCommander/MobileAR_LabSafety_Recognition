@@ -1,0 +1,386 @@
+{
+  "mapId": "lab_001_main_lab",
+  "sourceFile": "lab_001_latest.xlsx",
+  "coordinateSystem": {
+    "origin": "bottom-left corner of the hand-drawn map",
+    "xAxis": "left to right",
+    "yAxis": "bottom to top",
+    "unit": "meter"
+  },
+  "mapSize": {
+    "width": 20,
+    "measuredWidth": 19.64,
+    "height": 15.35,
+    "unit": "meter"
+  },
+  "doors": [
+    {
+      "id": "safety_exit_1",
+      "label": "安全出口一",
+      "wall": "bottom",
+      "x": 4.85,
+      "width": 2.5,
+      "y": 0
+    },
+    {
+      "id": "safety_exit_2",
+      "label": "安全出口二",
+      "wall": "bottom",
+      "x": 14.48,
+      "width": 1.75,
+      "y": 0
+    },
+    {
+      "id": "storage_door",
+      "label": "库房门",
+      "wall": "right_section",
+      "width": 0.85
+    },
+    {
+      "id": "electric_room_door",
+      "label": "电房门",
+      "wall": "right_section",
+      "width": 0.85
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "tool_wall_1",
+      "label": "工具墙1",
+      "type": "wall_or_storage",
+      "x": 0,
+      "y": 0,
+      "width": 4.8,
+      "height": 0.95,
+      "notes": ""
+    },
+    {
+      "id": "tool_wall_5",
+      "label": "工具墙5",
+      "type": "wall_or_storage",
+      "x": 7.35,
+      "y": 0,
+      "width": 7.13,
+      "height": 1.3,
+      "notes": ""
+    },
+    {
+      "id": "electric_storage_zone",
+      "label": "电房/库房禁入区",
+      "type": "wall",
+      "x": 16.23,
+      "y": 0,
+      "width": 3.77,
+      "height": 6.65,
+      "notes": "由右下墙面向上拉伸到 6.65m，与智能裁切机/工具墙4下边缘对齐，暂作为禁入区域"
+    },
+    {
+      "id": "table_1_1",
+      "label": "桌子1-1",
+      "type": "table",
+      "x": 1.9,
+      "y": 2.35,
+      "width": 2.3,
+      "height": 0.75,
+      "notes": ""
+    },
+    {
+      "id": "belt_sander_1",
+      "label": "砂带机1",
+      "type": "machine",
+      "x": 0.9,
+      "y": 2.35,
+      "width": 1,
+      "height": 1,
+      "notes": ""
+    },
+    {
+      "id": "table_1_2",
+      "label": "桌子1-2",
+      "type": "table",
+      "x": 1.9,
+      "y": 4.55,
+      "width": 2.3,
+      "height": 0.75,
+      "notes": ""
+    },
+    {
+      "id": "belt_sander_2",
+      "label": "砂带机2",
+      "type": "machine",
+      "x": 0.9,
+      "y": 4.55,
+      "width": 1,
+      "height": 1,
+      "notes": ""
+    },
+    {
+      "id": "table_1_3",
+      "label": "桌子1-3",
+      "type": "table",
+      "x": 1.9,
+      "y": 6.7,
+      "width": 2.3,
+      "height": 0.75,
+      "notes": ""
+    },
+    {
+      "id": "belt_sander_3",
+      "label": "砂带机3",
+      "type": "machine",
+      "x": 0.9,
+      "y": 6.7,
+      "width": 1,
+      "height": 1,
+      "notes": ""
+    },
+    {
+      "id": "table_1_4",
+      "label": "桌子1-4",
+      "type": "table",
+      "x": 1.9,
+      "y": 8.8,
+      "width": 2.3,
+      "height": 0.75,
+      "notes": ""
+    },
+    {
+      "id": "belt_sander_4",
+      "label": "砂带机4",
+      "type": "machine",
+      "x": 0.9,
+      "y": 8.8,
+      "width": 1,
+      "height": 1,
+      "notes": ""
+    },
+    {
+      "id": "four_axis_cnc",
+      "label": "四轴数控加工中心",
+      "type": "machine",
+      "x": 1.16,
+      "y": 11.599999999999998,
+      "width": 2.8,
+      "height": 3.2,
+      "notes": ""
+    },
+    {
+      "id": "cnc_engraver",
+      "label": "数控雕刻机",
+      "type": "machine",
+      "x": 4.34,
+      "y": 11.899999999999999,
+      "width": 1.8,
+      "height": 2.95,
+      "notes": ""
+    },
+    {
+      "id": "drill_tap_1",
+      "label": "台式钻攻两用机1",
+      "type": "machine",
+      "x": 7.4,
+      "y": 13.7,
+      "width": 0.6,
+      "height": 0.5,
+      "notes": ""
+    },
+    {
+      "id": "drill_tap_2",
+      "label": "台式钻攻两用机2",
+      "type": "machine",
+      "x": 7.4,
+      "y": 12.649999999999999,
+      "width": 0.6,
+      "height": 0.5,
+      "notes": ""
+    },
+    {
+      "id": "drill_tap_3",
+      "label": "台式钻攻两用机3",
+      "type": "machine",
+      "x": 7.4,
+      "y": 11.55,
+      "width": 0.6,
+      "height": 0.5,
+      "notes": ""
+    },
+    {
+      "id": "tool_wall_3",
+      "label": "工具墙3",
+      "type": "wall_or_storage",
+      "x": 8.47,
+      "y": 11.209999999999999,
+      "width": 0.96,
+      "height": 3.42,
+      "notes": ""
+    },
+    {
+      "id": "uv_laser_marker",
+      "label": "紫外线激光刻印机",
+      "type": "machine",
+      "x": 9.43,
+      "y": 13.15,
+      "width": 1.3,
+      "height": 1.2,
+      "notes": ""
+    },
+    {
+      "id": "shearing_machine",
+      "label": "剪板机",
+      "type": "machine",
+      "x": 12.03,
+      "y": 12.95,
+      "width": 2.2,
+      "height": 1.9,
+      "notes": ""
+    },
+    {
+      "id": "radial_drill_tap",
+      "label": "旋臂攻钻一体机",
+      "type": "machine",
+      "x": 10.2,
+      "y": 11.190000000000001,
+      "width": 1,
+      "height": 0.7,
+      "notes": ""
+    },
+    {
+      "id": "cnc_lathe",
+      "label": "数控车床",
+      "type": "machine",
+      "x": 15.29,
+      "y": 11.45,
+      "width": 2.5,
+      "height": 2.8,
+      "notes": ""
+    },
+    {
+      "id": "smart_cutting",
+      "label": "智能裁切机",
+      "type": "machine",
+      "x": 15.75,
+      "y": 6.65,
+      "width": 1.96,
+      "height": 2.61,
+      "notes": "按用户文字勘误：下边缘距下边墙 6.65m"
+    },
+    {
+      "id": "bending_machine",
+      "label": "折弯机",
+      "type": "machine",
+      "x": 12.34,
+      "y": 11.33,
+      "width": 1.3,
+      "height": 0.36,
+      "notes": ""
+    },
+    {
+      "id": "tool_wall_4",
+      "label": "工具墙4",
+      "type": "wall_or_storage",
+      "x": 18.4,
+      "y": 6.65,
+      "width": 1.6,
+      "height": 5.59,
+      "notes": ""
+    },
+    {
+      "id": "stair_to_floor2",
+      "label": "一号上二楼",
+      "type": "stair_or_platform",
+      "x": 7.3,
+      "y": 4.2,
+      "width": 4.5,
+      "height": 2.36,
+      "notes": "二楼暂不接入导航"
+    },
+    {
+      "id": "measuring_platform",
+      "label": "测量平台",
+      "type": "platform",
+      "x": 7.300000000000001,
+      "y": 6.5600000000000005,
+      "width": 4.5,
+      "height": 1,
+      "notes": "由一号上二楼位置推算，需复核"
+    },
+    {
+      "id": "computer_desk_2_1",
+      "label": "电脑桌2-1",
+      "type": "desk",
+      "x": 7.3,
+      "y": 2.2,
+      "width": 1.5,
+      "height": 1,
+      "notes": ""
+    },
+    {
+      "id": "computer_desk_2_2",
+      "label": "电脑桌2-2",
+      "type": "desk",
+      "x": 8.8,
+      "y": 2.2,
+      "width": 1.5,
+      "height": 1,
+      "notes": ""
+    },
+    {
+      "id": "computer_desk_2_3",
+      "label": "电脑桌2-3",
+      "type": "desk",
+      "x": 10.3,
+      "y": 2.2,
+      "width": 1.5,
+      "height": 1,
+      "notes": ""
+    },
+    {
+      "id": "middle_table_group",
+      "label": "中间桌子组",
+      "type": "table",
+      "x": 12.63,
+      "y": 2.7,
+      "width": 1.8,
+      "height": 2,
+      "notes": ""
+    }
+  ],
+  "safetyFacilities": [
+    {
+      "id": "fire_extinguisher_1",
+      "label": "灭火器1",
+      "type": "fire_extinguisher",
+      "x": 0.65,
+      "y": 1.18
+    },
+    {
+      "id": "fire_extinguisher_2",
+      "label": "灭火器2",
+      "type": "fire_extinguisher",
+      "x": 19.84,
+      "y": 12.87
+    },
+    {
+      "id": "first_aid_1",
+      "label": "急救箱",
+      "type": "first_aid",
+      "x": 18.4,
+      "y": 12.1
+    }
+  ],
+  "walkability": {
+    "mode": "free_space",
+    "secondFloorEnabled": false,
+    "humanClearanceRadius": 0.35,
+    "minimumWalkableGap": 0.75,
+    "gridCellSize": 0.25
+  },
+  "validationIssues": [
+    {
+      "severity": "low",
+      "item": "房间宽度闭合误差",
+      "detail": "下边分段闭合为 20.00m，整段测量为 19.64m，相差 0.36m。当前地图采用 20.00m 作为模型宽度。",
+      "suggestion": "正式地图可继续用 20.00m 保持几何闭合；若后续做高精定位标定，可整体按 19.64/20.00 缩放 x 坐标。"
+    }
+  ]
+}

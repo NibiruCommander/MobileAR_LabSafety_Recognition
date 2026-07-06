@@ -13,6 +13,17 @@ public class ARRouteArrowUI : MonoBehaviour
     private ARGroundRouteController groundRoute;
     private bool modalSuppressed;
 
+    private void Update()
+    {
+        if (root == null || !root.activeSelf || routeGraphic == null)
+        {
+            return;
+        }
+
+        routeGraphic.flowOffset = Mathf.Repeat(Time.unscaledTime * 0.85f, 1f);
+        routeGraphic.SetVerticesDirty();
+    }
+
     public void Initialize(NavigationManager navigationManager, UserPoseProvider pose, ARGroundRouteController groundRouteController)
     {
         navigation = navigationManager;
@@ -40,7 +51,7 @@ public class ARRouteArrowUI : MonoBehaviour
         GameObject graphicObject = new GameObject("PerspectiveGroundRoute");
         graphicObject.transform.SetParent(root.transform, false);
         routeGraphic = graphicObject.AddComponent<PerspectiveRouteGraphic>();
-        routeGraphic.color = new Color(0.02f, 0.55f, 1f, 0.86f);
+        routeGraphic.color = new Color(0.12f, 0.44f, 0.86f, 0.88f);
         routeGraphic.raycastTarget = false;
         RectTransform routeRect = routeGraphic.rectTransform;
         routeRect.anchorMin = new Vector2(0.08f, 0f);
@@ -70,7 +81,7 @@ public class ARRouteArrowUI : MonoBehaviour
         bool navigating = navigation.state == EmergencyNavigationState.NavigatingToExit || navigation.state == EmergencyNavigationState.NavigatingToTool;
         bool active = navigating && userPose.isHeadingCalibrated && !modalSuppressed && groundRoute != null && groundRoute.IsFallbackActive;
         root.SetActive(active);
-        if (!active || navigation.NextNode == null || userPose.CurrentNode == null)
+        if (!active || navigation.NextNode == null)
         {
             return;
         }
@@ -93,6 +104,7 @@ public class ARRouteArrowUI : MonoBehaviour
 public class PerspectiveRouteGraphic : MaskableGraphic
 {
     [Range(-1f, 1f)] public float turnAmount;
+    [Range(0f, 1f)] public float flowOffset;
 
     protected override void OnPopulateMesh(VertexHelper vertexHelper)
     {
@@ -121,18 +133,21 @@ public class PerspectiveRouteGraphic : MaskableGraphic
 
         Color arrowColor = new Color(0.78f, 0.94f, 1f, 0.95f);
         int[] arrowRows = { 2, 5, 8 };
-        foreach (int row in arrowRows)
+        for (int arrowIndex = 0; arrowIndex < arrowRows.Length; arrowIndex++)
         {
+            int row = arrowRows[arrowIndex];
             Vector2 forward = (centers[Mathf.Min(row + 1, segments)] - centers[Mathf.Max(row - 1, 0)]).normalized;
             Vector2 right = new Vector2(forward.y, -forward.x);
             Vector2 center = centers[row];
             float arrowLength = area.height * 0.055f;
             float arrowWidth = widths[row] * 0.52f;
+            Color animatedArrowColor = arrowColor;
+            animatedArrowColor.a = Mathf.Lerp(0.45f, 0.98f, Mathf.PingPong(flowOffset + arrowIndex * 0.28f, 1f));
             int start = vertexHelper.currentVertCount;
-            AddVertex(vertexHelper, center + forward * arrowLength, arrowColor);
-            AddVertex(vertexHelper, center - forward * arrowLength * 0.4f + right * arrowWidth, arrowColor);
-            AddVertex(vertexHelper, center - forward * arrowLength * 0.05f, arrowColor);
-            AddVertex(vertexHelper, center - forward * arrowLength * 0.4f - right * arrowWidth, arrowColor);
+            AddVertex(vertexHelper, center + forward * arrowLength, animatedArrowColor);
+            AddVertex(vertexHelper, center - forward * arrowLength * 0.4f + right * arrowWidth, animatedArrowColor);
+            AddVertex(vertexHelper, center - forward * arrowLength * 0.05f, animatedArrowColor);
+            AddVertex(vertexHelper, center - forward * arrowLength * 0.4f - right * arrowWidth, animatedArrowColor);
             vertexHelper.AddTriangle(start, start + 1, start + 2);
             vertexHelper.AddTriangle(start, start + 2, start + 3);
         }

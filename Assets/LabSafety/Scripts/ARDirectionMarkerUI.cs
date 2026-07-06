@@ -50,15 +50,15 @@ public class ARDirectionMarkerUI : MonoBehaviour
 
     public void Build(Transform parent)
     {
-        CreateMarker(parent, EmergencyPointType.Exit, "ExitDirectionMarker", 0.61f, LabSafetyUIFactory.Red);
-        CreateMarker(parent, EmergencyPointType.FireExtinguisher, "ExtinguisherDirectionMarker", 0.49f, new Color(0.82f, 0.28f, 0.12f, 0.96f));
-        CreateMarker(parent, EmergencyPointType.FirstAidKit, "FirstAidDirectionMarker", 0.37f, LabSafetyUIFactory.TechBlue);
+        CreateMarker(parent, EmergencyPointType.Exit, "ExitDirectionMarker", 0.61f, LabSafetyUIFactory.CardWhite);
+        CreateMarker(parent, EmergencyPointType.FireExtinguisher, "ExtinguisherDirectionMarker", 0.49f, LabSafetyUIFactory.CardWhite);
+        CreateMarker(parent, EmergencyPointType.FirstAidKit, "FirstAidDirectionMarker", 0.37f, LabSafetyUIFactory.CardWhite);
         Refresh();
     }
 
     public void Refresh()
     {
-        if (mapData == null || userPose == null || userPose.CurrentNode == null || navigation == null || navigation.Pathfinding == null)
+        if (mapData == null || userPose == null || navigation == null || navigation.Pathfinding == null)
         {
             SetMarkersVisible(false);
             return;
@@ -78,6 +78,11 @@ public class ARDirectionMarkerUI : MonoBehaviour
     private void CreateMarker(Transform parent, EmergencyPointType type, string name, float y, Color color)
     {
         Button button = LabSafetyUIFactory.Button(parent, name, string.Empty, 19, new Vector2(0.36f, y - 0.035f), new Vector2(0.64f, y + 0.035f), color, Color.white);
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+        if (label != null && color == LabSafetyUIFactory.CardWhite)
+        {
+            label.color = LabSafetyUIFactory.TechBlue;
+        }
         MarkerBinding binding = new MarkerBinding
         {
             type = type,
@@ -93,7 +98,7 @@ public class ARDirectionMarkerUI : MonoBehaviour
     private void UpdateMarker(EmergencyPointType type)
     {
         MarkerBinding marker = markers[type];
-        if (!navigation.Pathfinding.TryGetNearestReachablePath(userPose.currentNodeId, new[] { type }, out _, out EmergencyPoint point))
+        if (!navigation.Pathfinding.TryGetNearestReachablePath(userPose.CurrentMapPosition, new[] { type }, out _, out EmergencyPoint point))
         {
             marker.button.gameObject.SetActive(false);
             return;

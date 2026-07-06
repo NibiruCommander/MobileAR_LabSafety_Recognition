@@ -125,6 +125,98 @@ public class PathfindingService
         return targetPoint != null;
     }
 
+    public bool TryGetNearestReachablePath(Vector2 startMapPosition, EmergencyPointType[] targetTypes, out List<LabNode> bestPath, out EmergencyPoint targetPoint)
+    {
+        bestPath = new List<LabNode>();
+        targetPoint = null;
+        float bestCost = float.PositiveInfinity;
+
+        if (mapData == null || targetTypes == null)
+        {
+            return false;
+        }
+
+        foreach (EmergencyPoint point in mapData.emergencyPoints.Where(point => point != null && targetTypes.Contains(point.pointType)))
+        {
+            LabNode targetNode = mapData.GetNode(point.nodeId);
+            if (targetNode == null)
+            {
+                continue;
+            }
+
+            List<LabNode> path = GetGridPath(startMapPosition, targetNode.mapPosition, point.id);
+            if (path.Count == 0)
+            {
+                continue;
+            }
+
+            float cost = CalculatePathDistance(path);
+            if (cost < bestCost)
+            {
+                bestCost = cost;
+                bestPath = path;
+                targetPoint = point;
+            }
+        }
+
+        return targetPoint != null;
+    }
+
+    public List<LabNode> GetGridPath(Vector2 startMapPosition, Vector2 targetMapPosition, string targetId = "target")
+    {
+        if (mapData == null)
+        {
+            return new List<LabNode>();
+        }
+
+        float cellSize = Mathf.Clamp(mapData.gridCellSize, 0.1f, 1f);
+        int columns = Mathf.Max(1, Mathf.CeilToInt(mapData.mapSize.x / cellSize));
+        int rows = Mathf.Max(1, Mathf.CeilToInt(mapData.mapSize.y / cellSize));
+        if (columns * rows > 40000)
+        {
+            cellSize = Mathf.Sqrt(mapData.mapSize.x * mapData.mapSize.y / 30000f);
+            columns = Mathf.Max(1, Mathf.CeilToInt(mapData.mapSize.x / cellSize));
+            rows = Mathf.Max(1, Mathf.CeilToInt(mapData.mapSize.y / cellSize));
+        }
+
+        bool[] walkable = BuildWalkabilityGrid(columns, rows, cellSize);
+        if (!TryFindNearestWalkableCell(startMapPosition, walkable, columns, rows, cellSize, out int startIndex) ||
+            !TryFindNearestWalkableCell(targetMapPosition, walkable, columns, rows, cellSize, out int targetIndex))
+        {
+            return new List<LabNode>();
+        }
+
+        List<int> cellPath = RunGridAStar(startIndex, targetIndex, walkable, columns, rows, cellSize);
+        if (cellPath.Count == 0)
+        {
+            return new List<LabNode>();
+        }
+
+        List<Vector2> points = cellPath.Select(index => CellCenter(index, columns, cellSize)).ToList();
+        points.Insert(0, ClampToMap(startMapPosition));
+        if (IsMapPositionWalkable(targetMapPosition))
+        {
+            points.Add(ClampToMap(targetMapPosition));
+        }
+        points = SimplifyPolyline(points, cellSize * 0.75f);
+
+        List<LabNode> nodes = new List<LabNode>();
+        for (int i = 0; i < points.Count; i++)
+        {
+            nodes.Add(new LabNode
+            {
+                id = i == points.Count - 1 ? "route_" + targetId : "route_" + i,
+                displayNameEN = i == 0 ? "Current Position" : i == points.Count - 1 ? "Destination" : "Waypoint",
+                displayNameCN = i == 0 ? "当前位置" : i == points.Count - 1 ? "目的地" : "路径点",
+                nodeType = i == points.Count - 1 ? LabNodeType.Exit : LabNodeType.Walkway,
+                mapPosition = points[i],
+                isWalkable = true
+            });
+        }
+
+        return nodes;
+    }
+
     public float CalculatePathDistance(IReadOnlyList<LabNode> path)
     {
         float total = 0f;
@@ -255,6 +347,249 @@ public class PathfindingService
     private static float Heuristic(LabNode from, LabNode to)
     {
         return Vector2.Distance(from.mapPosition, to.mapPosition);
+    }
+
+    private bool[] BuildWalkabilityGrid(int columns, int rows, float cellSize)
+    {
+        bool[] walkable = new bool[columns * rows];
+        for (int y = 0; y < rows; y++)
+        {
+            for (int x = 0; x < columns; x++)
+            {
+                Vector2 position = CellCenterXY(x, y, cellSize);
+                walkable[CellIndex(x, y, columns)] = IsMapPositionWalkable(position);
+            }
+        }
+
+        return walkable;
+    }
+
+    private bool IsMapPositionWalkable(Vector2 position)
+    {
+        if (position.x < 0f || position.y < 0f || position.x > mapData.mapSize.x || position.y > mapData.mapSize.y)
+        {
+            return false;
+        }
+
+        float clearance = Mathf.Max(0.05f, mapData.humanClearanceRadius);
+        foreach (MapObstacle obstacle in mapData.obstacles)
+        {
+            if (obstacle == null)
+            {
+                continue;
+            }
+
+            Vector2 half = obstacle.size * 0.5f + Vector2.one * clearance;
+            Vector2 delta = position - obstacle.center;
+            if (Mathf.Abs(delta.x) <= half.x && Mathf.Abs(delta.y) <= half.y)
+            {
+                return false;
+            }
+        }
+
+        foreach (HazardPoint hazard in dynamicHazards)
+        {
+            if (Vector2.Distance(position, hazard.mapPosition) <= Mathf.Max(0.1f, hazard.radius))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static List<int> RunGridAStar(int startIndex, int targetIndex, bool[] walkable, int columns, int rows, float cellSize)
+    {
+        int total = columns * rows;
+        float[] gScore = Enumerable.Repeat(float.PositiveInfinity, total).ToArray();
+        int[] cameFrom = Enumerable.Repeat(-1, total).ToArray();
+        bool[] closed = new bool[total];
+        List<int> open = new List<int> { startIndex };
+        gScore[startIndex] = 0f;
+
+        while (open.Count > 0)
+        {
+            int current = open.OrderBy(index => gScore[index] + GridHeuristic(index, targetIndex, columns, cellSize)).First();
+            if (current == targetIndex)
+            {
+                return ReconstructCellPath(cameFrom, current);
+            }
+
+            open.Remove(current);
+            closed[current] = true;
+            GetCell(current, columns, out int cx, out int cy);
+
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (dx == 0 && dy == 0)
+                    {
+                        continue;
+                    }
+
+                    int nx = cx + dx;
+                    int ny = cy + dy;
+                    if (nx < 0 || ny < 0 || nx >= columns || ny >= rows)
+                    {
+                        continue;
+                    }
+
+                    int neighbour = CellIndex(nx, ny, columns);
+                    if (!walkable[neighbour] || closed[neighbour])
+                    {
+                        continue;
+                    }
+
+                    if (dx != 0 && dy != 0 &&
+                        (!walkable[CellIndex(cx + dx, cy, columns)] || !walkable[CellIndex(cx, cy + dy, columns)]))
+                    {
+                        continue;
+                    }
+
+                    float movementCost = dx != 0 && dy != 0 ? cellSize * 1.4142f : cellSize;
+                    float tentative = gScore[current] + movementCost;
+                    if (tentative >= gScore[neighbour])
+                    {
+                        continue;
+                    }
+
+                    cameFrom[neighbour] = current;
+                    gScore[neighbour] = tentative;
+                    if (!open.Contains(neighbour))
+                    {
+                        open.Add(neighbour);
+                    }
+                }
+            }
+        }
+
+        return new List<int>();
+    }
+
+    private bool TryFindNearestWalkableCell(Vector2 mapPosition, bool[] walkable, int columns, int rows, float cellSize, out int index)
+    {
+        Vector2 clamped = ClampToMap(mapPosition);
+        int cx = Mathf.Clamp(Mathf.FloorToInt(clamped.x / cellSize), 0, columns - 1);
+        int cy = Mathf.Clamp(Mathf.FloorToInt(clamped.y / cellSize), 0, rows - 1);
+        int centerIndex = CellIndex(cx, cy, columns);
+        if (walkable[centerIndex])
+        {
+            index = centerIndex;
+            return true;
+        }
+
+        int maxRadius = Mathf.Max(columns, rows);
+        float bestDistance = float.PositiveInfinity;
+        int bestIndex = -1;
+        for (int radius = 1; radius <= maxRadius; radius++)
+        {
+            for (int y = Mathf.Max(0, cy - radius); y <= Mathf.Min(rows - 1, cy + radius); y++)
+            {
+                for (int x = Mathf.Max(0, cx - radius); x <= Mathf.Min(columns - 1, cx + radius); x++)
+                {
+                    if (Mathf.Abs(x - cx) != radius && Mathf.Abs(y - cy) != radius)
+                    {
+                        continue;
+                    }
+
+                    int candidate = CellIndex(x, y, columns);
+                    if (!walkable[candidate])
+                    {
+                        continue;
+                    }
+
+                    float distance = Vector2.Distance(clamped, CellCenter(candidate, columns, cellSize));
+                    if (distance < bestDistance)
+                    {
+                        bestDistance = distance;
+                        bestIndex = candidate;
+                    }
+                }
+            }
+
+            if (bestIndex >= 0)
+            {
+                index = bestIndex;
+                return true;
+            }
+        }
+
+        index = -1;
+        return false;
+    }
+
+    private Vector2 ClampToMap(Vector2 position)
+    {
+        return new Vector2(Mathf.Clamp(position.x, 0f, mapData.mapSize.x), Mathf.Clamp(position.y, 0f, mapData.mapSize.y));
+    }
+
+    private static List<Vector2> SimplifyPolyline(List<Vector2> points, float tolerance)
+    {
+        if (points == null || points.Count <= 2)
+        {
+            return points ?? new List<Vector2>();
+        }
+
+        List<Vector2> simplified = new List<Vector2> { points[0] };
+        Vector2 previousDirection = (points[1] - points[0]).normalized;
+        for (int i = 1; i < points.Count - 1; i++)
+        {
+            Vector2 nextDirection = (points[i + 1] - points[i]).normalized;
+            if (Vector2.Distance(points[i], simplified[simplified.Count - 1]) >= tolerance &&
+                Mathf.Abs(Vector2.Dot(previousDirection, nextDirection)) < 0.985f)
+            {
+                simplified.Add(points[i]);
+            }
+
+            if (nextDirection.sqrMagnitude > 0.001f)
+            {
+                previousDirection = nextDirection;
+            }
+        }
+
+        simplified.Add(points[points.Count - 1]);
+        return simplified;
+    }
+
+    private static List<int> ReconstructCellPath(int[] cameFrom, int current)
+    {
+        List<int> path = new List<int>();
+        while (current >= 0)
+        {
+            path.Add(current);
+            current = cameFrom[current];
+        }
+
+        path.Reverse();
+        return path;
+    }
+
+    private static float GridHeuristic(int from, int to, int columns, float cellSize)
+    {
+        return Vector2.Distance(CellCenter(from, columns, cellSize), CellCenter(to, columns, cellSize));
+    }
+
+    private static Vector2 CellCenter(int index, int columns, float cellSize)
+    {
+        GetCell(index, columns, out int x, out int y);
+        return CellCenterXY(x, y, cellSize);
+    }
+
+    private static Vector2 CellCenterXY(int x, int y, float cellSize)
+    {
+        return new Vector2((x + 0.5f) * cellSize, (y + 0.5f) * cellSize);
+    }
+
+    private static int CellIndex(int x, int y, int columns)
+    {
+        return y * columns + x;
+    }
+
+    private static void GetCell(int index, int columns, out int x, out int y)
+    {
+        x = index % columns;
+        y = index / columns;
     }
 
     private struct Neighbour

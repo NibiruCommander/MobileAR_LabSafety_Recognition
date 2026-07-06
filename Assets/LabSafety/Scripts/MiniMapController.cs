@@ -11,7 +11,7 @@ public class MiniMapController : MonoBehaviour
     public GameObject expandedMapRoot;
     public RectTransform miniSurface;
     public RectTransform expandedSurface;
-    public float routeWidth = 8f;
+    public float routeWidth = 10f;
 
     public event Action<IReadOnlyList<HazardPoint>> HazardsChanged;
     public event Action<bool> ExpandedMapVisibilityChanged;
@@ -23,6 +23,7 @@ public class MiniMapController : MonoBehaviour
     private UserPoseProvider userPose;
     private NavigationManager navigation;
     private bool markHazardMode;
+    private bool setPositionMode;
     private TMP_Text expandedHint;
     private int hazardSequence;
     private static Sprite hazardCircleSprite;
@@ -58,25 +59,28 @@ public class MiniMapController : MonoBehaviour
 
     public void Build(Transform chromeParent, Transform overlayParent)
     {
-        miniMapRoot = LabSafetyUIFactory.Panel(chromeParent, "MiniMap", new Vector2(0.03f, 0.67f), new Vector2(0.31f, 0.89f), LabSafetyUIFactory.Navy);
-        LabSafetyUIFactory.LocalizedTextElement(miniMapRoot.transform, "MiniMapTitle", "map.title", 20, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.96f), TextAlignmentOptions.Center, Color.white);
+        miniMapRoot = LabSafetyUIFactory.Panel(chromeParent, "MiniMap", new Vector2(0.03f, 0.61f), new Vector2(0.31f, 0.79f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(miniMapRoot, new Vector2(0f, -8f), 0.13f);
+        LabSafetyUIFactory.LocalizedTextElement(miniMapRoot.transform, "MiniMapTitle", "map.title", 20, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.96f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
         miniSurface = CreateSurface(miniMapRoot.transform, "MiniMapSurface", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.80f));
         Button openButton = miniSurface.gameObject.AddComponent<Button>();
         openButton.targetGraphic = miniSurface.GetComponent<Image>();
         openButton.transition = Selectable.Transition.None;
         openButton.onClick.AddListener(OpenExpandedMap);
 
-        expandedMapRoot = LabSafetyUIFactory.Panel(overlayParent, "ExpandedMapOverlay", Vector2.zero, Vector2.one, new Color(0.015f, 0.055f, 0.13f, 0.995f));
-        LabSafetyUIFactory.LocalizedTextElement(expandedMapRoot.transform, "ExpandedTitle", "map.title", 34, new Vector2(0.05f, 0.90f), new Vector2(0.56f, 0.98f), TextAlignmentOptions.Left, Color.white);
+        expandedMapRoot = LabSafetyUIFactory.Panel(overlayParent, "ExpandedMapOverlay", Vector2.zero, Vector2.one, LabSafetyUIFactory.PageBackground);
+        LabSafetyUIFactory.LocalizedTextElement(expandedMapRoot.transform, "ExpandedTitle", "map.title", 34, new Vector2(0.05f, 0.90f), new Vector2(0.56f, 0.98f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
         expandedSurface = CreateSurface(expandedMapRoot.transform, "ExpandedMapSurface", new Vector2(0.05f, 0.16f), new Vector2(0.95f, 0.88f));
         MapClickHandler clickHandler = expandedSurface.gameObject.AddComponent<MapClickHandler>();
         clickHandler.Clicked += HandleExpandedMapClick;
 
-        Button markButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "MarkHazardButton", "map.markHazard", 20, new Vector2(0.05f, 0.04f), new Vector2(0.31f, 0.12f), LabSafetyUIFactory.Red, Color.white);
+        Button markButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "MarkHazardButton", "map.markHazard", 18, new Vector2(0.05f, 0.04f), new Vector2(0.25f, 0.12f), LabSafetyUIFactory.Red, Color.white);
         markButton.onClick.AddListener(BeginMarkHazard);
-        Button clearButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "ClearHazardsButton", "map.clearHazards", 20, new Vector2(0.37f, 0.04f), new Vector2(0.63f, 0.12f), LabSafetyUIFactory.TechBlue, Color.white);
+        Button setPositionButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "SetPositionButton", "map.setPosition", 18, new Vector2(0.29f, 0.04f), new Vector2(0.49f, 0.12f), LabSafetyUIFactory.TechBlue, Color.white);
+        setPositionButton.onClick.AddListener(BeginSetPosition);
+        Button clearButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "ClearHazardsButton", "map.clearHazards", 18, new Vector2(0.53f, 0.04f), new Vector2(0.73f, 0.12f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         clearButton.onClick.AddListener(ClearHazards);
-        Button closeButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "CloseMapButton", "common.close", 20, new Vector2(0.69f, 0.04f), new Vector2(0.95f, 0.12f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        Button closeButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "CloseMapButton", "common.close", 18, new Vector2(0.77f, 0.04f), new Vector2(0.95f, 0.12f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         closeButton.onClick.AddListener(CloseExpandedMap);
         expandedHint = LabSafetyUIFactory.Text(expandedMapRoot.transform, "MapHint", 18, new Vector2(0.34f, 0.90f), new Vector2(0.95f, 0.98f), TextAlignmentOptions.Right, LabSafetyUIFactory.Gold);
 
@@ -105,7 +109,7 @@ public class MiniMapController : MonoBehaviour
 
     private RectTransform CreateSurface(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)
     {
-        GameObject surface = LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, new Color(0.035f, 0.08f, 0.13f, 1f));
+        GameObject surface = LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, new Color(0.88f, 0.94f, 0.98f, 1f));
         return surface.GetComponent<RectTransform>();
     }
 
@@ -114,6 +118,7 @@ public class MiniMapController : MonoBehaviour
         expandedMapRoot.SetActive(true);
         expandedMapRoot.transform.SetAsLastSibling();
         markHazardMode = false;
+        setPositionMode = false;
         expandedHint.text = string.Empty;
         ExpandedMapVisibilityChanged?.Invoke(true);
         Refresh();
@@ -129,33 +134,54 @@ public class MiniMapController : MonoBehaviour
     private void BeginMarkHazard()
     {
         markHazardMode = true;
+        setPositionMode = false;
         expandedHint.text = LocalizationManager.T("map.tapHazard");
+    }
+
+    private void BeginSetPosition()
+    {
+        setPositionMode = true;
+        markHazardMode = false;
+        expandedHint.text = LocalizationManager.T("map.tapPosition");
     }
 
     private void HandleExpandedMapClick(Vector2 localPosition)
     {
-        if (!markHazardMode || mapData == null)
+        if (mapData == null)
         {
             return;
         }
 
-        markHazardMode = false;
-        expandedHint.text = string.Empty;
-        dynamicHazards.Add(new HazardPoint
+        if (setPositionMode)
         {
-            id = "user_hazard_" + (++hazardSequence),
-            mapPosition = UIToMapPosition(localPosition, expandedSurface),
-            radius = mapData.hazardAvoidRadius,
-            createdByUser = true
-        });
-        HazardsChanged?.Invoke(dynamicHazards);
-        Refresh();
+            setPositionMode = false;
+            expandedHint.text = string.Empty;
+            userPose?.ApplyBeaconEstimate(UIToMapPosition(localPosition, expandedSurface), 1f, "Manual Map Selection");
+            Refresh();
+            return;
+        }
+
+        if (markHazardMode)
+        {
+            markHazardMode = false;
+            expandedHint.text = string.Empty;
+            dynamicHazards.Add(new HazardPoint
+            {
+                id = "user_hazard_" + (++hazardSequence),
+                mapPosition = UIToMapPosition(localPosition, expandedSurface),
+                radius = mapData.hazardAvoidRadius,
+                createdByUser = true
+            });
+            HazardsChanged?.Invoke(dynamicHazards);
+            Refresh();
+        }
     }
 
     private void ClearHazards()
     {
         dynamicHazards.Clear();
         markHazardMode = false;
+        setPositionMode = false;
         expandedHint.text = string.Empty;
         HazardsChanged?.Invoke(dynamicHazards);
         Refresh();
@@ -173,9 +199,11 @@ public class MiniMapController : MonoBehaviour
             Destroy(surface.GetChild(i).gameObject);
         }
 
+        CreateRoomBoundary(surface);
+
         foreach (MapObstacle obstacle in mapData.obstacles)
         {
-            CreateObstacle(surface, obstacle);
+            CreateObstacle(surface, obstacle, showLabels);
         }
 
         foreach (LabEdge edge in mapData.edges)
@@ -184,7 +212,7 @@ public class MiniMapController : MonoBehaviour
             LabNode to = mapData.GetNode(edge.toNodeId);
             if (from != null && to != null)
             {
-                LabSafetyUIFactory.Line(surface, "MapEdge", MapToUIPosition(from.mapPosition, surface), MapToUIPosition(to.mapPosition, surface), 3f, new Color(0.35f, 0.43f, 0.52f, 0.75f));
+                LabSafetyUIFactory.Line(surface, "MapEdge", MapToUIPosition(from.mapPosition, surface), MapToUIPosition(to.mapPosition, surface), 3f, new Color(0.74f, 0.80f, 0.86f, 0.85f));
             }
         }
 
@@ -192,12 +220,12 @@ public class MiniMapController : MonoBehaviour
         {
             if (userPose != null && navigation.CurrentPath.Count > 1)
             {
-                LabSafetyUIFactory.Line(surface, "RouteFromUser", MapToUIPosition(userPose.CurrentMapPosition, surface), MapToUIPosition(navigation.CurrentPath[1].mapPosition, surface), routeWidth, LabSafetyUIFactory.Green);
+                LabSafetyUIFactory.Line(surface, "RouteFromUser", MapToUIPosition(userPose.CurrentMapPosition, surface), MapToUIPosition(navigation.CurrentPath[1].mapPosition, surface), routeWidth, LabSafetyUIFactory.TechBlue);
             }
 
             for (int i = 2; i < navigation.CurrentPath.Count; i++)
             {
-                LabSafetyUIFactory.Line(surface, "RouteSegment", MapToUIPosition(navigation.CurrentPath[i - 1].mapPosition, surface), MapToUIPosition(navigation.CurrentPath[i].mapPosition, surface), routeWidth, LabSafetyUIFactory.Green);
+                LabSafetyUIFactory.Line(surface, "RouteSegment", MapToUIPosition(navigation.CurrentPath[i - 1].mapPosition, surface), MapToUIPosition(navigation.CurrentPath[i].mapPosition, surface), routeWidth, LabSafetyUIFactory.TechBlue);
             }
         }
 
@@ -220,23 +248,47 @@ public class MiniMapController : MonoBehaviour
 
         if (userPose != null && userPose.CurrentNode != null)
         {
-            Color userColor = userPose.isHeadingCalibrated ? LabSafetyUIFactory.Green : new Color(0.55f, 0.60f, 0.66f, 1f);
+            Color userColor = userPose.isHeadingCalibrated ? LabSafetyUIFactory.TechBlue : new Color(0.55f, 0.60f, 0.66f, 1f);
             GameObject userIcon = CreateIcon(surface, "UserPosition", userPose.CurrentMapPosition, "▲", userColor, showLabels ? LocalizationManager.T("map.user") : string.Empty, 30f);
             float heading = userPose.isHeadingCalibrated ? userPose.GetCurrentHeadingDegrees() : 0f;
             userIcon.GetComponent<RectTransform>().localRotation = Quaternion.Euler(0f, 0f, -heading);
         }
     }
 
-    private void CreateObstacle(RectTransform surface, MapObstacle obstacle)
+    private void CreateRoomBoundary(RectTransform surface)
+    {
+        LabSafetyUIFactory.Line(surface, "MapBoundaryBottom", MapToUIPosition(Vector2.zero, surface), MapToUIPosition(new Vector2(mapData.mapSize.x, 0f), surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
+        LabSafetyUIFactory.Line(surface, "MapBoundaryRight", MapToUIPosition(new Vector2(mapData.mapSize.x, 0f), surface), MapToUIPosition(mapData.mapSize, surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
+        LabSafetyUIFactory.Line(surface, "MapBoundaryTop", MapToUIPosition(mapData.mapSize, surface), MapToUIPosition(new Vector2(0f, mapData.mapSize.y), surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
+        LabSafetyUIFactory.Line(surface, "MapBoundaryLeft", MapToUIPosition(new Vector2(0f, mapData.mapSize.y), surface), MapToUIPosition(Vector2.zero, surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
+    }
+
+    private void CreateObstacle(RectTransform surface, MapObstacle obstacle, bool showLabel)
     {
         Vector2 center = MapToUIPosition(obstacle.center, surface);
         Vector2 size = new Vector2(
             obstacle.size.x / mapData.mapSize.x * surface.rect.width,
             obstacle.size.y / mapData.mapSize.y * surface.rect.height);
-        GameObject block = LabSafetyUIFactory.Panel(surface, "Obstacle_" + obstacle.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.28f, 0.31f, 0.35f, 0.95f));
+        GameObject block = LabSafetyUIFactory.Panel(surface, "Obstacle_" + obstacle.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), GetObstacleColor(obstacle));
         RectTransform rect = block.GetComponent<RectTransform>();
         rect.anchoredPosition = center;
         rect.sizeDelta = size;
+        if (showLabel && !string.IsNullOrWhiteSpace(obstacle.DisplayName))
+        {
+            int fontSize = Mathf.Clamp(Mathf.RoundToInt(Mathf.Min(size.x, size.y) * 0.26f), 10, 16);
+            TMP_Text label = LabSafetyUIFactory.Text(block.transform, "Label", fontSize, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
+            label.text = obstacle.DisplayName;
+        }
+    }
+
+    private static Color GetObstacleColor(MapObstacle obstacle)
+    {
+        string type = obstacle != null ? obstacle.obstacleType : string.Empty;
+        if (type == "machine") return new Color(0.84f, 0.91f, 1f, 0.96f);
+        if (type == "table" || type == "desk") return new Color(1f, 0.95f, 0.78f, 0.96f);
+        if (type == "wall" || type == "wall_or_storage") return new Color(0.88f, 0.91f, 0.95f, 0.98f);
+        if (type == "stair_or_platform" || type == "platform") return new Color(0.91f, 0.88f, 1f, 0.96f);
+        return new Color(0.97f, 0.985f, 1f, 0.95f);
     }
 
     private void CreateHazardZone(RectTransform surface, HazardPoint hazard)

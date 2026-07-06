@@ -144,8 +144,8 @@ public class NavigationManager : MonoBehaviour
     {
         requestedNavigationState = navigationState;
         requestedTargetTypes = targetTypes != null ? (EmergencyPointType[])targetTypes.Clone() : Array.Empty<EmergencyPointType>();
-        if (Pathfinding == null || UserPose == null || UserPose.CurrentNode == null ||
-            !Pathfinding.TryGetNearestReachablePath(UserPose.currentNodeId, targetTypes, out List<LabNode> path, out EmergencyPoint target))
+        if (Pathfinding == null || UserPose == null ||
+            !Pathfinding.TryGetNearestReachablePath(UserPose.CurrentMapPosition, targetTypes, out List<LabNode> path, out EmergencyPoint target))
         {
             state = EmergencyNavigationState.NoSafeRoute;
             targetPointId = string.Empty;

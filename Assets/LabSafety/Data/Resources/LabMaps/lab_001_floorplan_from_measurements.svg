@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1081" viewBox="0 0 1620 1081">
+<style>
+  .label{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-size:14px;fill:#111827;font-weight:700}
+  .small{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-size:11px;fill:#374151}
+  .room{fill:#fff;stroke:#111827;stroke-width:3}
+  .obj{stroke:#334155;stroke-width:1.5;rx:4}
+  .door{fill:#fff;stroke:#16a34a;stroke-width:5}
+  .point{fill:#fee2e2;stroke:#dc2626;stroke-width:2}
+  .issue{fill:#fff7ed;stroke:#fb923c;stroke-width:1.5}
+</style>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="80" y="38" class="label" style="font-size:22px">Lab 001 实测地图草图</text>
+<text x="80" y="62" class="small">尺寸来自最新 Excel；下边为大门/小门所在边。模型宽 20.00m，整段实测宽 19.64m。</text>
+<rect x="80" y="80" width="1200" height="921" class="room"/>
+<line x1="80" y1="80" x2="80" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="140" y1="80" x2="140" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="200" y1="80" x2="200" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="260" y1="80" x2="260" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="320" y1="80" x2="320" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="380" y1="80" x2="380" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="440" y1="80" x2="440" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="500" y1="80" x2="500" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="560" y1="80" x2="560" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="620" y1="80" x2="620" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="680" y1="80" x2="680" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="740" y1="80" x2="740" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="800" y1="80" x2="800" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="860" y1="80" x2="860" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="920" y1="80" x2="920" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="980" y1="80" x2="980" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="1040" y1="80" x2="1040" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="1100" y1="80" x2="1100" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="1160" y1="80" x2="1160" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="1220" y1="80" x2="1220" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="1280" y1="80" x2="1280" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="1001" x2="1280" y2="1001" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="941" x2="1280" y2="941" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="881" x2="1280" y2="881" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="821" x2="1280" y2="821" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="761" x2="1280" y2="761" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="701" x2="1280" y2="701" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="641" x2="1280" y2="641" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="581" x2="1280" y2="581" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="521" x2="1280" y2="521" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="461" x2="1280" y2="461" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="401" x2="1280" y2="401" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="341" x2="1280" y2="341" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="281" x2="1280" y2="281" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="220.99999999999997" x2="1280" y2="220.99999999999997" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="160.99999999999997" x2="1280" y2="160.99999999999997" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="80" y1="100.99999999999997" x2="1280" y2="100.99999999999997" stroke="#e2e8f0" stroke-width="0.6"/>
+<line x1="371" y1="1001" x2="521" y2="1001" class="door"/>
+<text x="430" y="1025" class="label">安全出口一</text>
+<line x1="948.8000000000001" y1="1001" x2="1053.8000000000002" y2="1001" class="door"/>
+<text x="985.3000000000001" y="1025" class="label">安全出口二</text>
+<rect x="80" y="944" width="288" height="57" fill="#E5E7EB" class="obj"/>
+<text x="84" y="962" class="small">工具墙1</text>
+<rect x="521" y="922.9999999999999" width="427.8" height="78" fill="#E5E7EB" class="obj"/>
+<text x="525" y="940.9999999999999" class="small">工具墙5</text>
+<rect x="1053.8000000000002" y="602" width="226.2" height="399" fill="#E5E7EB" class="obj"/>
+<text x="1057.8000000000002" y="620" class="small">电房/库房禁入区</text>
+<rect x="194" y="815" width="138" height="45" fill="#FEF3C7" class="obj"/>
+<text x="198" y="833" class="small">桌子1-1</text>
+<rect x="134" y="800" width="60" height="60" fill="#DBEAFE" class="obj"/>
+<text x="138" y="818" class="small">砂带机1</text>
+<rect x="194" y="683" width="138" height="45" fill="#FEF3C7" class="obj"/>
+<text x="198" y="701" class="small">桌子1-2</text>
+<rect x="134" y="668" width="60" height="60" fill="#DBEAFE" class="obj"/>
+<text x="138" y="686" class="small">砂带机2</text>
+<rect x="194" y="554" width="138" height="45" fill="#FEF3C7" class="obj"/>
+<text x="198" y="572" class="small">桌子1-3</text>
+<rect x="134" y="539" width="60" height="60" fill="#DBEAFE" class="obj"/>
+<text x="138" y="557" class="small">砂带机3</text>
+<rect x="194" y="427.99999999999994" width="138" height="45" fill="#FEF3C7" class="obj"/>
+<text x="198" y="445.99999999999994" class="small">桌子1-4</text>
+<rect x="134" y="412.99999999999994" width="60" height="60" fill="#DBEAFE" class="obj"/>
+<text x="138" y="430.99999999999994" class="small">砂带机4</text>
+<rect x="149.6" y="113.00000000000014" width="168" height="192" fill="#DBEAFE" class="obj"/>
+<text x="153.6" y="131.00000000000014" class="small">四轴数控加工中心</text>
+<rect x="340.4" y="110.00000000000011" width="108" height="177" fill="#DBEAFE" class="obj"/>
+<text x="344.4" y="128.0000000000001" class="small">数控雕刻机</text>
+<rect x="524" y="149.00000000000003" width="36" height="30" fill="#DBEAFE" class="obj"/>
+<text x="528" y="167.00000000000003" class="small">台式钻攻两用机1</text>
+<rect x="524" y="212.00000000000006" width="36" height="30" fill="#DBEAFE" class="obj"/>
+<text x="528" y="230.00000000000006" class="small">台式钻攻两用机2</text>
+<rect x="524" y="277.99999999999994" width="36" height="30" fill="#DBEAFE" class="obj"/>
+<text x="528" y="295.99999999999994" class="small">台式钻攻两用机3</text>
+<rect x="588.2" y="123.20000000000005" width="57.599999999999994" height="205.2" fill="#E5E7EB" class="obj"/>
+<text x="592.2" y="141.20000000000005" class="small">工具墙3</text>
+<rect x="645.8" y="140" width="78" height="72" fill="#DBEAFE" class="obj"/>
+<text x="649.8" y="158" class="small">紫外线激光刻印机</text>
+<rect x="801.8" y="110" width="132" height="114" fill="#DBEAFE" class="obj"/>
+<text x="805.8" y="128" class="small">剪板机</text>
+<rect x="692" y="287.5999999999999" width="60" height="42" fill="#DBEAFE" class="obj"/>
+<text x="696" y="305.5999999999999" class="small">旋臂攻钻一体机</text>
+<rect x="997.4" y="145.99999999999997" width="150" height="168" fill="#DBEAFE" class="obj"/>
+<text x="1001.4" y="163.99999999999997" class="small">数控车床</text>
+<rect x="1025" y="445.4" width="117.6" height="156.6" fill="#DBEAFE" class="obj"/>
+<text x="1029" y="463.4" class="small">智能裁切机</text>
+<rect x="820.4" y="299.6" width="78" height="21.599999999999998" fill="#DBEAFE" class="obj"/>
+<text x="824.4" y="317.6" class="small">折弯机</text>
+<rect x="1184" y="266.59999999999997" width="96" height="335.4" fill="#E5E7EB" class="obj"/>
+<text x="1188" y="284.59999999999997" class="small">工具墙4</text>
+<rect x="518" y="607.4" width="270" height="141.6" fill="#EDE9FE" class="obj"/>
+<text x="522" y="625.4" class="small">一号上二楼</text>
+<rect x="518" y="547.4" width="270" height="60" fill="#EDE9FE" class="obj"/>
+<text x="522" y="565.4" class="small">测量平台</text>
+<rect x="518" y="808.9999999999999" width="90" height="60" fill="#FEF3C7" class="obj"/>
+<text x="522" y="826.9999999999999" class="small">电脑桌2-1</text>
+<rect x="608" y="808.9999999999999" width="90" height="60" fill="#FEF3C7" class="obj"/>
+<text x="612" y="826.9999999999999" class="small">电脑桌2-2</text>
+<rect x="698" y="808.9999999999999" width="90" height="60" fill="#FEF3C7" class="obj"/>
+<text x="702" y="826.9999999999999" class="small">电脑桌2-3</text>
+<rect x="837.8000000000001" y="718.9999999999999" width="108" height="120" fill="#FEF3C7" class="obj"/>
+<text x="841.8000000000001" y="736.9999999999999" class="small">中间桌子组</text>
+<circle cx="119" cy="930.2" r="8" class="point"/>
+<text x="129" y="934.2" class="label">灭火器1</text>
+<circle cx="1270.4" cy="228.8" r="8" class="point"/>
+<text x="1280.4" y="232.8" class="label">灭火器2</text>
+<circle cx="1184" cy="275" r="8" class="point"/>
+<text x="1194" y="279" class="label">急救箱</text>
+<rect x="1315" y="80" width="220" height="500" class="issue"/>
+<text x="1329" y="108" class="label">校验问题</text>
+<text x="1329" y="138" class="small">[low] 房间宽度闭合误差</text>
+<text x="1329" y="156" class="small">下边分段闭合为 20.00m，整段测量为 19.64...</text>
+</svg>
