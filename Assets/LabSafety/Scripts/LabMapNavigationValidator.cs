@@ -28,6 +28,7 @@ public static class LabMapNavigationValidator
 
     private static void ValidateMapContent(LabMapData mapData, LabMapNavigationValidationReport report)
     {
+        int errorsBefore = report.errors.Count;
         if (mapData.mapSize.x < 19f || mapData.mapSize.y < 15f)
         {
             report.Fail($"Unexpected map size: {mapData.mapSize.x:0.##} x {mapData.mapSize.y:0.##}m.");
@@ -67,6 +68,13 @@ public static class LabMapNavigationValidator
                 $"Facility {facility.id} is missing bilingual labels.");
             Require(report, mapData.GetNode(facility.nodeId) != null,
                 $"Facility {facility.id} points to missing node {facility.nodeId}.");
+        }
+
+        if (report.errors.Count == errorsBefore)
+        {
+            report.Pass(
+                $"Map content: {mapData.nodes.Count} nodes, {mapData.obstacles.Count} measured obstacles, {exitCount} exits, {extinguisherCount} extinguishers, {firstAidCount} first-aid point(s), {facilities.Count} facilities.",
+                LabMapValidationCheckCategory.MapContent);
         }
     }
 
@@ -126,7 +134,9 @@ public static class LabMapNavigationValidator
             Require(report, estimate.mapPosition.x >= 0f && estimate.mapPosition.x <= mapData.mapSize.x &&
                             estimate.mapPosition.y >= 0f && estimate.mapPosition.y <= mapData.mapSize.y,
                 $"Beacon RSSI estimate is outside map bounds: ({estimate.mapPosition.x:0.00}, {estimate.mapPosition.y:0.00}).");
-            report.Pass($"Beacon RSSI mock estimate: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.");
+            report.Pass(
+                $"Beacon RSSI mock estimate: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.",
+                LabMapValidationCheckCategory.BeaconLocalization);
         }
         finally
         {
@@ -183,7 +193,9 @@ public static class LabMapNavigationValidator
         Require(report, reroutedTarget != null, "Dynamic hazard reroute did not produce an exit target.");
         Require(report, reroutedPath.Count >= 2, "Dynamic hazard reroute is too short.");
         ValidateHazardClearance(reroutedPath, hazard, start.id, report);
-        report.Pass($"Dynamic hazard reroute {start.id} -> {reroutedTarget?.id ?? "exit"}: {reroutedPath.Count} points, hazard at ({hazardPosition.x:0.00}, {hazardPosition.y:0.00}).");
+        report.Pass(
+            $"Dynamic hazard reroute {start.id} -> {reroutedTarget?.id ?? "exit"}: {reroutedPath.Count} points, hazard at ({hazardPosition.x:0.00}, {hazardPosition.y:0.00}).",
+            LabMapValidationCheckCategory.DynamicHazard);
     }
 
     private static bool TryFindHazardPointOnRoute(PathfindingService pathfinding, IReadOnlyList<LabNode> path, Vector2 startPosition, EmergencyPoint target, float hazardRadius, out Vector2 hazardPosition)
@@ -265,7 +277,9 @@ public static class LabMapNavigationValidator
             ValidateSegmentWalkability(pathfinding, path[i - 1].mapPosition, path[i].mapPosition, start.id, targetName, report);
         }
 
-        report.Pass($"Route {start.id} -> {target?.id ?? targetName}: {path.Count} points, {pathfinding.CalculatePathDistance(path):0.0}m.");
+        report.Pass(
+            $"Route {start.id} -> {target?.id ?? targetName}: {path.Count} points, {pathfinding.CalculatePathDistance(path):0.0}m.",
+            LabMapValidationCheckCategory.Route);
     }
 
     private static void ValidateSegmentWalkability(PathfindingService pathfinding, Vector2 from, Vector2 to, string startId, string targetName, LabMapNavigationValidationReport report)
@@ -296,13 +310,20 @@ public static class LabMapNavigationValidator
 public class LabMapNavigationValidationReport
 {
     public readonly List<string> passedChecks = new List<string>();
+    public readonly List<LabMapValidationCheckCategory> passedCheckCategories = new List<LabMapValidationCheckCategory>();
     public readonly List<string> errors = new List<string>();
 
     public bool IsValid => errors.Count == 0;
 
     public void Pass(string message)
     {
+        Pass(message, LabMapValidationCheckCategory.General);
+    }
+
+    public void Pass(string message, LabMapValidationCheckCategory category)
+    {
         passedChecks.Add(message);
+        passedCheckCategories.Add(category);
     }
 
     public void Fail(string message)
@@ -313,7 +334,7 @@ public class LabMapNavigationValidationReport
     public string ToSummary()
     {
         string summary = IsValid
-            ? $"Measured map navigation validation passed ({passedChecks.Count} route checks)."
+            ? $"Measured map navigation validation passed ({BuildPassedSummary()})."
             : $"Measured map navigation validation failed ({errors.Count} issue(s)).";
         if (errors.Count == 0)
         {
@@ -322,4 +343,52 @@ public class LabMapNavigationValidationReport
 
         return summary + "\n" + string.Join("\n", errors);
     }
+
+    private string BuildPassedSummary()
+    {
+        if (passedChecks.Count == 0)
+        {
+            return "0 checks";
+        }
+
+        List<string> parts = new List<string>();
+        AddCategorySummary(parts, LabMapValidationCheckCategory.MapContent, "map content");
+        AddCategorySummary(parts, LabMapValidationCheckCategory.Route, "route");
+        AddCategorySummary(parts, LabMapValidationCheckCategory.DynamicHazard, "dynamic hazard");
+        AddCategorySummary(parts, LabMapValidationCheckCategory.BeaconLocalization, "beacon");
+        AddCategorySummary(parts, LabMapValidationCheckCategory.General, "general");
+        return string.Join(", ", parts) + $" / {passedChecks.Count} total checks";
+    }
+
+    private void AddCategorySummary(List<string> parts, LabMapValidationCheckCategory category, string label)
+    {
+        int count = CountCategory(category);
+        if (count > 0)
+        {
+            parts.Add($"{count} {label}");
+        }
+    }
+
+    private int CountCategory(LabMapValidationCheckCategory category)
+    {
+        int count = 0;
+        for (int i = 0; i < passedCheckCategories.Count; i++)
+        {
+            if (passedCheckCategories[i] == category)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+}
+
+public enum LabMapValidationCheckCategory
+{
+    General,
+    MapContent,
+    Route,
+    DynamicHazard,
+    BeaconLocalization
 }
