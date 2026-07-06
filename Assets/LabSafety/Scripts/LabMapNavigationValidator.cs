@@ -193,8 +193,20 @@ public static class LabMapNavigationValidator
             Require(report, estimate.mapPosition.x >= 0f && estimate.mapPosition.x <= mapData.mapSize.x &&
                             estimate.mapPosition.y >= 0f && estimate.mapPosition.y <= mapData.mapSize.y,
                 $"Beacon RSSI estimate is outside map bounds: ({estimate.mapPosition.x:0.00}, {estimate.mapPosition.y:0.00}).");
+            string jsonPayload = "{\"readings\":[" +
+                "{\"beaconId\":\"" + bridge.mockBeaconIdPrefix + primary.id + "\",\"rssi\":-50,\"confidence\":1.0}," +
+                "{\"beaconId\":\"" + bridge.mockBeaconIdPrefix + secondary.id + "\",\"rssi\":-73,\"confidence\":0.6}" +
+                "]}";
+            if (!bridge.ApplyBeaconJsonPayload(jsonPayload))
+            {
+                report.Fail("Beacon JSON payload could not be applied.");
+                return;
+            }
+
+            Require(report, bridge.lastEstimate.hasMapPosition, "Beacon JSON payload did not produce a map position.");
+            Require(report, !string.IsNullOrWhiteSpace(bridge.lastEstimate.strongestBeaconId), "Beacon JSON payload did not record the strongest beacon.");
             report.Pass(
-                $"Beacon RSSI mock estimate: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.",
+                $"Beacon RSSI mock estimate and JSON payload: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.",
                 LabMapValidationCheckCategory.BeaconLocalization);
         }
         finally

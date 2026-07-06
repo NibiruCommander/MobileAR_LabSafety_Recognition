@@ -76,6 +76,69 @@ beaconLocalizationBridge.ApplyBeaconReadings(
 );
 ```
 
+### Level 4: JSON Payload from a Native Plugin
+
+Use this if the Bluetooth scanner is implemented as an iOS or Android plugin and sends strings into Unity.
+
+The Unity method is:
+
+```csharp
+beaconLocalizationBridge.ReceiveBeaconJsonPayload(json);
+```
+
+The same method can be called through `UnitySendMessage` if the bridge is attached to a named GameObject:
+
+```text
+UnitySendMessage("EmergencyNavigationCanvas", "ReceiveBeaconJsonPayload", json)
+```
+
+Raw RSSI payload:
+
+```json
+{
+  "readings": [
+    { "beaconId": "beacon-center", "rssi": -55, "confidence": 0.9 },
+    { "beaconId": "beacon-east-exit", "rssi": -72, "confidence": 0.7 }
+  ]
+}
+```
+
+Payload with anchor registration and readings:
+
+```json
+{
+  "anchors": [
+    { "beaconId": "beacon-center", "mapX": 7.8, "mapY": 6.4, "hasMapPosition": true },
+    { "beaconId": "beacon-east-exit", "mapX": 14.2, "mapY": 3.1, "hasMapPosition": true }
+  ],
+  "readings": [
+    { "beaconId": "beacon-center", "rssi": -55, "distanceMeters": 2.4, "confidence": 0.9 },
+    { "beaconId": "beacon-east-exit", "rssi": -72, "distanceMeters": 5.8, "confidence": 0.7 }
+  ]
+}
+```
+
+Direct map-position payload:
+
+```json
+{
+  "hasMapPosition": true,
+  "mapX": 8.5,
+  "mapY": 6.2,
+  "confidence": 0.8
+}
+```
+
+Direct area payload:
+
+```json
+{
+  "nodeId": "mock_center_area",
+  "confidence": 0.75,
+  "source": "Beacon"
+}
+```
+
 ## Mock Beacon Anchors
 
 For editor testing, Unity automatically creates mock beacon anchors for mock location nodes.

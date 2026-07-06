@@ -157,6 +157,87 @@ public class BeaconLocalizationBridge : MonoBehaviour
         return ApplyBeaconReadings(readings);
     }
 
+    public bool ApplyBeaconJsonPayload(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return false;
+        }
+
+        BeaconLocalizationPayload payload;
+        try
+        {
+            payload = JsonUtility.FromJson<BeaconLocalizationPayload>(json);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning("Beacon JSON payload could not be parsed: " + exception.Message);
+            return false;
+        }
+
+        if (payload == null)
+        {
+            return false;
+        }
+
+        if (payload.anchors != null)
+        {
+            foreach (BeaconAnchorPayload anchor in payload.anchors)
+            {
+                if (anchor == null || string.IsNullOrWhiteSpace(anchor.beaconId))
+                {
+                    continue;
+                }
+
+                if (anchor.hasMapPosition)
+                {
+                    RegisterBeaconAnchor(anchor.beaconId, anchor.mapX, anchor.mapY);
+                }
+                else
+                {
+                    RegisterBeaconAnchor(anchor.beaconId, anchor.nodeId);
+                }
+            }
+        }
+
+        if (payload.hasMapPosition)
+        {
+            ApplyMapPositionEstimate(payload.mapX, payload.mapY, payload.confidence);
+            return true;
+        }
+
+        if (!string.IsNullOrWhiteSpace(payload.nodeId))
+        {
+            ApplyAreaEstimate(payload.nodeId, payload.confidence, string.IsNullOrWhiteSpace(payload.source) ? "Beacon" : payload.source);
+            return true;
+        }
+
+        if (payload.readings != null && payload.readings.Length > 0)
+        {
+            BeaconSignalReading[] readings = new BeaconSignalReading[payload.readings.Length];
+            for (int i = 0; i < payload.readings.Length; i++)
+            {
+                BeaconReadingPayload reading = payload.readings[i];
+                readings[i] = new BeaconSignalReading
+                {
+                    beaconId = reading != null ? reading.beaconId : string.Empty,
+                    rssi = reading != null ? reading.rssi : 0f,
+                    distanceMeters = reading != null ? reading.distanceMeters : 0f,
+                    confidence = reading != null ? reading.confidence : 1f
+                };
+            }
+
+            return ApplyBeaconReadings(readings);
+        }
+
+        return false;
+    }
+
+    public void ReceiveBeaconJsonPayload(string json)
+    {
+        ApplyBeaconJsonPayload(json);
+    }
+
     public bool TryBuildEstimateFromReadings(IReadOnlyList<BeaconSignalReading> readings, out BeaconLocalizationEstimate estimate)
     {
         estimate = default;
@@ -368,4 +449,36 @@ public struct BeaconSignalReading
     public float rssi;
     public float distanceMeters;
     [Range(0f, 1f)] public float confidence;
+}
+
+[Serializable]
+public class BeaconLocalizationPayload
+{
+    public string source;
+    public string nodeId;
+    public float mapX;
+    public float mapY;
+    public bool hasMapPosition;
+    [Range(0f, 1f)] public float confidence = 1f;
+    public BeaconAnchorPayload[] anchors;
+    public BeaconReadingPayload[] readings;
+}
+
+[Serializable]
+public class BeaconAnchorPayload
+{
+    public string beaconId;
+    public string nodeId;
+    public float mapX;
+    public float mapY;
+    public bool hasMapPosition;
+}
+
+[Serializable]
+public class BeaconReadingPayload
+{
+    public string beaconId;
+    public float rssi;
+    public float distanceMeters;
+    [Range(0f, 1f)] public float confidence = 1f;
 }
