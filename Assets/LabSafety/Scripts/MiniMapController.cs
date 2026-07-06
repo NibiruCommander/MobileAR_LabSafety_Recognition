@@ -257,6 +257,7 @@ public class MiniMapController : MonoBehaviour
         {
             CreateRouteSummary(surface);
             CreateHazardSummary(surface);
+            CreateFacilityRouteList(surface);
             CreateMapLegend(surface);
             CreateScaleBar(surface);
         }
@@ -517,6 +518,57 @@ public class MiniMapController : MonoBehaviour
         }
 
         return LocalizationManager.T("localization.manual");
+    }
+
+    private void CreateFacilityRouteList(RectTransform surface)
+    {
+        IReadOnlyList<FacilityData> facilities = facilityManager != null
+            ? facilityManager.Facilities
+            : BuildFacilitiesFromMapData();
+        if (facilities == null || facilities.Count == 0)
+        {
+            return;
+        }
+
+        GameObject list = LabSafetyUIFactory.Panel(surface, "FacilityRouteList", new Vector2(0.72f, 0.23f), new Vector2(0.985f, 0.61f), new Color(1f, 1f, 1f, 0.94f));
+        LabSafetyUIFactory.AddSoftShadow(list, new Vector2(0f, -5f), 0.10f);
+        LabSafetyUIFactory.LocalizedTextElement(list.transform, "FacilityRouteListTitle", "map.facilities", 13, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.98f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+
+        int count = Mathf.Min(6, facilities.Count);
+        float rowHeight = 0.78f / Mathf.Max(1, count);
+        for (int i = 0; i < count; i++)
+        {
+            FacilityData facility = facilities[i];
+            if (facility == null)
+            {
+                continue;
+            }
+
+            bool active = navigation != null && navigation.CurrentTarget != null && navigation.CurrentTarget.id == facility.id;
+            float rowTop = 0.84f - i * rowHeight;
+            float rowBottom = Mathf.Max(0.04f, rowTop - rowHeight + 0.018f);
+            Color background = active ? facility.MarkerColor : LabSafetyUIFactory.CardWhite;
+            Color foreground = active ? Color.white : LabSafetyUIFactory.TechBlue;
+            Button button = LabSafetyUIFactory.Button(list.transform, "FacilityRoute_" + facility.id, facility.MapIconLabel + "  " + facility.DisplayName, 11, new Vector2(0.06f, rowBottom), new Vector2(0.94f, rowTop), background, foreground);
+            TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+            if (label != null)
+            {
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 8f;
+                label.fontSizeMax = 12f;
+                label.alignment = TextAlignmentOptions.Left;
+                label.overflowMode = TextOverflowModes.Ellipsis;
+            }
+
+            string facilityId = facility.id;
+            string displayName = facility.DisplayName;
+            button.onClick.AddListener(() =>
+            {
+                navigation?.StartRouteToPoint(facilityId);
+                expandedHint.text = LocalizationManager.T("navigation.routeUpdated") + " " + displayName;
+                Refresh();
+            });
+        }
     }
 
     private void CreateHazardSummary(RectTransform surface)

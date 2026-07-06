@@ -41,6 +41,7 @@ public class NavigationManager : MonoBehaviour
     private readonly List<HazardPoint> hazards = new List<HazardPoint>();
     private EmergencyNavigationState requestedNavigationState = EmergencyNavigationState.Idle;
     private EmergencyPointType[] requestedTargetTypes = Array.Empty<EmergencyPointType>();
+    private string requestedTargetPointId = string.Empty;
 
     public void Initialize(LabMapData mapData, UserPoseProvider userPose)
     {
@@ -91,6 +92,28 @@ public class NavigationManager : MonoBehaviour
         PlanNearest(EmergencyNavigationState.NavigatingToTool, new[] { EmergencyPointType.FirstAidKit });
     }
 
+    public void StartRouteToPoint(string emergencyPointId)
+    {
+        EmergencyPoint point = MapData != null ? MapData.GetEmergencyPoint(emergencyPointId) : null;
+        if (point == null)
+        {
+            state = EmergencyNavigationState.NoSafeRoute;
+            targetPointId = string.Empty;
+            currentPath.Clear();
+            requestedNavigationState = EmergencyNavigationState.Idle;
+            requestedTargetPointId = string.Empty;
+            StatusMessage = LocalizationManager.T("navigation.noRoute");
+            Notify();
+            return;
+        }
+
+        ActiveRouteKind = GetRouteKind(point.pointType);
+        EmergencyNavigationState navigationState = point.pointType == EmergencyPointType.Exit
+            ? EmergencyNavigationState.NavigatingToExit
+            : EmergencyNavigationState.NavigatingToTool;
+        PlanSpecific(navigationState, point.id);
+    }
+
     public void ToggleEscapeRoute()
     {
         if (ActiveRouteKind == NavigationRouteKind.Escape) SetIdle();
@@ -118,7 +141,8 @@ public class NavigationManager : MonoBehaviour
         }
 
         Pathfinding?.SetDynamicHazards(hazards);
-        if (requestedNavigationState == EmergencyNavigationState.NavigatingToExit ||
+        if (!string.IsNullOrWhiteSpace(requestedTargetPointId) ||
+            requestedNavigationState == EmergencyNavigationState.NavigatingToExit ||
             requestedNavigationState == EmergencyNavigationState.NavigatingToTool)
         {
             ReplanRequestedRoute();
@@ -137,6 +161,7 @@ public class NavigationManager : MonoBehaviour
         currentPath.Clear();
         requestedNavigationState = EmergencyNavigationState.Idle;
         requestedTargetTypes = Array.Empty<EmergencyPointType>();
+        requestedTargetPointId = string.Empty;
         StatusMessage = LocalizationManager.T("navigation.ready");
         Notify();
     }
@@ -145,6 +170,7 @@ public class NavigationManager : MonoBehaviour
     {
         requestedNavigationState = navigationState;
         requestedTargetTypes = targetTypes != null ? (EmergencyPointType[])targetTypes.Clone() : Array.Empty<EmergencyPointType>();
+        requestedTargetPointId = string.Empty;
         if (Pathfinding == null || UserPose == null ||
             !Pathfinding.TryGetNearestReachablePath(UserPose.CurrentMapPosition, targetTypes, out List<LabNode> path, out EmergencyPoint target))
         {
@@ -166,9 +192,36 @@ public class NavigationManager : MonoBehaviour
         Notify();
     }
 
+    private void PlanSpecific(EmergencyNavigationState navigationState, string emergencyPointId)
+    {
+        requestedNavigationState = navigationState;
+        requestedTargetPointId = emergencyPointId;
+        requestedTargetTypes = Array.Empty<EmergencyPointType>();
+        if (Pathfinding == null || UserPose == null ||
+            !Pathfinding.TryGetReachablePathToPoint(UserPose.CurrentMapPosition, emergencyPointId, out List<LabNode> path, out EmergencyPoint target))
+        {
+            state = EmergencyNavigationState.NoSafeRoute;
+            targetPointId = string.Empty;
+            currentPath.Clear();
+            StatusMessage = LocalizationManager.T("navigation.noRoute");
+            Notify();
+            return;
+        }
+
+        state = path.Count <= 1 ? EmergencyNavigationState.Arrived : navigationState;
+        targetPointId = target.id;
+        currentPath.Clear();
+        currentPath.AddRange(path);
+        StatusMessage = state == EmergencyNavigationState.Arrived
+            ? LocalizationManager.T("navigation.arrived")
+            : LocalizationManager.T("navigation.routeUpdated") + " " + target.DisplayName;
+        Notify();
+    }
+
     private void HandleLocationChanged()
     {
-        if (requestedNavigationState == EmergencyNavigationState.NavigatingToExit ||
+        if (!string.IsNullOrWhiteSpace(requestedTargetPointId) ||
+            requestedNavigationState == EmergencyNavigationState.NavigatingToExit ||
             requestedNavigationState == EmergencyNavigationState.NavigatingToTool)
         {
             ReplanRequestedRoute();
@@ -181,7 +234,28 @@ public class NavigationManager : MonoBehaviour
 
     private void ReplanRequestedRoute()
     {
+        if (!string.IsNullOrWhiteSpace(requestedTargetPointId))
+        {
+            PlanSpecific(requestedNavigationState, requestedTargetPointId);
+            return;
+        }
+
         PlanNearest(requestedNavigationState, requestedTargetTypes);
+    }
+
+    private static NavigationRouteKind GetRouteKind(EmergencyPointType pointType)
+    {
+        if (pointType == EmergencyPointType.Exit)
+        {
+            return NavigationRouteKind.Escape;
+        }
+
+        if (pointType == EmergencyPointType.FireExtinguisher)
+        {
+            return NavigationRouteKind.FireExtinguisher;
+        }
+
+        return NavigationRouteKind.EmergencyKit;
     }
 
     private void Notify()

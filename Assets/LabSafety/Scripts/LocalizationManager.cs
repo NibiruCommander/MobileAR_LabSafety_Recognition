@@ -119,6 +119,7 @@ public class LocalizationManager : MonoBehaviour
         { "map.exit", E("Exit", "出口") },
         { "map.extinguisher", E("Fire Extinguisher", "灭火器") },
         { "map.firstAid", E("First Aid Kit", "急救箱") },
+        { "map.facilities", E("Facilities", "应急设施") },
         { "map.hazard", E("Hazard", "危险源") },
         { "map.activeHazards", E("Active Hazards", "当前危险源") },
         { "map.routeAvoidsHazards", E("route avoids marked zones", "路线已避开标注区域") },

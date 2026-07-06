@@ -162,6 +162,25 @@ public class PathfindingService
         return targetPoint != null;
     }
 
+    public bool TryGetReachablePathToPoint(Vector2 startMapPosition, string emergencyPointId, out List<LabNode> path, out EmergencyPoint targetPoint)
+    {
+        path = new List<LabNode>();
+        targetPoint = mapData != null ? mapData.GetEmergencyPoint(emergencyPointId) : null;
+        if (mapData == null || targetPoint == null)
+        {
+            return false;
+        }
+
+        LabNode targetNode = mapData.GetNode(targetPoint.nodeId);
+        if (targetNode == null)
+        {
+            return false;
+        }
+
+        path = GetGridPath(startMapPosition, targetNode.mapPosition, targetPoint.id);
+        return path.Count > 0;
+    }
+
     public List<LabNode> GetGridPath(Vector2 startMapPosition, Vector2 targetMapPosition, string targetId = "target")
     {
         if (mapData == null)

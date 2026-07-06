@@ -90,6 +90,36 @@ public static class LabMapNavigationValidator
             ValidateRouteFromStart(pathfinding, start, new[] { EmergencyPointType.Exit }, "exit", report);
             ValidateRouteFromStart(pathfinding, start, new[] { EmergencyPointType.FireExtinguisher }, "fire extinguisher", report);
             ValidateRouteFromStart(pathfinding, start, new[] { EmergencyPointType.FirstAidKit }, "first aid", report);
+            ValidateSpecificFacilityRoutesFromStart(pathfinding, mapData, start, report);
+        }
+    }
+
+    private static void ValidateSpecificFacilityRoutesFromStart(PathfindingService pathfinding, LabMapData mapData, LabNode start, LabMapNavigationValidationReport report)
+    {
+        if (mapData == null || mapData.emergencyPoints == null)
+        {
+            return;
+        }
+
+        foreach (EmergencyPoint point in mapData.emergencyPoints.Where(point => point != null))
+        {
+            if (!pathfinding.TryGetReachablePathToPoint(start.mapPosition, point.id, out List<LabNode> path, out EmergencyPoint target))
+            {
+                report.Fail($"No specific route from {start.id} to {point.id}.");
+                continue;
+            }
+
+            Require(report, target != null && target.id == point.id, $"Specific route from {start.id} returned the wrong target for {point.id}.");
+            Require(report, path.Count >= 2, $"Specific route from {start.id} to {point.id} is too short.");
+            Require(report, pathfinding.CalculatePathDistance(path) > 0.1f, $"Specific route from {start.id} to {point.id} has no meaningful distance.");
+            for (int i = 1; i < path.Count; i++)
+            {
+                ValidateSegmentWalkability(pathfinding, path[i - 1].mapPosition, path[i].mapPosition, start.id, point.DisplayName, report);
+            }
+
+            report.Pass(
+                $"Specific route {start.id} -> {point.id}: {path.Count} points, {pathfinding.CalculatePathDistance(path):0.0}m.",
+                LabMapValidationCheckCategory.Route);
         }
     }
 
