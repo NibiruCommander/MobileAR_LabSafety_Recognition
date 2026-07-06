@@ -167,14 +167,19 @@ public class MiniMapController : MonoBehaviour
         if (markHazardMode)
         {
             markHazardMode = false;
-            expandedHint.text = string.Empty;
+            int hazardNumber = ++hazardSequence;
+            string hazardNameEN = "Hazard " + hazardNumber;
+            string hazardNameCN = "危险源 " + hazardNumber;
             dynamicHazards.Add(new HazardPoint
             {
-                id = "user_hazard_" + (++hazardSequence),
+                id = "user_hazard_" + hazardNumber,
                 mapPosition = UIToMapPosition(localPosition, expandedSurface),
                 radius = mapData.hazardAvoidRadius,
-                createdByUser = true
+                createdByUser = true,
+                displayNameEN = hazardNameEN,
+                displayNameCN = hazardNameCN
             });
+            expandedHint.text = LocalizationManager.T("map.hazardAdded") + ": " + (LocalizationManager.IsChinese ? hazardNameCN : hazardNameEN);
             HazardsChanged?.Invoke(dynamicHazards);
             Refresh();
         }
@@ -185,7 +190,7 @@ public class MiniMapController : MonoBehaviour
         dynamicHazards.Clear();
         markHazardMode = false;
         setPositionMode = false;
-        expandedHint.text = string.Empty;
+        expandedHint.text = LocalizationManager.T("map.hazardsCleared");
         HazardsChanged?.Invoke(dynamicHazards);
         Refresh();
     }
@@ -235,7 +240,7 @@ public class MiniMapController : MonoBehaviour
 
         foreach (HazardPoint hazard in dynamicHazards)
         {
-            CreateHazardZone(surface, hazard);
+            CreateHazardZone(surface, hazard, showLabels);
             CreateIcon(surface, "Hazard_" + hazard.id, hazard.mapPosition, "!", LabSafetyUIFactory.Red, showLabels ? hazard.DisplayName : string.Empty, 34f);
         }
 
@@ -249,6 +254,7 @@ public class MiniMapController : MonoBehaviour
 
         if (showLabels)
         {
+            CreateHazardSummary(surface);
             CreateMapLegend(surface);
             CreateScaleBar(surface);
         }
@@ -422,19 +428,48 @@ public class MiniMapController : MonoBehaviour
         label.text = $"{LocalizationManager.T("map.scale")}: {scaleMeters:0.#} m";
     }
 
-    private void CreateHazardZone(RectTransform surface, HazardPoint hazard)
+    private void CreateHazardSummary(RectTransform surface)
+    {
+        if (dynamicHazards.Count == 0)
+        {
+            return;
+        }
+
+        GameObject summary = LabSafetyUIFactory.Panel(surface, "HazardSummary", new Vector2(0.70f, 0.885f), new Vector2(0.985f, 0.98f), new Color(1f, 1f, 1f, 0.94f));
+        LabSafetyUIFactory.AddSoftShadow(summary, new Vector2(0f, -5f), 0.10f);
+        TMP_Text title = LabSafetyUIFactory.LocalizedTextElement(summary.transform, "HazardSummaryTitle", "map.activeHazards", 13, new Vector2(0.06f, 0.56f), new Vector2(0.94f, 0.90f), TextAlignmentOptions.Left, LabSafetyUIFactory.Red);
+        TMP_Text body = LabSafetyUIFactory.Text(summary.transform, "HazardSummaryBody", 12, new Vector2(0.06f, 0.14f), new Vector2(0.94f, 0.56f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        title.text = LocalizationManager.T("map.activeHazards");
+        body.text = dynamicHazards.Count + " · " + LocalizationManager.T("map.routeAvoidsHazards");
+    }
+
+    private void CreateHazardZone(RectTransform surface, HazardPoint hazard, bool showLabels)
     {
         Vector2 center = MapToUIPosition(hazard.mapPosition, surface);
         float diameter = Mathf.Max(0.2f, hazard.radius) * 2f;
         float pixelsPerMapUnit = Mathf.Min(surface.rect.width / mapData.mapSize.x, surface.rect.height / mapData.mapSize.y);
         float circleSize = diameter * pixelsPerMapUnit;
-        GameObject zone = LabSafetyUIFactory.Panel(surface, "HazardZone_" + hazard.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.86f, 0.12f, 0.12f, 0.28f));
+        GameObject outerZone = LabSafetyUIFactory.Panel(surface, "HazardOuterZone_" + hazard.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.86f, 0.12f, 0.12f, 0.11f));
+        Image outerImage = outerZone.GetComponent<Image>();
+        outerImage.sprite = GetHazardCircleSprite();
+        outerImage.raycastTarget = false;
+        RectTransform outerRect = outerZone.GetComponent<RectTransform>();
+        outerRect.anchoredPosition = center;
+        outerRect.sizeDelta = new Vector2(circleSize + (showLabels ? 20f : 10f), circleSize + (showLabels ? 20f : 10f));
+
+        GameObject zone = LabSafetyUIFactory.Panel(surface, "HazardZone_" + hazard.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.86f, 0.12f, 0.12f, 0.26f));
         Image zoneImage = zone.GetComponent<Image>();
         zoneImage.sprite = GetHazardCircleSprite();
         zoneImage.raycastTarget = false;
         RectTransform rect = zone.GetComponent<RectTransform>();
         rect.anchoredPosition = center;
         rect.sizeDelta = new Vector2(circleSize, circleSize);
+
+        if (showLabels)
+        {
+            TMP_Text radius = LabSafetyUIFactory.Text(zone.transform, "HazardRadiusLabel", 11, new Vector2(0.08f, -0.10f), new Vector2(0.92f, 0.12f), TextAlignmentOptions.Center, LabSafetyUIFactory.Red);
+            radius.text = $"R {hazard.radius:0.0} m";
+        }
     }
 
     private static Sprite GetHazardCircleSprite()
@@ -479,7 +514,10 @@ public class MiniMapController : MonoBehaviour
         LabSafetyUIFactory.Text(icon.transform, name + "Symbol", Mathf.RoundToInt(size * 0.55f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white).text = symbol;
         if (!string.IsNullOrWhiteSpace(label))
         {
-            TMP_Text labelText = LabSafetyUIFactory.Text(icon.transform, name + "Label", 15, new Vector2(1.05f, -0.15f), new Vector2(5.5f, 1.15f), TextAlignmentOptions.Left, Color.white);
+            GameObject labelPanel = LabSafetyUIFactory.Panel(icon.transform, name + "LabelPanel", new Vector2(1.05f, -0.10f), new Vector2(5.65f, 1.10f), new Color(1f, 1f, 1f, 0.90f));
+            Image labelImage = labelPanel.GetComponent<Image>();
+            labelImage.raycastTarget = false;
+            TMP_Text labelText = LabSafetyUIFactory.Text(labelPanel.transform, name + "Label", 14, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.90f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
             labelText.text = label;
         }
         return icon;
