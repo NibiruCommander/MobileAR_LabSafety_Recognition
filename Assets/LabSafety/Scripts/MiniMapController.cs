@@ -256,7 +256,16 @@ public class MiniMapController : MonoBehaviour
             LabNode node = mapData.GetNode(facility.nodeId);
             if (node != null)
             {
-                CreateIcon(surface, "Point_" + facility.id, node.mapPosition, facility.MapIconLabel, facility.MarkerColor, showLabels ? facility.DisplayName : string.Empty);
+                bool activeTarget = IsCurrentTarget(facility);
+                if (activeTarget)
+                {
+                    CreateTargetHighlight(surface, node.mapPosition, facility.MarkerColor, showLabels);
+                }
+
+                string label = showLabels
+                    ? (activeTarget ? LocalizationManager.T("map.currentTarget") + ": " + facility.DisplayName : facility.DisplayName)
+                    : string.Empty;
+                CreateIcon(surface, "Point_" + facility.id, node.mapPosition, facility.MapIconLabel, facility.MarkerColor, label, activeTarget ? 34f : 26f);
             }
         }
 
@@ -704,6 +713,39 @@ public class MiniMapController : MonoBehaviour
             TMP_Text radius = LabSafetyUIFactory.Text(zone.transform, "HazardRadiusLabel", 11, new Vector2(0.08f, -0.10f), new Vector2(0.92f, 0.12f), TextAlignmentOptions.Center, LabSafetyUIFactory.Red);
             radius.text = $"R {hazard.radius:0.0} m";
         }
+    }
+
+    private bool IsCurrentTarget(FacilityData facility)
+    {
+        return facility != null &&
+            navigation != null &&
+            navigation.CurrentTarget != null &&
+            navigation.CurrentTarget.id == facility.id;
+    }
+
+    private void CreateTargetHighlight(RectTransform surface, Vector2 mapPosition, Color color, bool expanded)
+    {
+        Vector2 center = MapToUIPosition(mapPosition, surface);
+        float size = expanded ? 64f : 44f;
+        Color outerColor = color;
+        outerColor.a = expanded ? 0.22f : 0.18f;
+        GameObject outer = LabSafetyUIFactory.Panel(surface, "CurrentTargetOuter", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), outerColor);
+        Image outerImage = outer.GetComponent<Image>();
+        outerImage.sprite = GetHazardCircleSprite();
+        outerImage.raycastTarget = false;
+        RectTransform outerRect = outer.GetComponent<RectTransform>();
+        outerRect.anchoredPosition = center;
+        outerRect.sizeDelta = new Vector2(size, size);
+
+        Color innerColor = color;
+        innerColor.a = expanded ? 0.34f : 0.28f;
+        GameObject inner = LabSafetyUIFactory.Panel(surface, "CurrentTargetInner", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), innerColor);
+        Image innerImage = inner.GetComponent<Image>();
+        innerImage.sprite = GetHazardCircleSprite();
+        innerImage.raycastTarget = false;
+        RectTransform innerRect = inner.GetComponent<RectTransform>();
+        innerRect.anchoredPosition = center;
+        innerRect.sizeDelta = new Vector2(size * 0.64f, size * 0.64f);
     }
 
     private static Sprite GetHazardCircleSprite()
