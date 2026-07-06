@@ -566,11 +566,13 @@ public class MiniMapController : MonoBehaviour
             }
 
             bool active = navigation != null && navigation.CurrentTarget != null && navigation.CurrentTarget.id == facility.id;
+            bool reachable = TryGetFacilityRouteDistance(facility, out float routeDistance);
             float rowTop = 0.84f - i * rowHeight;
             float rowBottom = Mathf.Max(0.04f, rowTop - rowHeight + 0.018f);
-            Color background = active ? facility.MarkerColor : LabSafetyUIFactory.CardWhite;
-            Color foreground = active ? Color.white : LabSafetyUIFactory.TechBlue;
-            Button button = LabSafetyUIFactory.Button(list.transform, "FacilityRoute_" + facility.id, facility.MapIconLabel + "  " + facility.DisplayName, 11, new Vector2(0.06f, rowBottom), new Vector2(0.94f, rowTop), background, foreground);
+            Color background = active ? facility.MarkerColor : reachable ? LabSafetyUIFactory.CardWhite : new Color(0.90f, 0.92f, 0.95f, 1f);
+            Color foreground = active ? Color.white : reachable ? LabSafetyUIFactory.TechBlue : LabSafetyUIFactory.TextMuted;
+            string distanceLabel = reachable ? $" · {routeDistance:0.0} m" : " · -";
+            Button button = LabSafetyUIFactory.Button(list.transform, "FacilityRoute_" + facility.id, facility.MapIconLabel + "  " + facility.DisplayName + distanceLabel, 11, new Vector2(0.06f, rowBottom), new Vector2(0.94f, rowTop), background, foreground);
             TMP_Text label = button.GetComponentInChildren<TMP_Text>();
             if (label != null)
             {
@@ -583,13 +585,34 @@ public class MiniMapController : MonoBehaviour
 
             string facilityId = facility.id;
             string displayName = facility.DisplayName;
-            button.onClick.AddListener(() =>
+            button.interactable = reachable;
+            if (reachable)
             {
-                navigation?.StartRouteToPoint(facilityId);
-                expandedHint.text = LocalizationManager.T("navigation.routeUpdated") + " " + displayName;
-                Refresh();
-            });
+                button.onClick.AddListener(() =>
+                {
+                    navigation?.StartRouteToPoint(facilityId);
+                    expandedHint.text = LocalizationManager.T("navigation.routeUpdated") + " " + displayName;
+                    Refresh();
+                });
+            }
         }
+    }
+
+    private bool TryGetFacilityRouteDistance(FacilityData facility, out float distance)
+    {
+        distance = 0f;
+        if (facility == null || navigation == null || navigation.Pathfinding == null || userPose == null)
+        {
+            return false;
+        }
+
+        if (!navigation.Pathfinding.TryGetReachablePathToPoint(userPose.CurrentMapPosition, facility.id, out List<LabNode> route, out _))
+        {
+            return false;
+        }
+
+        distance = navigation.Pathfinding.CalculatePathDistance(route);
+        return route.Count > 1;
     }
 
     private void CreateHazardSummary(RectTransform surface)
