@@ -21,6 +21,7 @@ public static class LabMapNavigationValidator
 
         ValidateMapContent(mapData, report);
         ValidateRoutes(mapData, report);
+        ValidateBeaconLocalization(mapData, report);
         return report;
     }
 
@@ -80,6 +81,62 @@ public static class LabMapNavigationValidator
             ValidateRouteFromStart(pathfinding, start, new[] { EmergencyPointType.Exit }, "exit", report);
             ValidateRouteFromStart(pathfinding, start, new[] { EmergencyPointType.FireExtinguisher }, "fire extinguisher", report);
             ValidateRouteFromStart(pathfinding, start, new[] { EmergencyPointType.FirstAidKit }, "first aid", report);
+        }
+    }
+
+    private static void ValidateBeaconLocalization(LabMapData mapData, LabMapNavigationValidationReport report)
+    {
+        LabNode[] mockLocations = mapData.nodes
+            .Where(node => node != null && node.nodeType == LabNodeType.MockLocation)
+            .ToArray();
+        if (mockLocations.Length == 0)
+        {
+            report.Fail("No mock locations available for beacon validation.");
+            return;
+        }
+
+        GameObject validationObject = new GameObject("Beacon Localization Validation");
+        try
+        {
+            BeaconLocalizationBridge bridge = validationObject.AddComponent<BeaconLocalizationBridge>();
+            bridge.mapData = mapData;
+            bridge.autoRegisterMockNodeAnchors = true;
+            int addedAnchors = bridge.EnsureDefaultBeaconAnchors();
+            Require(report, bridge.beaconAnchors.Count >= mockLocations.Length,
+                $"Expected at least {mockLocations.Length} mock beacon anchors, found {bridge.beaconAnchors.Count}.");
+
+            LabNode primary = mockLocations.FirstOrDefault(node => node.id == "mock_center_area") ?? mockLocations[0];
+            LabNode secondary = mockLocations.FirstOrDefault(node => node.id != primary.id) ?? primary;
+            BeaconSignalReading[] readings =
+            {
+                new BeaconSignalReading { beaconId = bridge.mockBeaconIdPrefix + primary.id, rssi = -48f, confidence = 1f },
+                new BeaconSignalReading { beaconId = bridge.mockBeaconIdPrefix + secondary.id, rssi = -72f, confidence = 0.65f }
+            };
+
+            if (!bridge.TryBuildEstimateFromReadings(readings, out BeaconLocalizationEstimate estimate))
+            {
+                report.Fail("Beacon RSSI estimate could not be built from mock beacon readings.");
+                return;
+            }
+
+            Require(report, estimate.hasMapPosition, "Beacon RSSI estimate did not produce a map position.");
+            Require(report, !string.IsNullOrWhiteSpace(estimate.strongestBeaconId), "Beacon RSSI estimate did not record the strongest beacon.");
+            Require(report, estimate.confidence > 0.35f, $"Beacon RSSI estimate confidence is too low: {estimate.confidence:0.00}.");
+            Require(report, estimate.mapPosition.x >= 0f && estimate.mapPosition.x <= mapData.mapSize.x &&
+                            estimate.mapPosition.y >= 0f && estimate.mapPosition.y <= mapData.mapSize.y,
+                $"Beacon RSSI estimate is outside map bounds: ({estimate.mapPosition.x:0.00}, {estimate.mapPosition.y:0.00}).");
+            report.Pass($"Beacon RSSI mock estimate: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.");
+        }
+        finally
+        {
+            if (Application.isPlaying)
+            {
+                UnityEngine.Object.Destroy(validationObject);
+            }
+            else
+            {
+                UnityEngine.Object.DestroyImmediate(validationObject);
+            }
         }
     }
 
