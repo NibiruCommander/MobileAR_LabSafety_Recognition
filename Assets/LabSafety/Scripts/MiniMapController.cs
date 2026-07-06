@@ -207,6 +207,7 @@ public class MiniMapController : MonoBehaviour
             Destroy(surface.GetChild(i).gameObject);
         }
 
+        CreateMapViewportBackdrop(surface);
         CreateRoomBoundary(surface);
 
         foreach (MapObstacle obstacle in mapData.obstacles)
@@ -266,6 +267,17 @@ public class MiniMapController : MonoBehaviour
         LabSafetyUIFactory.Line(surface, "MapBoundaryRight", MapToUIPosition(new Vector2(mapData.mapSize.x, 0f), surface), MapToUIPosition(mapData.mapSize, surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
         LabSafetyUIFactory.Line(surface, "MapBoundaryTop", MapToUIPosition(mapData.mapSize, surface), MapToUIPosition(new Vector2(0f, mapData.mapSize.y), surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
         LabSafetyUIFactory.Line(surface, "MapBoundaryLeft", MapToUIPosition(new Vector2(0f, mapData.mapSize.y), surface), MapToUIPosition(Vector2.zero, surface), 4f, new Color(0.12f, 0.18f, 0.26f, 0.9f));
+    }
+
+    private void CreateMapViewportBackdrop(RectTransform surface)
+    {
+        Rect viewport = GetMapViewport(surface);
+        GameObject backdrop = LabSafetyUIFactory.Panel(surface, "MapViewportBackdrop", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.985f, 0.995f, 1f, 0.95f));
+        Image image = backdrop.GetComponent<Image>();
+        image.raycastTarget = false;
+        RectTransform rect = backdrop.GetComponent<RectTransform>();
+        rect.anchoredPosition = viewport.center;
+        rect.sizeDelta = viewport.size;
     }
 
     private void DrawRoute(RectTransform surface, bool expanded)
@@ -346,9 +358,10 @@ public class MiniMapController : MonoBehaviour
     private void CreateObstacle(RectTransform surface, MapObstacle obstacle, bool showLabel)
     {
         Vector2 center = MapToUIPosition(obstacle.center, surface);
+        Rect viewport = GetMapViewport(surface);
         Vector2 size = new Vector2(
-            obstacle.size.x / mapData.mapSize.x * surface.rect.width,
-            obstacle.size.y / mapData.mapSize.y * surface.rect.height);
+            obstacle.size.x / mapData.mapSize.x * viewport.width,
+            obstacle.size.y / mapData.mapSize.y * viewport.height);
         GameObject block = LabSafetyUIFactory.Panel(surface, "Obstacle_" + obstacle.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), GetObstacleColor(obstacle));
         RectTransform rect = block.GetComponent<RectTransform>();
         rect.anchoredPosition = center;
@@ -416,11 +429,12 @@ public class MiniMapController : MonoBehaviour
             return;
         }
 
-        float pixelsPerMapUnit = Mathf.Min(surface.rect.width / mapData.mapSize.x, surface.rect.height / mapData.mapSize.y);
+        Rect viewport = GetMapViewport(surface);
+        float pixelsPerMapUnit = Mathf.Min(viewport.width / mapData.mapSize.x, viewport.height / mapData.mapSize.y);
         float scaleMeters = mapData.mapSize.x >= 12f ? 2f : 1f;
         float scaleWidth = pixelsPerMapUnit * scaleMeters;
-        float right = surface.rect.width * 0.5f - 34f;
-        float bottom = -surface.rect.height * 0.5f + 34f;
+        float right = viewport.xMax - 34f;
+        float bottom = viewport.yMin + 34f;
         Vector2 from = new Vector2(right - scaleWidth, bottom);
         Vector2 to = new Vector2(right, bottom);
         LabSafetyUIFactory.Line(surface, "MapScaleBar", from, to, 5f, LabSafetyUIFactory.TextDark);
@@ -447,7 +461,8 @@ public class MiniMapController : MonoBehaviour
     {
         Vector2 center = MapToUIPosition(hazard.mapPosition, surface);
         float diameter = Mathf.Max(0.2f, hazard.radius) * 2f;
-        float pixelsPerMapUnit = Mathf.Min(surface.rect.width / mapData.mapSize.x, surface.rect.height / mapData.mapSize.y);
+        Rect viewport = GetMapViewport(surface);
+        float pixelsPerMapUnit = Mathf.Min(viewport.width / mapData.mapSize.x, viewport.height / mapData.mapSize.y);
         float circleSize = diameter * pixelsPerMapUnit;
         GameObject outerZone = LabSafetyUIFactory.Panel(surface, "HazardOuterZone_" + hazard.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Color(0.86f, 0.12f, 0.12f, 0.11f));
         Image outerImage = outerZone.GetComponent<Image>();
@@ -530,11 +545,10 @@ public class MiniMapController : MonoBehaviour
             return Vector2.zero;
         }
 
-        float width = Mathf.Max(1f, surface.rect.width);
-        float height = Mathf.Max(1f, surface.rect.height);
+        Rect viewport = GetMapViewport(surface);
         return new Vector2(
-            Mathf.Clamp01(mapPosition.x / mapData.mapSize.x) * width - width * 0.5f,
-            Mathf.Clamp01(mapPosition.y / mapData.mapSize.y) * height - height * 0.5f);
+            viewport.xMin + Mathf.Clamp01(mapPosition.x / mapData.mapSize.x) * viewport.width,
+            viewport.yMin + Mathf.Clamp01(mapPosition.y / mapData.mapSize.y) * viewport.height);
     }
 
     private Vector2 UIToMapPosition(Vector2 localUIPosition, RectTransform surface)
@@ -544,11 +558,35 @@ public class MiniMapController : MonoBehaviour
             return Vector2.zero;
         }
 
-        float width = Mathf.Max(1f, surface.rect.width);
-        float height = Mathf.Max(1f, surface.rect.height);
+        Rect viewport = GetMapViewport(surface);
         return new Vector2(
-            Mathf.Clamp01(localUIPosition.x / width + 0.5f) * mapData.mapSize.x,
-            Mathf.Clamp01(localUIPosition.y / height + 0.5f) * mapData.mapSize.y);
+            Mathf.Clamp01((localUIPosition.x - viewport.xMin) / viewport.width) * mapData.mapSize.x,
+            Mathf.Clamp01((localUIPosition.y - viewport.yMin) / viewport.height) * mapData.mapSize.y);
+    }
+
+    private Rect GetMapViewport(RectTransform surface)
+    {
+        float width = Mathf.Max(1f, surface != null ? surface.rect.width : 1f);
+        float height = Mathf.Max(1f, surface != null ? surface.rect.height : 1f);
+        if (mapData == null || mapData.mapSize.x <= 0f || mapData.mapSize.y <= 0f)
+        {
+            return new Rect(-width * 0.5f, -height * 0.5f, width, height);
+        }
+
+        float mapAspect = mapData.mapSize.x / mapData.mapSize.y;
+        float surfaceAspect = width / height;
+        float viewportWidth = width;
+        float viewportHeight = height;
+        if (surfaceAspect > mapAspect)
+        {
+            viewportWidth = height * mapAspect;
+        }
+        else
+        {
+            viewportHeight = width / mapAspect;
+        }
+
+        return new Rect(-viewportWidth * 0.5f, -viewportHeight * 0.5f, viewportWidth, viewportHeight);
     }
 }
 
