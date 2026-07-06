@@ -26,6 +26,7 @@ public class MiniMapController : MonoBehaviour
     private bool markHazardMode;
     private bool setPositionMode;
     private TMP_Text expandedHint;
+    private TMP_Text expandedLanguageButtonText;
     private int hazardSequence;
     private static Sprite hazardCircleSprite;
 
@@ -57,6 +58,8 @@ public class MiniMapController : MonoBehaviour
         {
             navigation.NavigationChanged -= Refresh;
         }
+
+        LocalizationManager.LanguageChanged -= HandleLanguageChanged;
     }
 
     public void Build(Transform chromeParent, Transform overlayParent)
@@ -84,7 +87,14 @@ public class MiniMapController : MonoBehaviour
         clearButton.onClick.AddListener(ClearHazards);
         Button closeButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "CloseMapButton", "common.close", 18, new Vector2(0.77f, 0.04f), new Vector2(0.95f, 0.12f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         closeButton.onClick.AddListener(CloseExpandedMap);
-        expandedHint = LabSafetyUIFactory.Text(expandedMapRoot.transform, "MapHint", 18, new Vector2(0.34f, 0.90f), new Vector2(0.95f, 0.98f), TextAlignmentOptions.Right, LabSafetyUIFactory.Gold);
+        expandedHint = LabSafetyUIFactory.Text(expandedMapRoot.transform, "MapHint", 18, new Vector2(0.34f, 0.90f), new Vector2(0.82f, 0.98f), TextAlignmentOptions.Right, LabSafetyUIFactory.Gold);
+        Button languageButton = LabSafetyUIFactory.Button(expandedMapRoot.transform, "MapLanguageButton", LocalizationManager.IsChinese ? "EN" : "CN", 18, new Vector2(0.86f, 0.91f), new Vector2(0.95f, 0.97f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        LabSafetyUIFactory.AddSoftShadow(languageButton.gameObject, new Vector2(0f, -5f), 0.10f);
+        expandedLanguageButtonText = languageButton.GetComponentInChildren<TMP_Text>();
+        languageButton.onClick.AddListener(() => LocalizationManager.EnsureInstance().ToggleLanguage());
+        LocalizationManager.LanguageChanged -= HandleLanguageChanged;
+        LocalizationManager.LanguageChanged += HandleLanguageChanged;
+        RefreshLanguageButton();
 
         expandedMapRoot.SetActive(false);
         Refresh();
@@ -106,6 +116,20 @@ public class MiniMapController : MonoBehaviour
         if (expandedMapRoot != null && expandedMapRoot.activeSelf)
         {
             RenderSurface(expandedSurface, true);
+        }
+    }
+
+    private void HandleLanguageChanged()
+    {
+        RefreshLanguageButton();
+        Refresh();
+    }
+
+    private void RefreshLanguageButton()
+    {
+        if (expandedLanguageButtonText != null)
+        {
+            expandedLanguageButtonText.text = LocalizationManager.IsChinese ? "EN" : "CN";
         }
     }
 
