@@ -153,9 +153,9 @@ public static class LabMapJsonLoader
         AddMockLocation(nodes, "mock_exit_1_area", "Exit 1 Area", "安全出口一区域", 6.1f, 1.6f, mapSize);
         AddMockLocation(nodes, "mock_exit_2_area", "Exit 2 Area", "安全出口二区域", 15.4f, 1.6f, mapSize);
         AddMockLocation(nodes, "mock_left_work_area", "Left Work Area", "左侧工位区", 3.2f, 6.0f, mapSize);
-        AddMockLocation(nodes, "mock_cnc_area", "CNC Area", "数控加工区", 4.2f, 12.4f, mapSize);
-        AddMockLocation(nodes, "mock_center_area", "Central Area", "中部通道区", 9.8f, 7.2f, mapSize);
-        AddMockLocation(nodes, "mock_right_facility_area", "Right Emergency Facility Area", "右侧应急设施区", 18.2f, 11.4f, mapSize);
+        AddMockLocation(nodes, "mock_cnc_area", "CNC Area", "数控加工区", 6.9f, 12.4f, mapSize);
+        AddMockLocation(nodes, "mock_center_area", "Central Area", "中部通道区", 9.8f, 8.3f, mapSize);
+        AddMockLocation(nodes, "mock_right_facility_area", "Right Emergency Facility Area", "右侧应急设施区", 18.0f, 11.0f, mapSize);
 
         return nodes;
     }

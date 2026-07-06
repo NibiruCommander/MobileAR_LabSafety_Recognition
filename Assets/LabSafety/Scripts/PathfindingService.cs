@@ -364,7 +364,7 @@ public class PathfindingService
         return walkable;
     }
 
-    private bool IsMapPositionWalkable(Vector2 position)
+    public bool IsMapPositionWalkable(Vector2 position)
     {
         if (position.x < 0f || position.y < 0f || position.x > mapData.mapSize.x || position.y > mapData.mapSize.y)
         {
