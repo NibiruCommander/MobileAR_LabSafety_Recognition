@@ -108,13 +108,24 @@ public class BeaconLocalizationBridge : MonoBehaviour
         RegisterBeaconAnchor(beaconId, nodeId, Vector2.zero, false);
     }
 
+    public void RegisterBeaconAnchor(string uuid, int major, int minor, string nodeId)
+    {
+        RegisterBeaconAnchor(BuildBeaconKey(uuid, major, minor), nodeId, Vector2.zero, false);
+    }
+
     public void RegisterBeaconAnchor(string beaconId, float mapX, float mapY)
     {
         RegisterBeaconAnchor(beaconId, string.Empty, new Vector2(mapX, mapY), true);
     }
 
+    public void RegisterBeaconAnchor(string uuid, int major, int minor, float mapX, float mapY)
+    {
+        RegisterBeaconAnchor(BuildBeaconKey(uuid, major, minor), string.Empty, new Vector2(mapX, mapY), true);
+    }
+
     public void RegisterBeaconAnchor(string beaconId, string nodeId, Vector2 mapPosition, bool hasMapPosition)
     {
+        beaconId = NormalizeBeaconId(beaconId);
         if (string.IsNullOrWhiteSpace(beaconId))
         {
             return;
@@ -222,18 +233,24 @@ public class BeaconLocalizationBridge : MonoBehaviour
         {
             foreach (BeaconAnchorPayload anchor in payload.anchors)
             {
-                if (anchor == null || string.IsNullOrWhiteSpace(anchor.beaconId))
+                if (anchor == null)
+                {
+                    continue;
+                }
+
+                string beaconKey = BuildBeaconKey(anchor);
+                if (string.IsNullOrWhiteSpace(beaconKey))
                 {
                     continue;
                 }
 
                 if (anchor.hasMapPosition)
                 {
-                    RegisterBeaconAnchor(anchor.beaconId, anchor.mapX, anchor.mapY);
+                    RegisterBeaconAnchor(beaconKey, anchor.mapX, anchor.mapY);
                 }
                 else
                 {
-                    RegisterBeaconAnchor(anchor.beaconId, anchor.nodeId);
+                    RegisterBeaconAnchor(beaconKey, anchor.nodeId);
                 }
             }
         }
@@ -258,7 +275,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
                 BeaconReadingPayload reading = payload.readings[i];
                 readings[i] = new BeaconSignalReading
                 {
-                    beaconId = reading != null ? reading.beaconId : string.Empty,
+                    beaconId = reading != null ? BuildBeaconKey(reading) : string.Empty,
                     rssi = reading != null ? reading.rssi : 0f,
                     distanceMeters = reading != null ? reading.distanceMeters : 0f,
                     confidence = reading != null ? reading.confidence : 1f
@@ -292,12 +309,13 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
         foreach (BeaconSignalReading reading in readings)
         {
-            if (string.IsNullOrWhiteSpace(reading.beaconId))
+            string beaconId = BuildBeaconKey(reading);
+            if (string.IsNullOrWhiteSpace(beaconId))
             {
                 continue;
             }
 
-            BeaconAnchorDefinition anchor = FindAnchor(reading.beaconId);
+            BeaconAnchorDefinition anchor = FindAnchor(beaconId);
             if (anchor == null)
             {
                 continue;
@@ -336,7 +354,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
                 mapPosition = blended,
                 confidence = EstimateConfidence(weightedPositions.Count, strongestWeight),
                 hasMapPosition = true,
-                strongestBeaconId = strongestReading.beaconId,
+                strongestBeaconId = BuildBeaconKey(strongestReading),
                 strongestRssi = strongestReading.rssi
             };
             return true;
@@ -350,7 +368,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
                 nodeId = strongestAnchor.nodeId,
                 confidence = EstimateConfidence(1, strongestWeight),
                 hasMapPosition = false,
-                strongestBeaconId = strongestReading.beaconId,
+                strongestBeaconId = BuildBeaconKey(strongestReading),
                 strongestRssi = strongestReading.rssi
             };
             return true;
@@ -420,7 +438,8 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
     private BeaconAnchorDefinition FindAnchor(string beaconId)
     {
-        return beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == beaconId);
+        string normalizedBeaconId = NormalizeBeaconId(beaconId);
+        return beaconAnchors.FirstOrDefault(anchor => anchor != null && NormalizeBeaconId(anchor.beaconId) == normalizedBeaconId);
     }
 
     private bool TryResolveAnchorPosition(BeaconAnchorDefinition anchor, out Vector2 position)
@@ -470,6 +489,81 @@ public class BeaconLocalizationBridge : MonoBehaviour
         return Mathf.Clamp01(0.35f + anchorFactor * 0.35f + signalFactor * 0.30f);
     }
 
+    private static string BuildBeaconKey(BeaconSignalReading reading)
+    {
+        if (!string.IsNullOrWhiteSpace(reading.beaconId))
+        {
+            return NormalizeBeaconId(reading.beaconId);
+        }
+
+        return BuildBeaconKey(FirstNonEmpty(reading.uuid, reading.proximityUuid), reading.major, reading.minor);
+    }
+
+    private static string BuildBeaconKey(BeaconReadingPayload reading)
+    {
+        if (reading == null)
+        {
+            return string.Empty;
+        }
+
+        if (!string.IsNullOrWhiteSpace(reading.beaconId))
+        {
+            return NormalizeBeaconId(reading.beaconId);
+        }
+
+        return BuildBeaconKey(FirstNonEmpty(reading.uuid, reading.proximityUuid), reading.major, reading.minor);
+    }
+
+    private static string BuildBeaconKey(BeaconAnchorPayload anchor)
+    {
+        if (anchor == null)
+        {
+            return string.Empty;
+        }
+
+        if (!string.IsNullOrWhiteSpace(anchor.beaconId))
+        {
+            return NormalizeBeaconId(anchor.beaconId);
+        }
+
+        return BuildBeaconKey(FirstNonEmpty(anchor.uuid, anchor.proximityUuid), anchor.major, anchor.minor);
+    }
+
+    private static string BuildBeaconKey(string uuid, int major, int minor)
+    {
+        if (string.IsNullOrWhiteSpace(uuid))
+        {
+            return string.Empty;
+        }
+
+        return NormalizeBeaconId($"{uuid}-{major}-{minor}");
+    }
+
+    private static string NormalizeBeaconId(string beaconId)
+    {
+        return string.IsNullOrWhiteSpace(beaconId)
+            ? string.Empty
+            : beaconId.Trim().ToLowerInvariant();
+    }
+
+    private static string FirstNonEmpty(params string[] values)
+    {
+        if (values == null)
+        {
+            return string.Empty;
+        }
+
+        foreach (string value in values)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                return value;
+            }
+        }
+
+        return string.Empty;
+    }
+
     private struct WeightedBeaconPosition
     {
         public Vector2 position;
@@ -502,6 +596,10 @@ public class BeaconAnchorDefinition
 public struct BeaconSignalReading
 {
     public string beaconId;
+    public string uuid;
+    public string proximityUuid;
+    public int major;
+    public int minor;
     public float rssi;
     public float distanceMeters;
     [Range(0f, 1f)] public float confidence;
@@ -524,6 +622,10 @@ public class BeaconLocalizationPayload
 public class BeaconAnchorPayload
 {
     public string beaconId;
+    public string uuid;
+    public string proximityUuid;
+    public int major;
+    public int minor;
     public string nodeId;
     public float mapX;
     public float mapY;
@@ -534,6 +636,10 @@ public class BeaconAnchorPayload
 public class BeaconReadingPayload
 {
     public string beaconId;
+    public string uuid;
+    public string proximityUuid;
+    public int major;
+    public int minor;
     public float rssi;
     public float distanceMeters;
     [Range(0f, 1f)] public float confidence = 1f;

@@ -216,6 +216,19 @@ public static class LabMapNavigationValidator
 
             Require(report, bridge.lastEstimate.hasMapPosition, "Beacon JSON map-position payload did not produce a map position.");
             Require(report, bridge.lastEstimate.source == "Beacon Visual Fusion", "Beacon JSON map-position payload did not preserve the source label.");
+            string ibeaconUuid = "FDA50693-A4E2-4FB1-AFCF-C6EB07647825";
+            bridge.RegisterBeaconAnchor(ibeaconUuid, 1001, 1, primary.id);
+            string ibeaconPayload = "{\"readings\":[" +
+                "{\"uuid\":\"" + ibeaconUuid + "\",\"major\":1001,\"minor\":1,\"rssi\":-49,\"confidence\":0.95}" +
+                "]}";
+            if (!bridge.ApplyBeaconJsonPayload(ibeaconPayload))
+            {
+                report.Fail("Beacon JSON iBeacon uuid/major/minor payload could not be applied.");
+                return;
+            }
+
+            Require(report, bridge.lastEstimate.hasMapPosition || bridge.lastEstimate.nodeId == primary.id,
+                "Beacon JSON iBeacon payload did not resolve the registered anchor.");
             report.Pass(
                 $"Beacon RSSI mock estimate and JSON payload: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.",
                 LabMapValidationCheckCategory.BeaconLocalization);
