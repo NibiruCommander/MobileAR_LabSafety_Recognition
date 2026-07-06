@@ -128,6 +128,7 @@ public class LocalizationManager : MonoBehaviour
         { "map.firstAid", E("First Aid Kit", "急救箱") },
         { "map.facilities", E("Facilities", "应急设施") },
         { "map.hazard", E("Hazard", "危险源") },
+        { "map.beaconAnchor", E("Beacon Anchor", "蓝牙信标点") },
         { "map.currentTarget", E("Target", "目标") },
         { "map.activeHazards", E("Active Hazards", "当前危险源") },
         { "map.routeAvoidsHazards", E("route avoids marked zones", "路线已避开标注区域") },

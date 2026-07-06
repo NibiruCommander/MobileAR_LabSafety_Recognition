@@ -437,6 +437,11 @@ public class MiniMapController : MonoBehaviour
             CreateIcon(surface, "Hazard_" + hazard.id, hazard.mapPosition, "!", LabSafetyUIFactory.Red, showLabels ? hazard.DisplayName : string.Empty, 34f);
         }
 
+        if (showLabels)
+        {
+            CreateBeaconAnchorIcons(surface);
+        }
+
         if (userPose != null)
         {
             Color userColor = userPose.isHeadingCalibrated ? LabSafetyUIFactory.TechBlue : new Color(0.55f, 0.60f, 0.66f, 1f);
@@ -579,6 +584,53 @@ public class MiniMapController : MonoBehaviour
         return new Color(0.97f, 0.985f, 1f, 0.95f);
     }
 
+    private void CreateBeaconAnchorIcons(RectTransform surface)
+    {
+        if (mapData == null || mapData.beaconAnchors == null || mapData.beaconAnchors.Count == 0)
+        {
+            return;
+        }
+
+        int index = 0;
+        foreach (BeaconAnchorDefinition anchor in mapData.beaconAnchors)
+        {
+            if (anchor == null || !TryResolveBeaconAnchorPosition(anchor, out Vector2 position))
+            {
+                continue;
+            }
+
+            string label = !string.IsNullOrWhiteSpace(anchor.beaconId)
+                ? LocalizationManager.T("map.beaconAnchor") + ": " + anchor.beaconId
+                : LocalizationManager.T("map.beaconAnchor");
+            CreateIcon(surface, "BeaconAnchor_" + index, position, "B", LabSafetyUIFactory.Green, label, 24f);
+            index++;
+        }
+    }
+
+    private bool TryResolveBeaconAnchorPosition(BeaconAnchorDefinition anchor, out Vector2 position)
+    {
+        position = Vector2.zero;
+        if (anchor == null)
+        {
+            return false;
+        }
+
+        if (anchor.hasMapPosition)
+        {
+            position = anchor.mapPosition;
+            return true;
+        }
+
+        LabNode node = mapData != null ? mapData.GetNode(anchor.nodeId) : null;
+        if (node == null)
+        {
+            return false;
+        }
+
+        position = node.mapPosition;
+        return true;
+    }
+
     private IReadOnlyList<FacilityData> BuildFacilitiesFromMapData()
     {
         List<FacilityData> facilities = new List<FacilityData>();
@@ -604,10 +656,15 @@ public class MiniMapController : MonoBehaviour
         GameObject legend = LabSafetyUIFactory.Panel(surface, "ExpandedMapLegend", new Vector2(0.015f, 0.015f), new Vector2(0.245f, 0.205f), new Color(1f, 1f, 1f, 0.92f));
         LabSafetyUIFactory.AddSoftShadow(legend, new Vector2(0f, -5f), 0.10f);
         LabSafetyUIFactory.LocalizedTextElement(legend.transform, "LegendTitle", "map.legend", 13, new Vector2(0.08f, 0.78f), new Vector2(0.92f, 0.96f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
-        CreateLegendRow(legend.transform, "LegendExit", 0.58f, LabSafetyUIFactory.Gold, "E", "map.exit");
-        CreateLegendRow(legend.transform, "LegendExtinguisher", 0.40f, LabSafetyUIFactory.Red, "F", "map.extinguisher");
-        CreateLegendRow(legend.transform, "LegendFirstAid", 0.22f, LabSafetyUIFactory.TechBlue, "+", "map.firstAid");
-        CreateLegendRow(legend.transform, "LegendHazard", 0.04f, LabSafetyUIFactory.Red, "!", "map.hazard");
+        bool hasBeaconAnchors = mapData != null && mapData.beaconAnchors != null && mapData.beaconAnchors.Count > 0;
+        CreateLegendRow(legend.transform, "LegendExit", hasBeaconAnchors ? 0.62f : 0.58f, LabSafetyUIFactory.Gold, "E", "map.exit");
+        CreateLegendRow(legend.transform, "LegendExtinguisher", hasBeaconAnchors ? 0.47f : 0.40f, LabSafetyUIFactory.Red, "F", "map.extinguisher");
+        CreateLegendRow(legend.transform, "LegendFirstAid", hasBeaconAnchors ? 0.32f : 0.22f, LabSafetyUIFactory.TechBlue, "+", "map.firstAid");
+        CreateLegendRow(legend.transform, "LegendHazard", hasBeaconAnchors ? 0.17f : 0.04f, LabSafetyUIFactory.Red, "!", "map.hazard");
+        if (hasBeaconAnchors)
+        {
+            CreateLegendRow(legend.transform, "LegendBeaconAnchor", 0.02f, LabSafetyUIFactory.Green, "B", "map.beaconAnchor");
+        }
     }
 
     private void CreateLegendRow(Transform parent, string name, float y, Color color, string symbol, string labelKey)
