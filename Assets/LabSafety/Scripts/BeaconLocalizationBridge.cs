@@ -1,9 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BeaconLocalizationBridge : MonoBehaviour
 {
     public UserPoseProvider userPoseProvider;
+    public LabMapData mapData;
+    public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
     public BeaconLocalizationEstimate lastEstimate;
 
     public event Action<BeaconLocalizationEstimate> EstimateReceived;
@@ -13,6 +17,11 @@ public class BeaconLocalizationBridge : MonoBehaviour
         if (userPoseProvider == null)
         {
             userPoseProvider = FindObjectOfType<UserPoseProvider>();
+        }
+
+        if (mapData == null && userPoseProvider != null)
+        {
+            mapData = userPoseProvider.MapData;
         }
     }
 
@@ -45,6 +54,130 @@ public class BeaconLocalizationBridge : MonoBehaviour
         ApplyEstimate(estimate);
     }
 
+    public void RegisterBeaconAnchor(string beaconId, string nodeId)
+    {
+        RegisterBeaconAnchor(beaconId, nodeId, Vector2.zero, false);
+    }
+
+    public void RegisterBeaconAnchor(string beaconId, float mapX, float mapY)
+    {
+        RegisterBeaconAnchor(beaconId, string.Empty, new Vector2(mapX, mapY), true);
+    }
+
+    public void RegisterBeaconAnchor(string beaconId, string nodeId, Vector2 mapPosition, bool hasMapPosition)
+    {
+        if (string.IsNullOrWhiteSpace(beaconId))
+        {
+            return;
+        }
+
+        BeaconAnchorDefinition existing = beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == beaconId);
+        if (existing == null)
+        {
+            existing = new BeaconAnchorDefinition();
+            beaconAnchors.Add(existing);
+        }
+
+        existing.beaconId = beaconId;
+        existing.nodeId = nodeId;
+        existing.mapPosition = mapPosition;
+        existing.hasMapPosition = hasMapPosition;
+    }
+
+    public bool ApplyBeaconReadings(params BeaconSignalReading[] readings)
+    {
+        if (!TryBuildEstimateFromReadings(readings, out BeaconLocalizationEstimate estimate))
+        {
+            return false;
+        }
+
+        ApplyEstimate(estimate);
+        return true;
+    }
+
+    public bool TryBuildEstimateFromReadings(IReadOnlyList<BeaconSignalReading> readings, out BeaconLocalizationEstimate estimate)
+    {
+        estimate = default;
+        if (readings == null || readings.Count == 0)
+        {
+            return false;
+        }
+
+        EnsureMapData();
+        List<WeightedBeaconPosition> weightedPositions = new List<WeightedBeaconPosition>();
+        BeaconSignalReading strongestReading = default;
+        BeaconAnchorDefinition strongestAnchor = null;
+        float strongestWeight = -1f;
+
+        foreach (BeaconSignalReading reading in readings)
+        {
+            if (string.IsNullOrWhiteSpace(reading.beaconId))
+            {
+                continue;
+            }
+
+            BeaconAnchorDefinition anchor = FindAnchor(reading.beaconId);
+            if (anchor == null)
+            {
+                continue;
+            }
+
+            float weight = CalculateReadingWeight(reading);
+            if (weight > strongestWeight)
+            {
+                strongestWeight = weight;
+                strongestReading = reading;
+                strongestAnchor = anchor;
+            }
+
+            if (TryResolveAnchorPosition(anchor, out Vector2 position))
+            {
+                weightedPositions.Add(new WeightedBeaconPosition
+                {
+                    position = position,
+                    weight = weight
+                });
+            }
+        }
+
+        if (weightedPositions.Count > 0)
+        {
+            float totalWeight = Mathf.Max(0.0001f, weightedPositions.Sum(item => item.weight));
+            Vector2 blended = Vector2.zero;
+            foreach (WeightedBeaconPosition item in weightedPositions)
+            {
+                blended += item.position * (item.weight / totalWeight);
+            }
+
+            estimate = new BeaconLocalizationEstimate
+            {
+                source = "Beacon RSSI",
+                mapPosition = blended,
+                confidence = EstimateConfidence(weightedPositions.Count, strongestWeight),
+                hasMapPosition = true,
+                strongestBeaconId = strongestReading.beaconId,
+                strongestRssi = strongestReading.rssi
+            };
+            return true;
+        }
+
+        if (strongestAnchor != null && !string.IsNullOrWhiteSpace(strongestAnchor.nodeId))
+        {
+            estimate = new BeaconLocalizationEstimate
+            {
+                source = "Beacon RSSI",
+                nodeId = strongestAnchor.nodeId,
+                confidence = EstimateConfidence(1, strongestWeight),
+                hasMapPosition = false,
+                strongestBeaconId = strongestReading.beaconId,
+                strongestRssi = strongestReading.rssi
+            };
+            return true;
+        }
+
+        return false;
+    }
+
     public void ApplyEstimate(BeaconLocalizationEstimate estimate)
     {
         lastEstimate = estimate;
@@ -67,6 +200,82 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
         EstimateReceived?.Invoke(estimate);
     }
+
+    private void EnsureMapData()
+    {
+        if (mapData != null)
+        {
+            return;
+        }
+
+        if (userPoseProvider == null)
+        {
+            userPoseProvider = FindObjectOfType<UserPoseProvider>();
+        }
+
+        if (userPoseProvider != null && userPoseProvider.MapData != null)
+        {
+            mapData = userPoseProvider.MapData;
+        }
+    }
+
+    private BeaconAnchorDefinition FindAnchor(string beaconId)
+    {
+        return beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == beaconId);
+    }
+
+    private bool TryResolveAnchorPosition(BeaconAnchorDefinition anchor, out Vector2 position)
+    {
+        position = Vector2.zero;
+        if (anchor == null)
+        {
+            return false;
+        }
+
+        if (anchor.hasMapPosition)
+        {
+            position = anchor.mapPosition;
+            return true;
+        }
+
+        EnsureMapData();
+        LabNode node = mapData != null ? mapData.GetNode(anchor.nodeId) : null;
+        if (node == null)
+        {
+            return false;
+        }
+
+        position = node.mapPosition;
+        return true;
+    }
+
+    private static float CalculateReadingWeight(BeaconSignalReading reading)
+    {
+        if (reading.distanceMeters > 0.05f)
+        {
+            return 1f / Mathf.Max(0.2f, reading.distanceMeters * reading.distanceMeters);
+        }
+
+        if (reading.rssi < 0f)
+        {
+            return Mathf.Clamp01((reading.rssi + 100f) / 60f) + 0.05f;
+        }
+
+        return Mathf.Clamp01(reading.confidence) + 0.05f;
+    }
+
+    private static float EstimateConfidence(int anchorCount, float strongestWeight)
+    {
+        float anchorFactor = Mathf.Clamp01(anchorCount / 3f);
+        float signalFactor = Mathf.Clamp01(strongestWeight);
+        return Mathf.Clamp01(0.35f + anchorFactor * 0.35f + signalFactor * 0.30f);
+    }
+
+    private struct WeightedBeaconPosition
+    {
+        public Vector2 position;
+        public float weight;
+    }
 }
 
 [Serializable]
@@ -77,4 +286,24 @@ public struct BeaconLocalizationEstimate
     public Vector2 mapPosition;
     [Range(0f, 1f)] public float confidence;
     public bool hasMapPosition;
+    public string strongestBeaconId;
+    public float strongestRssi;
+}
+
+[Serializable]
+public class BeaconAnchorDefinition
+{
+    public string beaconId;
+    public string nodeId;
+    public Vector2 mapPosition;
+    public bool hasMapPosition;
+}
+
+[Serializable]
+public struct BeaconSignalReading
+{
+    public string beaconId;
+    public float rssi;
+    public float distanceMeters;
+    [Range(0f, 1f)] public float confidence;
 }

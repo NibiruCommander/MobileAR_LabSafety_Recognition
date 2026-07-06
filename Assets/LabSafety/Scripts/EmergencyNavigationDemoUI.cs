@@ -467,6 +467,11 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             return LocalizationManager.T("localization.beacon");
         }
 
+        if (string.Equals(source, "Beacon RSSI", StringComparison.OrdinalIgnoreCase))
+        {
+            return LocalizationManager.T("localization.beaconRssi");
+        }
+
         if (string.Equals(source, "Manual Map Selection", StringComparison.OrdinalIgnoreCase))
         {
             return LocalizationManager.T("localization.manualMap");
