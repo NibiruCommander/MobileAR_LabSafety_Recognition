@@ -90,10 +90,14 @@ public class ARRouteArrowUI : MonoBehaviour
         float targetBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
         float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPose.GetCurrentHeadingDegrees(), targetBearing);
         string directionKey = GetDirectionLocalizationKey(relativeAngle);
+        string angle = $"{Mathf.RoundToInt(Mathf.Abs(relativeAngle))}°";
+        string nextDistance = $"{delta.magnitude:0.0} m";
 
         routeGraphic.turnAmount = GroundRouteMeshBuilder.GetVisualTurnAmount(relativeAngle);
         routeGraphic.SetVerticesDirty();
-        instructionText.text = LocalizationManager.T("navigation.nextStep") + ": " + LocalizationManager.T(directionKey) + "\n" + LocalizationManager.T("navigation.fallback");
+        instructionText.text =
+            $"{LocalizationManager.T("navigation.nextStep")}: {LocalizationManager.T(directionKey)} · {angle} · {nextDistance}\n" +
+            LocalizationManager.T("navigation.fallback");
     }
 
     private static string GetDirectionLocalizationKey(float relativeAngle)

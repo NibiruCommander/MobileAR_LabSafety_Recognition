@@ -103,6 +103,7 @@ public class LocalizationManager : MonoBehaviour
         { "navigation.groundReady", E("Ground route ready.", "地面路径已就绪。") },
         { "navigation.fallback", E("Using visual guidance while continuing to search for the floor.", "正在使用视觉指引，并继续搜索地面。") },
         { "navigation.nextStep", E("Next step", "下一步") },
+        { "navigation.nextWaypoint", E("Next waypoint", "下一节点") },
         { "navigation.mockLocation", E("Mock Location", "模拟当前位置") },
         { "navigation.noMockLocation", E("No mock location", "暂无模拟位置") },
         { "map.title", E("Lab Map", "实验室地图") },

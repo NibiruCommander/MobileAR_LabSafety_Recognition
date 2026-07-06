@@ -420,10 +420,11 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         string angle = userPoseProvider.isHeadingCalibrated
             ? $"{Mathf.RoundToInt(Mathf.Abs(relativeAngle))}°"
             : LocalizationManager.T("navigation.calibrationRequired");
+        string nextDistance = $"{delta.magnitude:0.0} m";
 
         routeGuidanceBody.text =
             $"{LocalizationManager.T("navigation.nextStep")}: {LocalizationManager.T(directionKey)} · {angle}\n" +
-            $"{LocalizationManager.T("navigation.distance")}: {navigationManager.CurrentPathDistance:0.0} m" +
+            $"{LocalizationManager.T("navigation.nextWaypoint")}: {nextDistance} · {LocalizationManager.T("navigation.distance")}: {navigationManager.CurrentPathDistance:0.0} m" +
             (string.IsNullOrWhiteSpace(targetName) ? string.Empty : $" · {LocalizationManager.T("navigation.target")}: {targetName}");
     }
 
