@@ -257,6 +257,12 @@ public class MiniMapController : MonoBehaviour
             float heading = userPose.isHeadingCalibrated ? userPose.GetCurrentHeadingDegrees() : 0f;
             userIcon.GetComponent<RectTransform>().localRotation = Quaternion.Euler(0f, 0f, -heading);
         }
+
+        if (showLabels)
+        {
+            CreateMapLegend(surface);
+            CreateScaleBar(surface);
+        }
     }
 
     private void CreateRoomBoundary(RectTransform surface)
@@ -313,6 +319,43 @@ public class MiniMapController : MonoBehaviour
         }
 
         return facilities;
+    }
+
+    private void CreateMapLegend(RectTransform surface)
+    {
+        GameObject legend = LabSafetyUIFactory.Panel(surface, "ExpandedMapLegend", new Vector2(0.015f, 0.015f), new Vector2(0.245f, 0.205f), new Color(1f, 1f, 1f, 0.92f));
+        LabSafetyUIFactory.AddSoftShadow(legend, new Vector2(0f, -5f), 0.10f);
+        LabSafetyUIFactory.LocalizedTextElement(legend.transform, "LegendTitle", "map.legend", 13, new Vector2(0.08f, 0.78f), new Vector2(0.92f, 0.96f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        CreateLegendRow(legend.transform, "LegendExit", 0.58f, LabSafetyUIFactory.Gold, "E", "map.exit");
+        CreateLegendRow(legend.transform, "LegendExtinguisher", 0.40f, LabSafetyUIFactory.Red, "F", "map.extinguisher");
+        CreateLegendRow(legend.transform, "LegendFirstAid", 0.22f, LabSafetyUIFactory.TechBlue, "+", "map.firstAid");
+        CreateLegendRow(legend.transform, "LegendHazard", 0.04f, LabSafetyUIFactory.Red, "!", "map.hazard");
+    }
+
+    private void CreateLegendRow(Transform parent, string name, float y, Color color, string symbol, string labelKey)
+    {
+        GameObject swatch = LabSafetyUIFactory.Panel(parent, name + "Swatch", new Vector2(0.08f, y), new Vector2(0.20f, y + 0.14f), color);
+        LabSafetyUIFactory.Text(swatch.transform, name + "Symbol", 12, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white).text = symbol;
+        LabSafetyUIFactory.LocalizedTextElement(parent, name + "Label", labelKey, 12, new Vector2(0.25f, y), new Vector2(0.94f, y + 0.14f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+    }
+
+    private void CreateScaleBar(RectTransform surface)
+    {
+        if (mapData == null || surface.rect.width <= 0f || surface.rect.height <= 0f)
+        {
+            return;
+        }
+
+        float pixelsPerMapUnit = Mathf.Min(surface.rect.width / mapData.mapSize.x, surface.rect.height / mapData.mapSize.y);
+        float scaleMeters = mapData.mapSize.x >= 12f ? 2f : 1f;
+        float scaleWidth = pixelsPerMapUnit * scaleMeters;
+        float right = surface.rect.width * 0.5f - 34f;
+        float bottom = -surface.rect.height * 0.5f + 34f;
+        Vector2 from = new Vector2(right - scaleWidth, bottom);
+        Vector2 to = new Vector2(right, bottom);
+        LabSafetyUIFactory.Line(surface, "MapScaleBar", from, to, 5f, LabSafetyUIFactory.TextDark);
+        TMP_Text label = LabSafetyUIFactory.Text(surface, "MapScaleLabel", 13, new Vector2(0.72f, 0.02f), new Vector2(0.98f, 0.10f), TextAlignmentOptions.Right, LabSafetyUIFactory.TextDark);
+        label.text = $"{LocalizationManager.T("map.scale")}: {scaleMeters:0.#} m";
     }
 
     private void CreateHazardZone(RectTransform surface, HazardPoint hazard)

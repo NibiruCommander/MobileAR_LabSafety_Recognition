@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -24,9 +25,15 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public Button escapeRouteButton;
     public Button extinguisherRouteButton;
     public Button emergencyKitRouteButton;
+    public GameObject locationSelectorRoot;
+    public TMP_Text locationSelectorText;
+    public Button previousLocationButton;
+    public Button nextLocationButton;
+    public Button rotateHeadingButton;
 
     private LabHomeDashboardUI returnDashboard;
-    private int debugNodeIndex;
+    private LabNode[] mockLocationNodes = Array.Empty<LabNode>();
+    private int mockLocationIndex;
 
     public static EmergencyNavigationDemoUI CreateDefaultNavigation()
     {
@@ -214,7 +221,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         // The compact map must remain readable above moving AR labels.
         miniMapController.miniMapRoot.transform.SetAsLastSibling();
-        BuildDebugControls(navigationChromeRoot.transform);
+        BuildLocationSelector(navigationChromeRoot.transform);
         // Primary navigation actions must win raycasts when AR direction labels overlap them.
         navigationActionsRoot.transform.SetAsLastSibling();
         navigationManager.NavigationChanged += RefreshStatus;
@@ -238,39 +245,90 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
     }
 
-    private void BuildDebugControls(Transform parent)
+    private void BuildLocationSelector(Transform parent)
     {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        GameObject debug = LabSafetyUIFactory.Panel(parent, "NavigationDebugControls", new Vector2(0.03f, 0.02f), new Vector2(0.43f, 0.10f), new Color(0.015f, 0.055f, 0.13f, 0.88f));
-        Button nextNode = LabSafetyUIFactory.LocalizedButton(debug.transform, "NextNodeButton", "debug.nextNode", 16, new Vector2(0.04f, 0.18f), new Vector2(0.47f, 0.82f), LabSafetyUIFactory.TechBlue, Color.white);
-        nextNode.onClick.AddListener(CycleCurrentNode);
-        Button heading = LabSafetyUIFactory.LocalizedButton(debug.transform, "HeadingButton", "debug.heading", 15, new Vector2(0.53f, 0.18f), new Vector2(0.96f, 0.82f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
-        heading.onClick.AddListener(() => userPoseProvider.SetDebugHeading(userPoseProvider.rawDeviceYawDegrees + 45f));
-#endif
+        locationSelectorRoot = LabSafetyUIFactory.Panel(parent, "MockLocationSelector", new Vector2(0.03f, 0.49f), new Vector2(0.31f, 0.60f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(locationSelectorRoot, new Vector2(0f, -8f), 0.13f);
+        LabSafetyUIFactory.LocalizedTextElement(locationSelectorRoot.transform, "MockLocationTitle", "navigation.mockLocation", 15, new Vector2(0.06f, 0.68f), new Vector2(0.94f, 0.92f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        locationSelectorText = LabSafetyUIFactory.Text(locationSelectorRoot.transform, "MockLocationText", 17, new Vector2(0.06f, 0.36f), new Vector2(0.94f, 0.66f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+
+        previousLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "PreviousMockLocationButton", "<", 18, new Vector2(0.06f, 0.08f), new Vector2(0.24f, 0.32f), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
+        previousLocationButton.onClick.AddListener(() => ApplyMockLocationOffset(-1));
+        nextLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "NextMockLocationButton", ">", 18, new Vector2(0.28f, 0.08f), new Vector2(0.46f, 0.32f), LabSafetyUIFactory.TechBlue, Color.white);
+        nextLocationButton.onClick.AddListener(() => ApplyMockLocationOffset(1));
+        rotateHeadingButton = LabSafetyUIFactory.LocalizedButton(locationSelectorRoot.transform, "RotateHeadingButton", "navigation.rotateHeading", 13, new Vector2(0.52f, 0.08f), new Vector2(0.94f, 0.32f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        rotateHeadingButton.onClick.AddListener(() =>
+        {
+            userPoseProvider.SetDebugHeading(userPoseProvider.rawDeviceYawDegrees + 45f);
+            RefreshStatus();
+        });
+
+        RefreshMockLocationNodes();
+        RefreshLocationSelector();
     }
 
-    private void CycleCurrentNode()
+    private void RefreshMockLocationNodes()
     {
         if (mapData == null || mapData.nodes == null || mapData.nodes.Count == 0)
         {
+            mockLocationNodes = Array.Empty<LabNode>();
             return;
         }
 
-        LabNode[] mockNodes = mapData.nodes
+        mockLocationNodes = mapData.nodes
             .FindAll(node => node != null && node.isWalkable && node.nodeType == LabNodeType.MockLocation)
             .ToArray();
-        if (mockNodes.Length == 0)
+        if (mockLocationNodes.Length == 0)
         {
-            mockNodes = mapData.nodes.FindAll(node => node != null && node.isWalkable).ToArray();
+            mockLocationNodes = mapData.nodes.FindAll(node => node != null && node.isWalkable).ToArray();
         }
 
-        if (mockNodes.Length == 0)
+        if (mockLocationNodes.Length == 0)
         {
             return;
         }
 
-        debugNodeIndex = (debugNodeIndex + 1) % mockNodes.Length;
-        userPoseProvider.ApplyManualNodeSelection(mockNodes[debugNodeIndex].id);
+        int currentIndex = Array.FindIndex(mockLocationNodes, node => userPoseProvider != null && userPoseProvider.CurrentNode != null && node.id == userPoseProvider.CurrentNode.id);
+        if (currentIndex >= 0)
+        {
+            mockLocationIndex = currentIndex;
+        }
+    }
+
+    private void ApplyMockLocationOffset(int offset)
+    {
+        if (mockLocationNodes == null || mockLocationNodes.Length == 0)
+        {
+            RefreshMockLocationNodes();
+        }
+
+        if (mockLocationNodes == null || mockLocationNodes.Length == 0)
+        {
+            return;
+        }
+
+        mockLocationIndex = (mockLocationIndex + offset + mockLocationNodes.Length) % mockLocationNodes.Length;
+        userPoseProvider.ApplyManualNodeSelection(mockLocationNodes[mockLocationIndex].id);
+        RefreshLocationSelector();
+    }
+
+    private void RefreshLocationSelector()
+    {
+        if (locationSelectorText == null)
+        {
+            return;
+        }
+
+        RefreshMockLocationNodes();
+        LabNode currentNode = userPoseProvider != null ? userPoseProvider.CurrentNode : null;
+        if (currentNode == null && mockLocationNodes.Length > 0)
+        {
+            currentNode = mockLocationNodes[Mathf.Clamp(mockLocationIndex, 0, mockLocationNodes.Length - 1)];
+        }
+
+        locationSelectorText.text = currentNode != null
+            ? currentNode.DisplayName
+            : LocalizationManager.T("navigation.noMockLocation");
     }
 
     private void RefreshStatus()
@@ -300,6 +358,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         routeArrowUI?.Refresh();
         groundRouteController?.RefreshRoute();
         miniMapController?.Refresh();
+        RefreshLocationSelector();
         RefreshNavigationActionButtons();
     }
 
