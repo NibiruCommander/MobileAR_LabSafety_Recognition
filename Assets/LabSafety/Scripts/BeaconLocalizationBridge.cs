@@ -15,6 +15,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
     public BeaconLocalizationEstimate lastEstimate;
 
     public event Action<BeaconLocalizationEstimate> EstimateReceived;
+    public event Action AnchorsChanged;
 
     private float lastEstimateRealtime = -1f;
     private bool staleApplied;
@@ -125,23 +126,40 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
     public void RegisterBeaconAnchor(string beaconId, string nodeId, Vector2 mapPosition, bool hasMapPosition)
     {
+        RegisterBeaconAnchor(beaconId, nodeId, mapPosition, hasMapPosition, string.Empty, string.Empty);
+    }
+
+    public void RegisterBeaconAnchor(string beaconId, string nodeId, Vector2 mapPosition, bool hasMapPosition, string displayNameEN, string displayNameCN)
+    {
         beaconId = NormalizeBeaconId(beaconId);
         if (string.IsNullOrWhiteSpace(beaconId))
         {
             return;
         }
 
+        bool changed = false;
         BeaconAnchorDefinition existing = beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == beaconId);
         if (existing == null)
         {
             existing = new BeaconAnchorDefinition();
             beaconAnchors.Add(existing);
+            changed = true;
         }
 
+        changed |= existing.beaconId != beaconId;
+        changed |= existing.nodeId != nodeId;
+        changed |= existing.hasMapPosition != hasMapPosition;
+        changed |= Vector2.Distance(existing.mapPosition, mapPosition) > 0.001f;
         existing.beaconId = beaconId;
         existing.nodeId = nodeId;
         existing.mapPosition = mapPosition;
         existing.hasMapPosition = hasMapPosition;
+        changed |= ApplyAnchorDisplayNames(existing, displayNameEN, displayNameCN);
+
+        if (changed)
+        {
+            AnchorsChanged?.Invoke();
+        }
     }
 
     public int EnsureDefaultBeaconAnchors()
@@ -184,19 +202,9 @@ public class BeaconLocalizationBridge : MonoBehaviour
         int added = 0;
         foreach (BeaconAnchorDefinition anchor in mapData.beaconAnchors.Where(anchor => anchor != null && !string.IsNullOrWhiteSpace(anchor.beaconId)))
         {
-            if (FindAnchor(anchor.beaconId) != null)
-            {
-                continue;
-            }
-
-            RegisterBeaconAnchor(anchor.beaconId, anchor.nodeId, anchor.mapPosition, anchor.hasMapPosition);
-            BeaconAnchorDefinition registered = FindAnchor(anchor.beaconId);
-            if (registered != null)
-            {
-                registered.displayNameEN = anchor.displayNameEN;
-                registered.displayNameCN = anchor.displayNameCN;
-            }
-            added++;
+            bool existed = FindAnchor(anchor.beaconId) != null;
+            RegisterBeaconAnchor(anchor.beaconId, anchor.nodeId, anchor.mapPosition, anchor.hasMapPosition, anchor.displayNameEN, anchor.displayNameCN);
+            added += existed ? 0 : 1;
         }
 
         return added;
@@ -275,11 +283,11 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
                 if (anchor.hasMapPosition)
                 {
-                    RegisterBeaconAnchor(beaconKey, anchor.mapX, anchor.mapY);
+                    RegisterBeaconAnchor(beaconKey, string.Empty, new Vector2(anchor.mapX, anchor.mapY), true, anchor.displayNameEN, anchor.displayNameCN);
                 }
                 else
                 {
-                    RegisterBeaconAnchor(beaconKey, anchor.nodeId);
+                    RegisterBeaconAnchor(beaconKey, anchor.nodeId, Vector2.zero, false, anchor.displayNameEN, anchor.displayNameCN);
                 }
             }
         }
@@ -573,6 +581,29 @@ public class BeaconLocalizationBridge : MonoBehaviour
         return string.IsNullOrWhiteSpace(beaconId)
             ? string.Empty
             : beaconId.Trim().ToLowerInvariant();
+    }
+
+    private static bool ApplyAnchorDisplayNames(BeaconAnchorDefinition anchor, string displayNameEN, string displayNameCN)
+    {
+        if (anchor == null)
+        {
+            return false;
+        }
+
+        bool changed = false;
+        if (!string.IsNullOrWhiteSpace(displayNameEN) && anchor.displayNameEN != displayNameEN)
+        {
+            anchor.displayNameEN = displayNameEN;
+            changed = true;
+        }
+
+        if (!string.IsNullOrWhiteSpace(displayNameCN) && anchor.displayNameCN != displayNameCN)
+        {
+            anchor.displayNameCN = displayNameCN;
+            changed = true;
+        }
+
+        return changed;
     }
 
     private static string FirstNonEmpty(params string[] values)

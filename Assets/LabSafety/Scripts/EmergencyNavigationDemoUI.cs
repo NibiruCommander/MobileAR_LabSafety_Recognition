@@ -204,7 +204,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 18, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
         BuildRouteGuidanceCard(navigationChromeRoot.transform);
 
-        miniMapController.Initialize(mapData, userPoseProvider, navigationManager, facilityManager);
+        miniMapController.Initialize(mapData, userPoseProvider, navigationManager, facilityManager, beaconLocalizationBridge);
         miniMapController.HazardsChanged += navigationManager.SetDynamicHazards;
         miniMapController.ExpandedMapVisibilityChanged += HandleExpandedMapVisibilityChanged;
         miniMapController.Build(navigationChromeRoot.transform, panel.transform);

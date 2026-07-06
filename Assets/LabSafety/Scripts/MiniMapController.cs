@@ -12,6 +12,7 @@ public class MiniMapController : MonoBehaviour
     public RectTransform miniSurface;
     public RectTransform expandedSurface;
     public float routeWidth = 10f;
+    public BeaconLocalizationBridge beaconLocalizationBridge;
 
     public event Action<IReadOnlyList<HazardPoint>> HazardsChanged;
     public event Action<bool> ExpandedMapVisibilityChanged;
@@ -31,12 +32,29 @@ public class MiniMapController : MonoBehaviour
     private int hazardSequence;
     private static Sprite hazardCircleSprite;
 
-    public void Initialize(LabMapData data, UserPoseProvider pose, NavigationManager navigationManager, FacilityManager manager = null)
+    public void Initialize(LabMapData data, UserPoseProvider pose, NavigationManager navigationManager, FacilityManager manager = null, BeaconLocalizationBridge bridge = null)
     {
         mapData = data;
         userPose = pose;
         navigation = navigationManager;
         facilityManager = manager;
+        BeaconLocalizationBridge nextBridge = bridge != null ? bridge : beaconLocalizationBridge;
+        if (beaconLocalizationBridge != nextBridge)
+        {
+            if (beaconLocalizationBridge != null)
+            {
+                beaconLocalizationBridge.AnchorsChanged -= Refresh;
+            }
+
+            beaconLocalizationBridge = nextBridge;
+        }
+
+        if (beaconLocalizationBridge != null)
+        {
+            beaconLocalizationBridge.AnchorsChanged -= Refresh;
+            beaconLocalizationBridge.AnchorsChanged += Refresh;
+        }
+
         if (userPose != null)
         {
             userPose.PoseChanged += Refresh;
@@ -58,6 +76,11 @@ public class MiniMapController : MonoBehaviour
         if (navigation != null)
         {
             navigation.NavigationChanged -= Refresh;
+        }
+
+        if (beaconLocalizationBridge != null)
+        {
+            beaconLocalizationBridge.AnchorsChanged -= Refresh;
         }
 
         LocalizationManager.LanguageChanged -= HandleLanguageChanged;
@@ -586,13 +609,14 @@ public class MiniMapController : MonoBehaviour
 
     private void CreateBeaconAnchorIcons(RectTransform surface)
     {
-        if (mapData == null || mapData.beaconAnchors == null || mapData.beaconAnchors.Count == 0)
+        List<BeaconAnchorDefinition> anchors = GetRenderableBeaconAnchors();
+        if (anchors.Count == 0)
         {
             return;
         }
 
         int index = 0;
-        foreach (BeaconAnchorDefinition anchor in mapData.beaconAnchors)
+        foreach (BeaconAnchorDefinition anchor in anchors)
         {
             if (anchor == null || !TryResolveBeaconAnchorPosition(anchor, out Vector2 position))
             {
@@ -624,6 +648,55 @@ public class MiniMapController : MonoBehaviour
         }
 
         return !string.IsNullOrWhiteSpace(anchor.beaconId) ? anchor.beaconId : LocalizationManager.T("map.beaconAnchor");
+    }
+
+    private List<BeaconAnchorDefinition> GetRenderableBeaconAnchors()
+    {
+        List<BeaconAnchorDefinition> anchors = new List<BeaconAnchorDefinition>();
+        HashSet<string> seen = new HashSet<string>();
+        AddRenderableBeaconAnchors(mapData != null ? mapData.beaconAnchors : null, anchors, seen, false);
+        AddRenderableBeaconAnchors(beaconLocalizationBridge != null ? beaconLocalizationBridge.beaconAnchors : null, anchors, seen, true);
+        return anchors;
+    }
+
+    private void AddRenderableBeaconAnchors(IEnumerable<BeaconAnchorDefinition> source, List<BeaconAnchorDefinition> anchors, HashSet<string> seen, bool skipMockAnchors)
+    {
+        if (source == null)
+        {
+            return;
+        }
+
+        foreach (BeaconAnchorDefinition anchor in source)
+        {
+            if (anchor == null || string.IsNullOrWhiteSpace(anchor.beaconId))
+            {
+                continue;
+            }
+
+            if (skipMockAnchors && IsAutoMockBeaconAnchor(anchor))
+            {
+                continue;
+            }
+
+            string key = anchor.beaconId.Trim().ToLowerInvariant();
+            if (!seen.Add(key))
+            {
+                continue;
+            }
+
+            anchors.Add(anchor);
+        }
+    }
+
+    private bool IsAutoMockBeaconAnchor(BeaconAnchorDefinition anchor)
+    {
+        if (anchor == null || beaconLocalizationBridge == null || string.IsNullOrWhiteSpace(beaconLocalizationBridge.mockBeaconIdPrefix))
+        {
+            return false;
+        }
+
+        return !string.IsNullOrWhiteSpace(anchor.beaconId) &&
+            anchor.beaconId.StartsWith(beaconLocalizationBridge.mockBeaconIdPrefix, StringComparison.OrdinalIgnoreCase);
     }
 
     private bool TryResolveBeaconAnchorPosition(BeaconAnchorDefinition anchor, out Vector2 position)
@@ -675,7 +748,7 @@ public class MiniMapController : MonoBehaviour
         GameObject legend = LabSafetyUIFactory.Panel(surface, "ExpandedMapLegend", new Vector2(0.015f, 0.015f), new Vector2(0.245f, 0.205f), new Color(1f, 1f, 1f, 0.92f));
         LabSafetyUIFactory.AddSoftShadow(legend, new Vector2(0f, -5f), 0.10f);
         LabSafetyUIFactory.LocalizedTextElement(legend.transform, "LegendTitle", "map.legend", 13, new Vector2(0.08f, 0.78f), new Vector2(0.92f, 0.96f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
-        bool hasBeaconAnchors = mapData != null && mapData.beaconAnchors != null && mapData.beaconAnchors.Count > 0;
+        bool hasBeaconAnchors = GetRenderableBeaconAnchors().Count > 0;
         CreateLegendRow(legend.transform, "LegendExit", hasBeaconAnchors ? 0.62f : 0.58f, LabSafetyUIFactory.Gold, "E", "map.exit");
         CreateLegendRow(legend.transform, "LegendExtinguisher", hasBeaconAnchors ? 0.47f : 0.40f, LabSafetyUIFactory.Red, "F", "map.extinguisher");
         CreateLegendRow(legend.transform, "LegendFirstAid", hasBeaconAnchors ? 0.32f : 0.22f, LabSafetyUIFactory.TechBlue, "+", "map.firstAid");

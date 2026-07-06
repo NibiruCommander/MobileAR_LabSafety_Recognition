@@ -183,8 +183,22 @@ Payload with anchor registration and readings:
 ```json
 {
   "anchors": [
-    { "beaconId": "beacon-center", "mapX": 7.8, "mapY": 6.4, "hasMapPosition": true },
-    { "beaconId": "beacon-east-exit", "mapX": 14.2, "mapY": 3.1, "hasMapPosition": true }
+    {
+      "beaconId": "beacon-center",
+      "displayNameEN": "Center Beacon",
+      "displayNameCN": "中心区信标",
+      "mapX": 7.8,
+      "mapY": 6.4,
+      "hasMapPosition": true
+    },
+    {
+      "beaconId": "beacon-east-exit",
+      "displayNameEN": "East Exit Beacon",
+      "displayNameCN": "东侧出口信标",
+      "mapX": 14.2,
+      "mapY": 3.1,
+      "hasMapPosition": true
+    }
   ],
   "readings": [
     { "beaconId": "beacon-center", "rssi": -55, "distanceMeters": 2.4, "confidence": 0.9 },
@@ -192,6 +206,8 @@ Payload with anchor registration and readings:
   ]
 }
 ```
+
+Runtime `anchors` are shown on the expanded Mini Map immediately. This is useful when Bruce is trying different beacon placements before the final positions are written into the lab map JSON.
 
 Direct map-position payload:
 

@@ -248,6 +248,22 @@ public static class LabMapNavigationValidator
 
             Require(report, bridge.lastEstimate.hasMapPosition || bridge.lastEstimate.nodeId == primary.id,
                 "Beacon JSON iBeacon payload did not resolve the registered anchor.");
+
+            string runtimeAnchorPayload = "{\"anchors\":[" +
+                "{\"beaconId\":\"Runtime-Beacon-A\",\"displayNameEN\":\"Runtime Exit Beacon\",\"displayNameCN\":\"运行时出口信标\",\"mapX\":" + primary.mapPosition.x.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+                ",\"mapY\":" + primary.mapPosition.y.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + ",\"hasMapPosition\":true}" +
+                "],\"readings\":[{\"beaconId\":\"Runtime-Beacon-A\",\"rssi\":-44,\"confidence\":1.0}]}";
+            if (!bridge.ApplyBeaconJsonPayload(runtimeAnchorPayload))
+            {
+                report.Fail("Beacon JSON runtime anchor payload could not be applied.");
+                return;
+            }
+
+            BeaconAnchorDefinition runtimeAnchor = bridge.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == "runtime-beacon-a");
+            Require(report, runtimeAnchor != null && runtimeAnchor.displayNameEN == "Runtime Exit Beacon" && runtimeAnchor.displayNameCN == "运行时出口信标",
+                "Beacon JSON runtime anchor display names were not preserved.");
+            Require(report, bridge.lastEstimate.hasMapPosition && !string.IsNullOrWhiteSpace(bridge.lastEstimate.strongestBeaconId),
+                "Beacon JSON runtime anchor did not produce a map-position estimate.");
             report.Pass(
                 $"Beacon RSSI mock estimate and JSON payload: {addedAnchors} anchors seeded, strongest {estimate.strongestBeaconId}, confidence {estimate.confidence:0.00}.",
                 LabMapValidationCheckCategory.BeaconLocalization);
