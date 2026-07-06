@@ -1,0 +1,151 @@
+# Beacon Localization Integration Notes
+
+This document explains how Bluetooth beacon data should enter the Unity emergency navigation system.
+
+The Unity side already owns the lab map, exits, facilities, route planning, AR overlay, and manual mock positions. The Bluetooth side does not need to calculate the route. It only needs to provide a stable estimate of where the user is, or enough beacon signal readings for Unity to estimate that position.
+
+## Current Unity Entry Point
+
+The integration class is:
+
+`Assets/LabSafety/Scripts/BeaconLocalizationBridge.cs`
+
+`EmergencyNavigationDemoUI` creates or finds this bridge automatically when the emergency navigation view starts:
+
+```csharp
+beaconLocalizationBridge = gameObject.GetComponent<BeaconLocalizationBridge>() ?? gameObject.AddComponent<BeaconLocalizationBridge>();
+beaconLocalizationBridge.Initialize(userPoseProvider, mapData);
+```
+
+After the bridge receives a beacon estimate, it updates `UserPoseProvider`. The navigation UI then refreshes the current route from the user's new map position.
+
+## Recommended Integration Levels
+
+### Level 1: Area Estimate
+
+Use this if the Bluetooth demo can only tell which area the user is in.
+
+```csharp
+beaconLocalizationBridge.ApplyAreaEstimate("mock_center_area", 0.75f);
+```
+
+This is coarse but useful for early testing. It means:
+
+- user is likely near the selected map node
+- confidence is between `0` and `1`
+- Unity chooses a route from that area
+
+### Level 2: Map Position Estimate
+
+Use this if Bruce's demo can calculate an approximate coordinate on the lab map.
+
+```csharp
+beaconLocalizationBridge.ApplyMapPositionEstimate(8.5f, 6.2f, 0.8f);
+```
+
+This is the preferred target for the real version because route planning can start from an actual map coordinate.
+
+### Level 3: Raw Beacon Readings
+
+Use this if the Bluetooth scanner can provide several beacon ids and RSSI values. Unity can blend the known beacon anchor positions into a user position estimate.
+
+```csharp
+beaconLocalizationBridge.RegisterBeaconAnchor("beacon-east-exit", 14.2f, 3.1f);
+beaconLocalizationBridge.RegisterBeaconAnchor("beacon-center", 7.8f, 6.4f);
+beaconLocalizationBridge.RegisterBeaconAnchor("beacon-west", 2.1f, 5.7f);
+
+beaconLocalizationBridge.ApplyBeaconRssiReadings(
+    new[] { "beacon-east-exit", "beacon-center", "beacon-west" },
+    new[] { -68f, -54f, -81f }
+);
+```
+
+RSSI values should normally be negative. A stronger signal is closer to zero, for example `-52` is stronger than `-80`.
+
+If the scanner already estimates distance, use `BeaconSignalReading`:
+
+```csharp
+beaconLocalizationBridge.ApplyBeaconReadings(
+    new BeaconSignalReading
+    {
+        beaconId = "beacon-center",
+        rssi = -55f,
+        distanceMeters = 2.4f,
+        confidence = 0.8f
+    }
+);
+```
+
+## Mock Beacon Anchors
+
+For editor testing, Unity automatically creates mock beacon anchors for mock location nodes.
+
+The default id format is:
+
+```text
+mock-beacon-<node id>
+```
+
+Examples:
+
+```text
+mock-beacon-mock_center_area
+mock-beacon-mock_left_work_area
+mock-beacon-mock_exit_1_area
+mock-beacon-mock_exit_2_area
+```
+
+These mock ids are only for testing the Unity flow. Real beacon ids should use the physical beacon identifiers from the purchased hardware.
+
+## What Bruce's Bluetooth Demo Should Provide
+
+For each physical beacon, we need the exact id that the phone can read. This might be UUID, major/minor, MAC-like id, or another plugin-specific identifier. The important part is that it is stable and unique.
+
+For each installed beacon, we also need its installed position on the lab map. If exact coordinates are not ready, give the nearest map area first. Coordinates can be refined later without changing the Unity interface.
+
+For each scan update, Unity needs either a direct area estimate, a direct map coordinate estimate, or a list of visible beacon readings. The useful reading fields are beacon id, RSSI, optional estimated distance, and optional confidence.
+
+The scan update does not need to be extremely fast. A practical first target is about two to five updates per second, with smoothing on the Bluetooth side if the signal jumps too much.
+
+The demo should also report when a beacon has not been seen recently, so Unity does not keep using stale readings for too long during evacuation guidance.
+
+## Suggested Beacon Placement Strategy
+
+For this project, beacons are mainly for coarse indoor positioning during emergency navigation. AR recognition and camera markers can improve facility confirmation, but Bluetooth should not be expected to place the user exactly on a route arrow by itself.
+
+A good first deployment is:
+
+- one beacon near each confirmed emergency exit
+- one beacon near the center/open work area
+- one beacon near a facility-heavy or visually confusing zone
+
+If only two beacons are available, place them near the two true escape exits first. That gives the system useful direction information even before high precision positioning is solved.
+
+## How This Connects to the App
+
+Bluetooth updates the user pose.
+
+The real lab map provides exits, walls, walkable areas, and facility coordinates.
+
+The navigation manager calculates the route from the current user pose to the best exit or selected facility.
+
+The Mini Map and AR overlay render the route and labels.
+
+This means replacing mock Bluetooth data with real Bluetooth data should not require rewriting the emergency navigation UI.
+
+## Minimum Handoff Checklist
+
+Before real integration, collect this from the Bluetooth test:
+
+- physical beacon name or label
+- stable id read by phone
+- installed position in the lab
+- normal RSSI range at one meter, three meters, and five meters if possible
+- scan update frequency
+- iOS support status
+- Android support status
+- Unity plugin or native bridge choice
+- required phone permissions
+- whether readings continue when camera/AR is active
+
+Once those are available, update the beacon anchor registrations and feed scan readings into `BeaconLocalizationBridge`.
