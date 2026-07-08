@@ -368,6 +368,34 @@
       "y": 12.1
     }
   ],
+  "beaconAnchors": [
+    {
+      "localName": "EW80ECCCD2",
+      "deviceId": "36A5460B-381E-F543-F5B0-6E0C2A201E6D",
+      "macAddress": "36A5460B-381E-F543-F5B0-6E0C2A201E6D",
+      "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+      "major": 256,
+      "minor": 1024,
+      "labelEN": "Exit 1 Left Beacon",
+      "labelCN": "安全出口1左侧信标",
+      "mapX": 4.85,
+      "mapY": 1.25,
+      "hasMapPosition": true
+    },
+    {
+      "localName": "EW80ECCCD3",
+      "deviceId": "A63A5A4D-E334-9C2B-1260-D9E7EBE305DE",
+      "macAddress": "A63A5A4D-E334-9C2B-1260-D9E7EBE305DE",
+      "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+      "major": 10008,
+      "minor": 35607,
+      "labelEN": "First Aid Beacon",
+      "labelCN": "急救箱信标",
+      "mapX": 18.4,
+      "mapY": 12.1,
+      "hasMapPosition": true
+    }
+  ],
   "walkability": {
     "mode": "free_space",
     "secondFloorEnabled": false,

@@ -20,6 +20,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public FacilityInfoPanel facilityInfoPanel;
     public FacilityManager facilityManager;
     public BeaconLocalizationBridge beaconLocalizationBridge;
+    public IosBeaconScannerController iosBeaconScannerController;
     public GameObject navigationChromeRoot;
     public GameObject navigationActionsRoot;
     public Button escapeRouteButton;
@@ -89,6 +90,13 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             miniMapController.HazardsChanged -= navigationManager.SetDynamicHazards;
             miniMapController.ExpandedMapVisibilityChanged -= HandleExpandedMapVisibilityChanged;
         }
+
+        if (iosBeaconScannerController != null)
+        {
+            iosBeaconScannerController.StatusChanged -= HandleBeaconScannerStatusChanged;
+            iosBeaconScannerController.PayloadReceived -= HandleBeaconScannerPayloadReceived;
+            iosBeaconScannerController.StopScanning();
+        }
     }
 
     public void Show(LabHomeDashboardUI dashboard)
@@ -117,6 +125,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         facilityInfoPanel.Hide();
         navigationManager.SetIdle();
+        iosBeaconScannerController.StartScanning();
         miniMapController.Refresh();
         RefreshStatus();
         if (navigationActionsRoot != null)
@@ -133,6 +142,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
 
         groundRouteController?.EndSession();
+        iosBeaconScannerController?.StopScanning();
 
         if (!returnHome)
         {
@@ -171,10 +181,16 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         facilityInfoPanel = facilityInfoPanel != null ? facilityInfoPanel : gameObject.GetComponent<FacilityInfoPanel>() ?? gameObject.AddComponent<FacilityInfoPanel>();
         facilityManager = facilityManager != null ? facilityManager : gameObject.GetComponent<FacilityManager>() ?? gameObject.AddComponent<FacilityManager>();
         beaconLocalizationBridge = beaconLocalizationBridge != null ? beaconLocalizationBridge : gameObject.GetComponent<BeaconLocalizationBridge>() ?? gameObject.AddComponent<BeaconLocalizationBridge>();
+        iosBeaconScannerController = iosBeaconScannerController != null ? iosBeaconScannerController : gameObject.GetComponent<IosBeaconScannerController>() ?? gameObject.AddComponent<IosBeaconScannerController>();
 
         userPoseProvider.Initialize(mapData);
         facilityManager.Initialize(mapData);
         beaconLocalizationBridge.Initialize(userPoseProvider, mapData);
+        iosBeaconScannerController.Initialize(beaconLocalizationBridge);
+        iosBeaconScannerController.StatusChanged -= HandleBeaconScannerStatusChanged;
+        iosBeaconScannerController.StatusChanged += HandleBeaconScannerStatusChanged;
+        iosBeaconScannerController.PayloadReceived -= HandleBeaconScannerPayloadReceived;
+        iosBeaconScannerController.PayloadReceived += HandleBeaconScannerPayloadReceived;
         navigationManager.Initialize(mapData, userPoseProvider);
         groundRouteController.Initialize(navigationManager, userPoseProvider, Camera.main);
     }
@@ -457,7 +473,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         string confidenceText = $"{LocalizationManager.T("navigation.localization")}: {source} · {LocalizationManager.T("navigation.confidence")}: {Mathf.RoundToInt(userPoseProvider.localizationConfidence * 100f)}%";
         if (beaconLocalizationBridge != null &&
-            string.Equals(userPoseProvider.lastLocalizationSource, "Beacon RSSI", StringComparison.OrdinalIgnoreCase) &&
+            IsBeaconLocalizationSource(userPoseProvider.lastLocalizationSource) &&
             !string.IsNullOrWhiteSpace(beaconLocalizationBridge.lastEstimate.strongestBeaconId))
         {
             confidenceText += $" · {LocalizationManager.T("localization.strongestBeacon")}: {beaconLocalizationBridge.lastEstimate.strongestBeaconId}";
@@ -478,7 +494,23 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             confidenceText += "\n" + anchorStatus;
         }
 
+        string scannerStatus = BuildBeaconScannerStatus();
+        if (!string.IsNullOrWhiteSpace(scannerStatus))
+        {
+            confidenceText += "\n" + scannerStatus;
+        }
+
         return positionText + "\n" + confidenceText;
+    }
+
+    private string BuildBeaconScannerStatus()
+    {
+        if (iosBeaconScannerController == null)
+        {
+            return string.Empty;
+        }
+
+        return iosBeaconScannerController.lastStatus;
     }
 
     private string BuildBeaconAnchorStatus()
@@ -503,6 +535,22 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
 
         return $"{LocalizationManager.T("localization.activeAnchors")}: {activeAnchorCount}";
+    }
+
+    private static bool IsBeaconLocalizationSource(string source)
+    {
+        return !string.IsNullOrWhiteSpace(source) &&
+            source.IndexOf("Beacon", StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    private void HandleBeaconScannerStatusChanged(string status)
+    {
+        RefreshStatus();
+    }
+
+    private void HandleBeaconScannerPayloadReceived(string payload)
+    {
+        RefreshStatus();
     }
 
     private static string LocalizeLocalizationSource(string source)

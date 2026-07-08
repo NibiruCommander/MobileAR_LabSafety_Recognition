@@ -124,6 +124,7 @@ public static class LabSafetyFeatureVerification
             Require(navigationUI.routeArrowUI != null && navigationUI.routeArrowUI.root != null, "Emergency navigation must create the route arrow layer.");
             Require(navigationUI.routeArrowUI.root.transform.Find("FallbackInstructionCard") == null, "Fallback guidance must not add a blocking black instruction card.");
             Require(navigationUI.groundRouteController != null, "Emergency navigation must create the Vuforia Ground Plane route controller.");
+            Require(navigationUI.iosBeaconScannerController != null, "Emergency navigation must create the iOS iBeacon scanner controller.");
             Require(navigationUI.groundRouteController.fallbackActivationDelay > 0f, "Fallback activation must use a finite delay.");
             Require(navigationUI.groundRouteController.routeLength >= 4f && navigationUI.groundRouteController.routeStartDistance > 0f, "The ground route must regenerate ahead of the moving camera.");
             Require(navigationUI.transform.Find("EmergencyNavigationPanel/NavigationChrome/CalibrateDirectionButton") != null, "Emergency navigation must create the heading calibration action.");

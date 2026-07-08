@@ -41,6 +41,8 @@ public static class LabMapNavigationValidator
         int firstAidCount = mapData.emergencyPoints.Count(point => point.pointType == EmergencyPointType.FirstAidKit);
         int mockLocationCount = mapData.nodes.Count(node => node.nodeType == LabNodeType.MockLocation);
         IReadOnlyList<FacilityData> facilities = FacilityManager.BuildFacilities(mapData);
+        string beaconOneKey = "01122334-4556-6778-899a-abbccddeeff0-256-1024";
+        string beaconTwoKey = "01122334-4556-6778-899a-abbccddeeff0-10008-35607";
 
         Require(report, exitCount >= 2, $"Expected at least 2 exits, found {exitCount}.");
         Require(report, extinguisherCount >= 2, $"Expected at least 2 fire extinguishers, found {extinguisherCount}.");
@@ -49,6 +51,10 @@ public static class LabMapNavigationValidator
         Require(report, mockLocationCount >= 4, $"Expected mock/manual localization nodes, found {mockLocationCount}.");
         Require(report, facilities.Count == mapData.emergencyPoints.Count,
             $"Facility index mismatch: expected {mapData.emergencyPoints.Count}, built {facilities.Count}.");
+        Require(report, mapData.beaconAnchors != null && mapData.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == beaconOneKey && anchor.hasMapPosition),
+            "Measured map is missing the EW80ECCCD2 iBeacon anchor.");
+        Require(report, mapData.beaconAnchors != null && mapData.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == beaconTwoKey && anchor.hasMapPosition),
+            "Measured map is missing the EW80ECCCD3 iBeacon anchor.");
 
         foreach (EmergencyPoint point in mapData.emergencyPoints)
         {

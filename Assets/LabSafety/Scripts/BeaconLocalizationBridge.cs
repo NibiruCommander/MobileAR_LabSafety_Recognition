@@ -319,7 +319,18 @@ public class BeaconLocalizationBridge : MonoBehaviour
                 };
             }
 
-            return ApplyBeaconReadings(readings);
+            if (!TryBuildEstimateFromReadings(readings, out BeaconLocalizationEstimate estimate))
+            {
+                return false;
+            }
+
+            if (!string.IsNullOrWhiteSpace(payload.source))
+            {
+                estimate.source = payload.source;
+            }
+
+            ApplyEstimate(estimate);
+            return true;
         }
 
         return false;
