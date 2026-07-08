@@ -21,6 +21,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public FacilityManager facilityManager;
     public BeaconLocalizationBridge beaconLocalizationBridge;
     public IosBeaconScannerController iosBeaconScannerController;
+    public MacBeaconScannerController macBeaconScannerController;
     public GameObject navigationChromeRoot;
     public GameObject navigationActionsRoot;
     public Button escapeRouteButton;
@@ -97,6 +98,13 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             iosBeaconScannerController.PayloadReceived -= HandleBeaconScannerPayloadReceived;
             iosBeaconScannerController.StopScanning();
         }
+
+        if (macBeaconScannerController != null)
+        {
+            macBeaconScannerController.StatusChanged -= HandleBeaconScannerStatusChanged;
+            macBeaconScannerController.PayloadReceived -= HandleBeaconScannerPayloadReceived;
+            macBeaconScannerController.StopScanning();
+        }
     }
 
     public void Show(LabHomeDashboardUI dashboard)
@@ -126,6 +134,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         facilityInfoPanel.Hide();
         navigationManager.SetIdle();
         iosBeaconScannerController.StartScanning();
+        macBeaconScannerController.StartScanning();
         miniMapController.Refresh();
         RefreshStatus();
         if (navigationActionsRoot != null)
@@ -143,6 +152,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         groundRouteController?.EndSession();
         iosBeaconScannerController?.StopScanning();
+        macBeaconScannerController?.StopScanning();
 
         if (!returnHome)
         {
@@ -182,15 +192,21 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         facilityManager = facilityManager != null ? facilityManager : gameObject.GetComponent<FacilityManager>() ?? gameObject.AddComponent<FacilityManager>();
         beaconLocalizationBridge = beaconLocalizationBridge != null ? beaconLocalizationBridge : gameObject.GetComponent<BeaconLocalizationBridge>() ?? gameObject.AddComponent<BeaconLocalizationBridge>();
         iosBeaconScannerController = iosBeaconScannerController != null ? iosBeaconScannerController : gameObject.GetComponent<IosBeaconScannerController>() ?? gameObject.AddComponent<IosBeaconScannerController>();
+        macBeaconScannerController = macBeaconScannerController != null ? macBeaconScannerController : gameObject.GetComponent<MacBeaconScannerController>() ?? gameObject.AddComponent<MacBeaconScannerController>();
 
         userPoseProvider.Initialize(mapData);
         facilityManager.Initialize(mapData);
         beaconLocalizationBridge.Initialize(userPoseProvider, mapData);
         iosBeaconScannerController.Initialize(beaconLocalizationBridge);
+        macBeaconScannerController.Initialize(beaconLocalizationBridge);
         iosBeaconScannerController.StatusChanged -= HandleBeaconScannerStatusChanged;
         iosBeaconScannerController.StatusChanged += HandleBeaconScannerStatusChanged;
         iosBeaconScannerController.PayloadReceived -= HandleBeaconScannerPayloadReceived;
         iosBeaconScannerController.PayloadReceived += HandleBeaconScannerPayloadReceived;
+        macBeaconScannerController.StatusChanged -= HandleBeaconScannerStatusChanged;
+        macBeaconScannerController.StatusChanged += HandleBeaconScannerStatusChanged;
+        macBeaconScannerController.PayloadReceived -= HandleBeaconScannerPayloadReceived;
+        macBeaconScannerController.PayloadReceived += HandleBeaconScannerPayloadReceived;
         navigationManager.Initialize(mapData, userPoseProvider);
         groundRouteController.Initialize(navigationManager, userPoseProvider, Camera.main);
     }
@@ -505,12 +521,17 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
     private string BuildBeaconScannerStatus()
     {
-        if (iosBeaconScannerController == null)
+        if (macBeaconScannerController != null && macBeaconScannerController.IsAvailable)
         {
-            return string.Empty;
+            return macBeaconScannerController.lastStatus;
         }
 
-        return iosBeaconScannerController.lastStatus;
+        if (iosBeaconScannerController != null)
+        {
+            return iosBeaconScannerController.lastStatus;
+        }
+
+        return string.Empty;
     }
 
     private string BuildBeaconAnchorStatus()
@@ -563,6 +584,16 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         if (string.Equals(source, "Beacon RSSI", StringComparison.OrdinalIgnoreCase))
         {
             return LocalizationManager.T("localization.beaconRssi");
+        }
+
+        if (string.Equals(source, "Mac BLE iBeacon", StringComparison.OrdinalIgnoreCase))
+        {
+            return "Mac BLE";
+        }
+
+        if (string.Equals(source, "iOS iBeacon", StringComparison.OrdinalIgnoreCase))
+        {
+            return "iOS iBeacon";
         }
 
         if (string.Equals(source, "Manual Map Selection", StringComparison.OrdinalIgnoreCase))
