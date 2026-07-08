@@ -11,7 +11,7 @@ public class MacBeaconScannerController : MonoBehaviour
 
     public BeaconLocalizationBridge beaconLocalizationBridge;
     public string beaconUuid = LabBeaconUuid;
-    public string scannerScriptPath = "Assets/LabSafety/Tools/mac_ibeacon_scanner.swift";
+    public string scannerScriptPath = "Assets/LabSafety/Tools/mac_ibeacon_scanner.swift.txt";
     public string compiledScannerPath = "Library/LabSafety/MacBeaconScanner/lab_mac_ibeacon_scanner";
     [Min(0.2f)] public float outputIntervalSeconds = 0.8f;
     public string lastStatus = "Mac BLE scanner idle.";
@@ -88,12 +88,13 @@ public class MacBeaconScannerController : MonoBehaviour
 
         try
         {
-            string scannerExecutable = EnsureCompiledScanner(scriptFullPath);
+            string materializedSwiftPath = MaterializeSwiftSource(scriptFullPath);
+            string scannerExecutable = EnsureCompiledScanner(materializedSwiftPath);
             string scannerFileName = string.IsNullOrWhiteSpace(scannerExecutable)
                 ? ResolveSwiftPath()
                 : scannerExecutable;
             string scannerArguments = string.IsNullOrWhiteSpace(scannerExecutable)
-                ? QuoteArgument(scriptFullPath) + " " + QuoteArgument(beaconUuid) + " " + outputIntervalSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)
+                ? QuoteArgument(materializedSwiftPath) + " " + QuoteArgument(beaconUuid) + " " + outputIntervalSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)
                 : QuoteArgument(beaconUuid) + " " + outputIntervalSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
             if (string.IsNullOrWhiteSpace(scannerFileName))
             {
@@ -265,6 +266,20 @@ public class MacBeaconScannerController : MonoBehaviour
         }
 
         return Path.Combine(Directory.GetCurrentDirectory(), scannerScriptPath);
+    }
+
+    private string MaterializeSwiftSource(string sourceAssetPath)
+    {
+        string buildDirectory = Path.GetDirectoryName(ResolveCompiledScannerPath());
+        Directory.CreateDirectory(buildDirectory);
+        string swiftSourcePath = Path.Combine(buildDirectory, "mac_ibeacon_scanner.swift");
+        if (!File.Exists(swiftSourcePath) ||
+            File.GetLastWriteTimeUtc(swiftSourcePath) < File.GetLastWriteTimeUtc(sourceAssetPath))
+        {
+            File.Copy(sourceAssetPath, swiftSourcePath, true);
+        }
+
+        return swiftSourcePath;
     }
 
     private string EnsureCompiledScanner(string scriptFullPath)
