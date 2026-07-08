@@ -465,7 +465,7 @@ public class MiniMapController : MonoBehaviour
             CreateBeaconAnchorIcons(surface);
         }
 
-        if (userPose != null)
+        if (userPose != null && userPose.HasLocalizedPosition)
         {
             Color userColor = userPose.isHeadingCalibrated ? LabSafetyUIFactory.TechBlue : new Color(0.55f, 0.60f, 0.66f, 1f);
             GameObject userIcon = CreateIcon(surface, "UserPosition", userPose.CurrentMapPosition, "▲", userColor, showLabels ? LocalizationManager.T("map.user") : string.Empty, 30f);
@@ -513,7 +513,7 @@ public class MiniMapController : MonoBehaviour
         Color routeColor = GetRouteColor();
         float width = expanded ? routeWidth : Mathf.Max(7f, routeWidth * 0.58f);
         List<Vector2> mapRoutePoints = new List<Vector2>();
-        mapRoutePoints.Add(userPose != null
+        mapRoutePoints.Add(userPose != null && userPose.HasLocalizedPosition
             ? userPose.CurrentMapPosition
             : navigation.CurrentPath[0].mapPosition);
 
@@ -968,9 +968,9 @@ public class MiniMapController : MonoBehaviour
         string target = navigation.CurrentTarget != null ? navigation.CurrentTarget.DisplayName : LocalizationManager.T("navigation.target");
         string distance = $"{navigation.CurrentPathDistance:0.0} m";
         string hazards = dynamicHazards.Count.ToString();
-        string location = userPose != null
+        string location = userPose != null && userPose.HasLocalizedPosition
             ? $"{LocalizeLocalizationSource(userPose.lastLocalizationSource)} · {Mathf.RoundToInt(userPose.localizationConfidence * 100f)}%"
-            : LocalizationManager.T("localization.manual");
+            : LocalizationManager.T("localization.waiting");
 
         return
             $"{routeType} · {LocalizationManager.T("navigation.target")}: {target}\n" +
@@ -1001,7 +1001,7 @@ public class MiniMapController : MonoBehaviour
 
         List<RouteStepInfo> routeSteps = RouteStepFormatter.BuildSteps(
             navigation.CurrentPath,
-            userPose != null ? userPose.CurrentMapPosition : navigation.CurrentPath[0].mapPosition,
+            userPose != null && userPose.HasLocalizedPosition ? userPose.CurrentMapPosition : navigation.CurrentPath[0].mapPosition,
             userPose != null && userPose.isHeadingCalibrated,
             userPose != null ? userPose.GetCurrentHeadingDegrees() : 0f,
             4);

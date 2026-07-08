@@ -368,6 +368,12 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         RefreshMockLocationNodes();
         LabNode currentNode = userPoseProvider != null ? userPoseProvider.CurrentNode : null;
+        if (userPoseProvider != null && !userPoseProvider.HasLocalizedPosition)
+        {
+            locationSelectorText.text = LocalizationManager.T("localization.waiting");
+            return;
+        }
+
         if (currentNode == null && mockLocationNodes.Length > 0)
         {
             currentNode = mockLocationNodes[Mathf.Clamp(mockLocationIndex, 0, mockLocationNodes.Length - 1)];
@@ -476,6 +482,15 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         if (userPoseProvider == null)
         {
             return string.Empty;
+        }
+
+        if (!userPoseProvider.HasLocalizedPosition)
+        {
+            string waiting = LocalizationManager.T("navigation.waitingLocalization");
+            string waitingScannerStatus = BuildBeaconScannerStatus();
+            return string.IsNullOrWhiteSpace(waitingScannerStatus)
+                ? waiting
+                : waiting + "\n" + waitingScannerStatus;
         }
 
         string source = LocalizeLocalizationSource(userPoseProvider.lastLocalizationSource);

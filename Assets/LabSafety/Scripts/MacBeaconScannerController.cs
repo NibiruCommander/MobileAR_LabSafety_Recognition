@@ -12,6 +12,7 @@ public class MacBeaconScannerController : MonoBehaviour
     public BeaconLocalizationBridge beaconLocalizationBridge;
     public string beaconUuid = LabBeaconUuid;
     public string scannerScriptPath = "Assets/LabSafety/Tools/mac_ibeacon_scanner.swift";
+    public string compiledScannerPath = "Library/LabSafety/MacBeaconScanner/lab_mac_ibeacon_scanner";
     [Min(0.2f)] public float outputIntervalSeconds = 0.8f;
     public string lastStatus = "Mac BLE scanner idle.";
     public bool IsScanning { get; private set; }
@@ -78,13 +79,6 @@ public class MacBeaconScannerController : MonoBehaviour
             return;
         }
 
-        string swiftPath = ResolveSwiftPath();
-        if (string.IsNullOrWhiteSpace(swiftPath))
-        {
-            SetStatus("Mac BLE scanner unavailable: Swift runtime not found.");
-            return;
-        }
-
         string scriptFullPath = ResolveScannerScriptPath();
         if (!File.Exists(scriptFullPath))
         {
@@ -94,10 +88,23 @@ public class MacBeaconScannerController : MonoBehaviour
 
         try
         {
+            string scannerExecutable = EnsureCompiledScanner(scriptFullPath);
+            string scannerFileName = string.IsNullOrWhiteSpace(scannerExecutable)
+                ? ResolveSwiftPath()
+                : scannerExecutable;
+            string scannerArguments = string.IsNullOrWhiteSpace(scannerExecutable)
+                ? QuoteArgument(scriptFullPath) + " " + QuoteArgument(beaconUuid) + " " + outputIntervalSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)
+                : QuoteArgument(beaconUuid) + " " + outputIntervalSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+            if (string.IsNullOrWhiteSpace(scannerFileName))
+            {
+                SetStatus("Mac BLE scanner unavailable: Swift runtime not found.");
+                return;
+            }
+
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
-                FileName = swiftPath,
-                Arguments = QuoteArgument(scriptFullPath) + " " + QuoteArgument(beaconUuid) + " " + outputIntervalSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture),
+                FileName = scannerFileName,
+                Arguments = scannerArguments,
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -260,11 +267,87 @@ public class MacBeaconScannerController : MonoBehaviour
         return Path.Combine(Directory.GetCurrentDirectory(), scannerScriptPath);
     }
 
+    private string EnsureCompiledScanner(string scriptFullPath)
+    {
+        string compilerPath = ResolveSwiftCompilerPath();
+        if (string.IsNullOrWhiteSpace(compilerPath))
+        {
+            return string.Empty;
+        }
+
+        string executablePath = ResolveCompiledScannerPath();
+        try
+        {
+            bool needsBuild = !File.Exists(executablePath) ||
+                File.GetLastWriteTimeUtc(executablePath) < File.GetLastWriteTimeUtc(scriptFullPath);
+            if (!needsBuild)
+            {
+                return executablePath;
+            }
+
+            Directory.CreateDirectory(Path.GetDirectoryName(executablePath));
+            SetStatus("Mac BLE scanner preparing.");
+            ProcessStartInfo buildInfo = new ProcessStartInfo
+            {
+                FileName = compilerPath,
+                Arguments = "-framework CoreBluetooth -o " + QuoteArgument(executablePath) + " " + QuoteArgument(scriptFullPath),
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                CreateNoWindow = true,
+                WorkingDirectory = Directory.GetCurrentDirectory()
+            };
+
+            using (Process buildProcess = Process.Start(buildInfo))
+            {
+                string error = buildProcess.StandardError.ReadToEnd();
+                buildProcess.WaitForExit(8000);
+                if (!buildProcess.HasExited || buildProcess.ExitCode != 0)
+                {
+                    SetStatus("Mac BLE scanner compile failed; using Swift script fallback. " + error);
+                    if (!buildProcess.HasExited)
+                    {
+                        buildProcess.Kill();
+                    }
+
+                    return string.Empty;
+                }
+            }
+
+            return executablePath;
+        }
+        catch (Exception exception)
+        {
+            SetStatus("Mac BLE scanner compile skipped: " + exception.Message);
+            return string.Empty;
+        }
+    }
+
+    private string ResolveCompiledScannerPath()
+    {
+        if (Path.IsPathRooted(compiledScannerPath))
+        {
+            return compiledScannerPath;
+        }
+
+        return Path.Combine(Directory.GetCurrentDirectory(), compiledScannerPath);
+    }
+
     private static string ResolveSwiftPath()
     {
         if (File.Exists("/usr/bin/swift"))
         {
             return "/usr/bin/swift";
+        }
+
+        return string.Empty;
+    }
+
+    private static string ResolveSwiftCompilerPath()
+    {
+        if (File.Exists("/usr/bin/swiftc"))
+        {
+            return "/usr/bin/swiftc";
         }
 
         return string.Empty;

@@ -171,6 +171,16 @@ public class NavigationManager : MonoBehaviour
         requestedNavigationState = navigationState;
         requestedTargetTypes = targetTypes != null ? (EmergencyPointType[])targetTypes.Clone() : Array.Empty<EmergencyPointType>();
         requestedTargetPointId = string.Empty;
+        if (!HasUsableStartPosition())
+        {
+            state = EmergencyNavigationState.NoSafeRoute;
+            targetPointId = string.Empty;
+            currentPath.Clear();
+            StatusMessage = LocalizationManager.T("navigation.waitingLocalization");
+            Notify();
+            return;
+        }
+
         if (Pathfinding == null || UserPose == null ||
             !Pathfinding.TryGetNearestReachablePath(UserPose.CurrentMapPosition, targetTypes, out List<LabNode> path, out EmergencyPoint target))
         {
@@ -197,6 +207,16 @@ public class NavigationManager : MonoBehaviour
         requestedNavigationState = navigationState;
         requestedTargetPointId = emergencyPointId;
         requestedTargetTypes = Array.Empty<EmergencyPointType>();
+        if (!HasUsableStartPosition())
+        {
+            state = EmergencyNavigationState.NoSafeRoute;
+            targetPointId = string.Empty;
+            currentPath.Clear();
+            StatusMessage = LocalizationManager.T("navigation.waitingLocalization");
+            Notify();
+            return;
+        }
+
         if (Pathfinding == null || UserPose == null ||
             !Pathfinding.TryGetReachablePathToPoint(UserPose.CurrentMapPosition, emergencyPointId, out List<LabNode> path, out EmergencyPoint target))
         {
@@ -220,6 +240,12 @@ public class NavigationManager : MonoBehaviour
 
     private void HandleLocationChanged()
     {
+        if (!HasUsableStartPosition())
+        {
+            Notify();
+            return;
+        }
+
         if (!string.IsNullOrWhiteSpace(requestedTargetPointId) ||
             requestedNavigationState == EmergencyNavigationState.NavigatingToExit ||
             requestedNavigationState == EmergencyNavigationState.NavigatingToTool)
@@ -234,6 +260,14 @@ public class NavigationManager : MonoBehaviour
 
     private void ReplanRequestedRoute()
     {
+        if (!HasUsableStartPosition())
+        {
+            currentPath.Clear();
+            StatusMessage = LocalizationManager.T("navigation.waitingLocalization");
+            Notify();
+            return;
+        }
+
         if (!string.IsNullOrWhiteSpace(requestedTargetPointId))
         {
             PlanSpecific(requestedNavigationState, requestedTargetPointId);
@@ -261,5 +295,10 @@ public class NavigationManager : MonoBehaviour
     private void Notify()
     {
         NavigationChanged?.Invoke();
+    }
+
+    private bool HasUsableStartPosition()
+    {
+        return UserPose != null && UserPose.HasLocalizedPosition;
     }
 }

@@ -134,6 +134,7 @@ public static class LabSafetyFeatureVerification
             Require(navigationHomeRect.anchorMin.y == calibrationRect.anchorMin.y && navigationHomeRect.anchorMax.y == calibrationRect.anchorMax.y, "Home and calibration actions must align vertically.");
             Require(navigationUI.navigationActionsRoot.transform.Find("ExtinguisherRouteButton") != null, "Emergency navigation must expose a dedicated extinguisher route.");
             Require(navigationUI.navigationActionsRoot.transform.Find("EmergencyKitRouteButton") != null, "Emergency navigation must expose a dedicated emergency-kit route.");
+            navigationUI.userPoseProvider.ApplyManualNodeSelection("mock_center_area");
             navigationUI.navigationManager.ToggleEscapeRoute();
             Require(navigationUI.navigationManager.ActiveRouteKind == NavigationRouteKind.Escape && navigationUI.navigationManager.CurrentPath.Count > 0, "The first escape-button tap must start route planning.");
             navigationUI.navigationManager.ToggleEscapeRoute();

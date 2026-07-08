@@ -16,6 +16,7 @@ public class UserPoseProvider : MonoBehaviour
     public bool isHeadingCalibrated;
     public string lastLocalizationSource = "Manual";
     [Range(0f, 1f)] public float localizationConfidence = 1f;
+    public bool HasLocalizedPosition { get; private set; }
 
     [Header("Relative position tracking")]
     public bool isRelativePositionTracking;
@@ -56,6 +57,9 @@ public class UserPoseProvider : MonoBehaviour
             lastNotifiedMapPosition = CurrentMapPosition;
         }
 
+        HasLocalizedPosition = false;
+        lastLocalizationSource = "Waiting";
+        localizationConfidence = 0f;
         RefreshHeading(true);
     }
 
@@ -76,6 +80,7 @@ public class UserPoseProvider : MonoBehaviour
         bool nodeChanged = currentNodeId != nodeId;
         currentNodeId = nodeId;
         CurrentMapPosition = node.mapPosition;
+        HasLocalizedPosition = true;
         RebaseRelativeTracking();
         if (nodeChanged)
         {
@@ -105,6 +110,7 @@ public class UserPoseProvider : MonoBehaviour
         CurrentMapPosition = MapData != null
             ? new Vector2(Mathf.Clamp(mapPosition.x, 0f, MapData.mapSize.x), Mathf.Clamp(mapPosition.y, 0f, MapData.mapSize.y))
             : mapPosition;
+        HasLocalizedPosition = true;
         UpdateNearestNodeReference();
         RebaseRelativeTracking();
         LocationChanged?.Invoke();
@@ -150,7 +156,7 @@ public class UserPoseProvider : MonoBehaviour
 
     public void RefreshRelativePosition()
     {
-        if (!isRelativePositionTracking || MapData == null)
+        if (!isRelativePositionTracking || !HasLocalizedPosition || MapData == null)
         {
             return;
         }

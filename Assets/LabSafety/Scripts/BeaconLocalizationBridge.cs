@@ -15,6 +15,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
     [Min(0.2f)] public float readingMemorySeconds = 4f;
     [Range(0.05f, 1f)] public float rssiSmoothingFactor = 0.35f;
     [Range(0.05f, 1f)] public float positionSmoothingFactor = 0.28f;
+    [Min(0f)] public float positionDeadbandMeters = 0.45f;
     [Min(0.1f)] public float snapToStrongBeaconDistanceMeters = 1.4f;
     [Range(0.05f, 0.95f)] public float dominantBeaconWeightShare = 0.78f;
     public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
@@ -426,7 +427,10 @@ public class BeaconLocalizationBridge : MonoBehaviour
                 !string.IsNullOrWhiteSpace(lastEstimate.source) &&
                 IsCurrentBeaconSource(lastEstimate.source))
             {
-                blended = Vector2.Lerp(lastEstimate.mapPosition, blended, positionSmoothingFactor);
+                float delta = Vector2.Distance(lastEstimate.mapPosition, blended);
+                blended = delta <= positionDeadbandMeters
+                    ? lastEstimate.mapPosition
+                    : Vector2.Lerp(lastEstimate.mapPosition, blended, positionSmoothingFactor);
             }
 
             estimate = new BeaconLocalizationEstimate
