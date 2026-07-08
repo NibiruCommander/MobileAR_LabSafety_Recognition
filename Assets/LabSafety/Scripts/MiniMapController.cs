@@ -512,34 +512,38 @@ public class MiniMapController : MonoBehaviour
 
         Color routeColor = GetRouteColor();
         float width = expanded ? routeWidth : Mathf.Max(7f, routeWidth * 0.58f);
-        List<Vector2> routePoints = new List<Vector2>();
-        routePoints.Add(userPose != null
-            ? MapToUIPosition(userPose.CurrentMapPosition, surface)
-            : MapToUIPosition(navigation.CurrentPath[0].mapPosition, surface));
+        List<Vector2> mapRoutePoints = new List<Vector2>();
+        mapRoutePoints.Add(userPose != null
+            ? userPose.CurrentMapPosition
+            : navigation.CurrentPath[0].mapPosition);
 
-        for (int i = 1; i < navigation.CurrentPath.Count; i++)
+        for (int i = 0; i < navigation.CurrentPath.Count; i++)
         {
-            routePoints.Add(MapToUIPosition(navigation.CurrentPath[i].mapPosition, surface));
+            Vector2 nextPoint = navigation.CurrentPath[i].mapPosition;
+            if (Vector2.Distance(mapRoutePoints[mapRoutePoints.Count - 1], nextPoint) >= 0.05f)
+            {
+                mapRoutePoints.Add(nextPoint);
+            }
         }
 
-        List<Vector2> smoothPoints = SmoothRoutePoints(routePoints, expanded ? 3 : 2);
-        if (smoothPoints.Count <= 1)
+        List<Vector2> routePoints = BuildOrthogonalDisplayRoute(mapRoutePoints, surface);
+        if (routePoints.Count <= 1)
         {
             return;
         }
 
         Color shadow = new Color(0.08f, 0.12f, 0.18f, expanded ? 0.16f : 0.10f);
-        for (int i = 1; i < smoothPoints.Count; i++)
+        for (int i = 1; i < routePoints.Count; i++)
         {
-            DrawRouteSegment(surface, smoothPoints[i - 1], smoothPoints[i], shadow, width + (expanded ? 9f : 5f), "RouteShadow_" + i);
+            DrawRouteSegment(surface, routePoints[i - 1], routePoints[i], shadow, width + (expanded ? 9f : 5f), "RouteShadow_" + i);
         }
 
-        for (int i = 1; i < smoothPoints.Count; i++)
+        for (int i = 1; i < routePoints.Count; i++)
         {
-            DrawRouteSegment(surface, smoothPoints[i - 1], smoothPoints[i], routeColor, width, "RouteBand_" + i);
+            DrawRouteSegment(surface, routePoints[i - 1], routePoints[i], routeColor, width, "RouteBand_" + i);
         }
 
-        DrawRouteArrows(surface, smoothPoints, routeColor, expanded);
+        DrawRouteArrows(surface, routePoints, routeColor, expanded);
     }
 
     private void DrawRouteSegment(RectTransform surface, Vector2 from, Vector2 to, Color color, float width, string name)
@@ -552,30 +556,70 @@ public class MiniMapController : MonoBehaviour
         LabSafetyUIFactory.Line(surface, name, from, to, width, color);
     }
 
-    private static List<Vector2> SmoothRoutePoints(List<Vector2> points, int iterations)
+    private List<Vector2> BuildOrthogonalDisplayRoute(IReadOnlyList<Vector2> mapPoints, RectTransform surface)
+    {
+        List<Vector2> orthogonalMapPoints = new List<Vector2>();
+        if (mapPoints == null || mapPoints.Count == 0)
+        {
+            return orthogonalMapPoints;
+        }
+
+        orthogonalMapPoints.Add(mapPoints[0]);
+        for (int i = 1; i < mapPoints.Count; i++)
+        {
+            Vector2 from = orthogonalMapPoints[orthogonalMapPoints.Count - 1];
+            Vector2 to = mapPoints[i];
+            if (Mathf.Abs(from.x - to.x) > 0.01f && Mathf.Abs(from.y - to.y) > 0.01f)
+            {
+                orthogonalMapPoints.Add(new Vector2(from.x, to.y));
+            }
+
+            orthogonalMapPoints.Add(to);
+        }
+
+        List<Vector2> uiPoints = new List<Vector2>();
+        foreach (Vector2 point in RemoveRedundantDisplayPoints(orthogonalMapPoints))
+        {
+            uiPoints.Add(MapToUIPosition(point, surface));
+        }
+
+        return uiPoints;
+    }
+
+    private static List<Vector2> RemoveRedundantDisplayPoints(List<Vector2> points)
     {
         if (points == null || points.Count <= 2)
         {
             return points ?? new List<Vector2>();
         }
 
-        List<Vector2> current = new List<Vector2>(points);
-        for (int pass = 0; pass < Mathf.Max(0, iterations); pass++)
+        List<Vector2> result = new List<Vector2> { points[0] };
+        for (int i = 1; i < points.Count - 1; i++)
         {
-            List<Vector2> next = new List<Vector2> { current[0] };
-            for (int i = 0; i < current.Count - 1; i++)
+            Vector2 previous = result[result.Count - 1];
+            Vector2 current = points[i];
+            Vector2 next = points[i + 1];
+            if (Vector2.Distance(previous, current) < 0.01f)
             {
-                Vector2 a = current[i];
-                Vector2 b = current[i + 1];
-                next.Add(Vector2.Lerp(a, b, 0.25f));
-                next.Add(Vector2.Lerp(a, b, 0.75f));
+                continue;
             }
 
-            next.Add(current[current.Count - 1]);
-            current = next;
+            bool sameX = Mathf.Abs(previous.x - current.x) < 0.01f && Mathf.Abs(current.x - next.x) < 0.01f;
+            bool sameY = Mathf.Abs(previous.y - current.y) < 0.01f && Mathf.Abs(current.y - next.y) < 0.01f;
+            if (sameX || sameY)
+            {
+                continue;
+            }
+
+            result.Add(current);
         }
 
-        return current;
+        if (Vector2.Distance(result[result.Count - 1], points[points.Count - 1]) >= 0.01f)
+        {
+            result.Add(points[points.Count - 1]);
+        }
+
+        return result;
     }
 
     private void DrawRouteArrows(RectTransform surface, List<Vector2> points, Color routeColor, bool expanded)

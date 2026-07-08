@@ -130,6 +130,7 @@ public static class LabMapNavigationValidator
         }
 
         ValidateRightSideFacilityRoute(pathfinding, report);
+        ValidateFirstAidRouteUsesMiddleGap(pathfinding, mapData, report);
     }
 
     private static void ValidateRightSideFacilityRoute(PathfindingService pathfinding, LabMapNavigationValidationReport report)
@@ -146,6 +147,33 @@ public static class LabMapNavigationValidator
         Require(report, distance < 8f, $"Right-side beacon to fire_extinguisher_2 should be a nearby route, got {distance:0.0}m.");
         report.Pass(
             $"Right-side facility route: beacon area -> fire_extinguisher_2 in {distance:0.0}m.",
+            LabMapValidationCheckCategory.Route);
+    }
+
+    private static void ValidateFirstAidRouteUsesMiddleGap(PathfindingService pathfinding, LabMapData mapData, LabMapNavigationValidationReport report)
+    {
+        LabNode start = mapData.nodes.FirstOrDefault(node => node != null && node.id == "mock_center_area");
+        if (start == null)
+        {
+            report.Fail("Could not validate first-aid route because mock_center_area is missing.");
+            return;
+        }
+
+        if (!pathfinding.TryGetReachablePathToPoint(start.mapPosition, "first_aid_1", out List<LabNode> path, out EmergencyPoint target))
+        {
+            report.Fail("Center area could not route to first_aid_1.");
+            return;
+        }
+
+        float distance = pathfinding.CalculatePathDistance(path);
+        float highestY = path.Max(node => node.mapPosition.y);
+        Require(report, target != null && target.id == "first_aid_1", "Center area first-aid route selected the wrong target.");
+        Require(report, highestY < 13.1f,
+            $"Center-to-first-aid route should use the middle gap below the CNC lathe, but highest waypoint is y={highestY:0.0}m.");
+        Require(report, distance < 13f,
+            $"Center-to-first-aid route should be a direct indoor route, got {distance:0.0}m.");
+        report.Pass(
+            $"Center-to-first-aid route uses middle gap: {distance:0.0}m, max y {highestY:0.0}m.",
             LabMapValidationCheckCategory.Route);
     }
 
