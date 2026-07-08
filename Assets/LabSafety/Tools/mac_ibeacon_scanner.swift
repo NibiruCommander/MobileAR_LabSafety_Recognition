@@ -23,12 +23,13 @@ private struct BeaconReading {
 
 private final class MacIBeaconScanner: NSObject, CBCentralManagerDelegate {
     private var central: CBCentralManager!
+    private let bluetoothQueue = DispatchQueue(label: "lab-safety.mac-ibeacon-scanner")
     private var readingsByKey: [String: BeaconReading] = [:]
     private var lastPrint = Date.distantPast
 
     override init() {
         super.init()
-        central = CBCentralManager(delegate: self, queue: DispatchQueue.main)
+        central = CBCentralManager(delegate: self, queue: bluetoothQueue)
         printStatus("Mac BLE scanner starting.")
     }
 
@@ -164,5 +165,5 @@ private func escapeJson(_ value: String) -> String {
         .replacingOccurrences(of: "\r", with: " ")
 }
 
-_ = MacIBeaconScanner()
+private let scanner = MacIBeaconScanner()
 RunLoop.main.run()
