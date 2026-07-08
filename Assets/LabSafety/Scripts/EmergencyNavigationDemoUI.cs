@@ -492,7 +492,10 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             IsBeaconLocalizationSource(userPoseProvider.lastLocalizationSource) &&
             !string.IsNullOrWhiteSpace(beaconLocalizationBridge.lastEstimate.strongestBeaconId))
         {
-            confidenceText += $" · {LocalizationManager.T("localization.strongestBeacon")}: {beaconLocalizationBridge.lastEstimate.strongestBeaconId}";
+            string beaconName = !string.IsNullOrWhiteSpace(beaconLocalizationBridge.lastEstimate.strongestBeaconName)
+                ? beaconLocalizationBridge.lastEstimate.strongestBeaconName
+                : beaconLocalizationBridge.lastEstimate.strongestBeaconId;
+            confidenceText += $" · {LocalizationManager.T("localization.strongestBeacon")}: {beaconName}";
             if (beaconLocalizationBridge.lastEstimate.strongestRssi < 0f)
             {
                 confidenceText += $" {beaconLocalizationBridge.lastEstimate.strongestRssi:0} dBm";
