@@ -128,6 +128,25 @@ public static class LabMapNavigationValidator
             ValidateRouteFromStart(pathfinding, start, new[] { EmergencyPointType.FirstAidKit }, "first aid", report);
             ValidateSpecificFacilityRoutesFromStart(pathfinding, mapData, start, report);
         }
+
+        ValidateRightSideFacilityRoute(pathfinding, report);
+    }
+
+    private static void ValidateRightSideFacilityRoute(PathfindingService pathfinding, LabMapNavigationValidationReport report)
+    {
+        Vector2 rightSideBeaconPosition = new Vector2(18.4f, 12.1f);
+        if (!pathfinding.TryGetReachablePathToPoint(rightSideBeaconPosition, "fire_extinguisher_2", out List<LabNode> path, out EmergencyPoint target))
+        {
+            report.Fail("Right-side beacon position could not route to fire_extinguisher_2.");
+            return;
+        }
+
+        float distance = pathfinding.CalculatePathDistance(path);
+        Require(report, target != null && target.id == "fire_extinguisher_2", "Right-side facility route selected the wrong target.");
+        Require(report, distance < 8f, $"Right-side beacon to fire_extinguisher_2 should be a nearby route, got {distance:0.0}m.");
+        report.Pass(
+            $"Right-side facility route: beacon area -> fire_extinguisher_2 in {distance:0.0}m.",
+            LabMapValidationCheckCategory.Route);
     }
 
     private static void ValidateSpecificFacilityRoutesFromStart(PathfindingService pathfinding, LabMapData mapData, LabNode start, LabMapNavigationValidationReport report)

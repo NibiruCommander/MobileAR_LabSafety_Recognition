@@ -199,8 +199,8 @@ public class PathfindingService
         }
 
         bool[] walkable = BuildWalkabilityGrid(columns, rows, cellSize);
-        if (!TryFindNearestWalkableCell(startMapPosition, walkable, columns, rows, cellSize, out int startIndex) ||
-            !TryFindNearestWalkableCell(targetMapPosition, walkable, columns, rows, cellSize, out int targetIndex))
+        if (!TryFindNearestWalkableCell(startMapPosition, walkable, columns, rows, cellSize, out int startIndex, targetMapPosition) ||
+            !TryFindNearestWalkableCell(targetMapPosition, walkable, columns, rows, cellSize, out int targetIndex, startMapPosition))
         {
             return new List<LabNode>();
         }
@@ -224,6 +224,7 @@ public class PathfindingService
             points.Add(projectedTarget);
         }
         points = SimplifyPolyline(points, cellSize * 0.75f);
+        points = SmoothLineOfSightPath(points);
 
         List<LabNode> nodes = new List<LabNode>();
         for (int i = 0; i < points.Count; i++)
@@ -404,7 +405,8 @@ public class PathfindingService
                 continue;
             }
 
-            Vector2 half = obstacle.size * 0.5f + Vector2.one * clearance;
+            float obstacleClearance = GetObstacleClearance(obstacle, clearance);
+            Vector2 half = obstacle.size * 0.5f + Vector2.one * obstacleClearance;
             Vector2 delta = position - obstacle.center;
             if (Mathf.Abs(delta.x) <= half.x && Mathf.Abs(delta.y) <= half.y)
             {
@@ -421,6 +423,27 @@ public class PathfindingService
         }
 
         return true;
+    }
+
+    private static float GetObstacleClearance(MapObstacle obstacle, float defaultClearance)
+    {
+        if (obstacle == null)
+        {
+            return defaultClearance;
+        }
+
+        string type = obstacle.obstacleType ?? string.Empty;
+        if (type == "wall" || type == "wall_or_storage")
+        {
+            return Mathf.Min(defaultClearance, 0.08f);
+        }
+
+        if (type == "stair_or_platform" || type == "platform")
+        {
+            return Mathf.Min(defaultClearance, 0.12f);
+        }
+
+        return defaultClearance;
     }
 
     public bool TryProjectToNearestWalkablePosition(Vector2 mapPosition, out Vector2 walkablePosition)
@@ -515,6 +538,11 @@ public class PathfindingService
 
     private bool TryFindNearestWalkableCell(Vector2 mapPosition, bool[] walkable, int columns, int rows, float cellSize, out int index)
     {
+        return TryFindNearestWalkableCell(mapPosition, walkable, columns, rows, cellSize, out index, null);
+    }
+
+    private bool TryFindNearestWalkableCell(Vector2 mapPosition, bool[] walkable, int columns, int rows, float cellSize, out int index, Vector2? preferredFrom)
+    {
         Vector2 clamped = ClampToMap(mapPosition);
         int cx = Mathf.Clamp(Mathf.FloorToInt(clamped.x / cellSize), 0, columns - 1);
         int cy = Mathf.Clamp(Mathf.FloorToInt(clamped.y / cellSize), 0, rows - 1);
@@ -545,7 +573,13 @@ public class PathfindingService
                         continue;
                     }
 
-                    float distance = Vector2.Distance(clamped, CellCenter(candidate, columns, cellSize));
+                    Vector2 candidatePosition = CellCenter(candidate, columns, cellSize);
+                    float distance = Vector2.Distance(clamped, candidatePosition);
+                    if (preferredFrom.HasValue)
+                    {
+                        distance += Vector2.Distance(preferredFrom.Value, candidatePosition) * 0.08f;
+                    }
+
                     if (distance < bestDistance)
                     {
                         bestDistance = distance;
@@ -596,6 +630,52 @@ public class PathfindingService
 
         simplified.Add(points[points.Count - 1]);
         return simplified;
+    }
+
+    private List<Vector2> SmoothLineOfSightPath(List<Vector2> points)
+    {
+        if (points == null || points.Count <= 2)
+        {
+            return points ?? new List<Vector2>();
+        }
+
+        List<Vector2> smoothed = new List<Vector2> { points[0] };
+        int anchor = 0;
+        while (anchor < points.Count - 1)
+        {
+            int next = points.Count - 1;
+            while (next > anchor + 1 && !IsSegmentWalkable(points[anchor], points[next]))
+            {
+                next--;
+            }
+
+            smoothed.Add(points[next]);
+            anchor = next;
+        }
+
+        return smoothed;
+    }
+
+    private bool IsSegmentWalkable(Vector2 from, Vector2 to)
+    {
+        float distance = Vector2.Distance(from, to);
+        if (distance < 0.01f)
+        {
+            return IsMapPositionWalkable(from);
+        }
+
+        float step = Mathf.Max(0.08f, Mathf.Clamp(mapData.gridCellSize, 0.1f, 1f) * 0.5f);
+        int samples = Mathf.Max(2, Mathf.CeilToInt(distance / step));
+        for (int i = 0; i <= samples; i++)
+        {
+            Vector2 point = Vector2.Lerp(from, to, i / (float)samples);
+            if (!IsMapPositionWalkable(point))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private static List<int> ReconstructCellPath(int[] cameFrom, int current)

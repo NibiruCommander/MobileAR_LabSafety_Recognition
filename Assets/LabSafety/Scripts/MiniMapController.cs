@@ -11,7 +11,7 @@ public class MiniMapController : MonoBehaviour
     public GameObject expandedMapRoot;
     public RectTransform miniSurface;
     public RectTransform expandedSurface;
-    public float routeWidth = 10f;
+    public float routeWidth = 18f;
     public BeaconLocalizationBridge beaconLocalizationBridge;
 
     public event Action<IReadOnlyList<HazardPoint>> HazardsChanged;
@@ -511,51 +511,168 @@ public class MiniMapController : MonoBehaviour
         }
 
         Color routeColor = GetRouteColor();
-        float width = expanded ? routeWidth : Mathf.Max(5f, routeWidth * 0.72f);
-        Vector2 previous = userPose != null
+        float width = expanded ? routeWidth : Mathf.Max(7f, routeWidth * 0.58f);
+        List<Vector2> routePoints = new List<Vector2>();
+        routePoints.Add(userPose != null
             ? MapToUIPosition(userPose.CurrentMapPosition, surface)
-            : MapToUIPosition(navigation.CurrentPath[0].mapPosition, surface);
+            : MapToUIPosition(navigation.CurrentPath[0].mapPosition, surface));
 
         for (int i = 1; i < navigation.CurrentPath.Count; i++)
         {
-            Vector2 next = MapToUIPosition(navigation.CurrentPath[i].mapPosition, surface);
-            DrawRouteSegment(surface, previous, next, routeColor, width, i, expanded);
-            previous = next;
+            routePoints.Add(MapToUIPosition(navigation.CurrentPath[i].mapPosition, surface));
         }
+
+        List<Vector2> smoothPoints = SmoothRoutePoints(routePoints, expanded ? 3 : 2);
+        if (smoothPoints.Count <= 1)
+        {
+            return;
+        }
+
+        Color shadow = new Color(0.08f, 0.12f, 0.18f, expanded ? 0.16f : 0.10f);
+        for (int i = 1; i < smoothPoints.Count; i++)
+        {
+            DrawRouteSegment(surface, smoothPoints[i - 1], smoothPoints[i], shadow, width + (expanded ? 9f : 5f), "RouteShadow_" + i);
+        }
+
+        for (int i = 1; i < smoothPoints.Count; i++)
+        {
+            DrawRouteSegment(surface, smoothPoints[i - 1], smoothPoints[i], routeColor, width, "RouteBand_" + i);
+        }
+
+        DrawRouteArrows(surface, smoothPoints, routeColor, expanded);
     }
 
-    private void DrawRouteSegment(RectTransform surface, Vector2 from, Vector2 to, Color color, float width, int index, bool expanded)
+    private void DrawRouteSegment(RectTransform surface, Vector2 from, Vector2 to, Color color, float width, string name)
     {
         if (Vector2.Distance(from, to) < 2f)
         {
             return;
         }
 
-        LabSafetyUIFactory.Line(surface, "RouteSegment_" + index, from, to, width, color);
-        float arrowSize = expanded ? 20f : 13f;
-        float segmentLength = Vector2.Distance(from, to);
-        int arrowCount = expanded ? Mathf.Clamp(Mathf.FloorToInt(segmentLength / 92f), 1, 3) : 1;
-        for (int arrow = 0; arrow < arrowCount; arrow++)
+        LabSafetyUIFactory.Line(surface, name, from, to, width, color);
+    }
+
+    private static List<Vector2> SmoothRoutePoints(List<Vector2> points, int iterations)
+    {
+        if (points == null || points.Count <= 2)
         {
-            float t = arrowCount == 1 ? 0.58f : Mathf.Lerp(0.34f, 0.74f, arrow / (float)(arrowCount - 1));
-            CreateRouteArrow(surface, "RouteArrow_" + index + "_" + arrow, Vector2.Lerp(from, to, t), to - from, color, arrowSize);
+            return points ?? new List<Vector2>();
+        }
+
+        List<Vector2> current = new List<Vector2>(points);
+        for (int pass = 0; pass < Mathf.Max(0, iterations); pass++)
+        {
+            List<Vector2> next = new List<Vector2> { current[0] };
+            for (int i = 0; i < current.Count - 1; i++)
+            {
+                Vector2 a = current[i];
+                Vector2 b = current[i + 1];
+                next.Add(Vector2.Lerp(a, b, 0.25f));
+                next.Add(Vector2.Lerp(a, b, 0.75f));
+            }
+
+            next.Add(current[current.Count - 1]);
+            current = next;
+        }
+
+        return current;
+    }
+
+    private void DrawRouteArrows(RectTransform surface, List<Vector2> points, Color routeColor, bool expanded)
+    {
+        if (points == null || points.Count <= 1)
+        {
+            return;
+        }
+
+        float totalLength = CalculateUiPolylineLength(points);
+        if (totalLength < 28f)
+        {
+            return;
+        }
+
+        int arrowCount = expanded
+            ? Mathf.Clamp(Mathf.FloorToInt(totalLength / 150f), 1, 5)
+            : Mathf.Clamp(Mathf.FloorToInt(totalLength / 120f), 1, 3);
+        for (int i = 0; i < arrowCount; i++)
+        {
+            float distance = arrowCount == 1
+                ? totalLength * 0.55f
+                : Mathf.Lerp(totalLength * 0.22f, totalLength * 0.82f, i / (float)(arrowCount - 1));
+            if (TrySamplePolyline(points, distance, out Vector2 position, out Vector2 direction))
+            {
+                CreateRouteArrowSymbol(surface, "RouteArrow_" + i, position, direction, routeColor, expanded ? 24f : 15f);
+            }
         }
     }
 
-    private void CreateRouteArrow(RectTransform surface, string name, Vector2 position, Vector2 direction, Color color, float size)
+    private static float CalculateUiPolylineLength(IReadOnlyList<Vector2> points)
+    {
+        float total = 0f;
+        if (points == null)
+        {
+            return total;
+        }
+
+        for (int i = 1; i < points.Count; i++)
+        {
+            total += Vector2.Distance(points[i - 1], points[i]);
+        }
+
+        return total;
+    }
+
+    private static bool TrySamplePolyline(IReadOnlyList<Vector2> points, float distance, out Vector2 position, out Vector2 direction)
+    {
+        position = Vector2.zero;
+        direction = Vector2.right;
+        if (points == null || points.Count <= 1)
+        {
+            return false;
+        }
+
+        float remaining = Mathf.Max(0f, distance);
+        for (int i = 1; i < points.Count; i++)
+        {
+            Vector2 from = points[i - 1];
+            Vector2 to = points[i];
+            float segmentLength = Vector2.Distance(from, to);
+            if (segmentLength < 0.001f)
+            {
+                continue;
+            }
+
+            if (remaining <= segmentLength)
+            {
+                float t = remaining / segmentLength;
+                position = Vector2.Lerp(from, to, t);
+                direction = (to - from).normalized;
+                return true;
+            }
+
+            remaining -= segmentLength;
+        }
+
+        position = points[points.Count - 1];
+        direction = (points[points.Count - 1] - points[points.Count - 2]).normalized;
+        return direction.sqrMagnitude > 0.001f;
+    }
+
+    private void CreateRouteArrowSymbol(RectTransform surface, string name, Vector2 position, Vector2 direction, Color routeColor, float size)
     {
         if (direction.sqrMagnitude < 0.001f)
         {
             return;
         }
 
-        GameObject arrow = LabSafetyUIFactory.Panel(surface, name, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), color);
-        RectTransform rect = arrow.GetComponent<RectTransform>();
+        TMP_Text symbol = LabSafetyUIFactory.Text(surface, name, Mathf.RoundToInt(size), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), TextAlignmentOptions.Center, Color.white);
+        symbol.text = ">";
+        symbol.fontStyle = FontStyles.Bold;
+        symbol.enableWordWrapping = false;
+        RectTransform rect = symbol.rectTransform;
         rect.anchoredPosition = position;
-        rect.sizeDelta = new Vector2(size, size);
+        rect.sizeDelta = new Vector2(size * 1.4f, size * 1.4f);
         rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-        TMP_Text symbol = LabSafetyUIFactory.Text(arrow.transform, name + "Symbol", Mathf.RoundToInt(size * 0.64f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white);
-        symbol.text = "›";
     }
 
     private Color GetRouteColor()
