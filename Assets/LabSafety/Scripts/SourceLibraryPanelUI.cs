@@ -7,17 +7,20 @@ using UnityEngine.Video;
 
 public class SourceLibraryPanelUI : MonoBehaviour
 {
-    private static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.98f);
-    private static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 1f);
-    private static readonly Color TechBlue = new Color(0.02f, 0.36f, 0.68f, 1f);
-    private static readonly Color Gold = new Color(0.86f, 0.66f, 0.24f, 1f);
-    private static readonly Color CardWhite = new Color(0.94f, 0.97f, 1f, 1f);
-    private static readonly Color TextDark = new Color(0.04f, 0.08f, 0.13f, 1f);
+    private static readonly Color Navy = new Color(0.03f, 0.12f, 0.24f, 1f);
+    private static readonly Color DeepBlue = new Color(0.90f, 0.95f, 1f, 1f);
+    private static readonly Color TechBlue = new Color(0.12f, 0.44f, 0.86f, 1f);
+    private static readonly Color Gold = new Color(0.73f, 0.56f, 0.18f, 1f);
+    private static readonly Color CardWhite = new Color(1f, 1f, 1f, 0.98f);
+    private static readonly Color PageBackground = new Color(0.95f, 0.96f, 0.985f, 1f);
+    private static readonly Color TextDark = new Color(0.07f, 0.09f, 0.13f, 1f);
     private static Sprite roundedSprite;
 
     private GameObject root;
     private TMP_Text titleText;
     private Transform listContent;
+    private RectTransform listContentRect;
+    private ScrollRect sourceListScrollRect;
     private RawImage previewImage;
     private TMP_Text previewText;
     private Button previousButton;
@@ -37,26 +40,30 @@ public class SourceLibraryPanelUI : MonoBehaviour
             return;
         }
 
-        root = CreatePanel(parent, "SourceLibraryPanel", Vector2.zero, Vector2.one, Navy);
+        root = CreatePanel(parent, "SourceLibraryPanel", Vector2.zero, Vector2.one, PageBackground);
         root.SetActive(false);
 
-        titleText = CreateText(root.transform, "SourceLibraryTitle", 38, new Vector2(0.08f, 0.91f), new Vector2(0.78f, 0.98f), TextAlignmentOptions.Left, Color.white);
-        Button closeButton = CreateButton(root.transform, "SourceLibraryClose", "Close", 26, new Vector2(0.80f, 0.91f), new Vector2(0.94f, 0.97f), Gold, TextDark);
+        titleText = CreateText(root.transform, "SourceLibraryTitle", 46, new Vector2(0.08f, 0.91f), new Vector2(0.78f, 0.98f), TextAlignmentOptions.Left, TextDark);
+        titleText.fontStyle = FontStyles.Bold;
+        Button closeButton = CreateButton(root.transform, "SourceLibraryClose", "Close", 31, new Vector2(0.80f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, TechBlue);
         LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "common.close");
         closeButton.onClick.AddListener(Hide);
 
-        GameObject listPanel = CreatePanel(root.transform, "SourceListPanel", new Vector2(0.05f, 0.10f), new Vector2(0.35f, 0.88f), DeepBlue);
+        GameObject listPanel = CreatePanel(root.transform, "SourceListPanel", new Vector2(0.05f, 0.10f), new Vector2(0.35f, 0.88f), CardWhite);
+        AddSoftShadow(listPanel);
         BuildSourceList(listPanel.transform);
 
         GameObject previewPanel = CreatePanel(root.transform, "SourcePreviewPanel", new Vector2(0.38f, 0.10f), new Vector2(0.95f, 0.88f), CardWhite);
+        AddSoftShadow(previewPanel);
         previewImage = CreateRawImage(previewPanel.transform, "SourcePreviewImage", new Vector2(0.05f, 0.18f), new Vector2(0.95f, 0.92f));
-        previewText = CreateText(previewPanel.transform, "SourcePreviewText", 24, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.16f), TextAlignmentOptions.Center, TextDark);
+        previewText = CreateText(previewPanel.transform, "SourcePreviewText", 30, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.16f), TextAlignmentOptions.Center, TextDark);
+        previewText.fontStyle = FontStyles.Bold;
 
-        previousButton = CreateButton(previewPanel.transform, "SourcePrevious", "<", 28, new Vector2(0.05f, 0.02f), new Vector2(0.20f, 0.075f), Gold, TextDark);
+        previousButton = CreateButton(previewPanel.transform, "SourcePrevious", "<", 32, new Vector2(0.05f, 0.02f), new Vector2(0.20f, 0.08f), CardWhite, TechBlue);
         previousButton.onClick.AddListener(() => ChangePage(-1));
-        playPauseButton = CreateButton(previewPanel.transform, "SourcePlayPause", "Play", 26, new Vector2(0.32f, 0.02f), new Vector2(0.68f, 0.075f), TechBlue, Color.white);
+        playPauseButton = CreateButton(previewPanel.transform, "SourcePlayPause", "Play", 31, new Vector2(0.32f, 0.02f), new Vector2(0.68f, 0.08f), TechBlue, Color.white);
         playPauseButton.onClick.AddListener(ToggleVideoPlayback);
-        nextButton = CreateButton(previewPanel.transform, "SourceNext", ">", 28, new Vector2(0.80f, 0.02f), new Vector2(0.95f, 0.075f), Gold, TextDark);
+        nextButton = CreateButton(previewPanel.transform, "SourceNext", ">", 32, new Vector2(0.80f, 0.02f), new Vector2(0.95f, 0.08f), CardWhite, TechBlue);
         nextButton.onClick.AddListener(() => ChangePage(1));
 
         videoPlayer = root.AddComponent<VideoPlayer>();
@@ -114,19 +121,20 @@ public class SourceLibraryPanelUI : MonoBehaviour
 
         GameObject content = new GameObject("SourceListContent");
         content.transform.SetParent(viewport.transform, false);
-        RectTransform contentRect = content.AddComponent<RectTransform>();
-        contentRect.anchorMin = new Vector2(0f, 1f);
-        contentRect.anchorMax = new Vector2(1f, 1f);
-        contentRect.pivot = new Vector2(0.5f, 1f);
-        contentRect.sizeDelta = new Vector2(0f, 1200f);
+        listContentRect = content.AddComponent<RectTransform>();
+        listContentRect.anchorMin = new Vector2(0f, 1f);
+        listContentRect.anchorMax = new Vector2(1f, 1f);
+        listContentRect.pivot = new Vector2(0.5f, 1f);
+        listContentRect.sizeDelta = new Vector2(0f, 400f);
         listContent = content.transform;
 
-        ScrollRect scrollRect = parent.gameObject.AddComponent<ScrollRect>();
-        scrollRect.viewport = viewportRect;
-        scrollRect.content = contentRect;
-        scrollRect.horizontal = false;
-        scrollRect.vertical = true;
-        scrollRect.scrollSensitivity = 40f;
+        sourceListScrollRect = parent.gameObject.AddComponent<ScrollRect>();
+        sourceListScrollRect.viewport = viewportRect;
+        sourceListScrollRect.content = listContentRect;
+        sourceListScrollRect.horizontal = false;
+        sourceListScrollRect.vertical = true;
+        sourceListScrollRect.movementType = ScrollRect.MovementType.Clamped;
+        sourceListScrollRect.scrollSensitivity = 40f;
     }
 
     private void RebuildSourceButtons()
@@ -137,20 +145,56 @@ public class SourceLibraryPanelUI : MonoBehaviour
         }
 
         List<SourceAssetData> assets = GetSourceAssets();
+        RefreshSourceListContentHeight(Mathf.Max(1, assets.Count));
         if (assets.Count == 0)
         {
-            TMP_Text emptyText = CreateText(listContent, "NoSources", 24, new Vector2(0.05f, 0.84f), new Vector2(0.95f, 0.96f), TextAlignmentOptions.Center, CardWhite);
+            TMP_Text emptyText = CreateText(listContent, "NoSources", 24, new Vector2(0.05f, 1f), new Vector2(0.95f, 1f), TextAlignmentOptions.Center, TextDark);
+            RectTransform emptyRect = emptyText.GetComponent<RectTransform>();
+            emptyRect.pivot = new Vector2(0.5f, 1f);
+            emptyRect.anchoredPosition = new Vector2(0f, -28f);
+            emptyRect.sizeDelta = new Vector2(0f, 90f);
             emptyText.text = LocalizationManager.IsChinese ? "暂无可打开的原始资料。" : "No source assets available.";
             return;
         }
 
+        const float topPadding = 24f;
+        const float buttonHeight = 92f;
+        const float spacing = 18f;
         for (int i = 0; i < assets.Count; i++)
         {
             SourceAssetData asset = assets[i];
-            float top = 0.96f - i * 0.095f;
-            Button button = CreateButton(listContent, "SourceAsset" + i, GetSourceButtonLabel(asset), 20, new Vector2(0.04f, top - 0.075f), new Vector2(0.96f, top), TechBlue, Color.white);
+            Button button = CreateButton(listContent, "SourceAsset" + i, GetSourceButtonLabel(asset), 25, new Vector2(0f, 1f), new Vector2(1f, 1f), DeepBlue, TechBlue);
+            RectTransform rect = button.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.sizeDelta = new Vector2(-20f, buttonHeight);
+            rect.anchoredPosition = new Vector2(0f, -topPadding - i * (buttonHeight + spacing));
             button.onClick.AddListener(() => SelectAsset(asset));
         }
+
+        if (sourceListScrollRect != null)
+        {
+            sourceListScrollRect.verticalNormalizedPosition = 1f;
+        }
+    }
+
+    private void RefreshSourceListContentHeight(int itemCount)
+    {
+        if (listContentRect == null)
+        {
+            return;
+        }
+
+        const float topPadding = 24f;
+        const float bottomPadding = 24f;
+        const float buttonHeight = 92f;
+        const float spacing = 18f;
+        float viewportHeight = sourceListScrollRect != null && sourceListScrollRect.viewport != null
+            ? sourceListScrollRect.viewport.rect.height
+            : 1f;
+        float listHeight = topPadding + bottomPadding + itemCount * buttonHeight + Mathf.Max(0, itemCount - 1) * spacing;
+        listContentRect.sizeDelta = new Vector2(0f, Mathf.Max(viewportHeight + 1f, listHeight));
     }
 
     private List<SourceAssetData> GetSourceAssets()
@@ -415,12 +459,21 @@ public class SourceLibraryPanelUI : MonoBehaviour
         GameObject buttonObject = CreatePanel(parent, name, anchorMin, anchorMax, backgroundColor);
         Button button = buttonObject.AddComponent<Button>();
         button.targetGraphic = buttonObject.GetComponent<Image>();
+        ColorBlock colors = button.colors;
+        colors.normalColor = backgroundColor;
+        colors.highlightedColor = Color.Lerp(backgroundColor, Color.white, 0.08f);
+        colors.pressedColor = Color.Lerp(backgroundColor, Color.black, 0.08f);
+        colors.selectedColor = backgroundColor;
+        colors.disabledColor = new Color(0.78f, 0.80f, 0.84f, 0.75f);
+        button.colors = colors;
+        LabSafetyUIAnimator.AddPressFeedback(button);
         TMP_Text text = CreateText(buttonObject.transform, name + "Text", fontSize, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, textColor);
         text.text = label;
+        text.fontStyle = FontStyles.Bold;
         text.raycastTarget = false;
         RectTransform textRect = text.GetComponent<RectTransform>();
-        textRect.offsetMin = new Vector2(8f, 4f);
-        textRect.offsetMax = new Vector2(-8f, -4f);
+        textRect.offsetMin = new Vector2(6f, 3f);
+        textRect.offsetMax = new Vector2(-6f, -3f);
         return button;
     }
 
@@ -429,6 +482,7 @@ public class SourceLibraryPanelUI : MonoBehaviour
         GameObject textObject = new GameObject(name);
         textObject.transform.SetParent(parent, false);
         TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
+        LocalizationManager.ApplyCurrentFont(text);
         text.fontSize = fontSize;
         text.color = color;
         text.alignment = alignment;
@@ -441,6 +495,19 @@ public class SourceLibraryPanelUI : MonoBehaviour
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
         return text;
+    }
+
+    private static void AddSoftShadow(GameObject target)
+    {
+        if (target == null || target.GetComponent<Shadow>() != null)
+        {
+            return;
+        }
+
+        Shadow shadow = target.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0f, 0f, 0.12f);
+        shadow.effectDistance = new Vector2(0f, -7f);
+        shadow.useGraphicAlpha = true;
     }
 
     private static RawImage CreateRawImage(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)

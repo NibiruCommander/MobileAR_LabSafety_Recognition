@@ -16,7 +16,7 @@
   "vuforiaTargets": [],
   "sections": {
     "overviewEN": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。",
-    "overviewCN": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。；学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。；核心目标是避免旋转卷入、工件松动和丝锥折断。",
+    "overviewCN": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。；重点理解钻孔、攻丝、夹持、润滑和转速选择的关系。；核心目标是避免旋转卷入、工件松动和丝锥折断。",
     "risksEN": "旋转钻头或丝锥可能卷入头发、袖口或手套。; 工件未夹紧会旋转或甩出，造成打击伤。; 丝锥受力不均、转速不当或缺少润滑会折断。; 切屑锋利且可能发热，徒手清理容易割伤。",
     "risksCN": "旋转钻头或丝锥可能卷入头发、袖口或手套。；工件未夹紧会旋转或甩出，造成打击伤。；丝锥受力不均、转速不当或缺少润滑会折断。；切屑锋利且可能发热，徒手清理容易割伤。",
     "operationEN": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。; 选择合适钻头或丝锥，检查安装牢固并对准加工位置。; 钻孔或攻丝时保持工件固定，均匀进给，不强压。; 攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。; 结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
@@ -39,25 +39,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Tapping and Drilling Machine purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Tapping and Drilling Machine purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。",
+          "body": "Tapping and Drilling Machine is introduced by its purpose, operating boundary, and typical work scenarios.",
           "bodyCN": "用于钻孔和攻丝两类加工，通常需要根据材料、孔径和螺纹规格选择转速与进给。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。",
-          "bodyCN": "学生需要理解钻孔、攻丝、夹持、润滑和转速选择的关系。"
+          "body": "Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use.",
+          "bodyCN": "重点理解钻孔、攻丝、夹持、润滑和转速选择的关系。"
         },
         {
           "title": "Training Goal",
           "titleCN": "培训目标",
-          "body": "核心目标是避免旋转卷入、工件松动和丝锥折断。",
+          "body": "The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report.",
           "bodyCN": "核心目标是避免旋转卷入、工件松动和丝锥折断。"
         }
       ]
@@ -72,25 +72,25 @@
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "旋转钻头或丝锥可能卷入头发、袖口或手套。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "旋转钻头或丝锥可能卷入头发、袖口或手套。"
         },
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "工件未夹紧会旋转或甩出，造成打击伤。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "工件未夹紧会旋转或甩出，造成打击伤。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "丝锥受力不均、转速不当或缺少润滑会折断。",
+          "body": "Identify the key hazard for Tapping and Drilling Machine and control it before operation starts.",
           "bodyCN": "丝锥受力不均、转速不当或缺少润滑会折断。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "切屑锋利且可能发热，徒手清理容易割伤。",
+          "body": "Identify the key hazard for Tapping and Drilling Machine and control it before operation starts.",
           "bodyCN": "切屑锋利且可能发热，徒手清理容易割伤。"
         }
       ]
@@ -105,31 +105,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。",
+          "body": "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
           "bodyCN": "操作前确认工件材料、孔径、螺纹规格、夹持方式和推荐转速。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "选择合适钻头或丝锥，检查安装牢固并对准加工位置。",
+          "body": "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
           "bodyCN": "选择合适钻头或丝锥，检查安装牢固并对准加工位置。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "钻孔或攻丝时保持工件固定，均匀进给，不强压。",
+          "body": "Run a low-risk check or trial step before full operation whenever the task allows it.",
           "bodyCN": "钻孔或攻丝时保持工件固定，均匀进给，不强压。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。",
+          "body": "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
           "bodyCN": "攻丝过程中注意阻力变化，必要时退屑、润滑或停止确认。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "结束后停机，等待旋转停止，用刷子清理切屑并整理工具。",
+          "body": "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
           "bodyCN": "结束后停机，等待旋转停止，用刷子清理切屑并整理工具。"
         }
       ]
@@ -144,25 +144,25 @@
         {
           "title": "PPE / Clothing",
           "titleCN": "PPE与着装",
-          "body": "不得戴普通手套接近旋转部件，不得手持小工件加工。",
+          "body": "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
           "bodyCN": "不得戴普通手套接近旋转部件，不得手持小工件加工。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得超出转速表或老师指示的范围。",
+          "body": "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
           "bodyCN": "不得超出转速表或老师指示的范围。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得在设备旋转时调整夹具、清理切屑或测量。",
+          "body": "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
           "bodyCN": "不得在设备旋转时调整夹具、清理切屑或测量。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。",
+          "body": "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
           "bodyCN": "丝锥卡滞、偏斜或阻力异常时立即停止，不得强行继续。"
         }
       ]
@@ -177,25 +177,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。",
+          "body": "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
           "bodyCN": "工件松动、丝锥折断、钻头卡死或异常振动时立即停机。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "切屑缠绕时等待完全停止，用工具清理。",
+          "body": "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
           "bodyCN": "切屑缠绕时等待完全停止，用工具清理。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "割伤、夹伤或飞屑入眼时停止操作并进行急救报告。",
+          "body": "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
           "bodyCN": "割伤、夹伤或飞屑入眼时停止操作并进行急救报告。"
         },
         {
           "title": "Report / Preserve",
           "titleCN": "报告与保留现场",
-          "body": "电气异常或焦味时切断电源并通知负责人。",
+          "body": "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
           "bodyCN": "电气异常或焦味时切断电源并通知负责人。"
         }
       ]
@@ -211,5 +211,12 @@
       "pageImageResources": [],
       "assetType": "document"
     }
+  ],
+  "targetNames": [
+    "tapping_drilling_machine_001_front",
+    "tapping_drilling_machine_001_left",
+    "tapping_drilling_machine_001_up",
+    "tapping_drilling_machine_001_up2",
+    "tapping_drilling_machine_001_up3"
   ]
 }

@@ -47,6 +47,8 @@ public class LocalizedText : MonoBehaviour
         if (targetText != null && !string.IsNullOrWhiteSpace(localizationKey))
         {
             targetText.text = LocalizationManager.T(localizationKey);
+            LocalizationManager.ApplyCurrentFont(targetText);
+            targetText.fontStyle |= FontStyles.Bold;
         }
     }
 }

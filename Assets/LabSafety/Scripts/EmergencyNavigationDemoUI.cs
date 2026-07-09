@@ -224,16 +224,17 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         chromeRect.offsetMin = Vector2.zero;
         chromeRect.offsetMax = Vector2.zero;
 
-        Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 22, new Vector2(0.03f, 0.90f), new Vector2(0.20f, 0.96f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 28, new Vector2(0.03f, 0.90f), new Vector2(0.20f, 0.96f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         LabSafetyUIFactory.AddSoftShadow(home.gameObject, new Vector2(0f, -6f), 0.12f);
         home.onClick.AddListener(() => Hide(true));
-        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 18, new Vector2(0.68f, 0.90f), new Vector2(0.97f, 0.96f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 24, new Vector2(0.68f, 0.90f), new Vector2(0.97f, 0.96f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         LabSafetyUIFactory.AddSoftShadow(calibrate.gameObject, new Vector2(0f, -6f), 0.12f);
         calibrate.onClick.AddListener(groundRouteController.CalibrateAndStartPlacement);
 
         GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.12f, 0.80f), new Vector2(0.88f, 0.885f), LabSafetyUIFactory.CardWhite);
         LabSafetyUIFactory.AddSoftShadow(statusCard, new Vector2(0f, -8f), 0.13f);
-        statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 18, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
+        statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 26, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
+        statusText.fontStyle = FontStyles.Bold;
         BuildRouteGuidanceCard(navigationChromeRoot.transform);
 
         miniMapController.Initialize(mapData, userPoseProvider, navigationManager, facilityManager, beaconLocalizationBridge);
@@ -243,11 +244,11 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
 
         navigationActionsRoot = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "NavigationActions", new Vector2(0.78f, 0.42f), new Vector2(0.97f, 0.72f), LabSafetyUIFactory.CardWhite);
         LabSafetyUIFactory.AddSoftShadow(navigationActionsRoot, new Vector2(0f, -8f), 0.14f);
-        escapeRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 17, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.92f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        escapeRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EscapeRouteButton", "navigation.escape", 25, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.92f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         escapeRouteButton.onClick.AddListener(navigationManager.ToggleEscapeRoute);
-        extinguisherRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ExtinguisherRouteButton", "navigation.extinguisherRoute", 16, new Vector2(0.08f, 0.39f), new Vector2(0.92f, 0.62f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        extinguisherRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "ExtinguisherRouteButton", "navigation.extinguisherRoute", 24, new Vector2(0.08f, 0.39f), new Vector2(0.92f, 0.62f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         extinguisherRouteButton.onClick.AddListener(navigationManager.ToggleFireExtinguisherRoute);
-        emergencyKitRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EmergencyKitRouteButton", "navigation.emergencyKitRoute", 16, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.31f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        emergencyKitRouteButton = LabSafetyUIFactory.LocalizedButton(navigationActionsRoot.transform, "EmergencyKitRouteButton", "navigation.emergencyKitRoute", 24, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.31f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         emergencyKitRouteButton.onClick.AddListener(navigationManager.ToggleEmergencyKitRoute);
 
         facilityInfoPanel.Build(navigationChromeRoot.transform);
@@ -270,8 +271,10 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     {
         routeGuidanceRoot = LabSafetyUIFactory.Panel(parent, "RouteGuidanceCard", new Vector2(0.34f, 0.665f), new Vector2(0.76f, 0.775f), new Color(1f, 1f, 1f, 0.96f));
         LabSafetyUIFactory.AddSoftShadow(routeGuidanceRoot, new Vector2(0f, -8f), 0.13f);
-        routeGuidanceTitle = LabSafetyUIFactory.LocalizedTextElement(routeGuidanceRoot.transform, "RouteGuidanceTitle", "navigation.routeGuidance", 16, new Vector2(0.05f, 0.68f), new Vector2(0.95f, 0.92f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
-        routeGuidanceBody = LabSafetyUIFactory.Text(routeGuidanceRoot.transform, "RouteGuidanceBody", 21, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.66f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        routeGuidanceTitle = LabSafetyUIFactory.LocalizedTextElement(routeGuidanceRoot.transform, "RouteGuidanceTitle", "navigation.routeGuidance", 22, new Vector2(0.05f, 0.68f), new Vector2(0.95f, 0.92f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        routeGuidanceTitle.fontStyle = FontStyles.Bold;
+        routeGuidanceBody = LabSafetyUIFactory.Text(routeGuidanceRoot.transform, "RouteGuidanceBody", 28, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.68f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        routeGuidanceBody.fontStyle = FontStyles.Bold;
     }
 
     private void HandleExpandedMapVisibilityChanged(bool expanded)
@@ -294,16 +297,18 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     {
         locationSelectorRoot = LabSafetyUIFactory.Panel(parent, "ManualPositionSelector", new Vector2(0.03f, 0.45f), new Vector2(0.31f, 0.60f), LabSafetyUIFactory.CardWhite);
         LabSafetyUIFactory.AddSoftShadow(locationSelectorRoot, new Vector2(0f, -8f), 0.13f);
-        LabSafetyUIFactory.LocalizedTextElement(locationSelectorRoot.transform, "ManualPositionTitle", "navigation.mockLocation", 15, new Vector2(0.06f, 0.80f), new Vector2(0.94f, 0.94f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
-        locationSelectorText = LabSafetyUIFactory.Text(locationSelectorRoot.transform, "ManualPositionText", 17, new Vector2(0.06f, 0.58f), new Vector2(0.94f, 0.78f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        TMP_Text manualTitle = LabSafetyUIFactory.LocalizedTextElement(locationSelectorRoot.transform, "ManualPositionTitle", "navigation.mockLocation", 21, new Vector2(0.06f, 0.80f), new Vector2(0.94f, 0.94f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        manualTitle.fontStyle = FontStyles.Bold;
+        locationSelectorText = LabSafetyUIFactory.Text(locationSelectorRoot.transform, "ManualPositionText", 23, new Vector2(0.06f, 0.58f), new Vector2(0.94f, 0.78f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        locationSelectorText.fontStyle = FontStyles.Bold;
 
-        pickMapPositionButton = LabSafetyUIFactory.LocalizedButton(locationSelectorRoot.transform, "PickMapPositionButton", "navigation.pickOnMap", 13, new Vector2(0.06f, 0.34f), new Vector2(0.94f, 0.54f), LabSafetyUIFactory.TechBlue, Color.white);
+        pickMapPositionButton = LabSafetyUIFactory.LocalizedButton(locationSelectorRoot.transform, "PickMapPositionButton", "navigation.pickOnMap", 20, new Vector2(0.06f, 0.34f), new Vector2(0.94f, 0.54f), LabSafetyUIFactory.TechBlue, Color.white);
         pickMapPositionButton.onClick.AddListener(() => miniMapController?.OpenPositionPicker());
-        previousLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "PreviousMockLocationButton", "<", 18, new Vector2(0.06f, 0.08f), new Vector2(0.23f, 0.28f), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
+        previousLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "PreviousMockLocationButton", "<", 24, new Vector2(0.06f, 0.08f), new Vector2(0.23f, 0.28f), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
         previousLocationButton.onClick.AddListener(() => ApplyMockLocationOffset(-1));
-        nextLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "NextMockLocationButton", ">", 18, new Vector2(0.27f, 0.08f), new Vector2(0.44f, 0.28f), LabSafetyUIFactory.TechBlue, Color.white);
+        nextLocationButton = LabSafetyUIFactory.Button(locationSelectorRoot.transform, "NextMockLocationButton", ">", 24, new Vector2(0.27f, 0.08f), new Vector2(0.44f, 0.28f), LabSafetyUIFactory.TechBlue, Color.white);
         nextLocationButton.onClick.AddListener(() => ApplyMockLocationOffset(1));
-        rotateHeadingButton = LabSafetyUIFactory.LocalizedButton(locationSelectorRoot.transform, "RotateHeadingButton", "navigation.rotateHeading", 13, new Vector2(0.50f, 0.08f), new Vector2(0.94f, 0.28f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        rotateHeadingButton = LabSafetyUIFactory.LocalizedButton(locationSelectorRoot.transform, "RotateHeadingButton", "navigation.rotateHeading", 20, new Vector2(0.50f, 0.08f), new Vector2(0.94f, 0.28f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
         rotateHeadingButton.onClick.AddListener(() =>
         {
             userPoseProvider.SetDebugHeading(userPoseProvider.rawDeviceYawDegrees + 45f);
@@ -405,8 +410,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             groundStatus = LocalizationManager.T(groundRouteController.StatusLocalizationKey);
         }
 
-        string location = BuildPositionStatus();
-        statusText.text = navigationManager.StatusMessage + "\n" + groundStatus + (string.IsNullOrEmpty(location) ? string.Empty : "\n" + location);
+        string compactLocation = BuildCompactPositionStatus();
+        statusText.text = navigationManager.StatusMessage + "\n" + groundStatus + (string.IsNullOrEmpty(compactLocation) ? string.Empty : "\n" + compactLocation);
         directionMarkerUI?.Refresh();
         routeArrowUI?.Refresh();
         groundRouteController?.RefreshRoute();
@@ -464,9 +469,29 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         string nextDistance = $"{delta.magnitude:0.0} m";
 
         routeGuidanceBody.text =
-            $"{LocalizationManager.T("navigation.nextStep")}: {LocalizationManager.T(directionKey)} · {angle}\n" +
-            $"{LocalizationManager.T("navigation.nextWaypoint")}: {nextDistance} · {LocalizationManager.T("navigation.distance")}: {navigationManager.CurrentPathDistance:0.0} m" +
-            (string.IsNullOrWhiteSpace(targetName) ? string.Empty : $" · {LocalizationManager.T("navigation.target")}: {targetName}");
+            $"{LocalizationManager.T(directionKey)} · {angle} · {nextDistance}\n" +
+            $"{navigationManager.CurrentPathDistance:0.0} m" +
+            (string.IsNullOrWhiteSpace(targetName) ? string.Empty : $" · {targetName}");
+    }
+
+    private string BuildCompactPositionStatus()
+    {
+        if (userPoseProvider == null)
+        {
+            return string.Empty;
+        }
+
+        if (!userPoseProvider.HasLocalizedPosition)
+        {
+            return LocalizationManager.T("navigation.waitingLocalization");
+        }
+
+        if (userPoseProvider.CurrentNode != null)
+        {
+            return userPoseProvider.CurrentNode.DisplayName;
+        }
+
+        return LocalizationManager.T("navigation.position") + " OK";
     }
 
     private static string GetDirectionLocalizationKey(float relativeAngle)

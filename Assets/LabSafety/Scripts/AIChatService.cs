@@ -227,15 +227,15 @@ public class AIChatService : MonoBehaviour
 
         if (normalizedQuestion.Contains("风险") || normalizedQuestion.Contains("危险") || normalizedQuestion.Contains("risk"))
         {
-            return $"AI 安全导师 - {equipmentData.LocalizedDisplayName}\n主要风险：{equipmentData.LocalizedRiskDescription}\n\n范围：{scope}";
+            return $"AI 安全问答 - {equipmentData.LocalizedDisplayName}\n主要风险：{equipmentData.LocalizedRiskDescription}\n\n范围：{scope}";
         }
 
         if (normalizedQuestion.Contains("应急") || normalizedQuestion.Contains("事故") || normalizedQuestion.Contains("emergency"))
         {
-            return $"AI 安全导师 - {equipmentData.LocalizedDisplayName}\n应急处置：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
+            return $"AI 安全问答 - {equipmentData.LocalizedDisplayName}\n应急处置：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
         }
 
-        return $"AI 安全导师 - {equipmentData.LocalizedDisplayName}\n风险等级：{equipmentData.LocalizedRiskLevel}\n风险：{equipmentData.LocalizedRiskDescription}\n操作：{equipmentData.LocalizedOperationGuide}\n注意事项：{equipmentData.LocalizedPrecautions}\n应急：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
+        return $"AI 安全问答 - {equipmentData.LocalizedDisplayName}\n风险等级：{equipmentData.LocalizedRiskLevel}\n风险：{equipmentData.LocalizedRiskDescription}\n操作：{equipmentData.LocalizedOperationGuide}\n注意事项：{equipmentData.LocalizedPrecautions}\n应急：{equipmentData.LocalizedEmergencyResponse}\n\n范围：{scope}";
     }
 
     private static bool IsAmbiguousOtherEquipmentQuestion(string question)

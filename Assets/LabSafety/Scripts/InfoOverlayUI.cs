@@ -94,11 +94,7 @@ public class InfoOverlayUI : MonoBehaviour
         textObject.transform.SetParent(parent, false);
 
         Text text = textObject.AddComponent<Text>();
-        text.font = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Helvetica", "Verdana" }, fontSize);
-        if (text.font == null)
-        {
-            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        }
+        LocalizationManager.ApplyCurrentFont(text);
 
         text.fontSize = fontSize;
         text.color = Color.white;

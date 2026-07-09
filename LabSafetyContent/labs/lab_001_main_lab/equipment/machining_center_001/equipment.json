@@ -57,7 +57,7 @@
   ],
   "sections": {
     "overviewEN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。",
-    "overviewCN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。；学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。；核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。",
+    "overviewCN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。；重点理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。；核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。",
     "risksEN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。; 主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。; 程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。; 切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
     "risksCN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。；主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。；程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。；切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
     "operationEN": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。; 按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。; 对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。; 加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。; 结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
@@ -94,25 +94,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Machining Center purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Machining Center purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。",
+          "body": "Machining Center is introduced by its purpose, operating boundary, and typical work scenarios.",
           "bodyCN": "用于多轴铣削、钻孔和轮廓加工，适合需要较高精度和重复定位的工件。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。",
-          "bodyCN": "学生需要理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。"
+          "body": "Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use.",
+          "bodyCN": "重点理解开机、回零、装夹、对刀、程序确认和加工结束清理之间的顺序关系。"
         },
         {
           "title": "Training Goal",
           "titleCN": "培训目标",
-          "body": "核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。",
+          "body": "The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report.",
           "bodyCN": "核心学习目标不是直接独立加工，而是能识别危险区域、理解老师示范流程并知道异常时如何停机。"
         }
       ]
@@ -127,25 +127,25 @@
         {
           "title": "Rotating Parts",
           "titleCN": "旋转部件",
-          "body": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。",
+          "body": "Rotating spindles, tools, drills, or wheels can catch loose items and throw debris.",
           "bodyCN": "高速旋转刀具可能造成切割伤、飞屑伤眼和刀具断裂飞出。"
         },
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "主轴、刀库、工作台和夹具运动区域存在夹伤、碰撞和卷入风险。"
         },
         {
           "title": "Setup Error",
           "titleCN": "设置错误",
-          "body": "程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。",
+          "body": "Incorrect program, origin, tool, or parameter settings can cause collision, scrap, or equipment damage.",
           "bodyCN": "程序、坐标或对刀错误会导致撞刀、工件报废和设备损伤。"
         },
         {
           "title": "Dust / Debris",
           "titleCN": "粉尘与碎屑",
-          "body": "切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。",
+          "body": "Dust, chips, liquid, or debris can affect breathing, visibility, traction, and machine reliability.",
           "bodyCN": "切削液、油污和金属屑可能造成滑倒、割伤或皮肤刺激。"
         }
       ]
@@ -160,31 +160,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。",
+          "body": "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
           "bodyCN": "操作前确认设备周围无杂物，防护门、急停、气压/电源和切削液状态正常。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。",
+          "body": "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
           "bodyCN": "按开机流程启动系统，完成回零或原点确认，再检查工件装夹、刀具状态和程序文件。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。",
+          "body": "Run a low-risk check or trial step before full operation whenever the task allows it.",
           "bodyCN": "对刀和坐标设置必须按老师示范完成，运行前先进行空运行、单段或低速检查。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。",
+          "body": "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
           "bodyCN": "加工过程中保持防护门关闭，观察声音、振动、切屑和切削液状态，不用手接触运动部件。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。",
+          "body": "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
           "bodyCN": "结束后停止主轴，等待运动完全停止，清理切屑、擦拭工作区并按关机流程退出。"
         }
       ]
@@ -199,25 +199,25 @@
         {
           "title": "PPE / Clothing",
           "titleCN": "PPE与着装",
-          "body": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。",
+          "body": "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
           "bodyCN": "佩戴护目镜，长发、挂绳和宽松袖口必须收好。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。",
+          "body": "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
           "bodyCN": "不得绕过门锁、防护罩或急停保护，不得在主轴旋转时开门伸手。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。",
+          "body": "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
           "bodyCN": "未经确认不得修改程序、坐标、刀补、进给倍率或主轴转速。"
         },
         {
           "title": "After Stop",
           "titleCN": "停机后处理",
-          "body": "取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。",
+          "body": "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
           "bodyCN": "取放工件和清理切屑必须在设备停止后进行，并优先使用刷子或工具。"
         }
       ]
@@ -232,25 +232,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。",
+          "body": "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
           "bodyCN": "出现撞刀声、异常振动、刀具断裂、报警、烟味或切削液异常时立即按暂停或急停。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。",
+          "body": "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
           "bodyCN": "按下急停后不要立即复位，保持现场状态并通知老师或设备负责人。"
         },
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。",
+          "body": "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
           "bodyCN": "如果有人受伤，先确保设备停止和人员远离运动部件，再进行止血、冲洗或呼救。"
         },
         {
           "title": "Fire / Electrical",
           "titleCN": "火情与电气异常",
-          "body": "发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。",
+          "body": "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
           "bodyCN": "发生电气异味、冒烟或火花时切断电源并使用合适灭火器，禁止用水处理电气火情。"
         }
       ]

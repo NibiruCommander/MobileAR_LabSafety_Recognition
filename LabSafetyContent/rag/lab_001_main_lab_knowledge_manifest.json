@@ -48,8 +48,8 @@
       "knowledgeChunkCount": 7,
       "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -76,8 +76,8 @@
       "knowledgeChunkCount": 7,
       "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -90,8 +90,8 @@
       "knowledgeChunkCount": 7,
       "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -104,8 +104,8 @@
       "knowledgeChunkCount": 7,
       "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -118,8 +118,8 @@
       "knowledgeChunkCount": 7,
       "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -146,8 +146,8 @@
       "knowledgeChunkCount": 7,
       "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -160,8 +160,8 @@
       "knowledgeChunkCount": 7,
       "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     },
     {
@@ -174,8 +174,8 @@
       "knowledgeChunkCount": 7,
       "quizDraftCount": 5,
       "hasReviewedQuiz": false,
-      "hasVuforiaTargets": false,
-      "hasRecognitionImages": false,
+      "hasVuforiaTargets": true,
+      "hasRecognitionImages": true,
       "needsTeacherReview": true
     }
   ]

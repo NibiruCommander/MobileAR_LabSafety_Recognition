@@ -7,8 +7,8 @@
 - riskLevel: `medium`
 - quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
@@ -20,7 +20,7 @@
 ### Scope
 
 - 用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。
-- 学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。
+- 重点理解夹持、钻头选择、转速、进给和清屑之间的安全关系。
 - 台钻看似简单，但旋转钻头和未夹紧工件是主要危险。
 
 ### Main Risks

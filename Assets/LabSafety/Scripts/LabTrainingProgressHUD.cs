@@ -19,6 +19,8 @@ public class LabTrainingProgressHUD : MonoBehaviour
     private Text completionTitleText;
     private Text completionBodyText;
     private Text completionOkText;
+    private TMP_Text completionOkTmpText;
+    private RectTransform progressFillRect;
 
     public static LabTrainingProgressHUD CreateDefaultHUD()
     {
@@ -97,11 +99,13 @@ public class LabTrainingProgressHUD : MonoBehaviour
 
         if (titleText != null)
         {
+            LocalizationManager.ApplyCurrentFont(titleText);
             titleText.text = LocalizationManager.T("training.title");
         }
 
         if (progressText != null)
         {
+            LocalizationManager.ApplyCurrentFont(progressText);
             progressText.text = $"{Mathf.RoundToInt(progress * 100f)}%";
         }
 
@@ -112,24 +116,30 @@ public class LabTrainingProgressHUD : MonoBehaviour
 
         if (completionTitleText != null)
         {
+            LocalizationManager.ApplyCurrentFont(completionTitleText);
             completionTitleText.text = LocalizationManager.IsChinese ? "恭喜完成！" : "Congratulations!";
         }
         if (completionBodyText != null)
         {
+            LocalizationManager.ApplyCurrentFont(completionBodyText);
             completionBodyText.text = LocalizationManager.IsChinese
                 ? "全部实验室安全培训目标已完成。\n现在可以继续下一阶段培训。"
                 : "All lab safety training targets are complete.\nYou can now continue to the next training step.";
         }
         if (completionOkText != null)
         {
+            LocalizationManager.ApplyCurrentFont(completionOkText);
             completionOkText.text = LocalizationManager.IsChinese ? "确定" : "OK";
+        }
+        if (completionOkTmpText != null)
+        {
+            completionOkTmpText.text = LocalizationManager.IsChinese ? "确定" : "OK";
         }
 
         if (progressFillImage != null)
         {
-            RectTransform fillRect = progressFillImage.GetComponent<RectTransform>();
-            fillRect.anchorMax = new Vector2(Mathf.Clamp01(progress), 1f);
-            fillRect.offsetMax = Vector2.zero;
+            progressFillRect = progressFillImage.GetComponent<RectTransform>();
+            LabSafetyUIAnimator.AnimateFill(this, progressFillRect, progress, 0.24f);
         }
 
         if (progress >= 1f && requiredCount > 0)
@@ -144,41 +154,56 @@ public class LabTrainingProgressHUD : MonoBehaviour
 
     private void BuildUI(Transform canvasTransform)
     {
-        GameObject homeButtonObject = CreatePanel(canvasTransform, "HomeButton", new Vector2(0.03f, 0.89f), new Vector2(0.20f, 0.955f), new Color(0.86f, 0.66f, 0.24f, 1f));
+        GameObject homeButtonObject = LabSafetyUIFactory.Panel(canvasTransform, "HomeButton", new Vector2(0.03f, 0.89f), new Vector2(0.20f, 0.955f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(homeButtonObject, new Vector2(0f, -6f), 0.12f);
         homeButton = homeButtonObject.AddComponent<Button>();
         homeButton.targetGraphic = homeButtonObject.GetComponent<Image>();
-        homeButtonText = LabSafetyUIFactory.LocalizedTextElement(homeButtonObject.transform, "HomeButtonText", "common.home", 22, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, new Color(0.04f, 0.08f, 0.13f, 1f));
-        homeButtonText.rectTransform.offsetMin = new Vector2(10f, 6f);
-        homeButtonText.rectTransform.offsetMax = new Vector2(-10f, -6f);
+        LabSafetyUIAnimator.AddPressFeedback(homeButton);
+        ColorBlock homeColors = homeButton.colors;
+        homeColors.normalColor = LabSafetyUIFactory.CardWhite;
+        homeColors.highlightedColor = new Color(0.96f, 0.98f, 1f, 1f);
+        homeColors.pressedColor = new Color(0.90f, 0.95f, 1f, 1f);
+        homeColors.selectedColor = LabSafetyUIFactory.CardWhite;
+        homeButton.colors = homeColors;
+        homeButtonText = LabSafetyUIFactory.LocalizedTextElement(homeButtonObject.transform, "HomeButtonText", "common.home", 28, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, LabSafetyUIFactory.TechBlue);
+        homeButtonText.fontStyle = FontStyles.Bold;
+        homeButtonText.rectTransform.offsetMin = new Vector2(6f, 4f);
+        homeButtonText.rectTransform.offsetMax = new Vector2(-6f, -4f);
         homeButton.onClick.AddListener(ReturnHome);
 
-        GameObject root = CreatePanel(canvasTransform, "ProgressHUDPanel", new Vector2(0.62f, 0.90f), new Vector2(0.97f, 0.985f), new Color(0.015f, 0.055f, 0.13f, 0.94f));
+        GameObject root = LabSafetyUIFactory.Panel(canvasTransform, "ProgressHUDPanel", new Vector2(0.62f, 0.90f), new Vector2(0.97f, 0.985f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(root, new Vector2(0f, -6f), 0.12f);
 
-        titleText = CreateText(root.transform, "Title", 24, new Vector2(0.06f, 0.52f), new Vector2(0.62f, 0.92f), TextAnchor.MiddleLeft, Color.white);
-        progressText = CreateText(root.transform, "Progress", 24, new Vector2(0.64f, 0.52f), new Vector2(0.94f, 0.92f), TextAnchor.MiddleRight, new Color(1f, 0.88f, 0.48f, 1f));
+        titleText = CreateText(root.transform, "Title", 29, new Vector2(0.06f, 0.52f), new Vector2(0.62f, 0.92f), TextAnchor.MiddleLeft, LabSafetyUIFactory.TextDark);
+        titleText.fontStyle = FontStyle.Bold;
+        progressText = CreateText(root.transform, "Progress", 30, new Vector2(0.64f, 0.52f), new Vector2(0.94f, 0.92f), TextAnchor.MiddleRight, LabSafetyUIFactory.Gold);
+        progressText.fontStyle = FontStyle.Bold;
 
-        GameObject barBack = CreatePanel(root.transform, "BarBack", new Vector2(0.06f, 0.18f), new Vector2(0.94f, 0.36f), new Color(0.02f, 0.16f, 0.32f, 1f));
-        GameObject barFill = CreatePanel(barBack.transform, "BarFill", Vector2.zero, new Vector2(0.01f, 1f), new Color(0.12f, 0.68f, 0.42f, 1f));
+        GameObject barBack = LabSafetyUIFactory.Panel(root.transform, "BarBack", new Vector2(0.06f, 0.18f), new Vector2(0.94f, 0.36f), new Color(0.86f, 0.90f, 0.95f, 1f));
+        GameObject barFill = LabSafetyUIFactory.Panel(barBack.transform, "BarFill", Vector2.zero, new Vector2(0.01f, 1f), LabSafetyUIFactory.TechBlue);
         progressFillImage = barFill.GetComponent<Image>();
+        progressFillRect = barFill.GetComponent<RectTransform>();
 
         BuildCompletionPopup(canvasTransform);
     }
 
     private void BuildCompletionPopup(Transform canvasTransform)
     {
-        completionPopup = CreatePanel(canvasTransform, "TrainingCompletePopup", new Vector2(0.16f, 0.34f), new Vector2(0.84f, 0.66f), new Color(0.015f, 0.055f, 0.13f, 1f));
+        completionPopup = LabSafetyUIFactory.Panel(canvasTransform, "TrainingCompletePopup", new Vector2(0.16f, 0.34f), new Vector2(0.84f, 0.66f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(completionPopup, new Vector2(0f, -10f), 0.16f);
         completionPopupRect = completionPopup.GetComponent<RectTransform>();
 
-        completionTitleText = CreateText(completionPopup.transform, "CompleteTitle", 46, new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.86f), TextAnchor.MiddleCenter, new Color(1f, 0.88f, 0.48f, 1f));
+        completionTitleText = CreateText(completionPopup.transform, "CompleteTitle", 46, new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.86f), TextAnchor.MiddleCenter, LabSafetyUIFactory.Gold);
         completionTitleText.text = LocalizationManager.IsChinese ? "恭喜完成！" : "Congratulations!";
 
-        completionBodyText = CreateText(completionPopup.transform, "CompleteBody", 30, new Vector2(0.10f, 0.34f), new Vector2(0.90f, 0.60f), TextAnchor.MiddleCenter, Color.white);
+        completionBodyText = CreateText(completionPopup.transform, "CompleteBody", 30, new Vector2(0.10f, 0.34f), new Vector2(0.90f, 0.60f), TextAnchor.MiddleCenter, LabSafetyUIFactory.TextDark);
         completionBodyText.text = LocalizationManager.IsChinese
             ? "全部实验室安全培训目标已完成。\n现在可以继续下一阶段培训。"
             : "All lab safety training targets are complete.\nYou can now continue to the next training step.";
 
-        Button okButton = CreateButton(completionPopup.transform, "CompleteOKButton", LocalizationManager.IsChinese ? "确定" : "OK", 30, new Vector2(0.34f, 0.12f), new Vector2(0.66f, 0.26f), new Color(0.86f, 0.66f, 0.24f, 1f), new Color(0.04f, 0.08f, 0.13f, 1f));
+        Button okButton = LabSafetyUIFactory.Button(completionPopup.transform, "CompleteOKButton", LocalizationManager.IsChinese ? "确定" : "OK", 30, new Vector2(0.34f, 0.12f), new Vector2(0.66f, 0.26f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         completionOkText = okButton.GetComponentInChildren<Text>();
+        completionOkTmpText = okButton.GetComponentInChildren<TMP_Text>();
         okButton.onClick.AddListener(CloseCompletionPopup);
 
         completionPopup.SetActive(false);
@@ -267,11 +292,7 @@ public class LabTrainingProgressHUD : MonoBehaviour
         textObject.transform.SetParent(parent, false);
 
         Text text = textObject.AddComponent<Text>();
-        text.font = Font.CreateDynamicFontFromOSFont(new[] { "PingFang SC", "Noto Sans CJK SC", "Arial Unicode MS", "Helvetica", "Arial" }, fontSize);
-        if (text.font == null)
-        {
-            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        }
+        LocalizationManager.ApplyCurrentFont(text);
 
         text.fontSize = fontSize;
         text.color = color;

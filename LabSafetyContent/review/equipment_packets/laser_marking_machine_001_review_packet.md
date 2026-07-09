@@ -7,8 +7,8 @@
 - riskLevel: `high`
 - quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
@@ -21,7 +21,7 @@
 ### Scope
 
 - 用于在材料表面进行激光标记、刻印或编码。
-- 学生需要理解激光防护、焦距/平台设置、材料适配和排烟。
+- 重点理解激光防护、焦距/平台设置、材料适配和排烟。
 - 核心目标是防止眼部暴露、烟雾吸入和材料燃烧。
 
 ### Main Risks

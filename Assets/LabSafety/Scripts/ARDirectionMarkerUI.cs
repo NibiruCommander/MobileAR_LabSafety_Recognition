@@ -79,14 +79,15 @@ public class ARDirectionMarkerUI : MonoBehaviour
 
     private void CreateMarker(Transform parent, FacilityCategory type, string name, float y, Color color)
     {
-        Button button = LabSafetyUIFactory.Button(parent, name, string.Empty, 19, new Vector2(0.36f, y - 0.035f), new Vector2(0.64f, y + 0.035f), color, Color.white);
+        Button button = LabSafetyUIFactory.Button(parent, name, string.Empty, 26, new Vector2(0.34f, y - 0.04f), new Vector2(0.66f, y + 0.04f), color, Color.white);
         TMP_Text label = button.GetComponentInChildren<TMP_Text>();
         if (label != null && color == LabSafetyUIFactory.CardWhite)
         {
             label.color = LabSafetyUIFactory.TechBlue;
             label.enableAutoSizing = true;
-            label.fontSizeMin = 11f;
-            label.fontSizeMax = 19f;
+            label.fontStyle = FontStyles.Bold;
+            label.fontSizeMin = 18f;
+            label.fontSizeMax = 26f;
             label.overflowMode = TextOverflowModes.Ellipsis;
         }
         MarkerBinding binding = new MarkerBinding
@@ -151,8 +152,8 @@ public class ARDirectionMarkerUI : MonoBehaviour
         float routeDistance = route != null ? navigation.Pathfinding.CalculatePathDistance(route) : delta.magnitude;
 
         marker.facility = facility;
-        marker.rect.anchorMin = new Vector2(centerX - 0.12f, marker.y - 0.032f);
-        marker.rect.anchorMax = new Vector2(centerX + 0.12f, marker.y + 0.032f);
+        marker.rect.anchorMin = new Vector2(centerX - 0.145f, marker.y - 0.038f);
+        marker.rect.anchorMax = new Vector2(centerX + 0.145f, marker.y + 0.038f);
         marker.rect.offsetMin = Vector2.zero;
         marker.rect.offsetMax = Vector2.zero;
         marker.text.text = BuildMarkerText(facility, routeDistance, edge);

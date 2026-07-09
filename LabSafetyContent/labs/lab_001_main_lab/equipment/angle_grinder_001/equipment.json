@@ -7,7 +7,7 @@
   "riskLevel": "high",
   "sections": {
     "overviewEN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。",
-    "overviewCN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。；学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。；核心目标是防止砂轮爆裂、反弹、飞溅和触电。",
+    "overviewCN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。；重点理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。；核心目标是防止砂轮爆裂、反弹、飞溅和触电。",
     "risksEN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。; 反弹会让工具突然失控，造成割伤或打击伤。; 火花、粉尘和噪声会影响眼睛、呼吸和听力。; 电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
     "risksCN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。；反弹会让工具突然失控，造成割伤或打击伤。；火花、粉尘和噪声会影响眼睛、呼吸和听力。；电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
     "operationEN": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。; 确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。; 固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。; 双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。; 切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
@@ -27,25 +27,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Angle Grinder purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Angle Grinder purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。",
+          "body": "Used for cutting, grinding, rust removal, and edge finishing. Treat it as a high-risk handheld rotating tool.",
           "bodyCN": "用于切割、打磨、除锈或修整材料，是高风险手持旋转工具。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。",
-          "bodyCN": "学生需要理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。"
+          "body": "Focus on wheel selection, guard position, two-hand control, workpiece clamping, and body position.",
+          "bodyCN": "重点理解砂轮/磨片选择、护罩、双手握持、工件固定和站位。"
         },
         {
           "title": "Training Goal",
           "titleCN": "培训目标",
-          "body": "核心目标是防止砂轮爆裂、反弹、飞溅和触电。",
+          "body": "The core goal is to prevent wheel burst, kickback, flying debris, and electric shock.",
           "bodyCN": "核心目标是防止砂轮爆裂、反弹、飞溅和触电。"
         }
       ]
@@ -60,25 +60,25 @@
         {
           "title": "Rotating Parts",
           "titleCN": "旋转部件",
-          "body": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。",
+          "body": "A high-speed wheel or cutting disc can break and throw fragments toward the face or body.",
           "bodyCN": "高速砂轮或切割片破裂会飞出碎片，伤及眼面部和身体。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "反弹会让工具突然失控，造成割伤或打击伤。",
+          "body": "Kickback can make the tool suddenly move out of control, causing cuts or impact injuries.",
           "bodyCN": "反弹会让工具突然失控，造成割伤或打击伤。"
         },
         {
           "title": "Dust / Debris",
           "titleCN": "粉尘与碎屑",
-          "body": "火花、粉尘和噪声会影响眼睛、呼吸和听力。",
+          "body": "Sparks, dust, and noise can affect eyes, breathing, hearing, and nearby combustible materials.",
           "bodyCN": "火花、粉尘和噪声会影响眼睛、呼吸和听力。"
         },
         {
           "title": "Electrical Risk",
           "titleCN": "电气风险",
-          "body": "电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。",
+          "body": "Damaged cables, wet environments, wrong accessories, or loose plugs increase electrical and mechanical risk.",
           "bodyCN": "电缆、插头、潮湿环境或错误附件会增加触电和机械事故风险。"
         }
       ]
@@ -93,31 +93,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。",
+          "body": "Before use, check the guard, side handle, cable, plug, switch, and wheel condition.",
           "bodyCN": "使用前检查护罩、辅助手柄、电缆、插头、开关和砂轮状态。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。",
+          "body": "Confirm the wheel specification, maximum speed rating, and intended use. Do not use damaged or unknown accessories.",
           "bodyCN": "确认砂轮规格、最高转速和用途匹配，不使用破损或不明附件。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。",
+          "body": "Secure the workpiece, wear eye or face protection, hearing and respiratory protection, and remove flammable items nearby.",
           "bodyCN": "固定工件，佩戴护目/面屏、听力和呼吸防护，清理易燃物。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。",
+          "body": "Hold the tool with both hands, stand slightly behind the wheel plane, and let it run freely before contacting the workpiece.",
           "bodyCN": "双手握持，站在砂轮侧后方，启动后空转确认无异常再接触工件。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。",
+          "body": "Use a stable angle and light pressure. After finishing, wait until the wheel fully stops before putting the tool down.",
           "bodyCN": "切割或打磨时保持稳定角度和轻压，结束后等待砂轮完全停止再放下。"
         }
       ]
@@ -132,25 +132,25 @@
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。",
+          "body": "Do not remove the guard or side handle, and do not use wheels rated below the tool speed.",
           "bodyCN": "不得拆除护罩或辅助手柄，不得使用低于设备转速等级的砂轮。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得手持小工件切割，不得站在砂轮正前方。",
+          "body": "Do not cut small parts by hand or stand directly in front of the wheel plane.",
           "bodyCN": "不得手持小工件切割，不得站在砂轮正前方。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得用切割片侧面打磨或用错误方向强行推进。",
+          "body": "Do not grind with the side of a cutting disc or force the tool in the wrong direction.",
           "bodyCN": "不得用切割片侧面打磨或用错误方向强行推进。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得在潮湿、有易燃物或旁人靠近火花方向时操作。",
+          "body": "Do not operate in wet areas, near flammable materials, or when people are close to the spark direction.",
           "bodyCN": "不得在潮湿、有易燃物或旁人靠近火花方向时操作。"
         }
       ]
@@ -165,25 +165,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。",
+          "body": "If the wheel cracks, vibration becomes severe, kickback occurs, sparks look abnormal, or the cable is damaged, release the switch and step away.",
           "bodyCN": "出现砂轮裂纹、剧烈振动、反弹、火花异常或电缆损坏时立即松开开关并远离。"
         },
         {
           "title": "Emergency Action",
           "titleCN": "应急动作",
-          "body": "砂轮未停稳前不得触碰或放下工具。",
+          "body": "Do not touch or put down the tool until the wheel has completely stopped.",
           "bodyCN": "砂轮未停稳前不得触碰或放下工具。"
         },
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "发生割伤、飞溅入眼或疑似触电时立即停止并呼救。",
+          "body": "For cuts, eye injuries, or suspected electric shock, stop immediately and call for help.",
           "bodyCN": "发生割伤、飞溅入眼或疑似触电时立即停止并呼救。"
         },
         {
           "title": "Fire / Electrical",
           "titleCN": "火情与电气异常",
-          "body": "火花引燃材料时按消防流程处置，禁止冒险继续操作。",
+          "body": "If sparks ignite materials, follow the lab fire response procedure and do not continue operation.",
           "bodyCN": "火花引燃材料时按消防流程处置，禁止冒险继续操作。"
         }
       ]

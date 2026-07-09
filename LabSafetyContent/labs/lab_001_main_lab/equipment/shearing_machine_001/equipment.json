@@ -16,7 +16,7 @@
   "vuforiaTargets": [],
   "sections": {
     "overviewEN": "用于板材直线剪切，依靠压料和刀口完成材料分离。",
-    "overviewCN": "用于板材直线剪切，依靠压料和刀口完成材料分离。；学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。；核心学习目标是保持手远离剪切线并确认板材定位。",
+    "overviewCN": "用于板材直线剪切，依靠压料和刀口完成材料分离。；重点理解压料区、刀口区、后挡料和脚踏/控制系统的关系。；核心学习目标是保持手远离剪切线并确认板材定位。",
     "risksEN": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。; 板材边缘锋利，搬运和定位时可能割伤。; 压料机构和后挡料运动可能夹伤手。; 多人协作时口令不清会导致误踩、误启动或板材失控。",
     "risksCN": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。；板材边缘锋利，搬运和定位时可能割伤。；压料机构和后挡料运动可能夹伤手。；多人协作时口令不清会导致误踩、误启动或板材失控。",
     "operationEN": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。; 按尺寸设置挡料，确认板材放置平整并与剪切线对齐。; 手离开危险区后再启动剪切，必要时由一人统一口令。; 剪切过程中观察板材移动，不用手伸入刀口或压料区。; 结束后清理边角料和锋利废料，关闭设备并整理工作区。",
@@ -41,25 +41,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Shearing Machine purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Shearing Machine purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于板材直线剪切，依靠压料和刀口完成材料分离。",
+          "body": "Shearing Machine is introduced by its purpose, operating boundary, and typical work scenarios.",
           "bodyCN": "用于板材直线剪切，依靠压料和刀口完成材料分离。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。",
-          "bodyCN": "学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。"
+          "body": "Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use.",
+          "bodyCN": "重点理解压料区、刀口区、后挡料和脚踏/控制系统的关系。"
         },
         {
           "title": "Training Goal",
           "titleCN": "培训目标",
-          "body": "核心学习目标是保持手远离剪切线并确认板材定位。",
+          "body": "The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report.",
           "bodyCN": "核心学习目标是保持手远离剪切线并确认板材定位。"
         }
       ]
@@ -74,25 +74,25 @@
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "刀口闭合会造成严重剪切伤，手指不得靠近剪切线。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "板材边缘锋利，搬运和定位时可能割伤。",
+          "body": "Identify the key hazard for Shearing Machine and control it before operation starts.",
           "bodyCN": "板材边缘锋利，搬运和定位时可能割伤。"
         },
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "压料机构和后挡料运动可能夹伤手。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "压料机构和后挡料运动可能夹伤手。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "多人协作时口令不清会导致误踩、误启动或板材失控。",
+          "body": "Identify the key hazard for Shearing Machine and control it before operation starts.",
           "bodyCN": "多人协作时口令不清会导致误踩、误启动或板材失控。"
         }
       ]
@@ -107,31 +107,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。",
+          "body": "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
           "bodyCN": "操作前检查急停、护栏、脚踏/按钮、后挡料和刀口周围。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "按尺寸设置挡料，确认板材放置平整并与剪切线对齐。",
+          "body": "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
           "bodyCN": "按尺寸设置挡料，确认板材放置平整并与剪切线对齐。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "手离开危险区后再启动剪切，必要时由一人统一口令。",
+          "body": "Run a low-risk check or trial step before full operation whenever the task allows it.",
           "bodyCN": "手离开危险区后再启动剪切，必要时由一人统一口令。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "剪切过程中观察板材移动，不用手伸入刀口或压料区。",
+          "body": "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
           "bodyCN": "剪切过程中观察板材移动，不用手伸入刀口或压料区。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "结束后清理边角料和锋利废料，关闭设备并整理工作区。",
+          "body": "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
           "bodyCN": "结束后清理边角料和锋利废料，关闭设备并整理工作区。"
         }
       ]
@@ -146,25 +146,25 @@
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得绕过护栏或把手伸入压料、刀口区域。",
+          "body": "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
           "bodyCN": "不得绕过护栏或把手伸入压料、刀口区域。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得剪切超过设备能力或材料要求的板材。",
+          "body": "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
           "bodyCN": "不得剪切超过设备能力或材料要求的板材。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得在口令不清、人员站位不安全时启动。",
+          "body": "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
           "bodyCN": "不得在口令不清、人员站位不安全时启动。"
         },
         {
           "title": "PPE / Clothing",
           "titleCN": "PPE与着装",
-          "body": "搬运板材必须注意边缘锋利，必要时佩戴防割手套。",
+          "body": "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
           "bodyCN": "搬运板材必须注意边缘锋利，必要时佩戴防割手套。"
         }
       ]
@@ -179,25 +179,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "误启动、卡料、异常响声或板材偏移时立即停止。",
+          "body": "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
           "bodyCN": "误启动、卡料、异常响声或板材偏移时立即停止。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "夹伤或割伤时停止设备，保持现场并呼叫老师处理。",
+          "body": "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
           "bodyCN": "夹伤或割伤时停止设备，保持现场并呼叫老师处理。"
         },
         {
           "title": "Emergency Action",
           "titleCN": "应急动作",
-          "body": "卡料不得强行拉拽，应由负责人按设备流程释放。",
+          "body": "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
           "bodyCN": "卡料不得强行拉拽，应由负责人按设备流程释放。"
         },
         {
           "title": "Report / Preserve",
           "titleCN": "报告与保留现场",
-          "body": "电气或液压异常时切断电源并报告。",
+          "body": "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
           "bodyCN": "电气或液压异常时切断电源并报告。"
         }
       ]
@@ -247,5 +247,11 @@
       ],
       "assetType": "pdfPages"
     }
+  ],
+  "targetNames": [
+    "shearing_machine_001_face",
+    "shearing_machine_001_front",
+    "shearing_machine_001_left",
+    "shearing_machine_001_right"
   ]
 }

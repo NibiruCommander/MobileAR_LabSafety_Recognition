@@ -42,7 +42,7 @@
   ],
   "sections": {
     "overviewEN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。",
-    "overviewCN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。；学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。；核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。",
+    "overviewCN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。；重点理解自由打磨和固定角度打磨的站位、握持和关闭流程。；核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。",
     "risksEN": "砂带高速运动可卷入手指、头发、袖口或挂绳。; 工件未握稳会被带走、弹出或突然改变方向。; 粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。; 长时间打磨会产生热量，工件边缘可能烫手或割手。",
     "risksCN": "砂带高速运动可卷入手指、头发、袖口或挂绳。；工件未握稳会被带走、弹出或突然改变方向。；粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。；长时间打磨会产生热量，工件边缘可能烫手或割手。",
     "operationEN": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。; 开启设备后等待砂带稳定运行，再将工件平稳接触砂带。; 自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。; 固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。; 结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
@@ -72,25 +72,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Belt Sander purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Belt Sander purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。",
+          "body": "Used for surface sanding, chamfering, and fixed-angle finishing when material needs to be removed quickly.",
           "bodyCN": "用于工件表面打磨、倒角和固定角度修整，适合需要快速去除表面材料的操作。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。",
-          "bodyCN": "学生需要理解自由打磨和固定角度打磨的站位、握持和关闭流程。"
+          "body": "Focus on free sanding, fixed-angle sanding, stable stance, firm grip, and the correct shutdown sequence.",
+          "bodyCN": "重点理解自由打磨和固定角度打磨的站位、握持和关闭流程。"
         },
         {
           "title": "Training Goal",
           "titleCN": "培训目标",
-          "body": "核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。",
+          "body": "The core goal is to keep the workpiece stable, keep hands away from the belt direction, and control dust and debris.",
           "bodyCN": "核心目标是保持工件稳定、远离砂带运动方向并控制粉尘飞屑。"
         }
       ]
@@ -105,25 +105,25 @@
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "砂带高速运动可卷入手指、头发、袖口或挂绳。",
+          "body": "The moving belt can catch fingers, hair, sleeves, gloves, cords, or loose accessories.",
           "bodyCN": "砂带高速运动可卷入手指、头发、袖口或挂绳。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "工件未握稳会被带走、弹出或突然改变方向。",
+          "body": "An unstable workpiece can be pulled away, thrown out, or suddenly change direction.",
           "bodyCN": "工件未握稳会被带走、弹出或突然改变方向。"
         },
         {
           "title": "Dust / Debris",
           "titleCN": "粉尘与碎屑",
-          "body": "粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。",
+          "body": "Dust and chips can injure eyes, irritate breathing, and contaminate the work area.",
           "bodyCN": "粉尘和飞屑可能伤眼、刺激呼吸道或污染工作区。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "长时间打磨会产生热量，工件边缘可能烫手或割手。",
+          "body": "Long sanding generates heat, so workpiece edges may become hot or sharp.",
           "bodyCN": "长时间打磨会产生热量，工件边缘可能烫手或割手。"
         }
       ]
@@ -138,31 +138,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。",
+          "body": "Wear eye protection and inspect the sanding belt, worktable, angle guide, and surrounding clearance.",
           "bodyCN": "佩戴护目镜，检查砂带、工作台、角度调节器和周围空间。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "开启设备后等待砂带稳定运行，再将工件平稳接触砂带。",
+          "body": "Start the machine and wait for the belt to run steadily before touching the workpiece to the belt.",
           "bodyCN": "开启设备后等待砂带稳定运行，再将工件平稳接触砂带。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。",
+          "body": "For free sanding, stand to the side, hold the workpiece firmly with both hands, and use light pressure in short passes.",
           "bodyCN": "自由打磨时站在设备侧面，双手拿牢工件，轻压、短时、多次调整。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。",
+          "body": "For fixed-angle sanding, set and lock the angle first, then keep the workpiece flat against the table.",
           "bodyCN": "固定角度打磨前先调好角度并确认锁紧，工件贴合工作台。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "结束后关闭开关，等待砂带停止，再清理粉尘和工件。",
+          "body": "Turn the machine off, wait for the belt to stop, then clean dust and remove the workpiece.",
           "bodyCN": "结束后关闭开关，等待砂带停止，再清理粉尘和工件。"
         }
       ]
@@ -177,25 +177,25 @@
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得正对砂带站立，不得把手指靠近砂带接触区。",
+          "body": "Do not stand directly in front of the belt or place fingers near the contact zone.",
           "bodyCN": "不得正对砂带站立，不得把手指靠近砂带接触区。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得打磨过小、过薄或无法稳定握持的工件。",
+          "body": "Do not sand parts that are too small, too thin, or impossible to hold steadily.",
           "bodyCN": "不得打磨过小、过薄或无法稳定握持的工件。"
         },
         {
           "title": "PPE / Clothing",
           "titleCN": "PPE与着装",
-          "body": "不得戴松散手套、挂绳或宽松袖口操作。",
+          "body": "Do not wear loose gloves, hanging cords, jewelry, or wide sleeves near the belt.",
           "bodyCN": "不得戴松散手套、挂绳或宽松袖口操作。"
         },
         {
           "title": "Safety Rule",
           "titleCN": "安全要求",
-          "body": "出现砂带跑偏、异响或工件失控时立即关闭设备。",
+          "body": "If the belt drifts, makes unusual noise, or the workpiece becomes unstable, turn the machine off immediately.",
           "bodyCN": "出现砂带跑偏、异响或工件失控时立即关闭设备。"
         }
       ]
@@ -210,25 +210,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "工件被卷入或弹出时立即关闭电源并后退。",
+          "body": "If the workpiece is pulled in or thrown out, turn off power and step back.",
           "bodyCN": "工件被卷入或弹出时立即关闭电源并后退。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。",
+          "body": "Stop using the machine if the belt is damaged, drifting, smoking, or producing unusual odor.",
           "bodyCN": "砂带破损、跑偏、冒烟或异味时停止使用并通知负责人。"
         },
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。",
+          "body": "If dust enters the eyes, stop work, use the eyewash station, and report the incident.",
           "bodyCN": "粉尘进入眼睛时停止操作，用洗眼设施冲洗并报告。"
         },
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。",
+          "body": "For abrasions, cuts, or burns, move away from the machine and follow the first-aid procedure.",
           "bodyCN": "人员擦伤、割伤或烫伤时先远离设备，再按急救流程处理。"
         }
       ]

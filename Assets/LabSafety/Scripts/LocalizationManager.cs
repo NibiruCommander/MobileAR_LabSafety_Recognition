@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum AppLanguage
 {
@@ -14,6 +16,10 @@ public class LocalizationManager : MonoBehaviour
     private const string PlayerPrefsKey = "LabSafety.Language";
     private static LocalizationManager instance;
     private static TMP_FontAsset cjkFallbackFont;
+    private static TMP_FontAsset chineseTmpFont;
+    private static TMP_FontAsset englishTmpFont;
+    private static Font chineseUiFont;
+    private static Font englishUiFont;
 
     public static event Action LanguageChanged;
     public AppLanguage currentLanguage = AppLanguage.English;
@@ -212,6 +218,7 @@ public class LocalizationManager : MonoBehaviour
         PlayerPrefs.Save();
         EnsureCjkFontFallback();
         LanguageChanged?.Invoke();
+        ApplyCurrentFontToScene();
     }
 
     public static string T(string key)
@@ -234,6 +241,155 @@ public class LocalizationManager : MonoBehaviour
         return !string.IsNullOrWhiteSpace(english) ? english : chinese ?? string.Empty;
     }
 
+    public static void ApplyCurrentFont(TMP_Text text)
+    {
+        if (text == null)
+        {
+            return;
+        }
+
+        TMP_FontAsset fontAsset = GetCurrentTmpFont();
+        if (fontAsset != null)
+        {
+            text.font = fontAsset;
+        }
+    }
+
+    public static void ApplyCurrentFont(Text text)
+    {
+        if (text == null)
+        {
+            return;
+        }
+
+        Font font = GetCurrentUiFont();
+        if (font != null)
+        {
+            text.font = font;
+        }
+    }
+
+    public static void ApplyCurrentFontToScene()
+    {
+        foreach (TMP_Text text in FindObjectsOfType<TMP_Text>(true))
+        {
+            ApplyCurrentFont(text);
+        }
+
+        foreach (Text text in FindObjectsOfType<Text>(true))
+        {
+            ApplyCurrentFont(text);
+        }
+    }
+
+    private static TMP_FontAsset GetCurrentTmpFont()
+    {
+        EnsureInstance();
+        return IsChinese ? GetChineseTmpFont() : GetEnglishTmpFont();
+    }
+
+    private static Font GetCurrentUiFont()
+    {
+        EnsureInstance();
+        return IsChinese ? GetChineseUiFont() : GetEnglishUiFont();
+    }
+
+    private static TMP_FontAsset GetChineseTmpFont()
+    {
+        if (chineseTmpFont == null)
+        {
+            chineseTmpFont = CreateTmpFontAsset(GetChineseFontNames(), "LabSafety Songti TMP");
+        }
+
+        return chineseTmpFont;
+    }
+
+    private static TMP_FontAsset GetEnglishTmpFont()
+    {
+        if (englishTmpFont == null)
+        {
+            englishTmpFont = CreateTmpFontAsset(GetEnglishFontNames(), "LabSafety English TMP");
+        }
+
+        return englishTmpFont;
+    }
+
+    private static Font GetChineseUiFont()
+    {
+        if (chineseUiFont == null)
+        {
+            chineseUiFont = LoadBundledChineseFont();
+            if (chineseUiFont == null)
+            {
+                chineseUiFont = Font.CreateDynamicFontFromOSFont(GetChineseFontNames(), 32);
+            }
+        }
+
+        return chineseUiFont;
+    }
+
+    private static Font GetEnglishUiFont()
+    {
+        if (englishUiFont == null)
+        {
+            englishUiFont = Font.CreateDynamicFontFromOSFont(GetEnglishFontNames(), 32);
+        }
+
+        return englishUiFont;
+    }
+
+    private static TMP_FontAsset CreateTmpFontAsset(string[] fontNames, string assetName)
+    {
+        Font font = IsChinese ? LoadBundledChineseFont() : null;
+        if (font == null && IsChinese)
+        {
+            font = LoadChineseFontFromFile();
+        }
+
+        if (font == null)
+        {
+            font = Font.CreateDynamicFontFromOSFont(fontNames, 64);
+        }
+
+        if (font == null)
+        {
+            font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        }
+
+        if (font == null)
+        {
+            return TMP_Settings.defaultFontAsset;
+        }
+
+        try
+        {
+            TMP_FontAsset fontAsset = TMP_FontAsset.CreateFontAsset(font);
+            if (fontAsset == null)
+            {
+                return TMP_Settings.defaultFontAsset;
+            }
+
+            fontAsset.name = assetName;
+            fontAsset.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+            return fontAsset;
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"LabSafety font fallback: failed to create TMP font asset for {assetName}. {exception.Message}");
+            return TMP_Settings.defaultFontAsset;
+        }
+    }
+
+    private static string[] GetChineseFontNames()
+    {
+        return new[] { "Songti SC", "STSong", "SimSun", "NSimSun", "Songti TC", "Hiragino Sans GB", "PingFang SC" };
+    }
+
+    private static string[] GetEnglishFontNames()
+    {
+        return new[] { "Arial", "Times New Roman", "Times" };
+    }
+
     private static void EnsureCjkFontFallback()
     {
         if (cjkFallbackFont != null)
@@ -241,24 +397,47 @@ public class LocalizationManager : MonoBehaviour
             return;
         }
 
-        Font font = Resources.Load<Font>("Fonts/NotoSansSC-Variable");
-        if (font == null)
-        {
-            font = Font.CreateDynamicFontFromOSFont(
-                new[] { "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Arial Unicode MS" }, 32);
-        }
-
-        if (font == null)
-        {
-            return;
-        }
-
-        cjkFallbackFont = TMP_FontAsset.CreateFontAsset(font);
-        cjkFallbackFont.name = "LabSafety Runtime CJK Fallback";
+        cjkFallbackFont = CreateTmpFontAsset(GetChineseFontNames(), "LabSafety CJK Fallback");
         if (TMP_Settings.fallbackFontAssets != null && !TMP_Settings.fallbackFontAssets.Contains(cjkFallbackFont))
         {
             TMP_Settings.fallbackFontAssets.Add(cjkFallbackFont);
         }
+    }
+
+    private static Font LoadChineseFontFromFile()
+    {
+        string[] paths =
+        {
+            "/System/Library/Fonts/Supplemental/Songti.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc"
+        };
+
+        foreach (string path in paths)
+        {
+            if (!File.Exists(path))
+            {
+                continue;
+            }
+
+            Font font = new Font(path);
+            if (font != null)
+            {
+                return font;
+            }
+        }
+
+        return null;
+    }
+
+    private static Font LoadBundledChineseFont()
+    {
+        Font serifFont = Resources.Load<Font>("Fonts/NotoSerifCJKsc-Regular");
+        if (serifFont != null)
+        {
+            return serifFont;
+        }
+
+        return Resources.Load<Font>("Fonts/NotoSansSC-Variable");
     }
 
     private static LocalizedEntry E(string english, string chinese)

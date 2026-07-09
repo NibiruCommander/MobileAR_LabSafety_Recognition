@@ -16,7 +16,7 @@
   "vuforiaTargets": [],
   "sections": {
     "overviewEN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。",
-    "overviewCN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。；学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。；核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。",
+    "overviewCN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。；重点理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。；核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。",
     "risksEN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。; 滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。; 吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。; 电源线、软管和地面杂物可能造成绊倒。",
     "risksCN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。；滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。；吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。；电源线、软管和地面杂物可能造成绊倒。",
     "operationEN": "使用前检查电源线、软管、滤芯、集尘桶和连接口。; 确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。; 启动后观察吸力和异常噪声，保持软管顺畅不堵塞。; 使用过程中避免软管缠绕脚下或靠近运动部件。; 结束后关闭设备，清理集尘桶或滤芯并整理软管。",
@@ -42,25 +42,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Industrial Dust Collector / Vacuum purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Industrial Dust Collector / Vacuum purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。",
+          "body": "Industrial Dust Collector / Vacuum is introduced by its purpose, operating boundary, and typical work scenarios.",
           "bodyCN": "用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。",
-          "bodyCN": "学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。"
+          "body": "Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use.",
+          "bodyCN": "重点理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。"
         },
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。",
+          "body": "The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report.",
           "bodyCN": "核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。"
         }
       ]
@@ -75,25 +75,25 @@
         {
           "title": "Dust / Debris",
           "titleCN": "粉尘与碎屑",
-          "body": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。",
+          "body": "Dust, chips, liquid, or debris can affect breathing, visibility, traction, and machine reliability.",
           "bodyCN": "粉尘吸入会刺激呼吸道，部分材料粉尘可能有健康风险。"
         },
         {
           "title": "Dust / Debris",
           "titleCN": "粉尘与碎屑",
-          "body": "滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。",
+          "body": "Dust, chips, liquid, or debris can affect breathing, visibility, traction, and machine reliability.",
           "bodyCN": "滤芯堵塞或集尘桶过满会降低吸力并导致粉尘外泄。"
         },
         {
           "title": "Dust / Debris",
           "titleCN": "粉尘与碎屑",
-          "body": "吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。",
+          "body": "Dust, chips, liquid, or debris can affect breathing, visibility, traction, and machine reliability.",
           "bodyCN": "吸入火星、高温碎屑、液体或危险化学品可能引发设备损坏或火灾。"
         },
         {
           "title": "Electrical Risk",
           "titleCN": "电气风险",
-          "body": "电源线、软管和地面杂物可能造成绊倒。",
+          "body": "Electrical faults, damaged cables, or wet environments can create shock or fire risk.",
           "bodyCN": "电源线、软管和地面杂物可能造成绊倒。"
         }
       ]
@@ -108,31 +108,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "使用前检查电源线、软管、滤芯、集尘桶和连接口。",
+          "body": "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
           "bodyCN": "使用前检查电源线、软管、滤芯、集尘桶和连接口。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。",
+          "body": "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
           "bodyCN": "确认收集对象适合该设备，不吸入液体、高温火星或未知危险物。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "启动后观察吸力和异常噪声，保持软管顺畅不堵塞。",
+          "body": "Run a low-risk check or trial step before full operation whenever the task allows it.",
           "bodyCN": "启动后观察吸力和异常噪声，保持软管顺畅不堵塞。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "使用过程中避免软管缠绕脚下或靠近运动部件。",
+          "body": "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
           "bodyCN": "使用过程中避免软管缠绕脚下或靠近运动部件。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "结束后关闭设备，清理集尘桶或滤芯并整理软管。",
+          "body": "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
           "bodyCN": "结束后关闭设备，清理集尘桶或滤芯并整理软管。"
         }
       ]
@@ -147,25 +147,25 @@
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。",
+          "body": "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
           "bodyCN": "不得吸入可燃液体、强腐蚀物、火星或高温金属屑。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得在滤芯缺失、破损或桶满时继续使用。",
+          "body": "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
           "bodyCN": "不得在滤芯缺失、破损或桶满时继续使用。"
         },
         {
           "title": "PPE / Clothing",
           "titleCN": "PPE与着装",
-          "body": "清理粉尘时佩戴合适防护，避免二次扬尘。",
+          "body": "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
           "bodyCN": "清理粉尘时佩戴合适防护，避免二次扬尘。"
         },
         {
           "title": "After Stop",
           "titleCN": "停机后处理",
-          "body": "设备异常发热、异味或吸力明显下降时停止使用。",
+          "body": "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
           "bodyCN": "设备异常发热、异味或吸力明显下降时停止使用。"
         }
       ]
@@ -180,25 +180,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。",
+          "body": "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
           "bodyCN": "出现焦味、冒烟、异常噪声或吸入不明物时立即关闭电源。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "粉尘大量外泄时停止相关加工并通风清理。",
+          "body": "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
           "bodyCN": "粉尘大量外泄时停止相关加工并通风清理。"
         },
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "人员吸入不适或眼部刺激时离开现场并报告。",
+          "body": "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
           "bodyCN": "人员吸入不适或眼部刺激时离开现场并报告。"
         },
         {
           "title": "Emergency Action",
           "titleCN": "应急动作",
-          "body": "疑似火源时远离设备并按实验室消防流程处理。",
+          "body": "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
           "bodyCN": "疑似火源时远离设备并按实验室消防流程处理。"
         }
       ]
@@ -241,5 +241,10 @@
       "pageImageResources": [],
       "assetType": "video"
     }
+  ],
+  "targetNames": [
+    "dust_collector_001_front",
+    "dust_collector_001_left",
+    "dust_collector_001_right"
   ]
 }

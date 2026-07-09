@@ -4,14 +4,24 @@ using UnityEngine.UI;
 
 public static class LabSafetyUIFactory
 {
-    public static readonly Color Navy = new Color(0.015f, 0.055f, 0.13f, 0.94f);
-    public static readonly Color DeepBlue = new Color(0.02f, 0.16f, 0.32f, 0.96f);
-    public static readonly Color TechBlue = new Color(0.02f, 0.36f, 0.68f, 1f);
-    public static readonly Color Gold = new Color(0.86f, 0.66f, 0.24f, 1f);
-    public static readonly Color Green = new Color(0.08f, 0.55f, 0.32f, 1f);
-    public static readonly Color Red = new Color(0.72f, 0.18f, 0.18f, 1f);
-    public static readonly Color CardWhite = new Color(0.94f, 0.97f, 1f, 1f);
-    public static readonly Color TextDark = new Color(0.04f, 0.08f, 0.13f, 1f);
+    public const string BrandLogoResource = "Brand/HKUSTGZ_Logo";
+    public const string HomeHeroResource = "Brand/HomeHero";
+
+    public static readonly Color Navy = new Color(0.03f, 0.12f, 0.24f, 0.96f);
+    public static readonly Color DeepBlue = new Color(0.02f, 0.20f, 0.38f, 0.96f);
+    public static readonly Color TechBlue = new Color(0.12f, 0.44f, 0.86f, 1f);
+    public static readonly Color Gold = new Color(0.73f, 0.56f, 0.18f, 1f);
+    public static readonly Color Green = new Color(0.18f, 0.62f, 0.72f, 1f);
+    public static readonly Color Red = new Color(0.70f, 0.22f, 0.22f, 1f);
+    public static readonly Color AccentCyan = new Color(0.18f, 0.62f, 0.72f, 1f);
+    public static readonly Color SuccessBlue = new Color(0.83f, 0.93f, 0.97f, 1f);
+    public static readonly Color CardWhite = new Color(1f, 1f, 1f, 0.98f);
+    public static readonly Color PageBackground = new Color(0.95f, 0.96f, 0.985f, 1f);
+    public static readonly Color PaleBlue = new Color(0.90f, 0.95f, 1f, 1f);
+    public static readonly Color TextDark = new Color(0.07f, 0.09f, 0.13f, 1f);
+    public static readonly Color TextMuted = new Color(0.44f, 0.48f, 0.54f, 1f);
+
+    private static Sprite roundedSprite;
 
     public static GameObject Panel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
     {
@@ -19,6 +29,8 @@ public static class LabSafetyUIFactory
         panel.transform.SetParent(parent, false);
         Image image = panel.AddComponent<Image>();
         image.color = color;
+        image.sprite = RoundedSprite;
+        image.type = Image.Type.Sliced;
         RectTransform rect = panel.GetComponent<RectTransform>();
         rect.anchorMin = anchorMin;
         rect.anchorMax = anchorMax;
@@ -32,6 +44,7 @@ public static class LabSafetyUIFactory
         GameObject textObject = new GameObject(name);
         textObject.transform.SetParent(parent, false);
         TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
+        LocalizationManager.ApplyCurrentFont(text);
         text.fontSize = fontSize;
         text.color = color;
         text.alignment = alignment;
@@ -53,9 +66,12 @@ public static class LabSafetyUIFactory
         button.targetGraphic = root.GetComponent<Image>();
         TMP_Text text = Text(root.transform, name + "Text", fontSize, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, foreground);
         text.text = label;
+        text.fontStyle = FontStyles.Bold;
         RectTransform textRect = text.rectTransform;
-        textRect.offsetMin = new Vector2(10f, 6f);
-        textRect.offsetMax = new Vector2(-10f, -6f);
+        textRect.offsetMin = new Vector2(6f, 4f);
+        textRect.offsetMax = new Vector2(-6f, -4f);
+        ApplyButtonColors(button, background);
+        LabSafetyUIAnimator.AddPressFeedback(button);
         return button;
     }
 
@@ -86,5 +102,102 @@ public static class LabSafetyUIFactory
         rect.sizeDelta = new Vector2(Vector2.Distance(from, to), width);
         rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(to.y - from.y, to.x - from.x) * Mathf.Rad2Deg);
         return image;
+    }
+
+    public static void AddSoftShadow(GameObject target, Vector2 distance, float alpha = 0.16f)
+    {
+        if (target == null || target.GetComponent<Shadow>() != null)
+        {
+            return;
+        }
+
+        Shadow shadow = target.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0f, 0f, alpha);
+        shadow.effectDistance = distance;
+        shadow.useGraphicAlpha = true;
+    }
+
+    public static void ApplyButtonColors(Button button, Color background)
+    {
+        if (button == null) return;
+
+        ColorBlock colors = button.colors;
+        colors.normalColor = background;
+        colors.highlightedColor = Color.Lerp(background, Color.white, 0.08f);
+        colors.pressedColor = Color.Lerp(background, Color.black, 0.08f);
+        colors.selectedColor = background;
+        colors.disabledColor = new Color(0.78f, 0.80f, 0.84f, 0.85f);
+        button.colors = colors;
+    }
+
+    public static Sprite LoadBrandSprite(string resourcePath)
+    {
+        if (string.IsNullOrWhiteSpace(resourcePath))
+        {
+            return null;
+        }
+
+        return Resources.Load<Sprite>(resourcePath);
+    }
+
+    public static Image CreateImage(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color, Sprite sprite = null)
+    {
+        GameObject imageObject = new GameObject(name);
+        imageObject.transform.SetParent(parent, false);
+        Image image = imageObject.AddComponent<Image>();
+        image.color = color;
+        image.sprite = sprite;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+
+        RectTransform rect = imageObject.GetComponent<RectTransform>();
+        rect.anchorMin = anchorMin;
+        rect.anchorMax = anchorMax;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        return image;
+    }
+
+    private static Sprite RoundedSprite
+    {
+        get
+        {
+            if (roundedSprite != null)
+            {
+                return roundedSprite;
+            }
+
+            const int size = 96;
+            const int radius = 22;
+            Texture2D texture = new Texture2D(size, size, TextureFormat.ARGB32, false);
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    bool inside =
+                        IsInsideRoundedCorner(x, y, radius, radius, radius) &&
+                        IsInsideRoundedCorner(size - 1 - x, y, radius, radius, radius) &&
+                        IsInsideRoundedCorner(x, size - 1 - y, radius, radius, radius) &&
+                        IsInsideRoundedCorner(size - 1 - x, size - 1 - y, radius, radius, radius);
+                    texture.SetPixel(x, y, inside ? Color.white : Color.clear);
+                }
+            }
+
+            texture.Apply();
+            roundedSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
+            return roundedSprite;
+        }
+    }
+
+    private static bool IsInsideRoundedCorner(int x, int y, int radius, int centerX, int centerY)
+    {
+        if (x >= radius || y >= radius)
+        {
+            return true;
+        }
+
+        int dx = x - centerX;
+        int dy = y - centerY;
+        return dx * dx + dy * dy <= radius * radius;
     }
 }

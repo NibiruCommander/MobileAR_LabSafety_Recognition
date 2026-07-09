@@ -7,8 +7,8 @@
 - riskLevel: `medium`
 - quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
@@ -21,7 +21,7 @@
 ### Scope
 
 - 用于材料压切、成形或打样，依靠模具、压力和定位完成加工。
-- 学生需要理解开机、定位、模具/材料检查和关机流程。
+- 重点理解开机、定位、模具/材料检查和关机流程。
 - 核心目标是远离压合区域并避免误启动。
 
 ### Main Risks

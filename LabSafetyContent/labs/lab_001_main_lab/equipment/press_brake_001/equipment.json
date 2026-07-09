@@ -16,7 +16,7 @@
   "vuforiaTargets": [],
   "sections": {
     "overviewEN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。",
-    "overviewCN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。；学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。；重点是手部位置、板材支撑和启动口令。",
+    "overviewCN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。；重点理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。；重点是手部位置、板材支撑和启动口令。",
     "risksEN": "上下模闭合会造成严重夹伤或压伤。; 板材折弯过程中可能上翘或回弹，打到手臂或身体。; 后挡料运动和板材定位可能夹伤手指。; 模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
     "risksCN": "上下模闭合会造成严重夹伤或压伤。；板材折弯过程中可能上翘或回弹，打到手臂或身体。；后挡料运动和板材定位可能夹伤手指。；模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
     "operationEN": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。; 根据图纸或老师指令设置折弯参数和后挡料位置。; 放置板材时保持手离开模具闭合区，确认支撑稳定。; 启动折弯时观察板材上翘方向，不站在危险回弹路径上。; 完成后取出工件，检查角度，清理工作区并关闭设备。",
@@ -43,25 +43,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Press Brake purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Press Brake purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。",
+          "body": "Press Brake is introduced by its purpose, operating boundary, and typical work scenarios.",
           "bodyCN": "用于板材折弯成形，依靠上模、下模和后挡料控制角度与尺寸。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。",
-          "bodyCN": "学生需要理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。"
+          "body": "Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use.",
+          "bodyCN": "重点理解模具闭合区、脚踏/双手控制、后挡料和板材回弹。"
         },
         {
           "title": "Equipment Context",
           "titleCN": "设备认知",
-          "body": "重点是手部位置、板材支撑和启动口令。",
+          "body": "The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report.",
           "bodyCN": "重点是手部位置、板材支撑和启动口令。"
         }
       ]
@@ -76,25 +76,25 @@
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "上下模闭合会造成严重夹伤或压伤。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "上下模闭合会造成严重夹伤或压伤。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "板材折弯过程中可能上翘或回弹，打到手臂或身体。",
+          "body": "Identify the key hazard for Press Brake and control it before operation starts.",
           "bodyCN": "板材折弯过程中可能上翘或回弹，打到手臂或身体。"
         },
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "后挡料运动和板材定位可能夹伤手指。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "后挡料运动和板材定位可能夹伤手指。"
         },
         {
           "title": "Setup Error",
           "titleCN": "设置错误",
-          "body": "模具、参数或材料厚度不匹配会导致工件失控或设备损伤。",
+          "body": "Incorrect program, origin, tool, or parameter settings can cause collision, scrap, or equipment damage.",
           "bodyCN": "模具、参数或材料厚度不匹配会导致工件失控或设备损伤。"
         }
       ]
@@ -109,31 +109,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。",
+          "body": "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
           "bodyCN": "操作前检查急停、光栅/防护、脚踏、模具安装和材料规格。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "根据图纸或老师指令设置折弯参数和后挡料位置。",
+          "body": "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
           "bodyCN": "根据图纸或老师指令设置折弯参数和后挡料位置。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "放置板材时保持手离开模具闭合区，确认支撑稳定。",
+          "body": "Run a low-risk check or trial step before full operation whenever the task allows it.",
           "bodyCN": "放置板材时保持手离开模具闭合区，确认支撑稳定。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "启动折弯时观察板材上翘方向，不站在危险回弹路径上。",
+          "body": "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
           "bodyCN": "启动折弯时观察板材上翘方向，不站在危险回弹路径上。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "完成后取出工件，检查角度，清理工作区并关闭设备。",
+          "body": "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
           "bodyCN": "完成后取出工件，检查角度，清理工作区并关闭设备。"
         }
       ]
@@ -148,25 +148,25 @@
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得把手放在上下模之间，不得绕过光栅或防护。",
+          "body": "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
           "bodyCN": "不得把手放在上下模之间，不得绕过光栅或防护。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得独自调整模具或关键参数。",
+          "body": "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
           "bodyCN": "不得独自调整模具或关键参数。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "多人扶板时必须统一口令，未确认站位不得启动。",
+          "body": "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
           "bodyCN": "多人扶板时必须统一口令，未确认站位不得启动。"
         },
         {
           "title": "Authorization",
           "titleCN": "权限与确认",
-          "body": "材料厚度、模具或角度不确定时必须请老师确认。",
+          "body": "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
           "bodyCN": "材料厚度、模具或角度不确定时必须请老师确认。"
         }
       ]
@@ -181,25 +181,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "夹手、板材失控、模具异常或报警时立即急停。",
+          "body": "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
           "bodyCN": "夹手、板材失控、模具异常或报警时立即急停。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "急停后不要自行复位，应等待负责人检查。",
+          "body": "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
           "bodyCN": "急停后不要自行复位，应等待负责人检查。"
         },
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "人员受伤时保持设备停止，协助脱离危险并报告。",
+          "body": "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
           "bodyCN": "人员受伤时保持设备停止，协助脱离危险并报告。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "液压、电气或异味异常时切断电源并停止使用。",
+          "body": "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
           "bodyCN": "液压、电气或异味异常时切断电源并停止使用。"
         }
       ]
@@ -261,5 +261,11 @@
       "pageImageResources": [],
       "assetType": "video"
     }
+  ],
+  "targetNames": [
+    "press_brake_001_back",
+    "press_brake_001_face",
+    "press_brake_001_front",
+    "press_brake_001_up"
   ]
 }

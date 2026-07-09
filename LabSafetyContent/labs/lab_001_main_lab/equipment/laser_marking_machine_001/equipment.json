@@ -16,7 +16,7 @@
   "vuforiaTargets": [],
   "sections": {
     "overviewEN": "用于在材料表面进行激光标记、刻印或编码。",
-    "overviewCN": "用于在材料表面进行激光标记、刻印或编码。；学生需要理解激光防护、焦距/平台设置、材料适配和排烟。；核心目标是防止眼部暴露、烟雾吸入和材料燃烧。",
+    "overviewCN": "用于在材料表面进行激光标记、刻印或编码。；重点理解激光防护、焦距/平台设置、材料适配和排烟。；核心目标是防止眼部暴露、烟雾吸入和材料燃烧。",
     "risksEN": "激光直射或反射可能伤害眼睛和皮肤。; 不适配材料可能产生有毒烟雾、异味或燃烧。; 焦距、功率或速度设置错误会导致标记失败或材料过热。; 排烟不足会让烟雾聚集在操作区域。",
     "risksCN": "激光直射或反射可能伤害眼睛和皮肤。；不适配材料可能产生有毒烟雾、异味或燃烧。；焦距、功率或速度设置错误会导致标记失败或材料过热。；排烟不足会让烟雾聚集在操作区域。",
     "operationEN": "操作前检查防护罩、排烟、急停、平台和材料类型。; 放置材料并调整焦距，导入或确认刻印文件。; 先低功率或小范围测试，确认位置、尺寸和效果。; 加工时保持防护关闭，观察烟雾、火星和材料状态。; 结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
@@ -41,25 +41,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Laser Marking Machine purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Laser Marking Machine purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于在材料表面进行激光标记、刻印或编码。",
+          "body": "Laser Marking Machine is introduced by its purpose, operating boundary, and typical work scenarios.",
           "bodyCN": "用于在材料表面进行激光标记、刻印或编码。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解激光防护、焦距/平台设置、材料适配和排烟。",
-          "bodyCN": "学生需要理解激光防护、焦距/平台设置、材料适配和排烟。"
+          "body": "Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use.",
+          "bodyCN": "重点理解激光防护、焦距/平台设置、材料适配和排烟。"
         },
         {
           "title": "Training Goal",
           "titleCN": "培训目标",
-          "body": "核心目标是防止眼部暴露、烟雾吸入和材料燃烧。",
+          "body": "The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report.",
           "bodyCN": "核心目标是防止眼部暴露、烟雾吸入和材料燃烧。"
         }
       ]
@@ -74,25 +74,25 @@
         {
           "title": "Laser Exposure",
           "titleCN": "激光暴露",
-          "body": "激光直射或反射可能伤害眼睛和皮肤。",
+          "body": "Laser exposure can injure eyes and skin, and reflected light must be controlled before operation.",
           "bodyCN": "激光直射或反射可能伤害眼睛和皮肤。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "不适配材料可能产生有毒烟雾、异味或燃烧。",
+          "body": "Identify the key hazard for Laser Marking Machine and control it before operation starts.",
           "bodyCN": "不适配材料可能产生有毒烟雾、异味或燃烧。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "焦距、功率或速度设置错误会导致标记失败或材料过热。",
+          "body": "Identify the key hazard for Laser Marking Machine and control it before operation starts.",
           "bodyCN": "焦距、功率或速度设置错误会导致标记失败或材料过热。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "排烟不足会让烟雾聚集在操作区域。",
+          "body": "Identify the key hazard for Laser Marking Machine and control it before operation starts.",
           "bodyCN": "排烟不足会让烟雾聚集在操作区域。"
         }
       ]
@@ -107,31 +107,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "操作前检查防护罩、排烟、急停、平台和材料类型。",
+          "body": "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
           "bodyCN": "操作前检查防护罩、排烟、急停、平台和材料类型。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "放置材料并调整焦距，导入或确认刻印文件。",
+          "body": "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
           "bodyCN": "放置材料并调整焦距，导入或确认刻印文件。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "先低功率或小范围测试，确认位置、尺寸和效果。",
+          "body": "Run a low-risk check or trial step before full operation whenever the task allows it.",
           "bodyCN": "先低功率或小范围测试，确认位置、尺寸和效果。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "加工时保持防护关闭，观察烟雾、火星和材料状态。",
+          "body": "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
           "bodyCN": "加工时保持防护关闭，观察烟雾、火星和材料状态。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "结束后等待烟雾排出，取出材料并关闭激光和排烟系统。",
+          "body": "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
           "bodyCN": "结束后等待烟雾排出，取出材料并关闭激光和排烟系统。"
         }
       ]
@@ -146,25 +146,25 @@
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得直视激光光路，不得绕过防护罩或联锁。",
+          "body": "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
           "bodyCN": "不得直视激光光路，不得绕过防护罩或联锁。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得加工未知、含氯或可能产生有毒气体的材料。",
+          "body": "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
           "bodyCN": "不得加工未知、含氯或可能产生有毒气体的材料。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得在无人看管时运行激光。",
+          "body": "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
           "bodyCN": "不得在无人看管时运行激光。"
         },
         {
           "title": "After Stop",
           "titleCN": "停机后处理",
-          "body": "发现烟雾异常、火星或异味时立即停止。",
+          "body": "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
           "bodyCN": "发现烟雾异常、火星或异味时立即停止。"
         }
       ]
@@ -179,25 +179,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "出现火星、明火、烟雾异常或设备报警时立即停止激光。",
+          "body": "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
           "bodyCN": "出现火星、明火、烟雾异常或设备报警时立即停止激光。"
         },
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "小火源按实验室规定使用合适灭火器，人员保持安全距离。",
+          "body": "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
           "bodyCN": "小火源按实验室规定使用合适灭火器，人员保持安全距离。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "眼睛不适或疑似激光暴露时立即停止并报告。",
+          "body": "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
           "bodyCN": "眼睛不适或疑似激光暴露时立即停止并报告。"
         },
         {
           "title": "Report / Preserve",
           "titleCN": "报告与保留现场",
-          "body": "排烟或电气异常时切断设备并通知负责人。",
+          "body": "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
           "bodyCN": "排烟或电气异常时切断设备并通知负责人。"
         }
       ]
@@ -231,5 +231,11 @@
       "pageImageResources": [],
       "assetType": "document"
     }
+  ],
+  "targetNames": [
+    "laser_marking_machine_001_back",
+    "laser_marking_machine_001_face",
+    "laser_marking_machine_001_front",
+    "laser_marking_machine_001_left"
   ]
 }

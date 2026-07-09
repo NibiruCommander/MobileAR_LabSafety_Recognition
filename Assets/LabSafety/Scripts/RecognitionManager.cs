@@ -291,6 +291,12 @@ public class RecognitionManager : MonoBehaviour
 
     public void EnterARTrainingMode()
     {
+        if (SceneManager.GetActiveScene().name != LabSafetySceneFlow.ARSceneName)
+        {
+            LabSafetySceneFlow.LoadARTraining();
+            return;
+        }
+
         EnsureReferences();
         currentMode = LabSafetyAppMode.ARTraining;
         LabSafetySceneFlow.ClearPendingMode();
@@ -316,6 +322,12 @@ public class RecognitionManager : MonoBehaviour
 
     public void EnterEmergencyNavigationMode(LabHomeDashboardUI dashboard)
     {
+        if (SceneManager.GetActiveScene().name != LabSafetySceneFlow.ARSceneName)
+        {
+            LabSafetySceneFlow.LoadEmergencyNavigation();
+            return;
+        }
+
         EnsureReferences();
         currentMode = LabSafetyAppMode.EmergencyNavigation;
         LabSafetySceneFlow.ClearPendingMode();

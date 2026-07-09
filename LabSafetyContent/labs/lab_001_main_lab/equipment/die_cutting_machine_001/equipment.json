@@ -16,7 +16,7 @@
   "vuforiaTargets": [],
   "sections": {
     "overviewEN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。",
-    "overviewCN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。；学生需要理解开机、定位、模具/材料检查和关机流程。；核心目标是远离压合区域并避免误启动。",
+    "overviewCN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。；重点理解开机、定位、模具/材料检查和关机流程。；核心目标是远离压合区域并避免误启动。",
     "risksEN": "压合区域存在夹伤、压伤风险。; 刀模或材料边缘锋利，取放时可能割伤。; 压力、模具或材料不匹配会导致模具损坏或材料飞出。; 误触启动按钮可能造成手部进入危险区域时动作。",
     "risksCN": "压合区域存在夹伤、压伤风险。；刀模或材料边缘锋利，取放时可能割伤。；压力、模具或材料不匹配会导致模具损坏或材料飞出。；误触启动按钮可能造成手部进入危险区域时动作。",
     "operationEN": "开机前检查急停、防护、工作台、刀模和材料位置。; 确认模具安装牢固，材料平整放置并完成定位。; 启动前双手离开压合区，观察设备动作是否平稳。; 加工后等待机构复位，再取出材料和废料。; 结束后按关机流程关闭并清理刀模、边角料和工作台。",
@@ -41,25 +41,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Die Cutting Machine purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Die Cutting Machine purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。",
+          "body": "Die Cutting Machine is introduced by its purpose, operating boundary, and typical work scenarios.",
           "bodyCN": "用于材料压切、成形或打样，依靠模具、压力和定位完成加工。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解开机、定位、模具/材料检查和关机流程。",
-          "bodyCN": "学生需要理解开机、定位、模具/材料检查和关机流程。"
+          "body": "Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use.",
+          "bodyCN": "重点理解开机、定位、模具/材料检查和关机流程。"
         },
         {
           "title": "Training Goal",
           "titleCN": "培训目标",
-          "body": "核心目标是远离压合区域并避免误启动。",
+          "body": "The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report.",
           "bodyCN": "核心目标是远离压合区域并避免误启动。"
         }
       ]
@@ -74,25 +74,25 @@
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "压合区域存在夹伤、压伤风险。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "压合区域存在夹伤、压伤风险。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "刀模或材料边缘锋利，取放时可能割伤。",
+          "body": "Identify the key hazard for Die Cutting Machine and control it before operation starts.",
           "bodyCN": "刀模或材料边缘锋利，取放时可能割伤。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "压力、模具或材料不匹配会导致模具损坏或材料飞出。",
+          "body": "Identify the key hazard for Die Cutting Machine and control it before operation starts.",
           "bodyCN": "压力、模具或材料不匹配会导致模具损坏或材料飞出。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "误触启动按钮可能造成手部进入危险区域时动作。",
+          "body": "Identify the key hazard for Die Cutting Machine and control it before operation starts.",
           "bodyCN": "误触启动按钮可能造成手部进入危险区域时动作。"
         }
       ]
@@ -107,31 +107,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "开机前检查急停、防护、工作台、刀模和材料位置。",
+          "body": "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
           "bodyCN": "开机前检查急停、防护、工作台、刀模和材料位置。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "确认模具安装牢固，材料平整放置并完成定位。",
+          "body": "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
           "bodyCN": "确认模具安装牢固，材料平整放置并完成定位。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "启动前双手离开压合区，观察设备动作是否平稳。",
+          "body": "Run a low-risk check or trial step before full operation whenever the task allows it.",
           "bodyCN": "启动前双手离开压合区，观察设备动作是否平稳。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "加工后等待机构复位，再取出材料和废料。",
+          "body": "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
           "bodyCN": "加工后等待机构复位，再取出材料和废料。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "结束后按关机流程关闭并清理刀模、边角料和工作台。",
+          "body": "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
           "bodyCN": "结束后按关机流程关闭并清理刀模、边角料和工作台。"
         }
       ]
@@ -146,25 +146,25 @@
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得把手伸入压合区或在设备动作时调整材料。",
+          "body": "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
           "bodyCN": "不得把手伸入压合区或在设备动作时调整材料。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得使用破损刀模或不适配材料。",
+          "body": "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
           "bodyCN": "不得使用破损刀模或不适配材料。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得绕过双手/防护/急停等安全装置。",
+          "body": "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
           "bodyCN": "不得绕过双手/防护/急停等安全装置。"
         },
         {
           "title": "Authorization",
           "titleCN": "权限与确认",
-          "body": "清理废料前必须确认设备停止并复位。",
+          "body": "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
           "bodyCN": "清理废料前必须确认设备停止并复位。"
         }
       ]
@@ -179,25 +179,25 @@
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。",
+          "body": "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
           "bodyCN": "材料卡住、模具错位、异常声响或人员夹伤时立即急停。"
         },
         {
           "title": "Emergency Action",
           "titleCN": "应急动作",
-          "body": "卡料不得强拉，应由负责人确认释放方式。",
+          "body": "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
           "bodyCN": "卡料不得强拉，应由负责人确认释放方式。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "割伤或压伤时停止设备并进行急救报告。",
+          "body": "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
           "bodyCN": "割伤或压伤时停止设备并进行急救报告。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "电气异常或焦味时切断电源并停止使用。",
+          "body": "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
           "bodyCN": "电气异常或焦味时切断电源并停止使用。"
         }
       ]
@@ -238,5 +238,11 @@
       "pageImageResources": [],
       "assetType": "document"
     }
+  ],
+  "targetNames": [
+    "die_cutting_machine_001_face",
+    "die_cutting_machine_001_face2",
+    "die_cutting_machine_001_front",
+    "die_cutting_machine_001_left"
   ]
 }

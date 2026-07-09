@@ -50,6 +50,13 @@ Recordings/
 *.downloading
 *.baiduyun.p.downloading
 
+# Local document/archive byproducts
+*.zip
+*.7z
+*.rar
+.~_*
+~$*
+
 # Raw teacher material inbox can be large. Commit processed Markdown/JSON
 # content first, then selectively add final source files with Git LFS.
 LabSafetyContent/inbox/raw_teacher_materials_2026_06_26/**

@@ -47,7 +47,7 @@
   ],
   "sections": {
     "overviewEN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。",
-    "overviewCN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。；学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。；学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。",
+    "overviewCN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。；重点掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。；学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。",
     "risksEN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。; 吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。; 原点、分中或对刀错误会让刀具切入错误位置。; 粉尘、噪声和碎屑会影响呼吸、听力和视线。",
     "risksCN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。；吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。；原点、分中或对刀错误会让刀具切入错误位置。；粉尘、噪声和碎屑会影响呼吸、听力和视线。",
     "operationEN": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。; 根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。; 换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。; 程序加载后先预览路径，确认加工范围不会越界，再低速试运行。; 加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
@@ -87,25 +87,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the CNC Engraving Machine purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the CNC Engraving Machine purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。",
+          "body": "Used for engraving, slotting, and contour machining; stability depends on program, tool, coordinates, and vacuum or clamping.",
           "bodyCN": "用于材料雕刻、开槽和轮廓加工，通常依赖程序、刀具、坐标和吸附/夹持共同保证加工稳定。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。",
-          "bodyCN": "学生需要掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。"
+          "body": "Focus on startup and shutdown, warm-up, program loading, tool change, tool setting, centering, and work origin.",
+          "bodyCN": "重点掌握开关机、暖机、程序加载、换刀、对刀、分中和原点设置的作用。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。",
+          "body": "The learning focus is to understand why each step is required instead of treating machining as simply pressing Start.",
           "bodyCN": "学习重点是理解每一步为什么要做，避免把程序运行当成单纯点击开始。"
         }
       ]
@@ -120,25 +120,25 @@
         {
           "title": "Rotating Parts",
           "titleCN": "旋转部件",
-          "body": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。",
+          "body": "A high-speed spindle can cause cuts, flying chips, tool breakage, and workpiece ejection.",
           "bodyCN": "刀具高速旋转可能造成割伤、飞屑、刀具断裂和工件弹出。"
         },
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。",
+          "body": "Weak vacuum or clamping can let the workpiece move, leading to tool collision or failed machining.",
           "bodyCN": "吸盘或夹持不稳会导致工件移动，进而引发撞刀或加工失败。"
         },
         {
           "title": "Rotating Parts",
           "titleCN": "旋转部件",
-          "body": "原点、分中或对刀错误会让刀具切入错误位置。",
+          "body": "Wrong origin, centering, or tool setting can drive the tool into the wrong position.",
           "bodyCN": "原点、分中或对刀错误会让刀具切入错误位置。"
         },
         {
           "title": "Dust / Debris",
           "titleCN": "粉尘与碎屑",
-          "body": "粉尘、噪声和碎屑会影响呼吸、听力和视线。",
+          "body": "Dust, noise, and chips can affect breathing, hearing, and visibility.",
           "bodyCN": "粉尘、噪声和碎屑会影响呼吸、听力和视线。"
         }
       ]
@@ -153,31 +153,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。",
+          "body": "After power-on, check air or vacuum, cooling, worktable, tool condition, and program file.",
           "bodyCN": "开机后检查气源/真空/冷却、工作台、刀具和程序文件。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。",
+          "body": "Complete warm-up, vacuum-table cleaning, workpiece fixing, origin setting, and centering according to the material and task.",
           "bodyCN": "根据材料和任务完成暖机、吸盘清洗、工件固定、原点设置和分中。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。",
+          "body": "After tool change and tool setting, confirm tool number, tool length or tip position, and machining coordinates.",
           "bodyCN": "换刀和对刀后确认刀具编号、刀长/刀尖位置和加工坐标。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "程序加载后先预览路径，确认加工范围不会越界，再低速试运行。",
+          "body": "Preview the tool path, confirm the machining range stays within limits, then run a low-speed trial.",
           "bodyCN": "程序加载后先预览路径，确认加工范围不会越界，再低速试运行。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。",
+          "body": "After machining, wait for the spindle to stop, remove the workpiece, clean dust and chips, and shut down correctly.",
           "bodyCN": "加工结束后等待主轴停止，移除工件，清理粉尘和碎屑，按关机流程关闭。"
         }
       ]
@@ -192,25 +192,25 @@
         {
           "title": "PPE / Clothing",
           "titleCN": "PPE与着装",
-          "body": "必须佩戴护目镜，必要时佩戴防尘或听力防护。",
+          "body": "Wear eye protection, and use dust or hearing protection when required.",
           "bodyCN": "必须佩戴护目镜，必要时佩戴防尘或听力防护。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得在主轴旋转时换刀、伸手、清洁或移动工件。",
+          "body": "Do not change tools, reach inside, clean, or move the workpiece while the spindle is rotating.",
           "bodyCN": "不得在主轴旋转时换刀、伸手、清洁或移动工件。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得跳过吸附/夹持检查，不得加工未确认适配的材料。",
+          "body": "Do not skip vacuum or clamping checks, and do not machine unconfirmed materials.",
           "bodyCN": "不得跳过吸附/夹持检查，不得加工未确认适配的材料。"
         },
         {
           "title": "Authorization",
           "titleCN": "权限与确认",
-          "body": "程序、原点和刀具参数不确定时必须停止并请老师确认。",
+          "body": "If program, origin, or tool parameters are uncertain, stop and ask the instructor to confirm.",
           "bodyCN": "程序、原点和刀具参数不确定时必须停止并请老师确认。"
         }
       ]
@@ -225,25 +225,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。",
+          "body": "Pause or emergency-stop immediately if there is impact noise, screaming sound, tool breakage, or workpiece movement.",
           "bodyCN": "听到异常撞击、尖叫声、刀具断裂或看到工件移动时立即暂停或急停。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "发生粉尘异常、烟味或材料过热时停止加工并保持距离。",
+          "body": "Stop machining and keep distance if dust, odor, smoke, or material overheating appears.",
           "bodyCN": "发生粉尘异常、烟味或材料过热时停止加工并保持距离。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "急停后保留现场，不要自行重新启动或继续运行原程序。",
+          "body": "After emergency stop, preserve the scene and do not restart or rerun the original program by yourself.",
           "bodyCN": "急停后保留现场，不要自行重新启动或继续运行原程序。"
         },
         {
           "title": "Injury Response",
           "titleCN": "人员受伤处置",
-          "body": "人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。",
+          "body": "For injuries, confirm the spindle has stopped, then follow the lab first-aid and reporting procedure.",
           "bodyCN": "人员受伤时先确认主轴停止，再按实验室急救和报告流程处理。"
         }
       ]

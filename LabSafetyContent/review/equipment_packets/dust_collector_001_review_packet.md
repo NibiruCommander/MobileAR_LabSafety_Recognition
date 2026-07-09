@@ -7,8 +7,8 @@
 - riskLevel: `medium`
 - quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
@@ -22,7 +22,7 @@
 ### Scope
 
 - 用于收集加工粉尘、碎屑和局部污染物，配合砂带机、雕刻机等设备保持环境清洁。
-- 学生需要理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。
+- 重点理解适用粉尘、滤芯/集尘桶状态、软管连接和清理流程。
 - 核心目标是减少吸入风险，同时避免吸入不适合的高温、液体或危险物。
 
 ### Main Risks

@@ -16,7 +16,7 @@
   "vuforiaTargets": [],
   "sections": {
     "overviewEN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。",
-    "overviewCN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。；学生需要理解开关机、X/Z 对刀、程序传输和加工监控。；车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。",
+    "overviewCN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。；重点理解开关机、X/Z 对刀、程序传输和加工监控。；车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。",
     "risksEN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。; 长条工件伸出过长会甩动，造成打击伤。; 切屑锋利且可能高温，徒手清理容易割伤或烫伤。; X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
     "risksCN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。；长条工件伸出过长会甩动，造成打击伤。；切屑锋利且可能高温，徒手清理容易割伤或烫伤。；X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
     "operationEN": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。; 装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。; 按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。; 试运行或单段运行时观察刀具路径、声音和切屑状态。; 结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
@@ -47,25 +47,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the CNC Lathe purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the CNC Lathe purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。",
+          "body": "CNC Lathe is introduced by its purpose, operating boundary, and typical work scenarios.",
           "bodyCN": "用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解开关机、X/Z 对刀、程序传输和加工监控。",
-          "bodyCN": "学生需要理解开关机、X/Z 对刀、程序传输和加工监控。"
+          "body": "Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use.",
+          "bodyCN": "重点理解开关机、X/Z 对刀、程序传输和加工监控。"
         },
         {
           "title": "Equipment Context",
           "titleCN": "设备认知",
-          "body": "车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。",
+          "body": "The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report.",
           "bodyCN": "车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。"
         }
       ]
@@ -80,25 +80,25 @@
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。",
+          "body": "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered.",
           "bodyCN": "高速旋转工件和卡盘可卷入手套、袖口、头发或工具。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "长条工件伸出过长会甩动，造成打击伤。",
+          "body": "Identify the key hazard for CNC Lathe and control it before operation starts.",
           "bodyCN": "长条工件伸出过长会甩动，造成打击伤。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "切屑锋利且可能高温，徒手清理容易割伤或烫伤。",
+          "body": "Identify the key hazard for CNC Lathe and control it before operation starts.",
           "bodyCN": "切屑锋利且可能高温，徒手清理容易割伤或烫伤。"
         },
         {
           "title": "Setup Error",
           "titleCN": "设置错误",
-          "body": "X/Z 对刀错误或程序错误会导致撞刀和工件飞出。",
+          "body": "Incorrect program, origin, tool, or parameter settings can cause collision, scrap, or equipment damage.",
           "bodyCN": "X/Z 对刀错误或程序错误会导致撞刀和工件飞出。"
         }
       ]
@@ -113,31 +113,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。",
+          "body": "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
           "bodyCN": "开机后检查急停、卡盘、刀架、防护门和润滑/冷却状态。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。",
+          "body": "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
           "bodyCN": "装夹工件前确认尺寸、伸出长度和夹紧方式，必要时请老师确认。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。",
+          "body": "Run a low-risk check or trial step before full operation whenever the task allows it.",
           "bodyCN": "按流程完成 X 轴和 Z 轴对刀，核对程序和坐标。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "试运行或单段运行时观察刀具路径、声音和切屑状态。",
+          "body": "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
           "bodyCN": "试运行或单段运行时观察刀具路径、声音和切屑状态。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。",
+          "body": "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
           "bodyCN": "结束后停止主轴，等待完全停稳，用工具清理切屑并按关机流程关闭。"
         }
       ]
@@ -152,25 +152,25 @@
         {
           "title": "PPE / Clothing",
           "titleCN": "PPE与着装",
-          "body": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。",
+          "body": "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
           "bodyCN": "严禁戴普通手套接近旋转部件，长发和袖口必须固定。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得用手触摸旋转工件、卡盘或切屑。",
+          "body": "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
           "bodyCN": "不得用手触摸旋转工件、卡盘或切屑。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "卡盘扳手使用后必须立即取下，不得留在卡盘上。",
+          "body": "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
           "bodyCN": "卡盘扳手使用后必须立即取下，不得留在卡盘上。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "程序、夹持、对刀不确定时不得启动自动加工。",
+          "body": "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
           "bodyCN": "程序、夹持、对刀不确定时不得启动自动加工。"
         }
       ]
@@ -185,25 +185,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。",
+          "body": "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
           "bodyCN": "工件松动、异常振动、撞刀、切屑缠绕或报警时立即停止。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "按急停后不要伸手处理旋转件，必须等待完全停稳。",
+          "body": "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
           "bodyCN": "按急停后不要伸手处理旋转件，必须等待完全停稳。"
         },
         {
           "title": "Emergency Action",
           "titleCN": "应急动作",
-          "body": "切屑缠绕或刀具异常由老师处理，学生不得自行排故。",
+          "body": "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
           "bodyCN": "切屑缠绕或刀具异常由老师处理，学生不得自行排故。"
         },
         {
           "title": "Emergency Action",
           "titleCN": "应急动作",
-          "body": "割伤或烫伤时远离设备并按急救流程处理。",
+          "body": "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
           "bodyCN": "割伤或烫伤时远离设备并按急救流程处理。"
         }
       ]
@@ -324,5 +324,12 @@
       ],
       "assetType": "pdfPages"
     }
+  ],
+  "targetNames": [
+    "lathe_001_back",
+    "lathe_001_face",
+    "lathe_001_face2",
+    "lathe_001_front",
+    "lathe_001_right"
   ]
 }

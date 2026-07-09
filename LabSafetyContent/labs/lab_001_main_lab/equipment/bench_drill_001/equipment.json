@@ -16,7 +16,7 @@
   "vuforiaTargets": [],
   "sections": {
     "overviewEN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。",
-    "overviewCN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。；学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。；台钻看似简单，但旋转钻头和未夹紧工件是主要危险。",
+    "overviewCN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。；重点理解夹持、钻头选择、转速、进给和清屑之间的安全关系。；台钻看似简单，但旋转钻头和未夹紧工件是主要危险。",
     "risksEN": "钻头旋转会卷入头发、袖口、手套或细长材料。; 工件未夹紧可能随钻头旋转并打伤操作者。; 钻屑锋利且可能发热，徒手清理容易割伤。; 钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
     "risksCN": "钻头旋转会卷入头发、袖口、手套或细长材料。；工件未夹紧可能随钻头旋转并打伤操作者。；钻屑锋利且可能发热，徒手清理容易割伤。；钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
     "operationEN": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。; 将工件用台钳或夹具固定，不用手直接握持工件钻孔。; 启动后让钻头稳定旋转，垂直、均匀进给，不强压。; 钻孔过程中观察声音、振动和切屑，必要时退刀排屑。; 停机后等待钻头停止，用刷子清理钻屑并整理工位。",
@@ -40,25 +40,25 @@
       "moduleId": "overview",
       "title": "Equipment Basics",
       "titleCN": "设备认知",
-      "summary": "Confirm the Bench Drill purpose, learning boundary, and what the student should be able to identify.",
-      "summaryCN": "先确认设备用途、学习边界，以及学生需要能识别的重点。",
+      "summary": "Understand the Bench Drill purpose, learning scope, and the key items to identify.",
+      "summaryCN": "了解设备用途、学习范围和需要识别的重点。",
       "points": [
         {
           "title": "Use Case",
           "titleCN": "设备用途",
-          "body": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。",
+          "body": "Used for vertical drilling in plates, blocks, and small workpieces.",
           "bodyCN": "用于垂直钻孔，适合对板材、块材或小型工件进行孔加工。"
         },
         {
           "title": "Learning Focus",
           "titleCN": "学习重点",
-          "body": "学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。",
-          "bodyCN": "学生需要理解夹持、钻头选择、转速、进给和清屑之间的安全关系。"
+          "body": "Focus on clamping, drill-bit selection, speed, feed pressure, and chip removal.",
+          "bodyCN": "重点理解夹持、钻头选择、转速、进给和清屑之间的安全关系。"
         },
         {
           "title": "Equipment Context",
           "titleCN": "设备认知",
-          "body": "台钻看似简单，但旋转钻头和未夹紧工件是主要危险。",
+          "body": "Although the drill press looks simple, the rotating bit and unsecured workpiece are the main hazards.",
           "bodyCN": "台钻看似简单，但旋转钻头和未夹紧工件是主要危险。"
         }
       ]
@@ -73,25 +73,25 @@
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "钻头旋转会卷入头发、袖口、手套或细长材料。",
+          "body": "The rotating bit can catch hair, sleeves, gloves, or long thin materials.",
           "bodyCN": "钻头旋转会卷入头发、袖口、手套或细长材料。"
         },
         {
           "title": "Pinch / Crush Hazard",
           "titleCN": "夹伤与挤压",
-          "body": "工件未夹紧可能随钻头旋转并打伤操作者。",
+          "body": "An unclamped workpiece can spin with the drill bit and strike the operator.",
           "bodyCN": "工件未夹紧可能随钻头旋转并打伤操作者。"
         },
         {
           "title": "Key Hazard",
           "titleCN": "关键风险",
-          "body": "钻屑锋利且可能发热，徒手清理容易割伤。",
+          "body": "Chips can be sharp and hot, so clearing them by hand can cause cuts.",
           "bodyCN": "钻屑锋利且可能发热，徒手清理容易割伤。"
         },
         {
           "title": "Rotating Parts",
           "titleCN": "旋转部件",
-          "body": "钻头选择或转速不当会导致钻头折断、飞出或卡滞。",
+          "body": "Wrong bit size, speed, or feed pressure can break the bit or make it jam.",
           "bodyCN": "钻头选择或转速不当会导致钻头折断、飞出或卡滞。"
         }
       ]
@@ -106,31 +106,31 @@
         {
           "title": "Pre-check",
           "titleCN": "操作前检查",
-          "body": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。",
+          "body": "Wear eye protection, secure hair and sleeves, and choose the correct drill bit and speed.",
           "bodyCN": "操作前佩戴护目镜，固定长发和袖口，选择合适钻头和转速。"
         },
         {
           "title": "Startup / Setup",
           "titleCN": "启动与准备",
-          "body": "将工件用台钳或夹具固定，不用手直接握持工件钻孔。",
+          "body": "Clamp the workpiece with a vise or fixture instead of holding it by hand.",
           "bodyCN": "将工件用台钳或夹具固定，不用手直接握持工件钻孔。"
         },
         {
           "title": "Trial Run",
           "titleCN": "运行前确认",
-          "body": "启动后让钻头稳定旋转，垂直、均匀进给，不强压。",
+          "body": "After startup, let the bit rotate steadily, then feed vertically and evenly without forcing it.",
           "bodyCN": "启动后让钻头稳定旋转，垂直、均匀进给，不强压。"
         },
         {
           "title": "During Operation",
           "titleCN": "操作中监控",
-          "body": "钻孔过程中观察声音、振动和切屑，必要时退刀排屑。",
+          "body": "Watch sound, vibration, and chip formation; retract the bit when needed to clear chips safely.",
           "bodyCN": "钻孔过程中观察声音、振动和切屑，必要时退刀排屑。"
         },
         {
           "title": "Shutdown / Cleanup",
           "titleCN": "停机与清理",
-          "body": "停机后等待钻头停止，用刷子清理钻屑并整理工位。",
+          "body": "After stopping, wait until the bit is still, clean chips with a brush, and organize the station.",
           "bodyCN": "停机后等待钻头停止，用刷子清理钻屑并整理工位。"
         }
       ]
@@ -145,25 +145,25 @@
         {
           "title": "PPE / Clothing",
           "titleCN": "PPE与着装",
-          "body": "严禁戴普通手套靠近旋转钻头。",
+          "body": "Do not wear ordinary gloves near a rotating drill bit.",
           "bodyCN": "严禁戴普通手套靠近旋转钻头。"
         },
         {
           "title": "Forbidden Action",
           "titleCN": "禁止行为",
-          "body": "不得用手清理钻屑，不得边旋转边调整工件。",
+          "body": "Do not clear chips by hand or adjust the workpiece while the bit is rotating.",
           "bodyCN": "不得用手清理钻屑，不得边旋转边调整工件。"
         },
         {
           "title": "Safety Rule",
           "titleCN": "安全要求",
-          "body": "钻夹头钥匙使用后必须取下。",
+          "body": "Remove the chuck key immediately after using it.",
           "bodyCN": "钻夹头钥匙使用后必须取下。"
         },
         {
           "title": "Authorization",
           "titleCN": "权限与确认",
-          "body": "材料、钻头、转速或夹持方式不确定时先请老师确认。",
+          "body": "If material, bit, speed, or clamping method is uncertain, ask the instructor before drilling.",
           "bodyCN": "材料、钻头、转速或夹持方式不确定时先请老师确认。"
         }
       ]
@@ -178,25 +178,25 @@
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "工件旋转、钻头卡死、断裂或异常振动时立即停机。",
+          "body": "If the workpiece rotates, the bit jams or breaks, or vibration becomes abnormal, stop the machine immediately.",
           "bodyCN": "工件旋转、钻头卡死、断裂或异常振动时立即停机。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "停机后等待完全停止，再处理卡滞或取出工件。",
+          "body": "Wait for a full stop before clearing a jam or removing the workpiece.",
           "bodyCN": "停机后等待完全停止，再处理卡滞或取出工件。"
         },
         {
           "title": "Stop First",
           "titleCN": "先停机",
-          "body": "飞屑入眼或割伤时停止操作并按急救流程处理。",
+          "body": "For eye injuries or cuts from chips, stop operation and follow first-aid procedures.",
           "bodyCN": "飞屑入眼或割伤时停止操作并按急救流程处理。"
         },
         {
           "title": "Report / Preserve",
           "titleCN": "报告与保留现场",
-          "body": "设备异味、冒烟或电气异常时切断电源并报告。",
+          "body": "If there is odor, smoke, or electrical abnormality, cut power and report it.",
           "bodyCN": "设备异味、冒烟或电气异常时切断电源并报告。"
         }
       ]
@@ -230,5 +230,11 @@
       ],
       "assetType": "pdfPages"
     }
+  ],
+  "targetNames": [
+    "bench_drill_001_left",
+    "bench_drill_001_right",
+    "bench_drill_001_up1",
+    "bench_drill_001_up2"
   ]
 }

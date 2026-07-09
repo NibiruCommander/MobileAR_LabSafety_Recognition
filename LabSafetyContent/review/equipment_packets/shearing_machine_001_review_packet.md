@@ -7,8 +7,8 @@
 - riskLevel: `high`
 - quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
@@ -21,7 +21,7 @@
 ### Scope
 
 - 用于板材直线剪切，依靠压料和刀口完成材料分离。
-- 学生需要理解压料区、刀口区、后挡料和脚踏/控制系统的关系。
+- 重点理解压料区、刀口区、后挡料和脚踏/控制系统的关系。
 - 核心学习目标是保持手远离剪切线并确认板材定位。
 
 ### Main Risks

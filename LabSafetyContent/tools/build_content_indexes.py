@@ -21,6 +21,137 @@ SOURCE_PAGE_RE = re.compile(r"\(pp\.\s*([^)]+)\)")
 DEFAULT_LAB_ID = "lab_001_main_lab"
 SKIP_EQUIPMENT_IDS = {"equipment_template"}
 
+LEARNING_EN_PROFILES: dict[str, dict[str, list[str]]] = {
+    "angle_grinder_001": {
+        "overview": [
+            "Used for cutting, grinding, rust removal, and edge finishing. Treat it as a high-risk handheld rotating tool.",
+            "Focus on wheel selection, guard position, two-hand control, workpiece clamping, and body position.",
+            "The core goal is to prevent wheel burst, kickback, flying debris, and electric shock.",
+        ],
+        "risks": [
+            "A high-speed wheel or cutting disc can break and throw fragments toward the face or body.",
+            "Kickback can make the tool suddenly move out of control, causing cuts or impact injuries.",
+            "Sparks, dust, and noise can affect eyes, breathing, hearing, and nearby combustible materials.",
+            "Damaged cables, wet environments, wrong accessories, or loose plugs increase electrical and mechanical risk.",
+        ],
+        "workflow": [
+            "Before use, check the guard, side handle, cable, plug, switch, and wheel condition.",
+            "Confirm the wheel specification, maximum speed rating, and intended use. Do not use damaged or unknown accessories.",
+            "Secure the workpiece, wear eye or face protection, hearing and respiratory protection, and remove flammable items nearby.",
+            "Hold the tool with both hands, stand slightly behind the wheel plane, and let it run freely before contacting the workpiece.",
+            "Use a stable angle and light pressure. After finishing, wait until the wheel fully stops before putting the tool down.",
+        ],
+        "safety_rules": [
+            "Do not remove the guard or side handle, and do not use wheels rated below the tool speed.",
+            "Do not cut small parts by hand or stand directly in front of the wheel plane.",
+            "Do not grind with the side of a cutting disc or force the tool in the wrong direction.",
+            "Do not operate in wet areas, near flammable materials, or when people are close to the spark direction.",
+        ],
+        "emergency": [
+            "If the wheel cracks, vibration becomes severe, kickback occurs, sparks look abnormal, or the cable is damaged, release the switch and step away.",
+            "Do not touch or put down the tool until the wheel has completely stopped.",
+            "For cuts, eye injuries, or suspected electric shock, stop immediately and call for help.",
+            "If sparks ignite materials, follow the lab fire response procedure and do not continue operation.",
+        ],
+    },
+    "beltsanding_001": {
+        "overview": [
+            "Used for surface sanding, chamfering, and fixed-angle finishing when material needs to be removed quickly.",
+            "Focus on free sanding, fixed-angle sanding, stable stance, firm grip, and the correct shutdown sequence.",
+            "The core goal is to keep the workpiece stable, keep hands away from the belt direction, and control dust and debris.",
+        ],
+        "risks": [
+            "The moving belt can catch fingers, hair, sleeves, gloves, cords, or loose accessories.",
+            "An unstable workpiece can be pulled away, thrown out, or suddenly change direction.",
+            "Dust and chips can injure eyes, irritate breathing, and contaminate the work area.",
+            "Long sanding generates heat, so workpiece edges may become hot or sharp.",
+        ],
+        "workflow": [
+            "Wear eye protection and inspect the sanding belt, worktable, angle guide, and surrounding clearance.",
+            "Start the machine and wait for the belt to run steadily before touching the workpiece to the belt.",
+            "For free sanding, stand to the side, hold the workpiece firmly with both hands, and use light pressure in short passes.",
+            "For fixed-angle sanding, set and lock the angle first, then keep the workpiece flat against the table.",
+            "Turn the machine off, wait for the belt to stop, then clean dust and remove the workpiece.",
+        ],
+        "safety_rules": [
+            "Do not stand directly in front of the belt or place fingers near the contact zone.",
+            "Do not sand parts that are too small, too thin, or impossible to hold steadily.",
+            "Do not wear loose gloves, hanging cords, jewelry, or wide sleeves near the belt.",
+            "If the belt drifts, makes unusual noise, or the workpiece becomes unstable, turn the machine off immediately.",
+        ],
+        "emergency": [
+            "If the workpiece is pulled in or thrown out, turn off power and step back.",
+            "Stop using the machine if the belt is damaged, drifting, smoking, or producing unusual odor.",
+            "If dust enters the eyes, stop work, use the eyewash station, and report the incident.",
+            "For abrasions, cuts, or burns, move away from the machine and follow the first-aid procedure.",
+        ],
+    },
+    "bench_drill_001": {
+        "overview": [
+            "Used for vertical drilling in plates, blocks, and small workpieces.",
+            "Focus on clamping, drill-bit selection, speed, feed pressure, and chip removal.",
+            "Although the drill press looks simple, the rotating bit and unsecured workpiece are the main hazards.",
+        ],
+        "risks": [
+            "The rotating bit can catch hair, sleeves, gloves, or long thin materials.",
+            "An unclamped workpiece can spin with the drill bit and strike the operator.",
+            "Chips can be sharp and hot, so clearing them by hand can cause cuts.",
+            "Wrong bit size, speed, or feed pressure can break the bit or make it jam.",
+        ],
+        "workflow": [
+            "Wear eye protection, secure hair and sleeves, and choose the correct drill bit and speed.",
+            "Clamp the workpiece with a vise or fixture instead of holding it by hand.",
+            "After startup, let the bit rotate steadily, then feed vertically and evenly without forcing it.",
+            "Watch sound, vibration, and chip formation; retract the bit when needed to clear chips safely.",
+            "After stopping, wait until the bit is still, clean chips with a brush, and organize the station.",
+        ],
+        "safety_rules": [
+            "Do not wear ordinary gloves near a rotating drill bit.",
+            "Do not clear chips by hand or adjust the workpiece while the bit is rotating.",
+            "Remove the chuck key immediately after using it.",
+            "If material, bit, speed, or clamping method is uncertain, ask the instructor before drilling.",
+        ],
+        "emergency": [
+            "If the workpiece rotates, the bit jams or breaks, or vibration becomes abnormal, stop the machine immediately.",
+            "Wait for a full stop before clearing a jam or removing the workpiece.",
+            "For eye injuries or cuts from chips, stop operation and follow first-aid procedures.",
+            "If there is odor, smoke, or electrical abnormality, cut power and report it.",
+        ],
+    },
+    "cncengraving_001": {
+        "overview": [
+            "Used for engraving, slotting, and contour machining; stability depends on program, tool, coordinates, and vacuum or clamping.",
+            "Focus on startup and shutdown, warm-up, program loading, tool change, tool setting, centering, and work origin.",
+            "The learning focus is to understand why each step is required instead of treating machining as simply pressing Start.",
+        ],
+        "risks": [
+            "A high-speed spindle can cause cuts, flying chips, tool breakage, and workpiece ejection.",
+            "Weak vacuum or clamping can let the workpiece move, leading to tool collision or failed machining.",
+            "Wrong origin, centering, or tool setting can drive the tool into the wrong position.",
+            "Dust, noise, and chips can affect breathing, hearing, and visibility.",
+        ],
+        "workflow": [
+            "After power-on, check air or vacuum, cooling, worktable, tool condition, and program file.",
+            "Complete warm-up, vacuum-table cleaning, workpiece fixing, origin setting, and centering according to the material and task.",
+            "After tool change and tool setting, confirm tool number, tool length or tip position, and machining coordinates.",
+            "Preview the tool path, confirm the machining range stays within limits, then run a low-speed trial.",
+            "After machining, wait for the spindle to stop, remove the workpiece, clean dust and chips, and shut down correctly.",
+        ],
+        "safety_rules": [
+            "Wear eye protection, and use dust or hearing protection when required.",
+            "Do not change tools, reach inside, clean, or move the workpiece while the spindle is rotating.",
+            "Do not skip vacuum or clamping checks, and do not machine unconfirmed materials.",
+            "If program, origin, or tool parameters are uncertain, stop and ask the instructor to confirm.",
+        ],
+        "emergency": [
+            "Pause or emergency-stop immediately if there is impact noise, screaming sound, tool breakage, or workpiece movement.",
+            "Stop machining and keep distance if dust, odor, smoke, or material overheating appears.",
+            "After emergency stop, preserve the scene and do not restart or rerun the original program by yourself.",
+            "For injuries, confirm the spindle has stopped, then follow the lab first-aid and reporting procedure.",
+        ],
+    },
+}
+
 
 @dataclass
 class EquipmentSummary:
@@ -222,8 +353,8 @@ def build_rag_records(
                 has_reviewed_quiz=reviewed_quiz_has_questions(
                     equipment_dir / "quiz" / "quiz_reviewed.json"
                 ),
-                has_vuforia_targets=bool(equipment.get("vuforiaTargets")),
-                has_recognition_images=bool(equipment.get("recognitionImages")),
+                has_vuforia_targets=bool(target_names_from_equipment(equipment)),
+                has_recognition_images=has_recognition_images(equipment_dir, equipment),
                 needs_teacher_review=status != "reviewed",
             )
         )
@@ -425,8 +556,8 @@ def markdown_list_items(value: str) -> list[str]:
 def student_module_summary(module_id: str, display_name: str) -> dict[str, str]:
     summaries = {
         "overview": (
-            "Confirm the equipment purpose, learning boundary, and what the student should be able to identify.",
-            "先确认设备用途、学习边界，以及学生需要能识别的重点。"
+            "Understand the equipment purpose, learning scope, and the key items to identify.",
+            "了解设备用途、学习范围和需要识别的重点。"
         ),
         "risks": (
             "Identify the hazards that must be controlled before using this equipment.",
@@ -450,6 +581,80 @@ def student_module_summary(module_id: str, display_name: str) -> dict[str, str]:
         "summary": summary.replace("equipment", display_name),
         "summaryCN": summary_cn,
     }
+
+
+def english_learning_body(equipment: dict[str, Any], module_id: str, point_title: str, original_cn: str, index: int) -> str:
+    equipment_id = equipment.get("id", "")
+    profile = LEARNING_EN_PROFILES.get(equipment_id, {})
+    module_points = profile.get(module_id, [])
+    if index < len(module_points):
+        return module_points[index]
+
+    display_name = equipment.get("displayNameEN") or equipment.get("displayNameCN") or "this equipment"
+    lower_title = point_title.lower()
+
+    if module_id == "overview":
+        if index == 0:
+            return f"{display_name} is introduced by its purpose, operating boundary, and typical work scenarios."
+        if index == 1:
+            return f"Focus on the parts, controls, workholding method, and safe operating conditions that must be checked before use."
+        return f"The training goal is to recognize the main hazards, follow the correct sequence, and know when to stop and report."
+
+    if module_id == "risks":
+        if "laser" in lower_title:
+            return "Laser exposure can injure eyes and skin, and reflected light must be controlled before operation."
+        if "pinch" in lower_title or "crush" in lower_title:
+            return "Moving or closing parts can pinch, crush, or shear hands if the danger zone is entered."
+        if "rotating" in lower_title:
+            return "Rotating spindles, tools, drills, or wheels can catch loose items and throw debris."
+        if "setup" in lower_title:
+            return "Incorrect program, origin, tool, or parameter settings can cause collision, scrap, or equipment damage."
+        if "dust" in lower_title:
+            return "Dust, chips, liquid, or debris can affect breathing, visibility, traction, and machine reliability."
+        if "electrical" in lower_title:
+            return "Electrical faults, damaged cables, or wet environments can create shock or fire risk."
+        if "fire" in lower_title:
+            return "Heat, sparks, smoke, or combustible material can develop into a fire if work is not stopped promptly."
+        return f"Identify the key hazard for {display_name} and control it before operation starts."
+
+    if module_id == "workflow":
+        workflow = [
+            "Complete the pre-use inspection, including guards, fixtures, tools, power, and surrounding clearance.",
+            "Prepare the material, setup, program, or tooling only after the operating condition is confirmed.",
+            "Run a low-risk check or trial step before full operation whenever the task allows it.",
+            "During operation, monitor sound, vibration, position, chips, dust, temperature, and abnormal movement.",
+            "After operation, stop the machine, wait for moving parts to stop, remove the workpiece, clean the area, and shut down correctly.",
+        ]
+        return workflow[min(index, len(workflow) - 1)]
+
+    if module_id == "safety_rules":
+        rules = [
+            "Wear the required PPE and keep hair, sleeves, gloves, cords, and accessories away from moving parts.",
+            "Do not bypass guards, interlocks, clamps, extraction, or other safety controls.",
+            "Do not adjust workpieces, tools, programs, or parameters while the equipment is running.",
+            "If the correct material, setup, permission, or procedure is uncertain, stop and ask the instructor before continuing.",
+        ]
+        return rules[min(index, len(rules) - 1)]
+
+    if module_id == "emergency":
+        emergency = [
+            "Stop the equipment immediately if abnormal sound, vibration, smoke, odor, collision, or unsafe movement occurs.",
+            "Keep distance from moving parts and do not reset or restart until the cause has been checked.",
+            "For injury, isolate the hazard first, call for help, and follow the lab first-aid procedure.",
+            "Report the event to the responsible person and preserve the scene when equipment damage or unsafe operation is suspected.",
+        ]
+        return emergency[min(index, len(emergency) - 1)]
+
+    return original_cn
+
+
+def clean_student_facing_cn(value: str) -> str:
+    return (
+        value.replace("学生需要能识别的重点", "需要识别的重点")
+        .replace("学生需要理解", "重点理解")
+        .replace("学生需要掌握", "重点掌握")
+        .replace("学生应该", "需要")
+    )
 
 
 def learning_point_title(module_id: str, text: str, index: int) -> tuple[str, str]:
@@ -539,8 +744,8 @@ def build_learning_modules_from_chunks(equipment: dict[str, Any], chunks_path: P
                 {
                     "title": point_title,
                     "titleCN": point_title_cn,
-                    "body": item,
-                    "bodyCN": item,
+                    "body": english_learning_body(equipment, module_id, point_title, item, index),
+                    "bodyCN": clean_student_facing_cn(item),
                 }
             )
 
@@ -569,6 +774,9 @@ def section_map_from_chunks(chunks_path: Path) -> dict[str, str]:
 
 def target_names_from_equipment(equipment: dict[str, Any]) -> list[str]:
     names: list[str] = []
+    for target_name in equipment.get("targetNames", []):
+        if isinstance(target_name, str) and target_name and target_name not in names:
+            names.append(target_name)
     for target in equipment.get("vuforiaTargets", []):
         if not isinstance(target, dict):
             continue
@@ -576,6 +784,15 @@ def target_names_from_equipment(equipment: dict[str, Any]) -> list[str]:
         if target_name and target_name not in names:
             names.append(target_name)
     return names
+
+
+def has_recognition_images(equipment_dir: Path, equipment: dict[str, Any]) -> bool:
+    if equipment.get("recognitionImages"):
+        return True
+    recognition_dir = equipment_dir / "images" / "recognition"
+    if not recognition_dir.exists():
+        return False
+    return any(path.suffix.lower() in {".jpg", ".jpeg", ".png"} for path in recognition_dir.iterdir())
 
 
 def runtime_equipment_record(equipment_dir: Path) -> dict[str, Any]:

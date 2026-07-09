@@ -7,8 +7,8 @@
 - riskLevel: `high`
 - quizDraftCount: `5`
 - reviewedQuizAvailable: `false`
-- vuforiaTargetsAvailable: `false`
-- recognitionImagesAvailable: `false`
+- vuforiaTargetsAvailable: `true`
+- recognitionImagesAvailable: `true`
 
 ## Source Documents
 
@@ -27,7 +27,7 @@
 ### Scope
 
 - 用于旋转工件的车削加工，工件旋转、刀具进给和坐标设置共同决定加工结果。
-- 学生需要理解开关机、X/Z 对刀、程序传输和加工监控。
+- 重点理解开关机、X/Z 对刀、程序传输和加工监控。
 - 车床风险集中在旋转夹持、长料甩动、切屑飞出和坐标错误。
 
 ### Main Risks

@@ -6,8 +6,10 @@ public class ARTargetInfoCard : MonoBehaviour
 {
     public static bool GlobalSuppressed { get; private set; }
 
-    public Vector3 localOffset = new Vector3(0f, 0.06f, 0.04f);
-    public float cardScale = 0.00034f;
+    public Vector3 localOffset = new Vector3(0f, 0.075f, 0.045f);
+    public float cardScale = 0.00041f;
+    public Vector2 cardSize = new Vector2(620f, 166f);
+    public int labelFontSize = 32;
     public bool faceCamera = true;
 
     private GameObject cardRoot;
@@ -17,6 +19,7 @@ public class ARTargetInfoCard : MonoBehaviour
     private Button button;
     private EquipmentData currentDeviceInfo;
     private RecognitionManager recognitionManager;
+    private static Sprite roundedSprite;
 
     public bool IsVisible => cardRoot != null && cardRoot.activeSelf;
 
@@ -80,14 +83,21 @@ public class ARTargetInfoCard : MonoBehaviour
 
         RefreshLabel();
 
+        bool wasVisible = cardRoot.activeSelf;
         cardRoot.SetActive(true);
         SetCardComponentsEnabled(true);
+        if (!wasVisible)
+        {
+            LabSafetyUIAnimator.FadeIn(this, cardRoot, 0.16f);
+            LabSafetyUIAnimator.Pulse(this, cardRoot.transform, 1.05f, 0.18f);
+        }
     }
 
     private void RefreshLabel()
     {
         if (labelText != null && currentDeviceInfo != null)
         {
+            LocalizationManager.ApplyCurrentFont(labelText);
             string riskLevel = string.IsNullOrWhiteSpace(currentDeviceInfo.riskLevel)
                 ? "Unknown"
                 : currentDeviceInfo.LocalizedRiskLevel;
@@ -98,12 +108,12 @@ public class ARTargetInfoCard : MonoBehaviour
             if (completed)
             {
                 labelText.text = LocalizationManager.IsChinese
-                    ? $"{currentDeviceInfo.LocalizedDisplayName}  [已完成]\n进度：100%  |  风险：{riskLevel}"
-                    : $"{currentDeviceInfo.LocalizedDisplayName}  [DONE]\nProgress: 100%  |  Risk: {riskLevel}";
-                labelText.color = Color.white;
+                    ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度：100%  |  风险：{riskLevel}"
+                    : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress: 100%  |  Risk: {riskLevel}";
+                labelText.color = new Color(0.02f, 0.20f, 0.38f, 1f);
                 if (panelImage != null)
                 {
-                    panelImage.color = new Color(0.05f, 0.44f, 0.25f, 0.94f);
+                    panelImage.color = new Color(0.83f, 0.93f, 0.97f, 0.96f);
                 }
             }
             else
@@ -111,10 +121,10 @@ public class ARTargetInfoCard : MonoBehaviour
                 labelText.text = LocalizationManager.IsChinese
                     ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度：{progressPercent}%  |  风险：{riskLevel}"
                     : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress: {progressPercent}%  |  Risk: {riskLevel}";
-                labelText.color = new Color(1f, 0.88f, 0.48f, 1f);
+                labelText.color = new Color(0.03f, 0.12f, 0.24f, 1f);
                 if (panelImage != null)
                 {
-                    panelImage.color = new Color(0.02f, 0.12f, 0.26f, 0.92f);
+                    panelImage.color = new Color(1f, 1f, 1f, 0.96f);
                 }
             }
         }
@@ -171,14 +181,21 @@ public class ARTargetInfoCard : MonoBehaviour
         raycaster.ignoreReversedGraphics = true;
 
         RectTransform canvasRect = cardRoot.GetComponent<RectTransform>();
-        canvasRect.sizeDelta = new Vector2(540f, 150f);
+        canvasRect.sizeDelta = cardSize;
 
         GameObject buttonObject = new GameObject("Label Button");
         buttonObject.transform.SetParent(cardRoot.transform, false);
         panelImage = buttonObject.AddComponent<Image>();
-        panelImage.color = new Color(0.02f, 0.12f, 0.26f, 0.92f);
+        panelImage.color = new Color(1f, 1f, 1f, 0.96f);
+        panelImage.sprite = CreateRoundedSprite();
+        panelImage.type = Image.Type.Sliced;
+        Shadow shadow = buttonObject.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0f, 0f, 0.18f);
+        shadow.effectDistance = new Vector2(0f, -8f);
+        shadow.useGraphicAlpha = true;
         button = buttonObject.AddComponent<Button>();
         button.targetGraphic = panelImage;
+        button.transition = Selectable.Transition.None;
         button.onClick.AddListener(OpenDetails);
 
         RectTransform buttonRect = buttonObject.GetComponent<RectTransform>();
@@ -190,26 +207,64 @@ public class ARTargetInfoCard : MonoBehaviour
         GameObject textObject = new GameObject("Label Text");
         textObject.transform.SetParent(buttonObject.transform, false);
         labelText = textObject.AddComponent<Text>();
-        labelText.font = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Helvetica", "Verdana" }, 24);
-        if (labelText.font == null)
-        {
-            labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        }
+        LocalizationManager.ApplyCurrentFont(labelText);
 
-        labelText.fontSize = 26;
-        labelText.color = new Color(1f, 0.88f, 0.48f, 1f);
+        labelText.fontSize = labelFontSize;
+        labelText.fontStyle = FontStyle.Bold;
+        labelText.lineSpacing = 0.95f;
+        labelText.color = new Color(0.03f, 0.12f, 0.24f, 1f);
         labelText.alignment = TextAnchor.MiddleCenter;
         labelText.horizontalOverflow = HorizontalWrapMode.Wrap;
         labelText.verticalOverflow = VerticalWrapMode.Truncate;
         labelText.raycastTarget = false;
 
         RectTransform textRect = textObject.GetComponent<RectTransform>();
-        textRect.anchorMin = new Vector2(0.06f, 0.08f);
-        textRect.anchorMax = new Vector2(0.94f, 0.92f);
+        textRect.anchorMin = new Vector2(0.035f, 0.04f);
+        textRect.anchorMax = new Vector2(0.965f, 0.96f);
         textRect.offsetMin = Vector2.zero;
         textRect.offsetMax = Vector2.zero;
 
         ApplyLayout();
+    }
+
+    private static Sprite CreateRoundedSprite()
+    {
+        if (roundedSprite != null)
+        {
+            return roundedSprite;
+        }
+
+        const int size = 96;
+        const int radius = 22;
+        Texture2D texture = new Texture2D(size, size, TextureFormat.ARGB32, false);
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                bool inside =
+                    IsInsideRoundedCorner(x, y, radius, radius, radius) &&
+                    IsInsideRoundedCorner(size - 1 - x, y, radius, radius, radius) &&
+                    IsInsideRoundedCorner(x, size - 1 - y, radius, radius, radius) &&
+                    IsInsideRoundedCorner(size - 1 - x, size - 1 - y, radius, radius, radius);
+                texture.SetPixel(x, y, inside ? Color.white : Color.clear);
+            }
+        }
+
+        texture.Apply();
+        roundedSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
+        return roundedSprite;
+    }
+
+    private static bool IsInsideRoundedCorner(int x, int y, int radius, int centerX, int centerY)
+    {
+        if (x >= radius || y >= radius)
+        {
+            return true;
+        }
+
+        int dx = x - centerX;
+        int dy = y - centerY;
+        return dx * dx + dy * dy <= radius * radius;
     }
 
     private void OpenDetails()
@@ -236,6 +291,20 @@ public class ARTargetInfoCard : MonoBehaviour
 
     private void ApplyLayout()
     {
+        RectTransform canvasRect = cardRoot.GetComponent<RectTransform>();
+        if (canvasRect != null)
+        {
+            canvasRect.sizeDelta = cardSize;
+        }
+
+        if (labelText != null)
+        {
+            LocalizationManager.ApplyCurrentFont(labelText);
+            labelText.fontSize = labelFontSize;
+            labelText.fontStyle = FontStyle.Bold;
+            labelText.lineSpacing = 0.95f;
+        }
+
         cardRoot.transform.localPosition = localOffset;
         cardRoot.transform.localRotation = Quaternion.identity;
         cardRoot.transform.localScale = Vector3.one * cardScale;
