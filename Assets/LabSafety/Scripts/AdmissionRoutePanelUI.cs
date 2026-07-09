@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -19,8 +20,11 @@ public class AdmissionRoutePanelUI : MonoBehaviour
     public TMP_Text statusText;
     public TMP_Text checklistText;
     public Button exitRouteButton;
+    public Image progressFillImage;
 
     private const float CheckpointRadius = 1.1f;
+    private readonly Dictionary<string, TMP_Text> checkpointStatusTexts = new Dictionary<string, TMP_Text>();
+    private RectTransform progressFillRect;
 
     public static AdmissionRoutePanelUI CreateDefault()
     {
@@ -120,20 +124,34 @@ public class AdmissionRoutePanelUI : MonoBehaviour
         panelRoot = LabSafetyUIFactory.Panel(parent, "AdmissionRoutePanel", Vector2.zero, Vector2.one, Color.clear);
         panelRoot.GetComponent<Image>().raycastTarget = false;
 
-        GameObject card = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionChecklistCard", new Vector2(0.04f, 0.58f), new Vector2(0.46f, 0.88f), LabSafetyUIFactory.CardWhite);
-        LabSafetyUIFactory.AddSoftShadow(card, new Vector2(0f, -8f), 0.16f);
-        TMP_Text title = LabSafetyUIFactory.Text(card.transform, "AdmissionTitle", 28, new Vector2(0.07f, 0.82f), new Vector2(0.93f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        GameObject card = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionGlassPanel", new Vector2(0.04f, 0.54f), new Vector2(0.48f, 0.90f), new Color(0.03f, 0.08f, 0.15f, 0.58f));
+        LabSafetyUIFactory.AddSoftShadow(card, new Vector2(0f, -10f), 0.18f);
+        Outline outline = card.AddComponent<Outline>();
+        outline.effectColor = new Color(1f, 1f, 1f, 0.24f);
+        outline.effectDistance = new Vector2(2f, -2f);
+
+        TMP_Text title = LabSafetyUIFactory.Text(card.transform, "AdmissionTitle", 28, new Vector2(0.07f, 0.84f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, Color.white);
         title.fontStyle = FontStyles.Bold;
-        title.text = LocalizationManager.IsChinese ? "安全准入打卡" : "Safety Admission";
+        title.text = LocalizationManager.IsChinese ? "实验室准入进度" : "Admission Progress";
 
-        checklistText = LabSafetyUIFactory.Text(card.transform, "AdmissionChecklist", 23, new Vector2(0.07f, 0.30f), new Vector2(0.93f, 0.80f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextDark);
-        statusText = LabSafetyUIFactory.Text(card.transform, "AdmissionStatus", 19, new Vector2(0.07f, 0.10f), new Vector2(0.93f, 0.28f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextMuted);
+        statusText = LabSafetyUIFactory.Text(card.transform, "AdmissionStatus", 22, new Vector2(0.07f, 0.75f), new Vector2(0.93f, 0.84f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
+        GameObject progressBack = LabSafetyUIFactory.Panel(card.transform, "AdmissionProgressBack", new Vector2(0.07f, 0.70f), new Vector2(0.93f, 0.735f), new Color(1f, 1f, 1f, 0.18f));
+        GameObject progressFill = LabSafetyUIFactory.Panel(progressBack.transform, "AdmissionProgressFill", Vector2.zero, new Vector2(0.01f, 1f), new Color(0.58f, 0.78f, 1f, 0.92f));
+        progressFillImage = progressFill.GetComponent<Image>();
+        progressFillRect = progressFill.GetComponent<RectTransform>();
 
-        exitRouteButton = LabSafetyUIFactory.Button(card.transform, "StartAdmissionExitRoute", LocalizationManager.IsChinese ? "启动出口路线" : "Start Exit Route", 21, new Vector2(0.08f, 0.015f), new Vector2(0.58f, 0.09f), LabSafetyUIFactory.TechBlue, Color.white);
+        CreateCheckRow(card.transform, "Exam", LocalizationManager.IsChinese ? "通识考试" : "General Exam", "exam", 0.58f, 0.675f);
+        CreateCheckRow(card.transform, "FirstAid", LocalizationManager.IsChinese ? "急救箱" : "First Aid", AdmissionProgressManager.FirstAidCheckpoint, 0.465f, 0.56f);
+        CreateCheckRow(card.transform, "Extinguisher1", LocalizationManager.IsChinese ? "灭火器 1" : "Extinguisher 1", AdmissionProgressManager.FireExtinguisherOneCheckpoint, 0.35f, 0.445f);
+        CreateCheckRow(card.transform, "Extinguisher2", LocalizationManager.IsChinese ? "灭火器 2" : "Extinguisher 2", AdmissionProgressManager.FireExtinguisherTwoCheckpoint, 0.235f, 0.33f);
+        CreateCheckRow(card.transform, "ExitRoute", LocalizationManager.IsChinese ? "出口路线" : "Exit Route", "exit_route", 0.12f, 0.215f);
+
+        exitRouteButton = LabSafetyUIFactory.Button(card.transform, "StartAdmissionExitRoute", LocalizationManager.IsChinese ? "启动出口路线" : "Start Exit Route", 20, new Vector2(0.56f, 0.025f), new Vector2(0.93f, 0.095f), new Color(1f, 1f, 1f, 0.82f), LabSafetyUIFactory.TextDark);
         exitRouteButton.onClick.AddListener(StartExitRoute);
 
-        GameObject debug = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionDebugCard", new Vector2(0.68f, 0.58f), new Vector2(0.96f, 0.86f), new Color(1f, 1f, 1f, 0.92f));
-        TMP_Text debugTitle = LabSafetyUIFactory.Text(debug.transform, "AdmissionDebugTitle", 19, new Vector2(0.07f, 0.82f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        GameObject debug = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionDebugGlass", new Vector2(0.70f, 0.58f), new Vector2(0.96f, 0.86f), new Color(0.03f, 0.08f, 0.15f, 0.48f));
+        LabSafetyUIFactory.AddSoftShadow(debug, new Vector2(0f, -8f), 0.14f);
+        TMP_Text debugTitle = LabSafetyUIFactory.Text(debug.transform, "AdmissionDebugTitle", 19, new Vector2(0.07f, 0.82f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
         debugTitle.text = LocalizationManager.IsChinese ? "Editor 调试打卡" : "Editor Check-in";
         AddDebugButton(debug.transform, "DebugFirstAid", "急救箱", AdmissionProgressManager.FirstAidCheckpoint, 0.61f, 0.78f);
         AddDebugButton(debug.transform, "DebugExtinguisher1", "灭火器 1", AdmissionProgressManager.FireExtinguisherOneCheckpoint, 0.42f, 0.59f);
@@ -143,8 +161,18 @@ public class AdmissionRoutePanelUI : MonoBehaviour
 
     private void AddDebugButton(Transform parent, string name, string label, string pointId, float yMin, float yMax)
     {
-        Button button = LabSafetyUIFactory.Button(parent, name, label, 18, new Vector2(0.08f, yMin), new Vector2(0.92f, yMax), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
+        Button button = LabSafetyUIFactory.Button(parent, name, label, 18, new Vector2(0.08f, yMin), new Vector2(0.92f, yMax), new Color(1f, 1f, 1f, 0.24f), Color.white);
         button.onClick.AddListener(() => ReportDetectedPoint(pointId));
+    }
+
+    private void CreateCheckRow(Transform parent, string name, string label, string key, float yMin, float yMax)
+    {
+        GameObject row = LabSafetyUIFactory.Panel(parent, "AdmissionRow" + name, new Vector2(0.07f, yMin), new Vector2(0.93f, yMax), new Color(1f, 1f, 1f, 0.16f));
+        TMP_Text labelText = LabSafetyUIFactory.Text(row.transform, name + "Label", 20, new Vector2(0.08f, 0.16f), new Vector2(0.68f, 0.84f), TextAlignmentOptions.Left, Color.white);
+        labelText.text = label;
+        labelText.fontStyle = FontStyles.Bold;
+        TMP_Text status = LabSafetyUIFactory.Text(row.transform, name + "Status", 18, new Vector2(0.68f, 0.16f), new Vector2(0.94f, 0.84f), TextAlignmentOptions.Right, new Color(0.84f, 0.90f, 1f, 1f));
+        checkpointStatusTexts[key] = status;
     }
 
     private void StartExitRoute()
@@ -222,21 +250,34 @@ public class AdmissionRoutePanelUI : MonoBehaviour
             return;
         }
 
-        checklistText.text =
-            Line(LocalizationManager.IsChinese ? "急救箱" : "First Aid Kit", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FirstAidCheckpoint)) + "\n" +
-            Line(LocalizationManager.IsChinese ? "灭火器 1" : "Fire Extinguisher 1", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherOneCheckpoint)) + "\n" +
-            Line(LocalizationManager.IsChinese ? "灭火器 2" : "Fire Extinguisher 2", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherTwoCheckpoint)) + "\n" +
-            Line(LocalizationManager.IsChinese ? "安全出口路线" : "Exit Route", admissionProgressManager.exitRouteCompleted);
-
         string navStatus = navigationManager != null ? navigationManager.StatusMessage : string.Empty;
         statusText.text = LocalizationManager.IsChinese
-            ? $"准入完成度 {Mathf.RoundToInt(admissionProgressManager.GetAdmissionCompletionPercent())}%\n{navStatus}"
-            : $"Admission {Mathf.RoundToInt(admissionProgressManager.GetAdmissionCompletionPercent())}%\n{navStatus}";
+            ? $"完成度 {Mathf.RoundToInt(admissionProgressManager.GetAdmissionCompletionPercent())}%  {navStatus}"
+            : $"{Mathf.RoundToInt(admissionProgressManager.GetAdmissionCompletionPercent())}%  {navStatus}";
+
+        SetRowStatus("exam", admissionProgressManager.GeneralExamPassed);
+        SetRowStatus(AdmissionProgressManager.FirstAidCheckpoint, admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FirstAidCheckpoint));
+        SetRowStatus(AdmissionProgressManager.FireExtinguisherOneCheckpoint, admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherOneCheckpoint));
+        SetRowStatus(AdmissionProgressManager.FireExtinguisherTwoCheckpoint, admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherTwoCheckpoint));
+        SetRowStatus("exit_route", admissionProgressManager.exitRouteCompleted);
+
+        if (progressFillImage != null)
+        {
+            progressFillRect = progressFillImage.GetComponent<RectTransform>();
+            float progress = Mathf.Clamp01(admissionProgressManager.GetAdmissionCompletionPercent() / 100f);
+            LabSafetyUIAnimator.AnimateFill(this, progressFillRect, progress, 0.24f);
+        }
     }
 
-    private static string Line(string label, bool done)
+    private void SetRowStatus(string key, bool done)
     {
-        return (done ? "[✓] " : "[ ] ") + label;
+        if (!checkpointStatusTexts.TryGetValue(key, out TMP_Text text) || text == null)
+        {
+            return;
+        }
+
+        text.text = done ? "✓" : (LocalizationManager.IsChinese ? "待完成" : "Pending");
+        text.color = done ? new Color(0.58f, 0.95f, 0.88f, 1f) : new Color(0.84f, 0.90f, 1f, 1f);
     }
 
     private static void EnsureEventSystem()

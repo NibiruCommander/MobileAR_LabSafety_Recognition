@@ -290,26 +290,12 @@ public class RecognitionManager : MonoBehaviour
         }
 
         EnsureReferences();
+        CloseARModePanels(false);
         currentMode = LabSafetyAppMode.Home;
 
         if (detailPanelUI != null)
         {
             detailPanelUI.HideForModeChange();
-        }
-
-        if (emergencyNavigationUI != null)
-        {
-            emergencyNavigationUI.Hide(false);
-        }
-
-        if (admissionRoutePanelUI != null)
-        {
-            admissionRoutePanelUI.Hide();
-        }
-
-        if (aiTutorPanelUI != null)
-        {
-            aiTutorPanelUI.Hide();
         }
 
         if (arExperienceToolbarUI != null)
@@ -341,6 +327,7 @@ public class RecognitionManager : MonoBehaviour
         }
 
         EnsureReferences();
+        CloseARModePanels(true);
         currentMode = LabSafetyAppMode.ARTraining;
         LabSafetySceneFlow.ClearPendingMode();
 
@@ -349,22 +336,7 @@ public class RecognitionManager : MonoBehaviour
             homeDashboardUI.HideHome();
         }
 
-        if (emergencyNavigationUI != null)
-        {
-            emergencyNavigationUI.Hide(false);
-        }
-
-        if (admissionRoutePanelUI != null)
-        {
-            admissionRoutePanelUI.Hide();
-        }
-
-        if (aiTutorPanelUI != null)
-        {
-            aiTutorPanelUI.Hide();
-        }
-
-        SetTrainingHudVisible(true);
+        SetTrainingHudVisible(false);
         SetRecognitionPaused(false);
         SetTargetInfoCardsSuppressed(false);
         ShowARExperienceToolbar(LabSafetyAppMode.ARTraining);
@@ -383,27 +355,13 @@ public class RecognitionManager : MonoBehaviour
         }
 
         EnsureReferences();
+        CloseARModePanels(true);
         currentMode = LabSafetyAppMode.EmergencyNavigation;
         LabSafetySceneFlow.ClearPendingMode();
 
         if (homeDashboardUI != null)
         {
             homeDashboardUI.HideHome();
-        }
-
-        if (detailPanelUI != null)
-        {
-            detailPanelUI.HideForModeChange();
-        }
-
-        if (admissionRoutePanelUI != null)
-        {
-            admissionRoutePanelUI.Hide();
-        }
-
-        if (aiTutorPanelUI != null)
-        {
-            aiTutorPanelUI.Hide();
         }
 
         if (emergencyNavigationUI == null)
@@ -433,27 +391,13 @@ public class RecognitionManager : MonoBehaviour
         }
 
         EnsureReferences();
+        CloseARModePanels(true);
         currentMode = LabSafetyAppMode.AdmissionRoute;
         LabSafetySceneFlow.ClearPendingMode();
 
         if (homeDashboardUI != null)
         {
             homeDashboardUI.HideHome();
-        }
-
-        if (detailPanelUI != null)
-        {
-            detailPanelUI.HideForModeChange();
-        }
-
-        if (emergencyNavigationUI != null)
-        {
-            emergencyNavigationUI.Hide(false);
-        }
-
-        if (aiTutorPanelUI != null)
-        {
-            aiTutorPanelUI.Hide();
         }
 
         if (admissionRoutePanelUI == null)
@@ -472,6 +416,17 @@ public class RecognitionManager : MonoBehaviour
     public void ToggleAITutorPanel()
     {
         EnsureReferences();
+        if (currentMode != LabSafetyAppMode.ARTraining)
+        {
+            if (aiTutorPanelUI != null)
+            {
+                aiTutorPanelUI.Hide();
+            }
+
+            arExperienceToolbarUI?.SetAIActive(false);
+            return;
+        }
+
         if (aiTutorPanelUI == null)
         {
             aiTutorPanelUI = AITutorPanelUI.CreateDefault();
@@ -527,6 +482,34 @@ public class RecognitionManager : MonoBehaviour
         }
 
         labTrainingProgressHUD.gameObject.SetActive(visible);
+    }
+
+    private void CloseARModePanels(bool keepToolbar)
+    {
+        if (detailPanelUI != null)
+        {
+            detailPanelUI.HideForModeChange();
+        }
+
+        if (emergencyNavigationUI != null)
+        {
+            emergencyNavigationUI.Hide(false);
+        }
+
+        if (admissionRoutePanelUI != null)
+        {
+            admissionRoutePanelUI.Hide();
+        }
+
+        if (aiTutorPanelUI != null)
+        {
+            aiTutorPanelUI.Hide();
+        }
+
+        if (!keepToolbar && arExperienceToolbarUI != null)
+        {
+            arExperienceToolbarUI.Hide();
+        }
     }
 
     private void ApplyPendingSceneMode()
@@ -608,7 +591,7 @@ public class RecognitionManager : MonoBehaviour
         {
             labTrainingProgressHUD.safetyContentManager = safetyContentManager;
             labTrainingProgressHUD.recognitionManager = this;
-            labTrainingProgressHUD.gameObject.SetActive(currentMode == LabSafetyAppMode.ARTraining);
+            labTrainingProgressHUD.gameObject.SetActive(false);
         }
 
         if (ShouldCreateHomeDashboard() && homeDashboardUI == null)

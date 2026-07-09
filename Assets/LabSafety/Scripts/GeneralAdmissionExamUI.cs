@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,7 +7,17 @@ using UnityEngine.UI;
 
 public class GeneralAdmissionExamUI : MonoBehaviour
 {
+    private enum ExamScreen
+    {
+        Intro,
+        Question,
+        Result,
+        ExitConfirm
+    }
+
     public GameObject panelRoot;
+    public GameObject pageRoot;
+    public GameObject confirmRoot;
     public TMP_Text titleText;
     public TMP_Text questionText;
     public TMP_Text progressText;
@@ -18,10 +29,21 @@ public class GeneralAdmissionExamUI : MonoBehaviour
     private readonly List<Button> optionButtons = new List<Button>();
     private GeneralAdmissionExamBank examBank;
     private AdmissionProgressManager admissionProgressManager;
+    private ExamScreen currentScreen;
     private int currentQuestionIndex;
     private int selectedOptionIndex = -1;
     private int correctCount;
+    private int lastScore;
     private bool submittedCurrentQuestion;
+    private bool examStarted;
+    private bool examFinished;
+
+    private static readonly Color GlassPage = new Color(0.97f, 0.985f, 1f, 0.86f);
+    private static readonly Color GlassPanel = new Color(1f, 1f, 1f, 0.56f);
+    private static readonly Color Ink = new Color(0.07f, 0.10f, 0.16f, 1f);
+    private static readonly Color Muted = new Color(0.38f, 0.43f, 0.52f, 1f);
+    private static readonly Color Accent = new Color(0.10f, 0.42f, 0.86f, 1f);
+    private static readonly Color AccentSoft = new Color(0.88f, 0.94f, 1f, 0.92f);
 
     public static GeneralAdmissionExamUI CreateDefault(Transform parent)
     {
@@ -40,7 +62,10 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         currentQuestionIndex = 0;
         selectedOptionIndex = -1;
         correctCount = 0;
+        lastScore = 0;
         submittedCurrentQuestion = false;
+        examStarted = false;
+        examFinished = false;
 
         if (panelRoot == null)
         {
@@ -49,11 +74,27 @@ public class GeneralAdmissionExamUI : MonoBehaviour
 
         panelRoot.SetActive(true);
         panelRoot.transform.SetAsLastSibling();
-        RefreshQuestion();
+        ShowIntro();
     }
 
     public void Hide()
     {
+        if (examStarted && !examFinished && currentScreen == ExamScreen.Question)
+        {
+            ShowExitConfirm();
+            return;
+        }
+
+        ForceHide();
+    }
+
+    private void ForceHide()
+    {
+        if (confirmRoot != null)
+        {
+            confirmRoot.SetActive(false);
+        }
+
         if (panelRoot != null)
         {
             panelRoot.SetActive(false);
@@ -62,35 +103,98 @@ public class GeneralAdmissionExamUI : MonoBehaviour
 
     private void Build(Transform parent)
     {
-        panelRoot = LabSafetyUIFactory.Panel(parent, "GeneralAdmissionExamOverlay", Vector2.zero, Vector2.one, LabSafetyUIFactory.PageBackground);
+        panelRoot = LabSafetyUIFactory.Panel(parent, "GeneralAdmissionExamOverlay", Vector2.zero, Vector2.one, new Color(0.92f, 0.95f, 0.99f, 0.98f));
 
-        GameObject page = LabSafetyUIFactory.Panel(panelRoot.transform, "ExamPage", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f), LabSafetyUIFactory.CardWhite);
-        LabSafetyUIFactory.AddSoftShadow(page, new Vector2(0f, -10f), 0.16f);
+        pageRoot = LabSafetyUIFactory.Panel(panelRoot.transform, "ExamGlassPage", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f), GlassPage);
+        LabSafetyUIFactory.AddSoftShadow(pageRoot, new Vector2(0f, -12f), 0.14f);
+        Outline pageOutline = pageRoot.AddComponent<Outline>();
+        pageOutline.effectColor = new Color(1f, 1f, 1f, 0.58f);
+        pageOutline.effectDistance = new Vector2(2f, -2f);
 
-        titleText = LabSafetyUIFactory.Text(page.transform, "ExamTitle", 38, new Vector2(0.07f, 0.86f), new Vector2(0.78f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        titleText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamTitle", 38, new Vector2(0.07f, 0.86f), new Vector2(0.78f, 0.95f), TextAlignmentOptions.Left, Ink);
         titleText.fontStyle = FontStyles.Bold;
-        closeButton = LabSafetyUIFactory.LocalizedButton(page.transform, "CloseExamButton", "common.close", 22, new Vector2(0.80f, 0.88f), new Vector2(0.94f, 0.95f), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
+        closeButton = LabSafetyUIFactory.Button(pageRoot.transform, "CloseExamButton", LocalizationManager.IsChinese ? "关闭" : "Close", 22, new Vector2(0.80f, 0.88f), new Vector2(0.94f, 0.95f), AccentSoft, Accent);
         closeButton.onClick.AddListener(Hide);
 
-        progressText = LabSafetyUIFactory.Text(page.transform, "ExamProgress", 22, new Vector2(0.07f, 0.80f), new Vector2(0.93f, 0.85f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
-        questionText = LabSafetyUIFactory.Text(page.transform, "ExamQuestion", 30, new Vector2(0.07f, 0.65f), new Vector2(0.93f, 0.78f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextDark);
+        progressText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamProgress", 22, new Vector2(0.07f, 0.80f), new Vector2(0.93f, 0.85f), TextAlignmentOptions.Left, Muted);
+        questionText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamQuestion", 30, new Vector2(0.07f, 0.58f), new Vector2(0.93f, 0.78f), TextAlignmentOptions.TopLeft, Ink);
         questionText.fontStyle = FontStyles.Bold;
 
         for (int i = 0; i < 4; i++)
         {
             int captured = i;
-            Button option = LabSafetyUIFactory.Button(page.transform, "ExamOption" + i, string.Empty, 25, new Vector2(0.08f, 0.53f - i * 0.105f), new Vector2(0.92f, 0.61f - i * 0.105f), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TextDark);
+            Button option = LabSafetyUIFactory.Button(pageRoot.transform, "ExamOption" + i, string.Empty, 24, new Vector2(0.08f, 0.46f - i * 0.092f), new Vector2(0.74f, 0.535f - i * 0.092f), GlassPanel, Ink);
             option.onClick.AddListener(() => SelectOption(captured));
             optionButtons.Add(option);
         }
 
-        resultText = LabSafetyUIFactory.Text(page.transform, "ExamResult", 23, new Vector2(0.07f, 0.18f), new Vector2(0.93f, 0.30f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextDark);
+        resultText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamResult", 23, new Vector2(0.07f, 0.18f), new Vector2(0.74f, 0.36f), TextAlignmentOptions.TopLeft, Ink);
 
-        submitButton = LabSafetyUIFactory.Button(page.transform, "SubmitExamAnswer", LocalizationManager.IsChinese ? "提交" : "Submit", 25, new Vector2(0.54f, 0.08f), new Vector2(0.72f, 0.15f), LabSafetyUIFactory.TechBlue, Color.white);
+        submitButton = LabSafetyUIFactory.Button(pageRoot.transform, "SubmitExamAnswer", LocalizationManager.IsChinese ? "提交" : "Submit", 25, new Vector2(0.78f, 0.26f), new Vector2(0.93f, 0.34f), Accent, Color.white);
         submitButton.onClick.AddListener(SubmitCurrent);
-        nextButton = LabSafetyUIFactory.Button(page.transform, "NextExamQuestion", LocalizationManager.IsChinese ? "下一题" : "Next", 25, new Vector2(0.75f, 0.08f), new Vector2(0.93f, 0.15f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
-        nextButton.onClick.AddListener(NextQuestion);
+        nextButton = LabSafetyUIFactory.Button(pageRoot.transform, "NextExamQuestion", LocalizationManager.IsChinese ? "下一题" : "Next", 25, new Vector2(0.78f, 0.16f), new Vector2(0.93f, 0.24f), LabSafetyUIFactory.Gold, Ink);
+        nextButton.onClick.AddListener(HandlePrimaryNext);
+
+        BuildExitConfirm();
         panelRoot.SetActive(false);
+    }
+
+    private void BuildExitConfirm()
+    {
+        confirmRoot = LabSafetyUIFactory.Panel(panelRoot.transform, "ExamExitConfirm", new Vector2(0.16f, 0.34f), new Vector2(0.84f, 0.62f), new Color(0.03f, 0.08f, 0.15f, 0.88f));
+        LabSafetyUIFactory.AddSoftShadow(confirmRoot, new Vector2(0f, -14f), 0.20f);
+        TMP_Text title = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmTitle", 32, new Vector2(0.08f, 0.68f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, Color.white);
+        title.fontStyle = FontStyles.Bold;
+        title.text = LocalizationManager.IsChinese ? "确认退出考试？" : "Exit this exam?";
+        TMP_Text body = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmBody", 23, new Vector2(0.10f, 0.38f), new Vector2(0.90f, 0.66f), TextAlignmentOptions.Center, new Color(0.88f, 0.93f, 1f, 1f));
+        body.text = LocalizationManager.IsChinese
+            ? "本次未完成答题不会保留，历史最高分不会丢失。"
+            : "This unfinished attempt will not be saved. Your previous best score stays.";
+        Button cancel = LabSafetyUIFactory.Button(confirmRoot.transform, "CancelExitExam", LocalizationManager.IsChinese ? "继续答题" : "Continue", 23, new Vector2(0.12f, 0.14f), new Vector2(0.44f, 0.30f), AccentSoft, Accent);
+        cancel.onClick.AddListener(() =>
+        {
+            confirmRoot.SetActive(false);
+            currentScreen = ExamScreen.Question;
+        });
+        Button exit = LabSafetyUIFactory.Button(confirmRoot.transform, "ConfirmExitExam", LocalizationManager.IsChinese ? "退出" : "Exit", 23, new Vector2(0.56f, 0.14f), new Vector2(0.88f, 0.30f), LabSafetyUIFactory.Gold, Ink);
+        exit.onClick.AddListener(ForceHide);
+        confirmRoot.SetActive(false);
+    }
+
+    private void ShowIntro()
+    {
+        currentScreen = ExamScreen.Intro;
+        HideOptions();
+        titleText.text = examBank.DisplayTitle;
+        progressText.text = LocalizationManager.IsChinese
+            ? $"通过线 {examBank.passingScore} 分 · 历史最高 {admissionProgressManager.highestGeneralExamScore} 分"
+            : $"Pass line {examBank.passingScore} · Best {admissionProgressManager.highestGeneralExamScore}";
+        questionText.text = LocalizationManager.IsChinese
+            ? "考试规则说明"
+            : "Exam Rules";
+        resultText.text = LocalizationManager.IsChinese
+            ? "1. 本考试满分 100 分，80 分及以上通过。\n2. 系统只保存你的历史最高分。\n3. 中途退出时，本次未完成答题不会保留。\n4. 通过考试只是准入证书条件之一，还需要完成急救箱、两个灭火器和出口路线打卡。"
+            : "1. Full score is 100. You pass at 80 or above.\n2. Only your best score is saved.\n3. If you exit midway, this unfinished attempt is discarded.\n4. Passing the exam is only one certificate condition; first aid, two extinguishers, and exit route check-ins are also required.";
+        submitButton.gameObject.SetActive(false);
+        nextButton.gameObject.SetActive(true);
+        SetButtonText(nextButton, LocalizationManager.IsChinese ? "开始考试" : "Start Exam");
+        nextButton.interactable = true;
+    }
+
+    private void StartExam()
+    {
+        examStarted = true;
+        examFinished = false;
+        currentQuestionIndex = 0;
+        selectedOptionIndex = -1;
+        correctCount = 0;
+        submittedCurrentQuestion = false;
+        currentScreen = ExamScreen.Question;
+        submitButton.gameObject.SetActive(true);
+        nextButton.gameObject.SetActive(true);
+        SetButtonText(submitButton, LocalizationManager.IsChinese ? "提交" : "Submit");
+        SetButtonText(nextButton, LocalizationManager.IsChinese ? "下一题" : "Next");
+        RefreshQuestion();
     }
 
     private void RefreshQuestion()
@@ -100,6 +204,7 @@ public class GeneralAdmissionExamUI : MonoBehaviour
             return;
         }
 
+        currentScreen = ExamScreen.Question;
         QuizQuestion question = examBank.questions[currentQuestionIndex];
         titleText.text = examBank.DisplayTitle;
         progressText.text = LocalizationManager.IsChinese
@@ -122,16 +227,21 @@ public class GeneralAdmissionExamUI : MonoBehaviour
             {
                 label.text = hasOption ? options[i] : string.Empty;
             }
-            SetButtonColor(option, LabSafetyUIFactory.PaleBlue);
+            SetButtonColor(option, GlassPanel);
         }
 
+        submitButton.gameObject.SetActive(true);
+        nextButton.gameObject.SetActive(true);
         submitButton.interactable = false;
         nextButton.interactable = false;
+        SetButtonText(nextButton, currentQuestionIndex < examBank.questions.Count - 1
+            ? (LocalizationManager.IsChinese ? "下一题" : "Next")
+            : (LocalizationManager.IsChinese ? "查看结果" : "View Result"));
     }
 
     private void SelectOption(int optionIndex)
     {
-        if (submittedCurrentQuestion)
+        if (submittedCurrentQuestion || currentScreen != ExamScreen.Question)
         {
             return;
         }
@@ -139,7 +249,7 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         selectedOptionIndex = optionIndex;
         for (int i = 0; i < optionButtons.Count; i++)
         {
-            SetButtonColor(optionButtons[i], i == selectedOptionIndex ? LabSafetyUIFactory.Gold : LabSafetyUIFactory.PaleBlue);
+            SetButtonColor(optionButtons[i], i == selectedOptionIndex ? LabSafetyUIFactory.Gold : GlassPanel);
         }
 
         submitButton.interactable = true;
@@ -147,7 +257,7 @@ public class GeneralAdmissionExamUI : MonoBehaviour
 
     private void SubmitCurrent()
     {
-        if (selectedOptionIndex < 0 || examBank == null || submittedCurrentQuestion)
+        if (selectedOptionIndex < 0 || examBank == null || submittedCurrentQuestion || currentScreen != ExamScreen.Question)
         {
             return;
         }
@@ -180,9 +290,26 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         nextButton.interactable = true;
     }
 
+    private void HandlePrimaryNext()
+    {
+        if (currentScreen == ExamScreen.Intro)
+        {
+            StartExam();
+            return;
+        }
+
+        if (currentScreen == ExamScreen.Result)
+        {
+            ForceHide();
+            return;
+        }
+
+        NextQuestion();
+    }
+
     private void NextQuestion()
     {
-        if (examBank == null)
+        if (examBank == null || !submittedCurrentQuestion)
         {
             return;
         }
@@ -200,24 +327,71 @@ public class GeneralAdmissionExamUI : MonoBehaviour
     private void FinishExam()
     {
         int total = Mathf.Max(1, examBank.questions.Count);
-        int score = Mathf.RoundToInt(correctCount / (float)total * 100f);
-        admissionProgressManager.RecordGeneralExamScore(score);
-        bool passed = score >= examBank.passingScore;
+        lastScore = Mathf.RoundToInt(correctCount / (float)total * 100f);
+        admissionProgressManager.RecordGeneralExamScore(lastScore);
+        examFinished = true;
+        currentScreen = ExamScreen.Result;
+        bool passed = lastScore >= examBank.passingScore;
 
+        HideOptions();
+        titleText.text = examBank.DisplayTitle;
         questionText.text = LocalizationManager.IsChinese ? "考试完成" : "Exam Complete";
         progressText.text = LocalizationManager.IsChinese
-            ? $"本次得分 {score} 分 · 最高分 {admissionProgressManager.highestGeneralExamScore} 分"
-            : $"Score {score} · Best {admissionProgressManager.highestGeneralExamScore}";
-        resultText.text = passed
-            ? (LocalizationManager.IsChinese ? "已通过通识安全考试，成绩已保存。" : "General safety exam passed and saved.")
-            : (LocalizationManager.IsChinese ? "未达到 80 分，通过后才可解锁准入证书。" : "Below 80. Pass this exam to unlock the admission certificate.");
+            ? $"本次得分 {lastScore} 分 · 历史最高 {admissionProgressManager.highestGeneralExamScore} 分"
+            : $"Score {lastScore} · Best {admissionProgressManager.highestGeneralExamScore}";
+        resultText.text = BuildResultSummary(passed);
+        submitButton.gameObject.SetActive(false);
+        nextButton.gameObject.SetActive(true);
+        SetButtonText(nextButton, LocalizationManager.IsChinese ? "返回主页" : "Back Home");
+        nextButton.interactable = true;
+    }
 
+    private string BuildResultSummary(bool passed)
+    {
+        StringBuilder builder = new StringBuilder();
+        builder.AppendLine(passed
+            ? (LocalizationManager.IsChinese ? "通识安全考试已通过，成绩已保存。" : "General safety exam passed and saved.")
+            : (LocalizationManager.IsChinese ? "未达到 80 分，暂未通过通识安全考试。" : "Below 80. General safety exam not passed yet."));
+        builder.AppendLine();
+        builder.AppendLine(LocalizationManager.IsChinese ? "准入证书还需要：" : "Admission certificate also requires:");
+        builder.AppendLine(StatusLine(LocalizationManager.IsChinese ? "通识考试" : "General exam", admissionProgressManager.GeneralExamPassed));
+        builder.AppendLine(StatusLine(LocalizationManager.IsChinese ? "急救箱打卡" : "First aid check-in", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FirstAidCheckpoint)));
+        builder.AppendLine(StatusLine(LocalizationManager.IsChinese ? "灭火器 1 打卡" : "Extinguisher 1 check-in", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherOneCheckpoint)));
+        builder.AppendLine(StatusLine(LocalizationManager.IsChinese ? "灭火器 2 打卡" : "Extinguisher 2 check-in", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherTwoCheckpoint)));
+        builder.Append(StatusLine(LocalizationManager.IsChinese ? "出口路线" : "Exit route", admissionProgressManager.exitRouteCompleted));
+        return builder.ToString();
+    }
+
+    private static string StatusLine(string label, bool done)
+    {
+        return (done ? "✓ " : "• ") + label + (done ? (LocalizationManager.IsChinese ? "：已完成" : ": Done") : (LocalizationManager.IsChinese ? "：待完成" : ": Pending"));
+    }
+
+    private void ShowExitConfirm()
+    {
+        currentScreen = ExamScreen.ExitConfirm;
+        if (confirmRoot != null)
+        {
+            confirmRoot.SetActive(true);
+            confirmRoot.transform.SetAsLastSibling();
+        }
+    }
+
+    private void HideOptions()
+    {
         foreach (Button option in optionButtons)
         {
             option.gameObject.SetActive(false);
         }
-        submitButton.interactable = false;
-        nextButton.interactable = false;
+    }
+
+    private static void SetButtonText(Button button, string label)
+    {
+        TMP_Text text = button != null ? button.GetComponentInChildren<TMP_Text>() : null;
+        if (text != null)
+        {
+            text.text = label;
+        }
     }
 
     private static void SetButtonColor(Button button, Color color)

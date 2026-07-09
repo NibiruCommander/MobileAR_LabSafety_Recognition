@@ -16,6 +16,7 @@ public class LabHomeDashboardUI : MonoBehaviour
     public TMP_Text userText;
     public TMP_Text progressText;
     public Image progressFillImage;
+    public GameObject progressBarRoot;
     public TMP_Text tutorText;
     public TMP_Text languageButtonText;
     public CertificateButtonController certificateButtonController;
@@ -169,23 +170,18 @@ public class LabHomeDashboardUI : MonoBehaviour
             userText.text = $"{safetyContentManager.studentDisplayName}\n{safetyContentManager.studentIdentifier}";
         }
 
-        int completedCount = progressManager.GetOverallCompletedRequiredCount(safetyContentManager.equipments);
-        int requiredCount = progressManager.GetOverallRequiredCount(safetyContentManager.equipments);
-        float progress = requiredCount <= 0 ? 0f : completedCount / (float)requiredCount;
-        int trackedEquipmentCount = requiredCount / TrainingProgressManager.RequiredItems.Length;
-
         float admissionPercent = admissionProgressManager != null ? admissionProgressManager.GetAdmissionCompletionPercent() : 0f;
         if (progressText != null)
         {
             progressText.text = LocalizationManager.IsChinese
-                ? $"设备培训 {Mathf.RoundToInt(progress * 100f)}%\n准入进度 {Mathf.RoundToInt(admissionPercent)}% · 通识考试最高 {admissionProgressManager.highestGeneralExamScore} 分"
-                : $"Device training {Mathf.RoundToInt(progress * 100f)}%\nAdmission {Mathf.RoundToInt(admissionPercent)}% · Best exam {admissionProgressManager.highestGeneralExamScore}";
+                ? $"实验室准入进度 {Mathf.RoundToInt(admissionPercent)}%\n通识考试最高 {admissionProgressManager.highestGeneralExamScore} 分 · 证书{(admissionProgressManager.CertificateEligible ? "可签发" : "未解锁")}"
+                : $"Admission progress {Mathf.RoundToInt(admissionPercent)}%\nBest exam {admissionProgressManager.highestGeneralExamScore} · Certificate {(admissionProgressManager.CertificateEligible ? "ready" : "locked")}";
         }
 
-        if (progressFillImage != null)
+        if (progressFillImage != null && progressBarRoot != null && progressBarRoot.activeSelf)
         {
             progressFillRect = progressFillImage.GetComponent<RectTransform>();
-            LabSafetyUIAnimator.AnimateFill(this, progressFillRect, progress, 0.28f);
+            LabSafetyUIAnimator.AnimateFill(this, progressFillRect, Mathf.Clamp01(admissionPercent / 100f), 0.28f);
         }
 
         RefreshTutorPrompt();
@@ -281,9 +277,11 @@ public class LabHomeDashboardUI : MonoBehaviour
         AddSoftShadow(progressCard);
         progressText = CreateText(progressCard.transform, "ProgressText", 22, new Vector2(0.07f, 0.38f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.Left, TextDark);
         GameObject progressBack = CreatePanel(progressCard.transform, "ProgressBack", new Vector2(0.07f, 0.14f), new Vector2(0.93f, 0.28f), new Color(0.86f, 0.90f, 0.95f, 1f));
+        progressBarRoot = progressBack;
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressFill", Vector2.zero, new Vector2(0.01f, 1f), TechBlue);
         progressFillImage = progressFill.GetComponent<Image>();
         progressFillRect = progressFill.GetComponent<RectTransform>();
+        progressBack.SetActive(false);
 
         Button arButton = CreateFeatureButton(panel.transform, "ARExperienceButton", LocalizationManager.IsChinese ? "进入 AR 体验" : "Enter AR Experience", "AR", new Vector2(0.06f, 0.355f), new Vector2(0.48f, 0.46f));
         arButton.onClick.AddListener(StartARExperience);
