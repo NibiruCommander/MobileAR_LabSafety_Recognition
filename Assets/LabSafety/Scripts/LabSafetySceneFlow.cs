@@ -25,9 +25,23 @@ public static class LabSafetySceneFlow
         }
     }
 
+    public static void LoadARExperience()
+    {
+        LoadARTraining();
+    }
+
     public static void LoadEmergencyNavigation()
     {
         PendingMode = LabSafetyAppMode.EmergencyNavigation;
+        if (ApplicationCanLoad(ARSceneName))
+        {
+            SceneManager.LoadScene(ARSceneName);
+        }
+    }
+
+    public static void LoadAdmissionRoute()
+    {
+        PendingMode = LabSafetyAppMode.AdmissionRoute;
         if (ApplicationCanLoad(ARSceneName))
         {
             SceneManager.LoadScene(ARSceneName);

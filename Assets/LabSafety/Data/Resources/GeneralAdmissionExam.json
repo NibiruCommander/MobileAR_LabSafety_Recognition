@@ -1,0 +1,59 @@
+{
+  "examId": "lab_001_general_admission",
+  "title": "General Lab Safety Exam",
+  "titleCN": "实验室通识安全考试",
+  "passingScore": 80,
+  "questions": [
+    {
+      "question": "What is the first thing you should confirm before using emergency equipment?",
+      "questionCN": "使用应急设施前首先应确认什么？",
+      "options": [
+        "That it is safe to approach and help has been called if needed",
+        "That the route looks shortest",
+        "That other people are filming"
+      ],
+      "optionsCN": [
+        "确认可以安全接近，必要时已经呼叫支援",
+        "确认路线最短",
+        "确认有人在拍摄"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Emergency response should not create a second accident.",
+      "explanationCN": "应急处置不能造成二次事故。"
+    },
+    {
+      "question": "Why should students check the first-aid kit and fire extinguishers during admission?",
+      "questionCN": "为什么准入时要打卡急救箱和灭火器？",
+      "options": [
+        "To know where emergency resources are before an incident happens",
+        "To replace all equipment training",
+        "To unlock the phone camera"
+      ],
+      "optionsCN": [
+        "为了在事故发生前知道应急资源位置",
+        "为了替代所有设备培训",
+        "为了解锁手机摄像头"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Location familiarity reduces response delay.",
+      "explanationCN": "熟悉位置可以减少应急响应延迟。"
+    },
+    {
+      "question": "What should you do during an evacuation route?",
+      "questionCN": "沿逃生路线撤离时应怎么做？",
+      "options": [
+        "Follow the planned route calmly and avoid running or blocking others",
+        "Run back to collect personal items",
+        "Stop in the doorway"
+      ],
+      "optionsCN": [
+        "按规划路线有序撤离，避免奔跑或阻挡他人",
+        "返回收拾个人物品",
+        "停在门口"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Evacuation must keep the route clear and orderly.",
+      "explanationCN": "撤离时应保持通道畅通、有序。"
+    }
+  ]
+}

@@ -7,17 +7,24 @@ public class CertificateButtonController : MonoBehaviour
     public Button certificateButton;
     public TMP_Text buttonText;
     public TrainingProgressManager progressManager;
+    public AdmissionProgressManager admissionProgressManager;
     public SafetyContentManager contentManager;
     public CertificatePanelUI certificatePanel;
 
     public void Initialize(Button button, CertificatePanelUI panel, TrainingProgressManager progress, SafetyContentManager content)
     {
+        Initialize(button, panel, progress, content, AdmissionProgressManager.EnsureInstance());
+    }
+
+    public void Initialize(Button button, CertificatePanelUI panel, TrainingProgressManager progress, SafetyContentManager content, AdmissionProgressManager admissionProgress)
+    {
         certificateButton = button;
         buttonText = button != null ? button.GetComponentInChildren<TMP_Text>() : null;
         certificatePanel = panel;
         progressManager = progress;
+        admissionProgressManager = admissionProgress != null ? admissionProgress : AdmissionProgressManager.EnsureInstance();
         contentManager = content;
-        certificatePanel?.Initialize(contentManager, progressManager);
+        certificatePanel?.Initialize(contentManager, progressManager, admissionProgressManager);
         if (certificateButton != null)
         {
             certificateButton.onClick.RemoveListener(OpenCertificate);
@@ -29,6 +36,7 @@ public class CertificateButtonController : MonoBehaviour
     private void OnEnable()
     {
         TrainingProgressManager.ProgressChanged += Refresh;
+        AdmissionProgressManager.AdmissionProgressChanged += Refresh;
         LocalizationManager.LanguageChanged += Refresh;
         Refresh();
     }
@@ -36,17 +44,18 @@ public class CertificateButtonController : MonoBehaviour
     private void OnDisable()
     {
         TrainingProgressManager.ProgressChanged -= Refresh;
+        AdmissionProgressManager.AdmissionProgressChanged -= Refresh;
         LocalizationManager.LanguageChanged -= Refresh;
     }
 
     public void Refresh()
     {
-        if (certificateButton == null || progressManager == null || contentManager == null)
+        if (certificateButton == null || admissionProgressManager == null || contentManager == null)
         {
             return;
         }
 
-        bool unlocked = progressManager.GetProgressPercent(contentManager.equipments) >= 100f;
+        bool unlocked = admissionProgressManager.CertificateEligible;
         certificateButton.interactable = unlocked;
         Image image = certificateButton.targetGraphic as Image;
         if (image != null)

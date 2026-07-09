@@ -14,9 +14,22 @@ public class AdmissionCertificateRecord
     public int completedRequiredCount;
     public int totalRequiredCount;
     public float completionPercent;
+    public int generalExamScore;
+    public bool generalExamPassed;
+    public bool firstAidChecked;
+    public bool extinguisher1Checked;
+    public bool extinguisher2Checked;
+    public bool exitRouteCompleted;
+    public bool admissionCertificateEligible;
+    public string exitRouteTargetId;
     public List<string> trackedEquipmentIds = new List<string>();
 
     public static AdmissionCertificateRecord Create(SafetyContentManager contentManager, TrainingProgressManager progressManager)
+    {
+        return Create(contentManager, progressManager, AdmissionProgressManager.EnsureInstance());
+    }
+
+    public static AdmissionCertificateRecord Create(SafetyContentManager contentManager, TrainingProgressManager progressManager, AdmissionProgressManager admissionProgressManager)
     {
         AdmissionCertificateRecord record = new AdmissionCertificateRecord();
         if (contentManager == null || progressManager == null)
@@ -34,6 +47,17 @@ public class AdmissionCertificateRecord
         record.totalRequiredCount = progressManager.GetOverallRequiredCount(contentManager.equipments);
         record.completionPercent = progressManager.GetProgressPercent(contentManager.equipments);
         record.issuedAtLocal = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+        if (admissionProgressManager != null)
+        {
+            record.generalExamScore = admissionProgressManager.highestGeneralExamScore;
+            record.generalExamPassed = admissionProgressManager.GeneralExamPassed;
+            record.firstAidChecked = admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FirstAidCheckpoint);
+            record.extinguisher1Checked = admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherOneCheckpoint);
+            record.extinguisher2Checked = admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherTwoCheckpoint);
+            record.exitRouteCompleted = admissionProgressManager.exitRouteCompleted;
+            record.exitRouteTargetId = admissionProgressManager.exitRouteTargetId;
+            record.admissionCertificateEligible = admissionProgressManager.CertificateEligible;
+        }
 
         if (contentManager.equipments != null)
         {
@@ -58,7 +82,13 @@ public class AdmissionCertificateRecord
         builder.Append("certificateId=").Append(certificateId).Append(';');
         builder.Append("lab=").Append(laboratoryId).Append(';');
         builder.Append("student=").Append(studentIdentifier).Append(';');
-        builder.Append("completion=").Append(Math.Round(completionPercent, 1)).Append(';');
+        builder.Append("generalExamScore=").Append(generalExamScore).Append(';');
+        builder.Append("generalExamPassed=").Append(generalExamPassed).Append(';');
+        builder.Append("firstAidChecked=").Append(firstAidChecked).Append(';');
+        builder.Append("extinguisher1Checked=").Append(extinguisher1Checked).Append(';');
+        builder.Append("extinguisher2Checked=").Append(extinguisher2Checked).Append(';');
+        builder.Append("exitRouteCompleted=").Append(exitRouteCompleted).Append(';');
+        builder.Append("eligible=").Append(admissionCertificateEligible).Append(';');
         builder.Append("issuedAt=").Append(issuedAtLocal).Append(';');
         builder.Append("equipment=").Append(string.Join(",", trackedEquipmentIds));
         return builder.ToString();

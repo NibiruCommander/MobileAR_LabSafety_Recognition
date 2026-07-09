@@ -1,0 +1,253 @@
+using System;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public class AdmissionRoutePanelUI : MonoBehaviour
+{
+    public RecognitionManager recognitionManager;
+    public AdmissionProgressManager admissionProgressManager;
+    public LabMapData mapData;
+    public UserPoseProvider userPoseProvider;
+    public NavigationManager navigationManager;
+    public BeaconLocalizationBridge beaconLocalizationBridge;
+    public IosBeaconScannerController iosBeaconScannerController;
+    public MacBeaconScannerController macBeaconScannerController;
+    public GameObject panelRoot;
+    public TMP_Text statusText;
+    public TMP_Text checklistText;
+    public Button exitRouteButton;
+
+    private const float CheckpointRadius = 1.1f;
+
+    public static AdmissionRoutePanelUI CreateDefault()
+    {
+        EnsureEventSystem();
+        GameObject canvasObject = new GameObject("AdmissionRouteCanvas");
+        Canvas canvas = canvasObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 270;
+        CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1440f, 2560f);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 0.5f;
+        canvasObject.AddComponent<GraphicRaycaster>();
+
+        AdmissionRoutePanelUI ui = canvasObject.AddComponent<AdmissionRoutePanelUI>();
+        ui.EnsureControllers();
+        ui.Build(canvasObject.transform);
+        ui.Hide();
+        return ui;
+    }
+
+    private void OnEnable()
+    {
+        AdmissionProgressManager.AdmissionProgressChanged += Refresh;
+    }
+
+    private void OnDisable()
+    {
+        AdmissionProgressManager.AdmissionProgressChanged -= Refresh;
+    }
+
+    private void Update()
+    {
+        if (panelRoot == null || !panelRoot.activeSelf)
+        {
+            return;
+        }
+
+        CheckLocalizedFacilityProximity();
+        CheckExitRouteArrival();
+    }
+
+    public void Show(RecognitionManager manager)
+    {
+        recognitionManager = manager != null ? manager : recognitionManager;
+        EnsureControllers();
+        if (panelRoot == null)
+        {
+            Build(transform);
+        }
+
+        panelRoot.SetActive(true);
+        iosBeaconScannerController.StartScanning();
+        macBeaconScannerController.StartScanning();
+        Refresh();
+    }
+
+    public void Hide()
+    {
+        if (panelRoot != null)
+        {
+            panelRoot.SetActive(false);
+        }
+
+        iosBeaconScannerController?.StopScanning();
+        macBeaconScannerController?.StopScanning();
+    }
+
+    public void ReportDetectedPoint(string pointId)
+    {
+        EnsureControllers();
+        admissionProgressManager.ReportAdmissionCheckpointDetected(pointId);
+        Refresh();
+    }
+
+    private void EnsureControllers()
+    {
+        admissionProgressManager = admissionProgressManager != null ? admissionProgressManager : AdmissionProgressManager.EnsureInstance();
+        mapData = mapData != null ? mapData : LabMapJsonLoader.LoadDefaultMap();
+        mapData = mapData != null ? mapData : LabMapData.CreateRuntimeMock();
+        userPoseProvider = userPoseProvider != null ? userPoseProvider : gameObject.GetComponent<UserPoseProvider>() ?? gameObject.AddComponent<UserPoseProvider>();
+        navigationManager = navigationManager != null ? navigationManager : gameObject.GetComponent<NavigationManager>() ?? gameObject.AddComponent<NavigationManager>();
+        beaconLocalizationBridge = beaconLocalizationBridge != null ? beaconLocalizationBridge : gameObject.GetComponent<BeaconLocalizationBridge>() ?? gameObject.AddComponent<BeaconLocalizationBridge>();
+        iosBeaconScannerController = iosBeaconScannerController != null ? iosBeaconScannerController : gameObject.GetComponent<IosBeaconScannerController>() ?? gameObject.AddComponent<IosBeaconScannerController>();
+        macBeaconScannerController = macBeaconScannerController != null ? macBeaconScannerController : gameObject.GetComponent<MacBeaconScannerController>() ?? gameObject.AddComponent<MacBeaconScannerController>();
+
+        userPoseProvider.Initialize(mapData);
+        navigationManager.Initialize(mapData, userPoseProvider);
+        beaconLocalizationBridge.Initialize(userPoseProvider, mapData);
+        iosBeaconScannerController.Initialize(beaconLocalizationBridge);
+        macBeaconScannerController.Initialize(beaconLocalizationBridge);
+    }
+
+    private void Build(Transform parent)
+    {
+        panelRoot = LabSafetyUIFactory.Panel(parent, "AdmissionRoutePanel", Vector2.zero, Vector2.one, Color.clear);
+        panelRoot.GetComponent<Image>().raycastTarget = false;
+
+        GameObject card = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionChecklistCard", new Vector2(0.04f, 0.58f), new Vector2(0.46f, 0.88f), LabSafetyUIFactory.CardWhite);
+        LabSafetyUIFactory.AddSoftShadow(card, new Vector2(0f, -8f), 0.16f);
+        TMP_Text title = LabSafetyUIFactory.Text(card.transform, "AdmissionTitle", 28, new Vector2(0.07f, 0.82f), new Vector2(0.93f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        title.fontStyle = FontStyles.Bold;
+        title.text = LocalizationManager.IsChinese ? "安全准入打卡" : "Safety Admission";
+
+        checklistText = LabSafetyUIFactory.Text(card.transform, "AdmissionChecklist", 23, new Vector2(0.07f, 0.30f), new Vector2(0.93f, 0.80f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextDark);
+        statusText = LabSafetyUIFactory.Text(card.transform, "AdmissionStatus", 19, new Vector2(0.07f, 0.10f), new Vector2(0.93f, 0.28f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextMuted);
+
+        exitRouteButton = LabSafetyUIFactory.Button(card.transform, "StartAdmissionExitRoute", LocalizationManager.IsChinese ? "启动出口路线" : "Start Exit Route", 21, new Vector2(0.08f, 0.015f), new Vector2(0.58f, 0.09f), LabSafetyUIFactory.TechBlue, Color.white);
+        exitRouteButton.onClick.AddListener(StartExitRoute);
+
+        GameObject debug = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionDebugCard", new Vector2(0.68f, 0.58f), new Vector2(0.96f, 0.86f), new Color(1f, 1f, 1f, 0.92f));
+        TMP_Text debugTitle = LabSafetyUIFactory.Text(debug.transform, "AdmissionDebugTitle", 19, new Vector2(0.07f, 0.82f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        debugTitle.text = LocalizationManager.IsChinese ? "Editor 调试打卡" : "Editor Check-in";
+        AddDebugButton(debug.transform, "DebugFirstAid", "急救箱", AdmissionProgressManager.FirstAidCheckpoint, 0.61f, 0.78f);
+        AddDebugButton(debug.transform, "DebugExtinguisher1", "灭火器 1", AdmissionProgressManager.FireExtinguisherOneCheckpoint, 0.42f, 0.59f);
+        AddDebugButton(debug.transform, "DebugExtinguisher2", "灭火器 2", AdmissionProgressManager.FireExtinguisherTwoCheckpoint, 0.23f, 0.40f);
+        AddDebugButton(debug.transform, "DebugExit", "出口路线", AdmissionProgressManager.SafetyExitOne, 0.04f, 0.21f);
+    }
+
+    private void AddDebugButton(Transform parent, string name, string label, string pointId, float yMin, float yMax)
+    {
+        Button button = LabSafetyUIFactory.Button(parent, name, label, 18, new Vector2(0.08f, yMin), new Vector2(0.92f, yMax), LabSafetyUIFactory.PaleBlue, LabSafetyUIFactory.TechBlue);
+        button.onClick.AddListener(() => ReportDetectedPoint(pointId));
+    }
+
+    private void StartExitRoute()
+    {
+        EnsureControllers();
+        navigationManager.StartEscapeRoute();
+        Refresh();
+    }
+
+    private void CheckLocalizedFacilityProximity()
+    {
+        if (mapData == null || userPoseProvider == null || !userPoseProvider.HasLocalizedPosition)
+        {
+            return;
+        }
+
+        foreach (string checkpointId in AdmissionProgressManager.RequiredFacilityCheckpoints)
+        {
+            EmergencyPoint point = FindEmergencyPoint(checkpointId);
+            LabNode node = point != null ? mapData.GetNode(point.nodeId) : null;
+            if (node != null && Vector2.Distance(userPoseProvider.CurrentMapPosition, node.mapPosition) <= CheckpointRadius)
+            {
+                admissionProgressManager.ReportAdmissionCheckpointDetected(checkpointId);
+            }
+        }
+    }
+
+    private void CheckExitRouteArrival()
+    {
+        if (navigationManager == null || navigationManager.state != EmergencyNavigationState.Arrived || string.IsNullOrWhiteSpace(navigationManager.targetPointId))
+        {
+            return;
+        }
+
+        EmergencyPoint target = navigationManager.CurrentTarget;
+        if (target != null && target.pointType == EmergencyPointType.Exit)
+        {
+            admissionProgressManager.MarkExitRouteCompleted(target.id);
+            Refresh();
+        }
+    }
+
+    private EmergencyPoint FindEmergencyPoint(string pointId)
+    {
+        if (mapData == null || mapData.emergencyPoints == null)
+        {
+            return null;
+        }
+
+        string normalized = AdmissionProgressManager.NormalizePointId(pointId);
+        EmergencyPoint exact = mapData.emergencyPoints.FirstOrDefault(point => point != null && point.id == normalized);
+        if (exact != null)
+        {
+            return exact;
+        }
+
+        if (normalized == AdmissionProgressManager.FirstAidCheckpoint)
+        {
+            return mapData.emergencyPoints.FirstOrDefault(point => point != null && point.pointType == EmergencyPointType.FirstAidKit);
+        }
+
+        if (normalized == AdmissionProgressManager.FireExtinguisherOneCheckpoint || normalized == AdmissionProgressManager.FireExtinguisherTwoCheckpoint)
+        {
+            EmergencyPoint[] extinguishers = mapData.emergencyPoints.Where(point => point != null && point.pointType == EmergencyPointType.FireExtinguisher).ToArray();
+            return normalized == AdmissionProgressManager.FireExtinguisherTwoCheckpoint && extinguishers.Length > 1 ? extinguishers[1] : extinguishers.FirstOrDefault();
+        }
+
+        return mapData.emergencyPoints.FirstOrDefault(point => point != null && point.pointType == EmergencyPointType.Exit);
+    }
+
+    private void Refresh()
+    {
+        if (admissionProgressManager == null)
+        {
+            return;
+        }
+
+        checklistText.text =
+            Line(LocalizationManager.IsChinese ? "急救箱" : "First Aid Kit", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FirstAidCheckpoint)) + "\n" +
+            Line(LocalizationManager.IsChinese ? "灭火器 1" : "Fire Extinguisher 1", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherOneCheckpoint)) + "\n" +
+            Line(LocalizationManager.IsChinese ? "灭火器 2" : "Fire Extinguisher 2", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherTwoCheckpoint)) + "\n" +
+            Line(LocalizationManager.IsChinese ? "安全出口路线" : "Exit Route", admissionProgressManager.exitRouteCompleted);
+
+        string navStatus = navigationManager != null ? navigationManager.StatusMessage : string.Empty;
+        statusText.text = LocalizationManager.IsChinese
+            ? $"准入完成度 {Mathf.RoundToInt(admissionProgressManager.GetAdmissionCompletionPercent())}%\n{navStatus}"
+            : $"Admission {Mathf.RoundToInt(admissionProgressManager.GetAdmissionCompletionPercent())}%\n{navStatus}";
+    }
+
+    private static string Line(string label, bool done)
+    {
+        return (done ? "[✓] " : "[ ] ") + label;
+    }
+
+    private static void EnsureEventSystem()
+    {
+        if (EventSystem.current != null)
+        {
+            return;
+        }
+
+        GameObject eventSystemObject = new GameObject("EventSystem");
+        eventSystemObject.AddComponent<EventSystem>();
+        eventSystemObject.AddComponent<StandaloneInputModule>();
+    }
+}

@@ -6,7 +6,8 @@ public enum LabSafetyAppMode
 {
     Home,
     ARTraining,
-    EmergencyNavigation
+    EmergencyNavigation,
+    AdmissionRoute
 }
 
 public class RecognitionManager : MonoBehaviour
@@ -18,6 +19,9 @@ public class RecognitionManager : MonoBehaviour
     public LabTrainingProgressHUD labTrainingProgressHUD;
     public LabHomeDashboardUI homeDashboardUI;
     public EmergencyNavigationDemoUI emergencyNavigationUI;
+    public AdmissionRoutePanelUI admissionRoutePanelUI;
+    public ARExperienceToolbarUI arExperienceToolbarUI;
+    public AITutorPanelUI aiTutorPanelUI;
     public bool showScreenDebugOverlay;
     public bool showHomeDashboardOnStart = true;
     public bool recognitionPaused;
@@ -29,6 +33,7 @@ public class RecognitionManager : MonoBehaviour
     private readonly Dictionary<string, string> visibleTargetEquipmentBySource = new Dictionary<string, string>();
     private readonly Dictionary<string, string> activeLabelSourceByEquipment = new Dictionary<string, string>();
     private EquipmentData currentDeviceInfo;
+    public EquipmentData CurrentDeviceInfo => currentDeviceInfo;
 
     private void Awake()
     {
@@ -68,10 +73,22 @@ public class RecognitionManager : MonoBehaviour
             return;
         }
 
+        if (currentMode == LabSafetyAppMode.AdmissionRoute)
+        {
+            ReportAdmissionCheckpointDetected(sourceTargetId);
+            ReportAdmissionCheckpointDetected(deviceId);
+            return;
+        }
+
         EquipmentData deviceInfo = GetDeviceInfo(deviceId);
 
         if (deviceInfo == null)
         {
+            if (currentMode == LabSafetyAppMode.AdmissionRoute && ReportAdmissionCheckpointDetected(sourceTargetId))
+            {
+                return;
+            }
+
             Debug.LogWarning($"No safety information found for device ID: {deviceId}");
             if (showScreenDebugOverlay && infoOverlayUI != null)
             {
@@ -168,7 +185,18 @@ public class RecognitionManager : MonoBehaviour
         EquipmentData equipmentData = GetEquipmentByTargetName(targetName);
         if (equipmentData == null)
         {
+            if (currentMode == LabSafetyAppMode.AdmissionRoute && ReportAdmissionCheckpointDetected(sourceTargetId))
+            {
+                return;
+            }
+
             Debug.LogWarning($"No equipment mapping found for Vuforia target: {targetName}");
+            return;
+        }
+
+        if (currentMode == LabSafetyAppMode.AdmissionRoute)
+        {
+            ReportAdmissionCheckpointDetected(sourceTargetId);
             return;
         }
 
@@ -198,7 +226,7 @@ public class RecognitionManager : MonoBehaviour
 
     public bool CanHandleNewRecognition()
     {
-        return currentMode == LabSafetyAppMode.ARTraining && !recognitionPaused;
+        return (currentMode == LabSafetyAppMode.ARTraining || currentMode == LabSafetyAppMode.AdmissionRoute) && !recognitionPaused;
     }
 
     public void SetRecognitionPaused(bool paused)
@@ -274,6 +302,21 @@ public class RecognitionManager : MonoBehaviour
             emergencyNavigationUI.Hide(false);
         }
 
+        if (admissionRoutePanelUI != null)
+        {
+            admissionRoutePanelUI.Hide();
+        }
+
+        if (aiTutorPanelUI != null)
+        {
+            aiTutorPanelUI.Hide();
+        }
+
+        if (arExperienceToolbarUI != null)
+        {
+            arExperienceToolbarUI.Hide();
+        }
+
         SetTrainingHudVisible(false);
         SetRecognitionPaused(true);
         SetTargetInfoCardsSuppressed(true);
@@ -293,7 +336,7 @@ public class RecognitionManager : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name != LabSafetySceneFlow.ARSceneName)
         {
-            LabSafetySceneFlow.LoadARTraining();
+            LabSafetySceneFlow.LoadARExperience();
             return;
         }
 
@@ -311,9 +354,20 @@ public class RecognitionManager : MonoBehaviour
             emergencyNavigationUI.Hide(false);
         }
 
+        if (admissionRoutePanelUI != null)
+        {
+            admissionRoutePanelUI.Hide();
+        }
+
+        if (aiTutorPanelUI != null)
+        {
+            aiTutorPanelUI.Hide();
+        }
+
         SetTrainingHudVisible(true);
         SetRecognitionPaused(false);
         SetTargetInfoCardsSuppressed(false);
+        ShowARExperienceToolbar(LabSafetyAppMode.ARTraining);
         if (labTrainingProgressHUD != null)
         {
             labTrainingProgressHUD.Refresh();
@@ -342,6 +396,16 @@ public class RecognitionManager : MonoBehaviour
             detailPanelUI.HideForModeChange();
         }
 
+        if (admissionRoutePanelUI != null)
+        {
+            admissionRoutePanelUI.Hide();
+        }
+
+        if (aiTutorPanelUI != null)
+        {
+            aiTutorPanelUI.Hide();
+        }
+
         if (emergencyNavigationUI == null)
         {
             emergencyNavigationUI = EmergencyNavigationDemoUI.CreateDefaultNavigation();
@@ -352,6 +416,107 @@ public class RecognitionManager : MonoBehaviour
         SetTargetInfoCardsSuppressed(true);
         emergencyNavigationUI.recognitionManager = this;
         emergencyNavigationUI.Show(dashboard);
+        ShowARExperienceToolbar(LabSafetyAppMode.EmergencyNavigation);
+    }
+
+    public void EnterARExperienceMode()
+    {
+        EnterARTrainingMode();
+    }
+
+    public void EnterAdmissionRouteMode()
+    {
+        if (SceneManager.GetActiveScene().name != LabSafetySceneFlow.ARSceneName)
+        {
+            LabSafetySceneFlow.LoadAdmissionRoute();
+            return;
+        }
+
+        EnsureReferences();
+        currentMode = LabSafetyAppMode.AdmissionRoute;
+        LabSafetySceneFlow.ClearPendingMode();
+
+        if (homeDashboardUI != null)
+        {
+            homeDashboardUI.HideHome();
+        }
+
+        if (detailPanelUI != null)
+        {
+            detailPanelUI.HideForModeChange();
+        }
+
+        if (emergencyNavigationUI != null)
+        {
+            emergencyNavigationUI.Hide(false);
+        }
+
+        if (aiTutorPanelUI != null)
+        {
+            aiTutorPanelUI.Hide();
+        }
+
+        if (admissionRoutePanelUI == null)
+        {
+            admissionRoutePanelUI = AdmissionRoutePanelUI.CreateDefault();
+        }
+
+        SetTrainingHudVisible(false);
+        SetRecognitionPaused(false);
+        SetTargetInfoCardsSuppressed(true);
+        admissionRoutePanelUI.recognitionManager = this;
+        admissionRoutePanelUI.Show(this);
+        ShowARExperienceToolbar(LabSafetyAppMode.AdmissionRoute);
+    }
+
+    public void ToggleAITutorPanel()
+    {
+        EnsureReferences();
+        if (aiTutorPanelUI == null)
+        {
+            aiTutorPanelUI = AITutorPanelUI.CreateDefault();
+        }
+
+        bool shouldShow = aiTutorPanelUI.panelRoot == null || !aiTutorPanelUI.panelRoot.activeSelf;
+        if (shouldShow)
+        {
+            if (detailPanelUI != null)
+            {
+                detailPanelUI.HideForModeChange();
+            }
+
+            SetTargetInfoCardsSuppressed(true);
+            aiTutorPanelUI.Show(this);
+            arExperienceToolbarUI?.SetAIActive(true);
+        }
+        else
+        {
+            aiTutorPanelUI.Hide();
+        }
+    }
+
+    public void OnAITutorPanelClosed()
+    {
+        arExperienceToolbarUI?.SetAIActive(false);
+        if (currentMode == LabSafetyAppMode.ARTraining)
+        {
+            SetTargetInfoCardsSuppressed(false);
+        }
+        else
+        {
+            SetTargetInfoCardsSuppressed(true);
+        }
+    }
+
+    public bool ReportAdmissionCheckpointDetected(string pointId)
+    {
+        bool changed = AdmissionProgressManager.EnsureInstance().ReportAdmissionCheckpointDetected(pointId);
+        if (admissionRoutePanelUI != null)
+        {
+            admissionRoutePanelUI.ReportDetectedPoint(pointId);
+        }
+
+        return changed;
     }
 
     private void SetTrainingHudVisible(bool visible)
@@ -369,6 +534,12 @@ public class RecognitionManager : MonoBehaviour
         if (LabSafetySceneFlow.PendingMode == LabSafetyAppMode.EmergencyNavigation)
         {
             EnterEmergencyNavigationMode(homeDashboardUI);
+            return;
+        }
+
+        if (LabSafetySceneFlow.PendingMode == LabSafetyAppMode.AdmissionRoute)
+        {
+            EnterAdmissionRouteMode();
             return;
         }
 
@@ -467,6 +638,26 @@ public class RecognitionManager : MonoBehaviour
             emergencyNavigationUI.recognitionManager = this;
         }
 
+        if (SceneManager.GetActiveScene().name == LabSafetySceneFlow.ARSceneName && arExperienceToolbarUI == null)
+        {
+            arExperienceToolbarUI = FindObjectOfType<ARExperienceToolbarUI>();
+        }
+
+        if (SceneManager.GetActiveScene().name == LabSafetySceneFlow.ARSceneName && arExperienceToolbarUI == null)
+        {
+            arExperienceToolbarUI = ARExperienceToolbarUI.CreateDefault(this);
+        }
+
+        if (aiTutorPanelUI == null)
+        {
+            aiTutorPanelUI = FindObjectOfType<AITutorPanelUI>();
+        }
+
+        if (admissionRoutePanelUI == null)
+        {
+            admissionRoutePanelUI = FindObjectOfType<AdmissionRoutePanelUI>();
+        }
+
         if (vuforiaDatabaseTargetLoader == null)
         {
             vuforiaDatabaseTargetLoader = GetComponent<VuforiaDatabaseTargetLoader>();
@@ -488,6 +679,16 @@ public class RecognitionManager : MonoBehaviour
     {
         return showHomeDashboardOnStart
             && SceneManager.GetActiveScene().name == LabSafetySceneFlow.HomeSceneName;
+    }
+
+    private void ShowARExperienceToolbar(LabSafetyAppMode mode)
+    {
+        if (arExperienceToolbarUI == null)
+        {
+            arExperienceToolbarUI = ARExperienceToolbarUI.CreateDefault(this);
+        }
+
+        arExperienceToolbarUI.Show(this, mode);
     }
 
     public EquipmentData GetDeviceInfo(string deviceId)

@@ -6,6 +6,7 @@ public class AdminTrainingExportService : MonoBehaviour
 {
     public SafetyContentManager contentManager;
     public TrainingProgressManager progressManager;
+    public AdmissionProgressManager admissionProgressManager;
     public string lastExportPath;
 
     [ContextMenu("Export Training Progress CSV")]
@@ -13,7 +14,8 @@ public class AdminTrainingExportService : MonoBehaviour
     {
         contentManager = contentManager != null ? contentManager : FindObjectOfType<SafetyContentManager>();
         progressManager = progressManager != null ? progressManager : TrainingProgressManager.EnsureInstance();
-        string csv = BuildTrainingProgressCsv(contentManager, progressManager);
+        admissionProgressManager = admissionProgressManager != null ? admissionProgressManager : AdmissionProgressManager.EnsureInstance();
+        string csv = BuildTrainingProgressCsv(contentManager, progressManager, admissionProgressManager);
         string directory = Path.Combine(Application.persistentDataPath, "SmartLabExports");
         Directory.CreateDirectory(directory);
         lastExportPath = Path.Combine(directory, "smartlab_training_progress.csv");
@@ -23,16 +25,21 @@ public class AdminTrainingExportService : MonoBehaviour
 
     public static string BuildTrainingProgressCsv(SafetyContentManager content, TrainingProgressManager progress)
     {
+        return BuildTrainingProgressCsv(content, progress, AdmissionProgressManager.EnsureInstance());
+    }
+
+    public static string BuildTrainingProgressCsv(SafetyContentManager content, TrainingProgressManager progress, AdmissionProgressManager admissionProgress)
+    {
         StringBuilder builder = new StringBuilder();
-        builder.AppendLine("laboratoryId,laboratoryName,studentDisplayName,studentIdentifier,equipmentId,equipmentNameCN,equipmentNameEN,isReferenceOnly,targetReady,contentReviewStatus,overview,risk,operation,safetyRules,emergency,quiz,completedRequired,totalRequired,progressPercent,certificateEligible");
+        builder.AppendLine("laboratoryId,laboratoryName,studentDisplayName,studentIdentifier,equipmentId,equipmentNameCN,equipmentNameEN,isReferenceOnly,targetReady,contentReviewStatus,overview,risk,operation,safetyRules,emergency,quiz,completedRequired,totalRequired,progressPercent,generalExamScore,generalExamPassed,firstAidChecked,extinguisher1Checked,extinguisher2Checked,exitRouteCompleted,admissionCertificateEligible,certificateId");
 
         if (content == null || progress == null || content.equipments == null)
         {
             return builder.ToString();
         }
 
-        float overallPercent = progress.GetProgressPercent(content.equipments);
-        bool certificateEligible = overallPercent >= 100f;
+        admissionProgress = admissionProgress != null ? admissionProgress : AdmissionProgressManager.EnsureInstance();
+        AdmissionCertificateRecord record = AdmissionCertificateRecord.Create(content, progress, admissionProgress);
         foreach (EquipmentData equipment in content.equipments)
         {
             if (equipment == null)
@@ -64,7 +71,14 @@ public class AdminTrainingExportService : MonoBehaviour
             builder.Append(completed).Append(',');
             builder.Append(total).Append(',');
             builder.Append(Mathf.RoundToInt(progress.GetEquipmentProgressPercent(equipment))).Append(',');
-            builder.Append(certificateEligible ? "true" : "false").AppendLine();
+            builder.Append(record.generalExamScore).Append(',');
+            builder.Append(record.generalExamPassed ? "true" : "false").Append(',');
+            builder.Append(record.firstAidChecked ? "true" : "false").Append(',');
+            builder.Append(record.extinguisher1Checked ? "true" : "false").Append(',');
+            builder.Append(record.extinguisher2Checked ? "true" : "false").Append(',');
+            builder.Append(record.exitRouteCompleted ? "true" : "false").Append(',');
+            builder.Append(record.admissionCertificateEligible ? "true" : "false").Append(',');
+            builder.Append(Escape(record.certificateId)).AppendLine();
         }
 
         return builder.ToString();

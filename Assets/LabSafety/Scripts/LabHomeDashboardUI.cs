@@ -8,6 +8,7 @@ public class LabHomeDashboardUI : MonoBehaviour
 {
     public SafetyContentManager safetyContentManager;
     public TrainingProgressManager progressManager;
+    public AdmissionProgressManager admissionProgressManager;
     public RecognitionManager recognitionManager;
     public EmergencyNavigationDemoUI emergencyNavigationUI;
     public GameObject panel;
@@ -20,6 +21,7 @@ public class LabHomeDashboardUI : MonoBehaviour
     public CertificateButtonController certificateButtonController;
     public CertificatePanelUI certificatePanelUI;
     public AdminTrainingExportService adminExportService;
+    public GeneralAdmissionExamUI generalAdmissionExamUI;
     private RectTransform progressFillRect;
 
     private static readonly Color Navy = new Color(0.03f, 0.12f, 0.24f, 1f);
@@ -62,6 +64,7 @@ public class LabHomeDashboardUI : MonoBehaviour
     private void OnEnable()
     {
         TrainingProgressManager.ProgressChanged += Refresh;
+        AdmissionProgressManager.AdmissionProgressChanged += Refresh;
         LocalizationManager.LanguageChanged += Refresh;
         Refresh();
     }
@@ -69,6 +72,7 @@ public class LabHomeDashboardUI : MonoBehaviour
     private void OnDisable()
     {
         TrainingProgressManager.ProgressChanged -= Refresh;
+        AdmissionProgressManager.AdmissionProgressChanged -= Refresh;
         LocalizationManager.LanguageChanged -= Refresh;
     }
 
@@ -111,28 +115,27 @@ public class LabHomeDashboardUI : MonoBehaviour
         }
     }
 
-    private void StartARTraining()
+    private void StartARExperience()
     {
         if (recognitionManager != null)
         {
-            recognitionManager.EnterARTrainingMode();
+            recognitionManager.EnterARExperienceMode();
             return;
         }
 
-        LabSafetySceneFlow.LoadARTraining();
+        LabSafetySceneFlow.LoadARExperience();
     }
 
-    private void OpenEmergencyNavigation()
+    private void OpenGeneralAdmissionExam()
     {
         EnsureReferences();
-
-        if (recognitionManager != null)
+        EnsureUIBuilt();
+        if (generalAdmissionExamUI == null)
         {
-            recognitionManager.EnterEmergencyNavigationMode(this);
-            return;
+            generalAdmissionExamUI = GeneralAdmissionExamUI.CreateDefault(panel.transform);
         }
 
-        LabSafetySceneFlow.LoadEmergencyNavigation();
+        generalAdmissionExamUI.Show();
     }
 
     private void RefreshTutorPrompt()
@@ -171,11 +174,12 @@ public class LabHomeDashboardUI : MonoBehaviour
         float progress = requiredCount <= 0 ? 0f : completedCount / (float)requiredCount;
         int trackedEquipmentCount = requiredCount / TrainingProgressManager.RequiredItems.Length;
 
+        float admissionPercent = admissionProgressManager != null ? admissionProgressManager.GetAdmissionCompletionPercent() : 0f;
         if (progressText != null)
         {
             progressText.text = LocalizationManager.IsChinese
-                ? $"培训进度 {Mathf.RoundToInt(progress * 100f)}%\n{completedCount}/{requiredCount} 必修项 · {trackedEquipmentCount} 台设备"
-                : $"Training {Mathf.RoundToInt(progress * 100f)}%\n{completedCount}/{requiredCount} items · {trackedEquipmentCount} devices";
+                ? $"设备培训 {Mathf.RoundToInt(progress * 100f)}%\n准入进度 {Mathf.RoundToInt(admissionPercent)}% · 通识考试最高 {admissionProgressManager.highestGeneralExamScore} 分"
+                : $"Device training {Mathf.RoundToInt(progress * 100f)}%\nAdmission {Mathf.RoundToInt(admissionPercent)}% · Best exam {admissionProgressManager.highestGeneralExamScore}";
         }
 
         if (progressFillImage != null)
@@ -202,6 +206,11 @@ public class LabHomeDashboardUI : MonoBehaviour
         if (progressManager == null)
         {
             progressManager = TrainingProgressManager.EnsureInstance();
+        }
+
+        if (admissionProgressManager == null)
+        {
+            admissionProgressManager = AdmissionProgressManager.EnsureInstance();
         }
 
         if (recognitionManager == null)
@@ -276,13 +285,11 @@ public class LabHomeDashboardUI : MonoBehaviour
         progressFillImage = progressFill.GetComponent<Image>();
         progressFillRect = progressFill.GetComponent<RectTransform>();
 
-        Button arButton = CreateFeatureButton(panel.transform, "ARTrainingButton", "Enter AR Training", "AR", new Vector2(0.06f, 0.355f), new Vector2(0.48f, 0.46f));
-        LocalizedText.Bind(arButton.GetComponentInChildren<TMP_Text>(), "home.arTraining");
-        arButton.onClick.AddListener(StartARTraining);
+        Button arButton = CreateFeatureButton(panel.transform, "ARExperienceButton", LocalizationManager.IsChinese ? "进入 AR 体验" : "Enter AR Experience", "AR", new Vector2(0.06f, 0.355f), new Vector2(0.48f, 0.46f));
+        arButton.onClick.AddListener(StartARExperience);
 
-        Button emergencyButton = CreateFeatureButton(panel.transform, "EmergencyNavigationButton", "Emergency AR Navigation", "SOS", new Vector2(0.52f, 0.355f), new Vector2(0.94f, 0.46f));
-        LocalizedText.Bind(emergencyButton.GetComponentInChildren<TMP_Text>(), "home.emergency");
-        emergencyButton.onClick.AddListener(OpenEmergencyNavigation);
+        Button examButton = CreateFeatureButton(panel.transform, "GeneralAdmissionExamButton", LocalizationManager.IsChinese ? "通识安全考试" : "General Safety Exam", "80", new Vector2(0.52f, 0.355f), new Vector2(0.94f, 0.46f));
+        examButton.onClick.AddListener(OpenGeneralAdmissionExam);
 
         GameObject tutorCard = CreatePanel(panel.transform, "TutorCard", new Vector2(0.06f, 0.07f), new Vector2(0.58f, 0.22f), CardWhite);
         AddSoftShadow(tutorCard);
@@ -300,16 +307,17 @@ public class LabHomeDashboardUI : MonoBehaviour
         certificatePanelUI = gameObject.GetComponent<CertificatePanelUI>() ?? gameObject.AddComponent<CertificatePanelUI>();
         certificatePanelUI.Build(panel.transform);
         certificateButtonController = gameObject.GetComponent<CertificateButtonController>() ?? gameObject.AddComponent<CertificateButtonController>();
-        certificateButtonController.Initialize(certificateButton, certificatePanelUI, progressManager, safetyContentManager);
+        certificateButtonController.Initialize(certificateButton, certificatePanelUI, progressManager, safetyContentManager, admissionProgressManager);
         adminExportService = gameObject.GetComponent<AdminTrainingExportService>() ?? gameObject.AddComponent<AdminTrainingExportService>();
         adminExportService.contentManager = safetyContentManager;
         adminExportService.progressManager = progressManager;
+        adminExportService.admissionProgressManager = admissionProgressManager;
 
         Refresh();
         LabSafetyUIAnimator.SlideIn(this, heroCard.GetComponent<RectTransform>(), new Vector2(0f, -48f), 0.30f);
         LabSafetyUIAnimator.SlideIn(this, labCard.GetComponent<RectTransform>(), new Vector2(0f, -36f), 0.34f);
         LabSafetyUIAnimator.SlideIn(this, arButton.GetComponent<RectTransform>(), new Vector2(0f, -32f), 0.38f);
-        LabSafetyUIAnimator.SlideIn(this, emergencyButton.GetComponent<RectTransform>(), new Vector2(0f, -32f), 0.40f);
+        LabSafetyUIAnimator.SlideIn(this, examButton.GetComponent<RectTransform>(), new Vector2(0f, -32f), 0.40f);
     }
 
     private void EnsureUIBuilt()

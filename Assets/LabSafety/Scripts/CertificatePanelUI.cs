@@ -12,11 +12,18 @@ public class CertificatePanelUI : MonoBehaviour
     public TMP_Text verificationText;
     private SafetyContentManager contentManager;
     private TrainingProgressManager progressManager;
+    private AdmissionProgressManager admissionProgressManager;
 
     public void Initialize(SafetyContentManager content, TrainingProgressManager progress)
     {
+        Initialize(content, progress, AdmissionProgressManager.EnsureInstance());
+    }
+
+    public void Initialize(SafetyContentManager content, TrainingProgressManager progress, AdmissionProgressManager admissionProgress)
+    {
         contentManager = content;
         progressManager = progress;
+        admissionProgressManager = admissionProgress != null ? admissionProgress : AdmissionProgressManager.EnsureInstance();
     }
 
     public void Build(Transform parent)
@@ -59,19 +66,19 @@ public class CertificatePanelUI : MonoBehaviour
 
     private void RefreshCertificateRecord()
     {
-        AdmissionCertificateRecord record = AdmissionCertificateRecord.Create(contentManager, progressManager);
+        AdmissionCertificateRecord record = AdmissionCertificateRecord.Create(contentManager, progressManager, admissionProgressManager);
         if (completionText != null)
         {
             completionText.text = LocalizationManager.IsChinese
-                ? $"完成度：{Mathf.RoundToInt(record.completionPercent)}%  ({record.completedRequiredCount}/{record.totalRequiredCount})"
-                : $"Completion: {Mathf.RoundToInt(record.completionPercent)}%  ({record.completedRequiredCount}/{record.totalRequiredCount})";
+                ? $"准入证书：{(record.admissionCertificateEligible ? "已解锁" : "未解锁")} · 通识考试 {record.generalExamScore} 分"
+                : $"Admission certificate: {(record.admissionCertificateEligible ? "Unlocked" : "Locked")} · Exam {record.generalExamScore}";
         }
 
         if (metadataText != null)
         {
             metadataText.text = LocalizationManager.IsChinese
-                ? $"证书编号：{record.certificateId}\n实验室：{record.laboratoryName}\n学生：{record.studentDisplayName} / {record.studentIdentifier}\n签发时间：{record.issuedAtLocal}\n覆盖设备：{string.Join(", ", record.trackedEquipmentIds)}"
-                : $"Certificate ID: {record.certificateId}\nLab: {record.laboratoryName}\nStudent: {record.studentDisplayName} / {record.studentIdentifier}\nIssued: {record.issuedAtLocal}\nCovered equipment: {string.Join(", ", record.trackedEquipmentIds)}";
+                ? $"证书编号：{record.certificateId}\n实验室：{record.laboratoryName}\n学生：{record.studentDisplayName} / {record.studentIdentifier}\n签发时间：{record.issuedAtLocal}\n急救箱：{YesNo(record.firstAidChecked)}\n灭火器 1：{YesNo(record.extinguisher1Checked)}\n灭火器 2：{YesNo(record.extinguisher2Checked)}\n出口路线：{YesNo(record.exitRouteCompleted)}"
+                : $"Certificate ID: {record.certificateId}\nLab: {record.laboratoryName}\nStudent: {record.studentDisplayName} / {record.studentIdentifier}\nIssued: {record.issuedAtLocal}\nFirst aid: {YesNo(record.firstAidChecked)}\nExtinguisher 1: {YesNo(record.extinguisher1Checked)}\nExtinguisher 2: {YesNo(record.extinguisher2Checked)}\nExit route: {YesNo(record.exitRouteCompleted)}";
         }
 
         if (verificationText != null)
@@ -80,5 +87,12 @@ public class CertificatePanelUI : MonoBehaviour
                 ? "核验载荷（后续替换为真实二维码）：\n" + record.ToVerificationPayload()
                 : "Verification payload (replace with real QR later):\n" + record.ToVerificationPayload();
         }
+    }
+
+    private static string YesNo(bool value)
+    {
+        return value
+            ? (LocalizationManager.IsChinese ? "已完成" : "Done")
+            : (LocalizationManager.IsChinese ? "未完成" : "Pending");
     }
 }
