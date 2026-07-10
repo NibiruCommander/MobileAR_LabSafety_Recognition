@@ -146,8 +146,8 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void Build(Transform parent)
     {
-        birdSprite = Resources.Load<Sprite>("AITutor/HKUSTTutorBird");
-        launcherSprite = Resources.Load<Sprite>("AITutor/HKUSTTutorLauncher");
+        birdSprite = LoadTutorSprite("AITutor/HKUSTTutorBird");
+        launcherSprite = LoadTutorSprite("AITutor/HKUSTTutorLauncher");
 
         safeRoot = CreateRect("AITutorSafeArea", parent);
         Stretch(safeRoot);
@@ -273,7 +273,7 @@ public class AITutorPanelUI : MonoBehaviour
         Image image = launcherRoot.AddComponent<Image>();
         image.sprite = launcherSprite != null ? launcherSprite : birdSprite;
         image.preserveAspect = true;
-        image.color = Color.white;
+        image.color = image.sprite == null ? Color.clear : Color.white;
         image.raycastTarget = true;
 
         Button button = launcherRoot.AddComponent<Button>();
@@ -690,6 +690,46 @@ public class AITutorPanelUI : MonoBehaviour
         texture.SetPixels32(colors);
         texture.Apply();
         return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size, 0, SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
+    }
+
+    private static Sprite LoadTutorSprite(string resourcePath)
+    {
+        Sprite sprite = Resources.Load<Sprite>(resourcePath);
+        if (sprite != null)
+        {
+            return sprite;
+        }
+
+        Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+        if (texture == null)
+        {
+            UnityEngine.Object[] assets = Resources.LoadAll(resourcePath);
+            foreach (UnityEngine.Object asset in assets)
+            {
+                if (asset is Sprite loadedSprite)
+                {
+                    return loadedSprite;
+                }
+
+                if (asset is Texture2D loadedTexture)
+                {
+                    texture = loadedTexture;
+                    break;
+                }
+            }
+        }
+
+        if (texture == null)
+        {
+            Debug.LogWarning("Missing AI tutor image resource: " + resourcePath);
+            return null;
+        }
+
+        return Sprite.Create(
+            texture,
+            new Rect(0f, 0f, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f),
+            Mathf.Max(texture.width, texture.height));
     }
 
     private static RectTransform CreateRect(string name, Transform parent)

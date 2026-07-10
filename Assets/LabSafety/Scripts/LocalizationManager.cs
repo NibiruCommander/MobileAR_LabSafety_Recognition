@@ -49,6 +49,8 @@ public class LocalizationManager : MonoBehaviour
         { "home.tutorHint", E("Question Hint", "问题提示") },
         { "home.progress", E("Training Progress", "培训进度") },
         { "home.certificate", E("View Certificate", "查看证书") },
+        { "home.enterARExperience", E("Enter AR Experience", "进入 AR 体验") },
+        { "home.generalSafetyExam", E("General Safety Exam", "通识安全考试") },
         { "training.title", E("Lab Training", "实验室培训") },
         { "training.riskLevel", E("Risk Level", "风险等级") },
         { "training.scanBack", E("Back to Scan", "返回扫描") },
