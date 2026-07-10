@@ -688,8 +688,8 @@ public class AITutorPanelUI : MonoBehaviour
         if (launcherRoot != null)
         {
             RectTransform launcherRect = launcherRoot.GetComponent<RectTransform>();
-            launcherRect.anchorMin = landscape ? new Vector2(0.86f, 0.62f) : new Vector2(0.78f, 0.69f);
-            launcherRect.anchorMax = landscape ? new Vector2(0.97f, 0.86f) : new Vector2(0.97f, 0.90f);
+            launcherRect.anchorMin = landscape ? new Vector2(0.86f, 0.80f) : new Vector2(0.78f, 0.82f);
+            launcherRect.anchorMax = landscape ? new Vector2(0.97f, 0.99f) : new Vector2(0.97f, 0.995f);
             launcherRect.offsetMin = Vector2.zero;
             launcherRect.offsetMax = Vector2.zero;
         }

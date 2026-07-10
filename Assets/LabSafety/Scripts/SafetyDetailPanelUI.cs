@@ -18,17 +18,20 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private static readonly Color DeepBlue = new Color(0.84f, 0.90f, 1f, 1f);
     private static readonly Color TechBlue = new Color(0.24f, 0.55f, 0.95f, 1f);
     private static readonly Color Gold = new Color(0.73f, 0.56f, 0.18f, 1f);
-    private static readonly Color CardWhite = new Color(1f, 1f, 1f, 0.16f);
-    private static readonly Color PageBackground = new Color(0.05f, 0.09f, 0.15f, 0.66f);
+    private static readonly Color CardWhite = new Color(0.97f, 0.985f, 1f, 0.94f);
+    private static readonly Color ContentCard = new Color(0.97f, 0.985f, 1f, 0.96f);
+    private static readonly Color ContentInk = new Color(0.07f, 0.10f, 0.16f, 1f);
+    private static readonly Color ContentMuted = new Color(0.38f, 0.43f, 0.52f, 1f);
+    private static readonly Color PageBackground = new Color(0.05f, 0.09f, 0.15f, 0.78f);
     private static readonly Color TextDark = Color.white;
     private static readonly Color TextMuted = new Color(0.84f, 0.90f, 1f, 1f);
-    private static readonly Color Success = new Color(0.25f, 0.78f, 0.67f, 0.30f);
-    private static readonly Color SuccessText = new Color(0.66f, 1f, 0.90f, 1f);
+    private static readonly Color Success = new Color(0.78f, 0.94f, 0.88f, 0.96f);
+    private static readonly Color SuccessText = new Color(0.02f, 0.34f, 0.26f, 1f);
     private static readonly Color Error = new Color(0.72f, 0.18f, 0.18f, 1f);
-    private static readonly Color Disabled = new Color(1f, 1f, 1f, 0.18f);
-    private static readonly Color QuizOptionIdle = new Color(1f, 1f, 1f, 0.16f);
-    private static readonly Color QuizOptionSelected = new Color(0.30f, 0.55f, 0.90f, 0.42f);
-    private static readonly Color ChipBlue = new Color(0.20f, 0.45f, 0.75f, 0.32f);
+    private static readonly Color Disabled = new Color(0.84f, 0.87f, 0.92f, 0.96f);
+    private static readonly Color QuizOptionIdle = new Color(1f, 1f, 1f, 0.98f);
+    private static readonly Color QuizOptionSelected = new Color(0.78f, 0.88f, 1f, 0.96f);
+    private static readonly Color ChipBlue = new Color(0.88f, 0.94f, 1f, 0.94f);
     private static Sprite roundedSprite;
 
     private enum QuizOptionVisualState
@@ -279,7 +282,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         progressText = CreateText(firstLevelPage.transform, "ProgressText", 30, new Vector2(0.06f, 0.75f), new Vector2(0.94f, 0.80f), TextAlignmentOptions.Left, TextDark);
         progressText.fontStyle = FontStyles.Bold;
 
-        GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.71f), new Vector2(0.94f, 0.74f), new Color(1f, 1f, 1f, 0.22f));
+        GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.71f), new Vector2(0.94f, 0.74f), new Color(1f, 1f, 1f, 0.56f));
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressBarFill", Vector2.zero, new Vector2(0.01f, 1f), TechBlue);
         progressFillImage = progressFill.GetComponent<Image>();
 
@@ -291,29 +294,29 @@ public class SafetyDetailPanelUI : MonoBehaviour
         CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.54f, 0.45f), new Vector2(0.94f, 0.52f), () => OpenModule(ModuleType.Quiz));
         CreateModuleButton(ModuleType.Sources, "module.sources", new Vector2(0.06f, 0.36f), new Vector2(0.94f, 0.43f), () => OpenModule(ModuleType.Sources));
 
-        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 32, new Vector2(0.30f, 0.08f), new Vector2(0.70f, 0.15f), CardWhite, Color.white);
+        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 32, new Vector2(0.30f, 0.08f), new Vector2(0.70f, 0.15f), CardWhite, ContentInk);
         LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "training.scanBack");
         closeButton.onClick.AddListener(Hide);
     }
 
     private void BuildSecondLevelPage()
     {
-        Button backButton = CreateButton(secondLevelPage.transform, "BackButton", "Back", 30, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), CardWhite, Color.white);
+        Button backButton = CreateButton(secondLevelPage.transform, "BackButton", "Back", 30, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), CardWhite, ContentInk);
         LocalizedText.Bind(backButton.GetComponentInChildren<TMP_Text>(), "common.back");
         backButton.onClick.AddListener(HandleBackButton);
 
-        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondCloseButton", "Close", 30, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, Color.white);
+        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondCloseButton", "Close", 30, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, ContentInk);
         LocalizedText.Bind(secondCloseButton.GetComponentInChildren<TMP_Text>(), "common.close");
         secondCloseButton.onClick.AddListener(HandleSecondCloseButton);
 
         secondTitleText = CreateText(secondLevelPage.transform, "SecondTitle", 46, new Vector2(0.26f, 0.90f), new Vector2(0.74f, 0.98f), TextAlignmentOptions.Center, TextDark);
         secondTitleText.fontStyle = FontStyles.Bold;
 
-        moduleContentRoot = CreatePanel(secondLevelPage.transform, "ModuleContentCard", new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.86f), CardWhite);
+        moduleContentRoot = CreatePanel(secondLevelPage.transform, "ModuleContentCard", new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.86f), ContentCard);
         AddSoftShadow(moduleContentRoot);
         BuildModuleScrollContent();
 
-        quizContentRoot = CreatePanel(secondLevelPage.transform, "QuizContentCard", new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.86f), CardWhite);
+        quizContentRoot = CreatePanel(secondLevelPage.transform, "QuizContentCard", new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.86f), ContentCard);
         AddSoftShadow(quizContentRoot);
         BuildQuizContent();
 
@@ -344,17 +347,18 @@ public class SafetyDetailPanelUI : MonoBehaviour
         moduleScrollContentRect.sizeDelta = new Vector2(0f, 700f);
         moduleScrollContentRect.anchoredPosition = Vector2.zero;
 
-        moduleContentText = CreateText(content.transform, "ModuleContentText", 35, new Vector2(0.02f, 1f), new Vector2(0.98f, 1f), TextAlignmentOptions.TopLeft, TextDark);
+        moduleContentText = CreateText(content.transform, "ModuleContentText", 35, new Vector2(0.02f, 1f), new Vector2(0.98f, 1f), TextAlignmentOptions.TopLeft, ContentInk);
+        moduleContentText.fontStyle = FontStyles.Bold;
         moduleContentText.lineSpacing = 4f;
         RectTransform moduleTextRect = moduleContentText.GetComponent<RectTransform>();
         moduleTextRect.pivot = new Vector2(0.5f, 1f);
         moduleTextRect.anchoredPosition = new Vector2(0f, -24f);
         moduleTextRect.sizeDelta = new Vector2(0f, 650f);
 
-        moduleScrollHintText = CreateText(moduleContentRoot.transform, "ModuleScrollHint", 28, new Vector2(0.06f, 0.15f), new Vector2(0.94f, 0.23f), TextAlignmentOptions.Center, TextDark);
+        moduleScrollHintText = CreateText(moduleContentRoot.transform, "ModuleScrollHint", 28, new Vector2(0.06f, 0.15f), new Vector2(0.94f, 0.23f), TextAlignmentOptions.Center, ContentInk);
         moduleScrollHintText.text = "Scroll to the bottom to unlock completion.";
 
-        moduleCompleteButton = CreateButton(moduleContentRoot.transform, "ModuleCompleteButton", "Complete This Item", 32, new Vector2(0.18f, 0.04f), new Vector2(0.82f, 0.13f), Disabled, Color.white);
+        moduleCompleteButton = CreateButton(moduleContentRoot.transform, "ModuleCompleteButton", "Complete This Item", 32, new Vector2(0.18f, 0.04f), new Vector2(0.82f, 0.13f), Disabled, ContentInk);
         AddSoftShadow(moduleCompleteButton.gameObject);
         moduleCompleteButton.onClick.AddListener(CompleteCurrentModule);
 
@@ -373,15 +377,19 @@ public class SafetyDetailPanelUI : MonoBehaviour
         quizRulesRoot = CreatePage(quizContentRoot.transform, "QuizRules");
         quizQuestionsRoot = CreatePage(quizContentRoot.transform, "QuizQuestions");
         quizCompleteRoot = CreatePage(quizContentRoot.transform, "QuizComplete");
-        quizLeaveConfirmRoot = CreatePanel(quizContentRoot.transform, "QuizLeaveConfirm", new Vector2(0.08f, 0.28f), new Vector2(0.92f, 0.72f), Navy);
+        quizLeaveConfirmRoot = CreatePanel(quizContentRoot.transform, "QuizLeaveConfirm", new Vector2(0.08f, 0.28f), new Vector2(0.92f, 0.72f), new Color(0.96f, 0.98f, 1f, 1f));
         AddSoftShadow(quizLeaveConfirmRoot);
+        Outline confirmOutline = quizLeaveConfirmRoot.AddComponent<Outline>();
+        confirmOutline.effectColor = new Color(0.55f, 0.66f, 0.82f, 0.28f);
+        confirmOutline.effectDistance = new Vector2(2f, -2f);
 
-        quizRulesText = CreateText(quizRulesRoot.transform, "QuizRulesText", 36, new Vector2(0.07f, 0.34f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.TopLeft, TextDark);
+        quizRulesText = CreateText(quizRulesRoot.transform, "QuizRulesText", 36, new Vector2(0.07f, 0.34f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.TopLeft, ContentInk);
+        quizRulesText.fontStyle = FontStyles.Bold;
         Button startQuizButton = CreateButton(quizRulesRoot.transform, "StartQuizButton", "I Understand - Start Quiz", 32, new Vector2(0.16f, 0.17f), new Vector2(0.84f, 0.29f), TechBlue, Color.white);
         LocalizedText.Bind(startQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.start");
         startQuizButton.onClick.AddListener(BeginQuiz);
 
-        quizQuestionText = CreateText(quizQuestionsRoot.transform, "QuizQuestion", 36, new Vector2(0.06f, 0.76f), new Vector2(0.94f, 0.94f), TextAlignmentOptions.TopLeft, TextDark);
+        quizQuestionText = CreateText(quizQuestionsRoot.transform, "QuizQuestion", 36, new Vector2(0.06f, 0.76f), new Vector2(0.94f, 0.94f), TextAlignmentOptions.TopLeft, ContentInk);
         quizQuestionText.fontStyle = FontStyles.Bold;
 
         for (int i = 0; i < 4; i++)
@@ -395,7 +403,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
                 new Vector2(0.06f, 0.57f - i * 0.12f),
                 new Vector2(0.94f, 0.685f - i * 0.12f),
                 QuizOptionIdle,
-                TextDark
+                ContentInk
             );
             AddSoftShadow(optionButton.gameObject);
             Outline optionOutline = optionButton.gameObject.AddComponent<Outline>();
@@ -411,7 +419,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
             quizOptionTexts.Add(optionText);
         }
 
-        quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 29, new Vector2(0.06f, 0.04f), new Vector2(0.58f, 0.25f), TextAlignmentOptions.TopLeft, TextDark);
+        quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 29, new Vector2(0.06f, 0.04f), new Vector2(0.58f, 0.25f), TextAlignmentOptions.TopLeft, ContentInk);
 
         quizSubmitButton = CreateButton(quizQuestionsRoot.transform, "QuizSubmit", "Submit", 31, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.12f), TechBlue, Color.white);
         LocalizedText.Bind(quizSubmitButton.GetComponentInChildren<TMP_Text>(), "quiz.submit");
@@ -421,7 +429,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         LocalizedText.Bind(quizNextButton.GetComponentInChildren<TMP_Text>(), "quiz.next");
         quizNextButton.onClick.AddListener(GoToNextQuizQuestion);
 
-        quizCompleteText = CreateText(quizCompleteRoot.transform, "QuizCompleteText", 39, new Vector2(0.07f, 0.32f), new Vector2(0.93f, 0.78f), TextAlignmentOptions.Center, TextDark);
+        quizCompleteText = CreateText(quizCompleteRoot.transform, "QuizCompleteText", 39, new Vector2(0.07f, 0.32f), new Vector2(0.93f, 0.78f), TextAlignmentOptions.Center, ContentInk);
         quizCompleteText.fontStyle = FontStyles.Bold;
         Button retryQuizButton = CreateButton(quizCompleteRoot.transform, "RetryQuizButton", "Retry Quiz", 32, new Vector2(0.18f, 0.16f), new Vector2(0.46f, 0.28f), TechBlue, Color.white);
         LocalizedText.Bind(retryQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.retry");
@@ -430,13 +438,13 @@ public class SafetyDetailPanelUI : MonoBehaviour
         LocalizedText.Bind(doneQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.backModules");
         doneQuizButton.onClick.AddListener(ShowFirstLevelPage);
 
-        TMP_Text confirmText = CreateText(quizLeaveConfirmRoot.transform, "QuizLeaveConfirmText", 32, new Vector2(0.08f, 0.38f), new Vector2(0.92f, 0.84f), TextAlignmentOptions.Center, Color.white);
+        TMP_Text confirmText = CreateText(quizLeaveConfirmRoot.transform, "QuizLeaveConfirmText", 32, new Vector2(0.08f, 0.38f), new Vector2(0.92f, 0.84f), TextAlignmentOptions.Center, ContentInk);
         confirmText.fontStyle = FontStyles.Bold;
         confirmText.text = LocalizationManager.Choose("Quiz incomplete.\nLeaving will restart this quiz.", "考核未完成。\n离开后下次重新开始。");
         Button leaveButton = CreateButton(quizLeaveConfirmRoot.transform, "LeaveQuizButton", "Leave", 30, new Vector2(0.12f, 0.12f), new Vector2(0.42f, 0.30f), Error, Color.white);
         LocalizedText.Bind(leaveButton.GetComponentInChildren<TMP_Text>(), "quiz.leave");
         leaveButton.onClick.AddListener(ConfirmLeaveQuiz);
-        Button continueButton = CreateButton(quizLeaveConfirmRoot.transform, "ContinueQuizButton", "Continue", 30, new Vector2(0.58f, 0.12f), new Vector2(0.88f, 0.30f), TechBlue, Color.white);
+        Button continueButton = CreateButton(quizLeaveConfirmRoot.transform, "ContinueQuizButton", "Continue", 30, new Vector2(0.58f, 0.12f), new Vector2(0.88f, 0.30f), new Color(0.88f, 0.94f, 1f, 0.92f), TechBlue);
         LocalizedText.Bind(continueButton.GetComponentInChildren<TMP_Text>(), "quiz.continue");
         continueButton.onClick.AddListener(() => quizLeaveConfirmRoot.SetActive(false));
     }
@@ -444,7 +452,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private void CreateModuleButton(ModuleType moduleType, string localizationKey, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Events.UnityAction action)
     {
         string label = LocalizationManager.T(localizationKey);
-        Button button = CreateButton(firstLevelPage.transform, moduleType + "Button", label, 32, anchorMin, anchorMax, CardWhite, Color.white);
+        Button button = CreateButton(firstLevelPage.transform, moduleType + "Button", label, 34, anchorMin, anchorMax, CardWhite, ContentInk);
         AddSoftShadow(button.gameObject);
         GameObject completionRule = CreatePanel(button.transform, moduleType + "CompletionRule", new Vector2(0f, 0f), new Vector2(1f, 0.055f), Gold);
         completionRule.GetComponent<Image>().raycastTarget = false;
@@ -1134,7 +1142,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (buttonText != null)
         {
             buttonText.text = completed ? LocalizationManager.T("module.complete") : moduleScrolledToBottom ? LocalizationManager.T("module.complete") : LocalizationManager.T("module.scrollFirst");
-            buttonText.color = completed ? SuccessText : moduleScrolledToBottom ? Color.white : Color.white;
+            buttonText.color = completed ? SuccessText : moduleScrolledToBottom ? Color.white : ContentInk;
         }
 
         moduleCompleteButton.interactable = !completed && moduleScrolledToBottom;
@@ -1145,7 +1153,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
             moduleScrollHintText.text = LocalizationManager.IsChinese
                 ? completed ? "本学习项已完成。" : moduleScrolledToBottom ? "已到达底部，点击完成以保存。" : "滑动到内容底部即可完成本项。"
                 : completed ? "This learning item has been completed." : moduleScrolledToBottom ? "You reached the bottom. Tap Complete to save this learning item." : "Scroll to the bottom to unlock completion.";
-            moduleScrollHintText.color = completed ? SuccessText : moduleScrolledToBottom ? TextDark : Disabled;
+            moduleScrollHintText.color = completed ? SuccessText : moduleScrolledToBottom ? ContentInk : ContentMuted;
         }
     }
 
@@ -1190,7 +1198,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
             {
                 string label = LocalizationManager.T(binding.localizationKey);
                 binding.text.text = label;
-                binding.text.color = completed ? SuccessText : Color.white;
+                binding.text.color = completed ? SuccessText : ContentInk;
             }
 
             if (binding.completionRule != null)
@@ -1302,7 +1310,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         {
             case QuizOptionVisualState.Selected:
                 SetButtonColor(button, QuizOptionSelected);
-                if (text != null) text.color = Color.white;
+                if (text != null) text.color = ContentInk;
                 break;
             case QuizOptionVisualState.Correct:
                 SetButtonColor(button, Success);
@@ -1314,7 +1322,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
                 break;
             default:
                 SetButtonColor(button, QuizOptionIdle);
-                if (text != null) text.color = TextDark;
+                if (text != null) text.color = ContentInk;
                 break;
         }
     }
