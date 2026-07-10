@@ -104,7 +104,8 @@ public class MiniMapController : MonoBehaviour
     {
         miniMapRoot = LabSafetyUIFactory.Panel(chromeParent, "MiniMap", new Vector2(0.03f, 0.61f), new Vector2(0.31f, 0.79f), LabSafetyUIFactory.CardWhite);
         LabSafetyUIFactory.AddSoftShadow(miniMapRoot, new Vector2(0f, -8f), 0.13f);
-        LabSafetyUIFactory.LocalizedTextElement(miniMapRoot.transform, "MiniMapTitle", "map.title", 20, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.96f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
+        TMP_Text miniTitle = LabSafetyUIFactory.LocalizedTextElement(miniMapRoot.transform, "MiniMapTitle", "map.title", 27, new Vector2(0.06f, 0.80f), new Vector2(0.94f, 0.97f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
+        miniTitle.fontStyle = FontStyles.Bold;
         miniSurface = CreateSurface(miniMapRoot.transform, "MiniMapSurface", new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.80f));
         Button openButton = miniSurface.gameObject.AddComponent<Button>();
         openButton.targetGraphic = miniSurface.GetComponent<Image>();
@@ -196,8 +197,9 @@ public class MiniMapController : MonoBehaviour
         }
 
         label.enableAutoSizing = true;
-        label.fontSizeMin = 9f;
-        label.fontSizeMax = 16f;
+        label.fontSizeMin = 20f;
+        label.fontSizeMax = 30f;
+        label.fontStyle = FontStyles.Bold;
         label.overflowMode = TextOverflowModes.Ellipsis;
     }
 
@@ -210,14 +212,14 @@ public class MiniMapController : MonoBehaviour
         drawerButtons.Clear();
         AddDrawerButton(bar.transform, ExpandedMapDrawer.Facilities, "map.drawerFacilities", new Vector2(0.02f, 0.16f), new Vector2(0.32f, 0.84f));
         AddDrawerButton(bar.transform, ExpandedMapDrawer.Tools, "map.drawerTools", new Vector2(0.35f, 0.16f), new Vector2(0.65f, 0.84f));
-        Button closeButton = LabSafetyUIFactory.LocalizedButton(bar.transform, "ExpandedMapClose", "common.close", 15, new Vector2(0.68f, 0.16f), new Vector2(0.98f, 0.84f), new Color(1f, 1f, 1f, 0.58f), LabSafetyUIFactory.TextDark);
+        Button closeButton = LabSafetyUIFactory.LocalizedButton(bar.transform, "ExpandedMapClose", "common.close", 28, new Vector2(0.68f, 0.16f), new Vector2(0.98f, 0.84f), new Color(1f, 1f, 1f, 0.58f), LabSafetyUIFactory.TextDark);
         closeButton.onClick.AddListener(CloseExpandedMap);
         ConfigureToolbarButtonText(closeButton);
     }
 
     private void AddDrawerButton(Transform parent, ExpandedMapDrawer drawer, string localizationKey, Vector2 min, Vector2 max)
     {
-        Button button = LabSafetyUIFactory.LocalizedButton(parent, "MapDrawer_" + drawer, localizationKey, 15, min, max, new Color(1f, 1f, 1f, 0.20f), Color.white);
+        Button button = LabSafetyUIFactory.LocalizedButton(parent, "MapDrawer_" + drawer, localizationKey, 28, min, max, new Color(1f, 1f, 1f, 0.20f), Color.white);
         button.onClick.AddListener(() => ToggleDrawer(drawer));
         ConfigureToolbarButtonText(button);
         drawerButtons[drawer] = button;
@@ -229,9 +231,9 @@ public class MiniMapController : MonoBehaviour
         LabSafetyUIFactory.AddSoftShadow(drawerRoot, new Vector2(0f, -8f), 0.15f);
         AddGlassOutline(drawerRoot, 0.20f);
 
-        drawerTitle = LabSafetyUIFactory.Text(drawerRoot.transform, "DrawerTitle", 20, new Vector2(0.045f, 0.82f), new Vector2(0.78f, 0.96f), TextAlignmentOptions.Left, Color.white);
+        drawerTitle = LabSafetyUIFactory.Text(drawerRoot.transform, "DrawerTitle", 32, new Vector2(0.045f, 0.80f), new Vector2(0.78f, 0.97f), TextAlignmentOptions.Left, Color.white);
         drawerTitle.fontStyle = FontStyles.Bold;
-        Button close = LabSafetyUIFactory.Button(drawerRoot.transform, "DrawerClose", "×", 20, new Vector2(0.86f, 0.80f), new Vector2(0.96f, 0.96f), new Color(1f, 1f, 1f, 0.18f), Color.white);
+        Button close = LabSafetyUIFactory.Button(drawerRoot.transform, "DrawerClose", "×", 32, new Vector2(0.86f, 0.79f), new Vector2(0.96f, 0.97f), new Color(1f, 1f, 1f, 0.18f), Color.white);
         close.onClick.AddListener(() => ToggleDrawer(ExpandedMapDrawer.None));
 
         // RectMask2D does not depend on a visible image alpha, so transparent glass viewports still clip correctly.
@@ -534,7 +536,7 @@ public class MiniMapController : MonoBehaviour
         List<FacilityRouteListItem> items = BuildFacilityRouteItems(facilities);
         if (items.Count == 0)
         {
-            AddDrawerText("FacilitiesEmpty", LocalizationManager.T("map.noFacilities"), 15, new Color(0.88f, 0.94f, 1f, 1f), 56f);
+            AddDrawerText("FacilitiesEmpty", LocalizationManager.T("map.noFacilities"), 26, new Color(0.88f, 0.94f, 1f, 1f), 72f);
             return;
         }
 
@@ -554,7 +556,7 @@ public class MiniMapController : MonoBehaviour
             bool active = navigation != null && navigation.CurrentTarget != null && navigation.CurrentTarget.id == facility.id;
             string distanceLabel = item.reachable ? $"{item.distance:0.0} m" : LocalizationManager.T("map.unreachable");
             string label = $"{facility.MapIconLabel}  {facility.DisplayName}\n{distanceLabel}";
-            Button row = AddDrawerButtonRow("FacilityDrawer_" + facility.id, label, active ? facility.MarkerColor : new Color(1f, 1f, 1f, 0.16f), active ? Color.white : new Color(0.90f, 0.95f, 1f, 1f), 58f);
+            Button row = AddDrawerButtonRow("FacilityDrawer_" + facility.id, label, active ? facility.MarkerColor : new Color(1f, 1f, 1f, 0.16f), active ? Color.white : new Color(0.90f, 0.95f, 1f, 1f), 82f);
             row.interactable = item.reachable;
             string facilityId = facility.id;
             string displayName = facility.DisplayName;
@@ -576,8 +578,8 @@ public class MiniMapController : MonoBehaviour
     {
         string location = string.IsNullOrWhiteSpace(facility.Location) ? LocalizationManager.T("common.location") : facility.Location;
         string body = $"{facility.MapIconLabel}  {facility.DisplayName}\n{LocalizationManager.T("common.location")}: {location}";
-        AddDrawerText("SelectedFacilityText", body, 15, new Color(0.95f, 0.98f, 1f, 1f), 72f);
-        Button start = AddDrawerButtonRow("SelectedFacilityStartRoute", LocalizationManager.T("map.startRoute"), LabSafetyUIFactory.TechBlue, Color.white, 44f);
+        AddDrawerText("SelectedFacilityText", body, 26, new Color(0.95f, 0.98f, 1f, 1f), 96f);
+        Button start = AddDrawerButtonRow("SelectedFacilityStartRoute", LocalizationManager.T("map.startRoute"), LabSafetyUIFactory.TechBlue, Color.white, 66f);
         string facilityId = facility.id;
         string displayName = facility.DisplayName;
         start.onClick.AddListener(() =>
@@ -592,13 +594,13 @@ public class MiniMapController : MonoBehaviour
 
     private void BuildToolsDrawer()
     {
-        AddDrawerButtonRow("DrawerMarkHazard", LocalizationManager.T("map.markHazard"), markHazardMode ? LabSafetyUIFactory.Red : new Color(1f, 1f, 1f, 0.16f), Color.white, 48f)
+        AddDrawerButtonRow("DrawerMarkHazard", LocalizationManager.T("map.markHazard"), markHazardMode ? LabSafetyUIFactory.Red : new Color(1f, 1f, 1f, 0.16f), Color.white, 68f)
             .onClick.AddListener(BeginMarkHazard);
-        AddDrawerButtonRow("DrawerSetPosition", LocalizationManager.T("map.setPosition"), setPositionMode ? LabSafetyUIFactory.TechBlue : new Color(1f, 1f, 1f, 0.16f), Color.white, 48f)
+        AddDrawerButtonRow("DrawerSetPosition", LocalizationManager.T("map.setPosition"), setPositionMode ? LabSafetyUIFactory.TechBlue : new Color(1f, 1f, 1f, 0.16f), Color.white, 68f)
             .onClick.AddListener(BeginSetPosition);
-        AddDrawerButtonRow("DrawerUndoHazard", LocalizationManager.T("map.undoHazard"), new Color(1f, 1f, 1f, 0.16f), Color.white, 48f)
+        AddDrawerButtonRow("DrawerUndoHazard", LocalizationManager.T("map.undoHazard"), new Color(1f, 1f, 1f, 0.16f), Color.white, 68f)
             .onClick.AddListener(UndoLastHazard);
-        AddDrawerButtonRow("DrawerClearHazards", LocalizationManager.T("map.clearHazards"), new Color(1f, 1f, 1f, 0.16f), Color.white, 48f)
+        AddDrawerButtonRow("DrawerClearHazards", LocalizationManager.T("map.clearHazards"), new Color(1f, 1f, 1f, 0.16f), Color.white, 68f)
             .onClick.AddListener(ClearHazards);
     }
 
@@ -607,6 +609,10 @@ public class MiniMapController : MonoBehaviour
         GameObject row = CreateDrawerRow(name + "Row", height, new Color(1f, 1f, 1f, 0.10f));
         TMP_Text label = LabSafetyUIFactory.Text(row.transform, name, fontSize, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), TextAlignmentOptions.TopLeft, color);
         label.text = text;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = Mathf.Max(18f, fontSize - 6f);
+        label.fontSizeMax = fontSize;
+        label.fontStyle = FontStyles.Bold;
         label.overflowMode = TextOverflowModes.Ellipsis;
     }
 
@@ -615,8 +621,12 @@ public class MiniMapController : MonoBehaviour
         GameObject row = CreateDrawerRow(name + "Row", height, background);
         Button button = row.AddComponent<Button>();
         button.targetGraphic = row.GetComponent<Image>();
-        TMP_Text text = LabSafetyUIFactory.Text(row.transform, name + "Text", 15, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), TextAlignmentOptions.Left, foreground);
+        TMP_Text text = LabSafetyUIFactory.Text(row.transform, name + "Text", 28, new Vector2(0.045f, 0.08f), new Vector2(0.955f, 0.92f), TextAlignmentOptions.Left, foreground);
         text.text = label;
+        text.enableAutoSizing = true;
+        text.fontSizeMin = 20f;
+        text.fontSizeMax = 28f;
+        text.fontStyle = FontStyles.Bold;
         text.overflowMode = TextOverflowModes.Ellipsis;
         LabSafetyUIFactory.ApplyButtonColors(button, background);
         return button;

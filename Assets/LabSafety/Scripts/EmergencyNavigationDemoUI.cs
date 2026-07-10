@@ -228,16 +228,19 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         Color glassButton = new Color(1f, 1f, 1f, 0.20f);
         Color glassText = new Color(0.88f, 0.94f, 1f, 1f);
 
-        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 24, new Vector2(0.68f, 0.90f), new Vector2(0.97f, 0.96f), glass, glassText);
+        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 32, new Vector2(0.68f, 0.895f), new Vector2(0.97f, 0.965f), glass, glassText);
         LabSafetyUIFactory.AddSoftShadow(calibrate.gameObject, new Vector2(0f, -6f), 0.12f);
         calibrate.onClick.AddListener(groundRouteController.CalibrateAndStartPlacement);
 
-        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.12f, 0.80f), new Vector2(0.88f, 0.885f), glass);
+        GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.12f, 0.785f), new Vector2(0.88f, 0.89f), glass);
         LabSafetyUIFactory.AddSoftShadow(statusCard, new Vector2(0f, -8f), 0.13f);
         Outline statusOutline = statusCard.AddComponent<Outline>();
         statusOutline.effectColor = new Color(1f, 1f, 1f, 0.16f);
         statusOutline.effectDistance = new Vector2(2f, -2f);
-        statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 26, new Vector2(0.04f, 0.10f), new Vector2(0.96f, 0.90f), TextAlignmentOptions.Center, glassText);
+        statusText = LabSafetyUIFactory.Text(statusCard.transform, "StatusText", 36, new Vector2(0.035f, 0.08f), new Vector2(0.965f, 0.92f), TextAlignmentOptions.Center, glassText);
+        statusText.enableAutoSizing = true;
+        statusText.fontSizeMin = 28f;
+        statusText.fontSizeMax = 36f;
         statusText.fontStyle = FontStyles.Bold;
         BuildRouteGuidanceCard(navigationChromeRoot.transform);
 

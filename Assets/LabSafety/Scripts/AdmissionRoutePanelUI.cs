@@ -130,11 +130,18 @@ public class AdmissionRoutePanelUI : MonoBehaviour
         outline.effectColor = new Color(1f, 1f, 1f, 0.28f);
         outline.effectDistance = new Vector2(2f, -2f);
 
-        TMP_Text title = LabSafetyUIFactory.Text(card.transform, "AdmissionTitle", 28, new Vector2(0.07f, 0.84f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, Color.white);
+        TMP_Text title = LabSafetyUIFactory.Text(card.transform, "AdmissionTitle", 38, new Vector2(0.07f, 0.84f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, Color.white);
+        title.enableAutoSizing = true;
+        title.fontSizeMin = 30f;
+        title.fontSizeMax = 38f;
         title.fontStyle = FontStyles.Bold;
         title.text = LocalizationManager.IsChinese ? "实验室准入进度" : "Admission Progress";
 
-        statusText = LabSafetyUIFactory.Text(card.transform, "AdmissionStatus", 22, new Vector2(0.07f, 0.75f), new Vector2(0.93f, 0.84f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
+        statusText = LabSafetyUIFactory.Text(card.transform, "AdmissionStatus", 30, new Vector2(0.07f, 0.75f), new Vector2(0.93f, 0.84f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
+        statusText.enableAutoSizing = true;
+        statusText.fontSizeMin = 23f;
+        statusText.fontSizeMax = 30f;
+        statusText.fontStyle = FontStyles.Bold;
         GameObject progressBack = LabSafetyUIFactory.Panel(card.transform, "AdmissionProgressBack", new Vector2(0.07f, 0.695f), new Vector2(0.93f, 0.745f), new Color(1f, 1f, 1f, 0.20f));
         GameObject progressFill = LabSafetyUIFactory.Panel(progressBack.transform, "AdmissionProgressFill", new Vector2(0.012f, 0.16f), new Vector2(0.02f, 0.84f), new Color(0.58f, 0.78f, 1f, 0.96f));
         progressFillImage = progressFill.GetComponent<Image>();
@@ -146,7 +153,8 @@ public class AdmissionRoutePanelUI : MonoBehaviour
         CreateCheckRow(card.transform, "Extinguisher2", LocalizationManager.IsChinese ? "灭火器 2" : "Extinguisher 2", AdmissionProgressManager.FireExtinguisherTwoCheckpoint, 0.235f, 0.33f);
         CreateCheckRow(card.transform, "ExitRoute", LocalizationManager.IsChinese ? "出口路线" : "Exit Route", "exit_route", 0.12f, 0.215f);
 
-        exitRouteButton = LabSafetyUIFactory.Button(card.transform, "StartAdmissionExitRoute", LocalizationManager.IsChinese ? "启动出口路线" : "Start Exit Route", 20, new Vector2(0.56f, 0.025f), new Vector2(0.93f, 0.095f), new Color(1f, 1f, 1f, 0.82f), LabSafetyUIFactory.TextDark);
+        exitRouteButton = LabSafetyUIFactory.Button(card.transform, "StartAdmissionExitRoute", LocalizationManager.IsChinese ? "启动出口路线" : "Start Exit Route", 28, new Vector2(0.50f, 0.02f), new Vector2(0.93f, 0.10f), new Color(1f, 1f, 1f, 0.82f), LabSafetyUIFactory.TextDark);
+        ConfigureButtonText(exitRouteButton, 22f, 28f);
         exitRouteButton.onClick.AddListener(StartExitRoute);
 
         GameObject debug = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionDebugGlass", new Vector2(0.70f, 0.58f), new Vector2(0.96f, 0.86f), new Color(0.05f, 0.09f, 0.15f, 0.62f));
@@ -154,8 +162,12 @@ public class AdmissionRoutePanelUI : MonoBehaviour
         Outline debugOutline = debug.AddComponent<Outline>();
         debugOutline.effectColor = new Color(1f, 1f, 1f, 0.20f);
         debugOutline.effectDistance = new Vector2(2f, -2f);
-        TMP_Text debugTitle = LabSafetyUIFactory.Text(debug.transform, "AdmissionDebugTitle", 19, new Vector2(0.07f, 0.82f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
+        TMP_Text debugTitle = LabSafetyUIFactory.Text(debug.transform, "AdmissionDebugTitle", 29, new Vector2(0.07f, 0.80f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
         debugTitle.text = LocalizationManager.IsChinese ? "Editor 调试打卡" : "Editor Check-in";
+        debugTitle.enableAutoSizing = true;
+        debugTitle.fontSizeMin = 22f;
+        debugTitle.fontSizeMax = 29f;
+        debugTitle.fontStyle = FontStyles.Bold;
         AddDebugButton(debug.transform, "DebugFirstAid", LocalizationManager.IsChinese ? "急救箱" : "First Aid", AdmissionProgressManager.FirstAidCheckpoint, 0.61f, 0.78f);
         AddDebugButton(debug.transform, "DebugExtinguisher1", LocalizationManager.IsChinese ? "灭火器 1" : "Extinguisher 1", AdmissionProgressManager.FireExtinguisherOneCheckpoint, 0.42f, 0.59f);
         AddDebugButton(debug.transform, "DebugExtinguisher2", LocalizationManager.IsChinese ? "灭火器 2" : "Extinguisher 2", AdmissionProgressManager.FireExtinguisherTwoCheckpoint, 0.23f, 0.40f);
@@ -164,18 +176,41 @@ public class AdmissionRoutePanelUI : MonoBehaviour
 
     private void AddDebugButton(Transform parent, string name, string label, string pointId, float yMin, float yMax)
     {
-        Button button = LabSafetyUIFactory.Button(parent, name, label, 18, new Vector2(0.08f, yMin), new Vector2(0.92f, yMax), new Color(1f, 1f, 1f, 0.24f), Color.white);
+        Button button = LabSafetyUIFactory.Button(parent, name, label, 28, new Vector2(0.08f, yMin), new Vector2(0.92f, yMax), new Color(1f, 1f, 1f, 0.24f), Color.white);
+        ConfigureButtonText(button, 21f, 28f);
         button.onClick.AddListener(() => ReportDetectedPoint(pointId));
     }
 
     private void CreateCheckRow(Transform parent, string name, string label, string key, float yMin, float yMax)
     {
         GameObject row = LabSafetyUIFactory.Panel(parent, "AdmissionRow" + name, new Vector2(0.07f, yMin), new Vector2(0.93f, yMax), new Color(1f, 1f, 1f, 0.16f));
-        TMP_Text labelText = LabSafetyUIFactory.Text(row.transform, name + "Label", 20, new Vector2(0.08f, 0.16f), new Vector2(0.68f, 0.84f), TextAlignmentOptions.Left, Color.white);
+        TMP_Text labelText = LabSafetyUIFactory.Text(row.transform, name + "Label", 30, new Vector2(0.07f, 0.12f), new Vector2(0.70f, 0.88f), TextAlignmentOptions.Left, Color.white);
         labelText.text = label;
+        labelText.enableAutoSizing = true;
+        labelText.fontSizeMin = 23f;
+        labelText.fontSizeMax = 30f;
         labelText.fontStyle = FontStyles.Bold;
-        TMP_Text status = LabSafetyUIFactory.Text(row.transform, name + "Status", 18, new Vector2(0.68f, 0.16f), new Vector2(0.94f, 0.84f), TextAlignmentOptions.Right, new Color(0.84f, 0.90f, 1f, 1f));
+        TMP_Text status = LabSafetyUIFactory.Text(row.transform, name + "Status", 26, new Vector2(0.68f, 0.12f), new Vector2(0.95f, 0.88f), TextAlignmentOptions.Right, new Color(0.84f, 0.90f, 1f, 1f));
+        status.enableAutoSizing = true;
+        status.fontSizeMin = 20f;
+        status.fontSizeMax = 26f;
+        status.fontStyle = FontStyles.Bold;
         checkpointStatusTexts[key] = status;
+    }
+
+    private static void ConfigureButtonText(Button button, float minimum, float maximum)
+    {
+        TMP_Text text = button != null ? button.GetComponentInChildren<TMP_Text>() : null;
+        if (text == null)
+        {
+            return;
+        }
+
+        text.enableAutoSizing = true;
+        text.fontSizeMin = minimum;
+        text.fontSizeMax = maximum;
+        text.fontStyle = FontStyles.Bold;
+        text.overflowMode = TextOverflowModes.Ellipsis;
     }
 
     private void StartExitRoute()
