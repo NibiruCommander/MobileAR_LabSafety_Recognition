@@ -17,7 +17,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private static readonly Color Navy = new Color(0.03f, 0.12f, 0.24f, 1f);
     private static readonly Color DeepBlue = new Color(0.84f, 0.90f, 1f, 1f);
     private static readonly Color TechBlue = new Color(0.24f, 0.55f, 0.95f, 1f);
-    private static readonly Color Gold = new Color(0.73f, 0.56f, 0.18f, 1f);
     private static readonly Color CardWhite = new Color(0.97f, 0.985f, 1f, 0.94f);
     private static readonly Color ContentCard = new Color(0.97f, 0.985f, 1f, 0.96f);
     private static readonly Color ContentInk = new Color(0.07f, 0.10f, 0.16f, 1f);
@@ -280,10 +279,10 @@ public class SafetyDetailPanelUI : MonoBehaviour
         titleText.fontStyle = FontStyles.Bold;
         subtitleText = CreateText(firstLevelPage.transform, "DeviceSubtitle", 38, new Vector2(0.06f, 0.81f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, TextMuted);
         subtitleText.fontStyle = FontStyles.Bold;
-        progressText = CreateText(firstLevelPage.transform, "ProgressText", 36, new Vector2(0.06f, 0.74f), new Vector2(0.94f, 0.81f), TextAlignmentOptions.Left, TextDark);
+        progressText = CreateText(firstLevelPage.transform, "ProgressText", 36, new Vector2(0.06f, 0.755f), new Vector2(0.94f, 0.81f), TextAlignmentOptions.Left, TextDark);
         progressText.fontStyle = FontStyles.Bold;
 
-        GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.70f), new Vector2(0.94f, 0.73f), new Color(1f, 1f, 1f, 0.56f));
+        GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.715f), new Vector2(0.94f, 0.742f), new Color(1f, 1f, 1f, 0.56f));
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressBarFill", Vector2.zero, new Vector2(0.01f, 1f), TechBlue);
         progressFillImage = progressFill.GetComponent<Image>();
 
@@ -457,17 +456,13 @@ public class SafetyDetailPanelUI : MonoBehaviour
         string label = LocalizationManager.T(localizationKey);
         Button button = CreateButton(firstLevelPage.transform, moduleType + "Button", label, 34, anchorMin, anchorMax, CardWhite, ContentInk);
         AddSoftShadow(button.gameObject);
-        GameObject completionRule = CreatePanel(button.transform, moduleType + "CompletionRule", new Vector2(0f, 0f), new Vector2(1f, 0.055f), Gold);
-        completionRule.GetComponent<Image>().raycastTarget = false;
-        completionRule.SetActive(false);
         button.onClick.AddListener(action);
         moduleButtonBindings.Add(new ModuleButtonBinding
         {
             moduleType = moduleType,
             localizationKey = localizationKey,
             button = button,
-            text = button.GetComponentInChildren<TMP_Text>(),
-            completionRule = completionRule
+            text = button.GetComponentInChildren<TMP_Text>()
         });
     }
 
@@ -1204,10 +1199,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
                 binding.text.color = completed ? SuccessText : ContentInk;
             }
 
-            if (binding.completionRule != null)
-            {
-                binding.completionRule.SetActive(completed);
-            }
         }
     }
 
@@ -1440,6 +1431,5 @@ public class SafetyDetailPanelUI : MonoBehaviour
         public string localizationKey;
         public Button button;
         public TMP_Text text;
-        public GameObject completionRule;
     }
 }

@@ -252,8 +252,12 @@ public class LabHomeDashboardUI : MonoBehaviour
             logoFallback.text = "HKUST\n(GZ)";
         }
 
-        TMP_Text title = CreateText(heroCard.transform, "Title", 50, new Vector2(0.28f, 0.30f), new Vector2(0.74f, 0.82f), TextAlignmentOptions.Left, Color.white);
+        TMP_Text title = CreateText(heroCard.transform, "Title", 50, new Vector2(0.28f, 0.30f), new Vector2(0.94f, 0.82f), TextAlignmentOptions.MidlineLeft, Color.white);
         title.fontStyle = FontStyles.Bold;
+        title.enableWordWrapping = false;
+        title.enableAutoSizing = true;
+        title.fontSizeMin = 32f;
+        title.fontSizeMax = 50f;
         LocalizedText.Bind(title, "app.title");
 
         Button languageButton = CreateButton(panel.transform, "LanguageButton", "CN", 24, new Vector2(0.83f, 0.955f), new Vector2(0.94f, 0.99f), CardWhite, TechBlue);
