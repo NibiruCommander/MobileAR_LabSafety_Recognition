@@ -52,7 +52,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private GameObject quizQuestionsRoot;
     private GameObject quizCompleteRoot;
     private GameObject quizLeaveConfirmRoot;
-    private GameObject secondLevelAiRoot;
 
     private TMP_Text secondTitleText;
     private TMP_Text moduleContentText;
@@ -67,15 +66,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private Button quizSubmitButton;
     private Button quizNextButton;
 
-    private TMP_InputField firstAiInput;
-    private TMP_Text firstAiResponseText;
-    private TMP_InputField secondAiInput;
-    private TMP_Text secondAiResponseText;
-
     private RecognitionManager recognitionManager;
     private SafetyContentManager safetyContentManager;
     private TrainingProgressManager progressManager;
-    private AIChatService aiChatService;
     private SourceLibraryPanelUI sourceLibraryPanel;
     private EquipmentData currentEquipment;
     private ModuleType currentModuleType;
@@ -89,7 +82,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private bool moduleScrolledToBottom;
     private bool moduleContentCanScroll;
     private int submittedQuizCount;
-    private Coroutine aiQuestionCoroutine;
 
     private void OnEnable()
     {
@@ -136,7 +128,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         currentEquipment = equipmentData;
         progressManager = TrainingProgressManager.EnsureInstance();
-        aiChatService = AIChatService.EnsureInstance();
         if (safetyContentManager == null)
         {
             safetyContentManager = FindObjectOfType<SafetyContentManager>();
@@ -153,8 +144,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     public void Hide()
     {
-        StopPendingAIQuestion();
-
         if (panel != null)
         {
             panel.SetActive(false);
@@ -173,6 +162,22 @@ public class SafetyDetailPanelUI : MonoBehaviour
         if (panel != null)
         {
             panel.SetActive(false);
+        }
+    }
+
+    public void PauseForOverlay()
+    {
+        if (panel != null)
+        {
+            panel.SetActive(false);
+        }
+    }
+
+    public void ResumeAfterOverlay()
+    {
+        if (panel != null && currentEquipment != null)
+        {
+            panel.SetActive(true);
         }
     }
 
@@ -283,9 +288,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.54f, 0.45f), new Vector2(0.94f, 0.52f), () => OpenModule(ModuleType.Quiz));
         CreateModuleButton(ModuleType.Sources, "module.sources", new Vector2(0.06f, 0.36f), new Vector2(0.94f, 0.43f), () => OpenModule(ModuleType.Sources));
 
-        BuildAIBar(firstLevelPage.transform, new Vector2(0.06f, 0.11f), new Vector2(0.94f, 0.33f), out firstAiInput, out firstAiResponseText);
-
-        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 32, new Vector2(0.30f, 0.03f), new Vector2(0.70f, 0.09f), CardWhite, TechBlue);
+        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 32, new Vector2(0.30f, 0.08f), new Vector2(0.70f, 0.15f), CardWhite, TechBlue);
         LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "training.scanBack");
         closeButton.onClick.AddListener(Hide);
     }
@@ -303,7 +306,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         secondTitleText = CreateText(secondLevelPage.transform, "SecondTitle", 46, new Vector2(0.26f, 0.90f), new Vector2(0.74f, 0.98f), TextAlignmentOptions.Center, TextDark);
         secondTitleText.fontStyle = FontStyles.Bold;
 
-        moduleContentRoot = CreatePanel(secondLevelPage.transform, "ModuleContentCard", new Vector2(0.06f, 0.34f), new Vector2(0.94f, 0.86f), CardWhite);
+        moduleContentRoot = CreatePanel(secondLevelPage.transform, "ModuleContentCard", new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.86f), CardWhite);
         AddSoftShadow(moduleContentRoot);
         BuildModuleScrollContent();
 
@@ -311,7 +314,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
         AddSoftShadow(quizContentRoot);
         BuildQuizContent();
 
-        BuildAIBar(secondLevelPage.transform, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.30f), out secondAiInput, out secondAiResponseText);
     }
 
     private void BuildModuleScrollContent()
@@ -436,50 +438,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
         continueButton.onClick.AddListener(() => quizLeaveConfirmRoot.SetActive(false));
     }
 
-    private void BuildAIBar(
-        Transform parent,
-        Vector2 anchorMin,
-        Vector2 anchorMax,
-        out TMP_InputField inputField,
-        out TMP_Text responseText)
-    {
-        GameObject aiRoot = CreatePanel(parent, "AIQA", anchorMin, anchorMax, CardWhite);
-        AddSoftShadow(aiRoot);
-
-        CreateChip(aiRoot.transform, "MainRiskChip", "ai.mainRisk", new Vector2(0.03f, 0.72f), new Vector2(0.34f, 0.94f), "What is the main risk?", "主要风险是什么？");
-        CreateChip(aiRoot.transform, "EmergencyChip", "ai.emergency", new Vector2(0.36f, 0.72f), new Vector2(0.67f, 0.94f), "What should I do in an emergency?", "发生紧急情况时应该怎么做？");
-        CreateChip(aiRoot.transform, "SafeUseChip", "ai.safeUse", new Vector2(0.69f, 0.72f), new Vector2(0.97f, 0.94f), "How do I use this safely?", "如何安全使用这个设备？");
-
-        responseText = CreateText(aiRoot.transform, "AIResponse", 25, new Vector2(0.04f, 0.43f), new Vector2(0.96f, 0.69f), TextAlignmentOptions.TopLeft, TextDark);
-        LocalizedText.Bind(responseText, "ai.ask");
-
-        inputField = CreateInputField(aiRoot.transform, "AIInput", "Ask a safety question...", new Vector2(0.04f, 0.10f), new Vector2(0.76f, 0.38f));
-        TMP_InputField capturedInput = inputField;
-        TMP_Text capturedResponse = responseText;
-
-        Button sendButton = CreateButton(aiRoot.transform, "AISend", "Send", 28, new Vector2(0.79f, 0.10f), new Vector2(0.96f, 0.38f), TechBlue, Color.white);
-        LocalizedText.Bind(sendButton.GetComponentInChildren<TMP_Text>(), "ai.send");
-        sendButton.onClick.AddListener(() => SendAIQuestion(capturedInput, capturedResponse));
-
-        if (parent == secondLevelPage.transform)
-        {
-            secondLevelAiRoot = aiRoot;
-        }
-    }
-
-    private void CreateChip(Transform parent, string name, string localizationKey, Vector2 anchorMin, Vector2 anchorMax, string englishQuestion, string chineseQuestion)
-    {
-        Button chip = CreateButton(parent, name, LocalizationManager.T(localizationKey), 22, anchorMin, anchorMax, ChipBlue, TechBlue);
-        LocalizedText.Bind(chip.GetComponentInChildren<TMP_Text>(), localizationKey);
-        chip.onClick.AddListener(() =>
-        {
-            TMP_InputField input = secondLevelPage.activeSelf ? secondAiInput : firstAiInput;
-            TMP_Text response = secondLevelPage.activeSelf ? secondAiResponseText : firstAiResponseText;
-            input.text = LocalizationManager.Choose(englishQuestion, chineseQuestion);
-            SendAIQuestion(input, response);
-        });
-    }
-
     private void CreateModuleButton(ModuleType moduleType, string localizationKey, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Events.UnityAction action)
     {
         string label = LocalizationManager.T(localizationKey);
@@ -534,8 +492,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
         secondLevelPage.SetActive(true);
         moduleContentRoot.SetActive(moduleType != ModuleType.Quiz);
         quizContentRoot.SetActive(moduleType == ModuleType.Quiz);
-        secondLevelAiRoot.SetActive(moduleType != ModuleType.Quiz);
-
         if (moduleType == ModuleType.Quiz)
         {
             OpenQuizPage();
@@ -906,44 +862,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
                quizContentRoot.activeSelf &&
                quizStarted &&
                !quizFinished;
-    }
-
-    private void SendAIQuestion(TMP_InputField inputField, TMP_Text responseText)
-    {
-        if (inputField == null || responseText == null)
-        {
-            return;
-        }
-
-        string question = inputField.text;
-        IReadOnlyList<EquipmentData> availableEquipments = safetyContentManager == null
-            ? null
-            : safetyContentManager.equipments;
-
-        StopPendingAIQuestion();
-        responseText.text = LocalizationManager.IsChinese ? "AI 回答中..." : "AI answering...";
-        aiQuestionCoroutine = StartCoroutine(aiChatService.AskAsync(
-            currentEquipment,
-            question,
-            availableEquipments,
-            response =>
-            {
-                aiQuestionCoroutine = null;
-                responseText.text = response == null || string.IsNullOrWhiteSpace(response.answer)
-                    ? (LocalizationManager.IsChinese ? "暂无回答。" : "No answer.")
-                    : response.answer;
-            }));
-    }
-
-    private void StopPendingAIQuestion()
-    {
-        if (aiQuestionCoroutine == null)
-        {
-            return;
-        }
-
-        StopCoroutine(aiQuestionCoroutine);
-        aiQuestionCoroutine = null;
     }
 
     private string GetMaterialsContent()
@@ -1336,29 +1254,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
         textRect.offsetMax = new Vector2(-6f, -3f);
 
         return button;
-    }
-
-    private static TMP_InputField CreateInputField(Transform parent, string name, string placeholder, Vector2 anchorMin, Vector2 anchorMax)
-    {
-        GameObject inputObject = CreatePanel(parent, name, anchorMin, anchorMax, Color.white);
-        TMP_InputField inputField = inputObject.AddComponent<TMP_InputField>();
-
-        TMP_Text text = CreateText(inputObject.transform, name + "Text", 26, Vector2.zero, Vector2.one, TextAlignmentOptions.Left, TextDark);
-        TMP_Text placeholderText = CreateText(inputObject.transform, name + "Placeholder", 26, Vector2.zero, Vector2.one, TextAlignmentOptions.Left, new Color(0.45f, 0.48f, 0.52f, 1f));
-        placeholderText.text = placeholder;
-        placeholderText.fontStyle = FontStyles.Italic;
-
-        RectTransform textRect = text.GetComponent<RectTransform>();
-        textRect.offsetMin = new Vector2(14f, 3f);
-        textRect.offsetMax = new Vector2(-14f, -3f);
-
-        RectTransform placeholderRect = placeholderText.GetComponent<RectTransform>();
-        placeholderRect.offsetMin = new Vector2(14f, 3f);
-        placeholderRect.offsetMax = new Vector2(-14f, -3f);
-
-        inputField.textComponent = text;
-        inputField.placeholder = placeholderText;
-        return inputField;
     }
 
     private static TMP_Text CreateText(Transform parent, string name, int fontSize, Vector2 anchorMin, Vector2 anchorMax, TextAlignmentOptions alignment, Color color)

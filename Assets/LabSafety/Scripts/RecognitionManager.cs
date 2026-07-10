@@ -33,6 +33,7 @@ public class RecognitionManager : MonoBehaviour
     private readonly Dictionary<string, string> visibleTargetEquipmentBySource = new Dictionary<string, string>();
     private readonly Dictionary<string, string> activeLabelSourceByEquipment = new Dictionary<string, string>();
     private EquipmentData currentDeviceInfo;
+    private bool restoreDetailPanelAfterAITutor;
     public EquipmentData CurrentDeviceInfo => currentDeviceInfo;
 
     private void Awake()
@@ -220,6 +221,7 @@ public class RecognitionManager : MonoBehaviour
         currentDeviceInfo = deviceInfo;
         SetRecognitionPaused(true);
         SetTargetInfoCardsSuppressed(true);
+        arExperienceToolbarUI?.Hide();
         detailPanelUI.SetRecognitionManager(this);
         detailPanelUI.Show(deviceInfo);
     }
@@ -240,6 +242,7 @@ public class RecognitionManager : MonoBehaviour
         {
             SetRecognitionPaused(false);
             SetTargetInfoCardsSuppressed(false);
+            ShowARExperienceToolbar(LabSafetyAppMode.ARTraining);
         }
         else
         {
@@ -435,12 +438,18 @@ public class RecognitionManager : MonoBehaviour
         bool shouldShow = aiTutorPanelUI.panelRoot == null || !aiTutorPanelUI.panelRoot.activeSelf;
         if (shouldShow)
         {
-            if (detailPanelUI != null)
+            restoreDetailPanelAfterAITutor = detailPanelUI != null && detailPanelUI.IsVisible();
+            if (restoreDetailPanelAfterAITutor)
+            {
+                detailPanelUI.PauseForOverlay();
+            }
+            else if (detailPanelUI != null)
             {
                 detailPanelUI.HideForModeChange();
             }
 
             SetTargetInfoCardsSuppressed(true);
+            SetRecognitionPaused(true);
             arExperienceToolbarUI?.Hide();
             aiTutorPanelUI.Show(this);
             arExperienceToolbarUI?.SetAIActive(true);
@@ -456,12 +465,25 @@ public class RecognitionManager : MonoBehaviour
         arExperienceToolbarUI?.SetAIActive(false);
         if (currentMode == LabSafetyAppMode.ARTraining)
         {
+            if (restoreDetailPanelAfterAITutor && detailPanelUI != null)
+            {
+                restoreDetailPanelAfterAITutor = false;
+                SetRecognitionPaused(true);
+                SetTargetInfoCardsSuppressed(true);
+                detailPanelUI.ResumeAfterOverlay();
+                ShowAITutorLauncherIfAvailable();
+                return;
+            }
+
+            restoreDetailPanelAfterAITutor = false;
+            SetRecognitionPaused(false);
             SetTargetInfoCardsSuppressed(false);
             ShowARExperienceToolbar(LabSafetyAppMode.ARTraining);
             ShowAITutorLauncherIfAvailable();
         }
         else
         {
+            restoreDetailPanelAfterAITutor = false;
             SetTargetInfoCardsSuppressed(true);
             HideAITutorForModeChange();
         }
@@ -490,6 +512,7 @@ public class RecognitionManager : MonoBehaviour
 
     private void CloseARModePanels(bool keepToolbar)
     {
+        restoreDetailPanelAfterAITutor = false;
         if (detailPanelUI != null)
         {
             detailPanelUI.HideForModeChange();
