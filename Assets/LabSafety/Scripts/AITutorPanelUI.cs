@@ -165,12 +165,12 @@ public class AITutorPanelUI : MonoBehaviour
         Image frameImage = panelRoot.AddComponent<Image>();
         frameImage.sprite = CreateRoundedSprite(256, 46, 4);
         frameImage.type = Image.Type.Sliced;
-        frameImage.color = new Color(0.10f, 0.14f, 0.21f, 0.82f);
+        frameImage.color = new Color(1f, 1f, 1f, 0.035f);
         Shadow frameShadow = panelRoot.AddComponent<Shadow>();
-        frameShadow.effectColor = new Color(0f, 0f, 0f, 0.34f);
+        frameShadow.effectColor = new Color(0f, 0f, 0f, 0.20f);
         frameShadow.effectDistance = new Vector2(0f, -10f);
         Outline frameOutline = panelRoot.AddComponent<Outline>();
-        frameOutline.effectColor = new Color(1f, 1f, 1f, 0.20f);
+        frameOutline.effectColor = new Color(1f, 1f, 1f, 0.30f);
         frameOutline.effectDistance = new Vector2(2f, -2f);
 
         BuildPerchedMascot();
@@ -218,7 +218,7 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void BuildMessages()
     {
-        GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.04f, 0.205f), new Vector2(0.96f, 0.825f), new Color(0.86f, 0.90f, 0.96f, 0.06f));
+        GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.04f, 0.205f), new Vector2(0.96f, 0.825f), Color.clear);
         Mask mask = viewportObject.AddComponent<Mask>();
         mask.showMaskGraphic = false;
 
