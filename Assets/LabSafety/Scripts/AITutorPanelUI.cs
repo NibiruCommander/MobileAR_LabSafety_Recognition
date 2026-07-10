@@ -89,7 +89,7 @@ public class AITutorPanelUI : MonoBehaviour
         ApplySafeArea(true);
         RefreshDeviceLabel();
 
-        if (!hasIntroMessage)
+        if (!hasIntroMessage || (messageContent != null && messageContent.childCount == 0))
         {
             AddBubble(
                 LocalizationManager.IsChinese ? "导师" : "Tutor",
@@ -237,8 +237,12 @@ public class AITutorPanelUI : MonoBehaviour
     private void BuildMessages()
     {
         GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.04f, 0.205f), new Vector2(0.96f, 0.825f), Color.clear);
-        Mask mask = viewportObject.AddComponent<Mask>();
-        mask.showMaskGraphic = false;
+        Image viewportImage = viewportObject.GetComponent<Image>();
+        if (viewportImage != null)
+        {
+            viewportImage.raycastTarget = false;
+        }
+        viewportObject.AddComponent<RectMask2D>();
 
         scrollRect = viewportObject.AddComponent<ScrollRect>();
         scrollRect.horizontal = false;
