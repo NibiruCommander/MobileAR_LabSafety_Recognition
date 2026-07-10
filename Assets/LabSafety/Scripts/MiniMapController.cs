@@ -10,7 +10,6 @@ public class MiniMapController : MonoBehaviour
     private enum ExpandedMapDrawer
     {
         None,
-        Route,
         Facilities,
         Tools
     }
@@ -115,6 +114,7 @@ public class MiniMapController : MonoBehaviour
         expandedMapRoot = LabSafetyUIFactory.Panel(overlayParent, "ExpandedMapOverlay", Vector2.zero, Vector2.one, new Color(0.88f, 0.93f, 1f, 0.42f));
         LabSafetyUIFactory.LocalizedTextElement(expandedMapRoot.transform, "ExpandedTitle", "map.title", 34, new Vector2(0.05f, 0.90f), new Vector2(0.56f, 0.98f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
         expandedSurface = CreateSurface(expandedMapRoot.transform, "ExpandedMapSurface", new Vector2(0.05f, 0.15f), new Vector2(0.95f, 0.88f));
+        expandedSurface.gameObject.AddComponent<RectMask2D>();
         MapClickHandler clickHandler = expandedSurface.gameObject.AddComponent<MapClickHandler>();
         clickHandler.Clicked += HandleExpandedMapClick;
 
@@ -148,6 +148,7 @@ public class MiniMapController : MonoBehaviour
         RenderSurface(miniSurface, false);
         if (expandedMapRoot != null && expandedMapRoot.activeSelf)
         {
+            ConfigureExpandedSurfaceLayout();
             RenderSurface(expandedSurface, true);
             if (activeDrawer != ExpandedMapDrawer.None)
             {
@@ -207,10 +208,9 @@ public class MiniMapController : MonoBehaviour
         AddGlassOutline(bar, 0.22f);
 
         drawerButtons.Clear();
-        AddDrawerButton(bar.transform, ExpandedMapDrawer.Route, "map.drawerRoute", new Vector2(0.02f, 0.16f), new Vector2(0.24f, 0.84f));
-        AddDrawerButton(bar.transform, ExpandedMapDrawer.Facilities, "map.drawerFacilities", new Vector2(0.26f, 0.16f), new Vector2(0.48f, 0.84f));
-        AddDrawerButton(bar.transform, ExpandedMapDrawer.Tools, "map.drawerTools", new Vector2(0.50f, 0.16f), new Vector2(0.72f, 0.84f));
-        Button closeButton = LabSafetyUIFactory.LocalizedButton(bar.transform, "ExpandedMapClose", "common.close", 15, new Vector2(0.74f, 0.16f), new Vector2(0.98f, 0.84f), new Color(1f, 1f, 1f, 0.58f), LabSafetyUIFactory.TextDark);
+        AddDrawerButton(bar.transform, ExpandedMapDrawer.Facilities, "map.drawerFacilities", new Vector2(0.02f, 0.16f), new Vector2(0.32f, 0.84f));
+        AddDrawerButton(bar.transform, ExpandedMapDrawer.Tools, "map.drawerTools", new Vector2(0.35f, 0.16f), new Vector2(0.65f, 0.84f));
+        Button closeButton = LabSafetyUIFactory.LocalizedButton(bar.transform, "ExpandedMapClose", "common.close", 15, new Vector2(0.68f, 0.16f), new Vector2(0.98f, 0.84f), new Color(1f, 1f, 1f, 0.58f), LabSafetyUIFactory.TextDark);
         closeButton.onClick.AddListener(CloseExpandedMap);
         ConfigureToolbarButtonText(closeButton);
     }
@@ -424,9 +424,6 @@ public class MiniMapController : MonoBehaviour
 
         switch (activeDrawer)
         {
-            case ExpandedMapDrawer.Route:
-                BuildRouteDrawer();
-                break;
             case ExpandedMapDrawer.Facilities:
                 BuildFacilitiesDrawer();
                 break;
@@ -467,7 +464,6 @@ public class MiniMapController : MonoBehaviour
     {
         switch (drawer)
         {
-            case ExpandedMapDrawer.Route: return LocalizationManager.T("map.drawerRoute");
             case ExpandedMapDrawer.Facilities: return LocalizationManager.T("map.drawerFacilities");
             case ExpandedMapDrawer.Tools: return LocalizationManager.T("map.drawerTools");
             default: return string.Empty;
@@ -493,17 +489,41 @@ public class MiniMapController : MonoBehaviour
         drawerRect.offsetMax = Vector2.zero;
     }
 
-    private void BuildRouteDrawer()
+    private void ConfigureExpandedSurfaceLayout()
     {
-        AddDrawerText("RouteSummaryText", BuildRouteSummaryText(), 15, new Color(0.88f, 0.94f, 1f, 1f), 72f);
-        if (navigation != null && navigation.CurrentPath != null && navigation.CurrentPath.Count > 1)
+        RectTransform overlayRect = expandedMapRoot != null ? expandedMapRoot.GetComponent<RectTransform>() : null;
+        if (expandedSurface == null || overlayRect == null || mapData == null ||
+            overlayRect.rect.width <= 1f || overlayRect.rect.height <= 1f || mapData.mapSize.y <= 0f)
         {
-            AddDrawerText("RouteStepsText", BuildRouteStepsText(), 14, new Color(1f, 1f, 1f, 0.92f), 104f);
+            return;
+        }
+
+        const float left = 0.05f;
+        const float right = 0.95f;
+        const float bottom = 0.15f;
+        const float top = 0.88f;
+        float availableWidth = overlayRect.rect.width * (right - left);
+        float availableHeight = overlayRect.rect.height * (top - bottom);
+        float mapAspect = mapData.mapSize.x / mapData.mapSize.y;
+        float fittedHeight = availableWidth / mapAspect;
+
+        if (fittedHeight <= availableHeight)
+        {
+            float heightFraction = fittedHeight / overlayRect.rect.height;
+            expandedSurface.anchorMin = new Vector2(left, top - heightFraction);
+            expandedSurface.anchorMax = new Vector2(right, top);
         }
         else
         {
-            AddDrawerText("RouteEmptyText", LocalizationManager.T("map.noActiveRoute"), 15, new Color(0.88f, 0.94f, 1f, 1f), 56f);
+            float fittedWidth = availableHeight * mapAspect;
+            float widthFraction = fittedWidth / overlayRect.rect.width;
+            expandedSurface.anchorMin = new Vector2(0.5f - widthFraction * 0.5f, bottom);
+            expandedSurface.anchorMax = new Vector2(0.5f + widthFraction * 0.5f, top);
         }
+
+        expandedSurface.offsetMin = Vector2.zero;
+        expandedSurface.offsetMax = Vector2.zero;
+        Canvas.ForceUpdateCanvases();
     }
 
     private void BuildFacilitiesDrawer()
@@ -544,7 +564,7 @@ public class MiniMapController : MonoBehaviour
                 {
                     navigation?.StartRouteToPoint(facilityId);
                     SetExpandedHintText(LocalizationManager.T("navigation.routeUpdated") + " " + displayName);
-                    activeDrawer = ExpandedMapDrawer.Route;
+                    activeDrawer = ExpandedMapDrawer.None;
                     RefreshDrawer();
                     Refresh();
                 });
@@ -564,7 +584,7 @@ public class MiniMapController : MonoBehaviour
         {
             navigation?.StartRouteToPoint(facilityId);
             SetExpandedHintText(LocalizationManager.T("navigation.routeUpdated") + " " + displayName);
-            activeDrawer = ExpandedMapDrawer.Route;
+            activeDrawer = ExpandedMapDrawer.None;
             RefreshDrawer();
             Refresh();
         });
@@ -1288,127 +1308,6 @@ public class MiniMapController : MonoBehaviour
         LabSafetyUIFactory.Line(surface, "MapScaleBar", from, to, 5f, LabSafetyUIFactory.TextDark);
         TMP_Text label = LabSafetyUIFactory.Text(surface, "MapScaleLabel", 13, new Vector2(0.72f, 0.02f), new Vector2(0.98f, 0.10f), TextAlignmentOptions.Right, LabSafetyUIFactory.TextDark);
         label.text = $"{LocalizationManager.T("map.scale")}: {scaleMeters:0.#} m";
-    }
-
-    private void CreateRouteSummary(RectTransform surface)
-    {
-        GameObject summary = LabSafetyUIFactory.Panel(surface, "RouteSummary", new Vector2(0.015f, 0.805f), new Vector2(0.42f, 0.98f), new Color(1f, 1f, 1f, 0.58f));
-        LabSafetyUIFactory.AddSoftShadow(summary, new Vector2(0f, -5f), 0.10f);
-        AddGlassOutline(summary, 0.26f);
-        TMP_Text title = LabSafetyUIFactory.LocalizedTextElement(summary.transform, "RouteSummaryTitle", "map.routeSummary", 13, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TechBlue);
-        TMP_Text body = LabSafetyUIFactory.Text(summary.transform, "RouteSummaryBody", 12, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.73f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
-        title.text = LocalizationManager.T("map.routeSummary");
-        body.text = BuildRouteSummaryText();
-    }
-
-    private string BuildRouteSummaryText()
-    {
-        if (navigation == null || navigation.CurrentPath == null || navigation.CurrentPath.Count <= 1)
-        {
-            return LocalizationManager.T("map.noActiveRoute");
-        }
-
-        string routeType = GetRouteTypeLabel();
-        string target = navigation.CurrentTarget != null ? navigation.CurrentTarget.DisplayName : LocalizationManager.T("navigation.target");
-        string distance = $"{navigation.CurrentPathDistance:0.0} m";
-        string hazards = dynamicHazards.Count.ToString();
-        string location = userPose != null && userPose.HasLocalizedPosition
-            ? $"{LocalizeLocalizationSource(userPose.lastLocalizationSource)} · {Mathf.RoundToInt(userPose.localizationConfidence * 100f)}%"
-            : LocalizationManager.T("localization.waiting");
-
-        return
-            $"{routeType} · {LocalizationManager.T("navigation.target")}: {target}\n" +
-            $"{LocalizationManager.T("navigation.distance")}: {distance} · {LocalizationManager.T("map.activeHazards")}: {hazards}\n" +
-            $"{LocalizationManager.T("navigation.localization")}: {location}";
-    }
-
-    private void CreateRouteSteps(RectTransform surface)
-    {
-        if (navigation == null || navigation.CurrentPath == null || navigation.CurrentPath.Count <= 1)
-        {
-            return;
-        }
-
-        GameObject steps = LabSafetyUIFactory.Panel(surface, "RouteSteps", new Vector2(0.27f, 0.015f), new Vector2(0.69f, 0.205f), new Color(1f, 1f, 1f, 0.58f));
-        LabSafetyUIFactory.AddSoftShadow(steps, new Vector2(0f, -5f), 0.10f);
-        AddGlassOutline(steps, 0.26f);
-        LabSafetyUIFactory.LocalizedTextElement(steps.transform, "RouteStepsTitle", "map.routeSteps", 13, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TechBlue);
-        TMP_Text body = LabSafetyUIFactory.Text(steps.transform, "RouteStepsBody", 12, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.73f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
-        body.text = BuildRouteStepsText();
-    }
-
-    private string BuildRouteStepsText()
-    {
-        if (navigation == null || navigation.CurrentPath == null || navigation.CurrentPath.Count <= 1)
-        {
-            return LocalizationManager.T("map.noActiveRoute");
-        }
-
-        List<RouteStepInfo> routeSteps = RouteStepFormatter.BuildSteps(
-            navigation.CurrentPath,
-            userPose != null && userPose.HasLocalizedPosition ? userPose.CurrentMapPosition : navigation.CurrentPath[0].mapPosition,
-            userPose != null && userPose.isHeadingCalibrated,
-            userPose != null ? userPose.GetCurrentHeadingDegrees() : 0f,
-            4);
-        List<string> lines = new List<string>();
-        foreach (RouteStepInfo step in routeSteps)
-        {
-            string direction = LocalizationManager.T(step.directionLocalizationKey);
-            string angle = step.hasRelativeAngle ? $" · {Mathf.RoundToInt(Mathf.Abs(step.relativeAngleDegrees))}°" : string.Empty;
-            lines.Add($"{step.stepNumber}. {direction}{angle} · {step.distanceMeters:0.0} m");
-        }
-
-        if (navigation.CurrentTarget != null && lines.Count < 4)
-        {
-            lines.Add($"{LocalizationManager.T("navigation.target")}: {navigation.CurrentTarget.DisplayName}");
-        }
-
-        return string.Join("\n", lines);
-    }
-
-    private string GetRouteTypeLabel()
-    {
-        if (navigation == null)
-        {
-            return LocalizationManager.T("map.routeSummary");
-        }
-
-        if (navigation.ActiveRouteKind == NavigationRouteKind.Escape)
-        {
-            return LocalizationManager.T("map.routeEscape");
-        }
-
-        if (navigation.ActiveRouteKind == NavigationRouteKind.FireExtinguisher)
-        {
-            return LocalizationManager.T("map.routeFireExtinguisher");
-        }
-
-        if (navigation.ActiveRouteKind == NavigationRouteKind.EmergencyKit)
-        {
-            return LocalizationManager.T("map.routeFirstAid");
-        }
-
-        return LocalizationManager.T("map.routeSummary");
-    }
-
-    private static string LocalizeLocalizationSource(string source)
-    {
-        if (string.Equals(source, "Beacon", StringComparison.OrdinalIgnoreCase))
-        {
-            return LocalizationManager.T("localization.beacon");
-        }
-
-        if (string.Equals(source, "Beacon RSSI", StringComparison.OrdinalIgnoreCase))
-        {
-            return LocalizationManager.T("localization.beaconRssi");
-        }
-
-        if (string.Equals(source, "Manual Map Selection", StringComparison.OrdinalIgnoreCase))
-        {
-            return LocalizationManager.T("localization.manualMap");
-        }
-
-        return string.IsNullOrWhiteSpace(source) ? LocalizationManager.T("localization.manual") : source;
     }
 
     private void CreateFacilityRouteList(RectTransform surface)

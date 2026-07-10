@@ -144,7 +144,6 @@ public class LocalizationManager : MonoBehaviour
         { "map.scale", E("Scale", "比例尺") },
         { "map.routeSummary", E("Route Summary", "路线摘要") },
         { "map.routeSteps", E("Route Steps", "路线步骤") },
-        { "map.drawerRoute", E("Route", "路线") },
         { "map.drawerFacilities", E("Facilities", "设施") },
         { "map.drawerLegend", E("Legend", "图例") },
         { "map.drawerTools", E("Tools", "工具") },
