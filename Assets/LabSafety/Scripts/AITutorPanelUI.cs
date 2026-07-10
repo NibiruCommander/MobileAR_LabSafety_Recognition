@@ -29,6 +29,7 @@ public class AITutorPanelUI : MonoBehaviour
     private TMP_Text sendLabel;
     private TMP_Text voiceLabel;
     private Button voiceButton;
+    private readonly List<Image> voiceIconParts = new List<Image>();
     private Sprite birdSprite;
     private Sprite launcherSprite;
     private float bubbleMaxWidth = 250f;
@@ -164,10 +165,13 @@ public class AITutorPanelUI : MonoBehaviour
         Image frameImage = panelRoot.AddComponent<Image>();
         frameImage.sprite = CreateRoundedSprite(256, 46, 4);
         frameImage.type = Image.Type.Sliced;
-        frameImage.color = new Color(0.22f, 0.25f, 0.30f, 0.74f);
+        frameImage.color = new Color(0.10f, 0.14f, 0.21f, 0.82f);
         Shadow frameShadow = panelRoot.AddComponent<Shadow>();
         frameShadow.effectColor = new Color(0f, 0f, 0f, 0.34f);
         frameShadow.effectDistance = new Vector2(0f, -10f);
+        Outline frameOutline = panelRoot.AddComponent<Outline>();
+        frameOutline.effectColor = new Color(1f, 1f, 1f, 0.20f);
+        frameOutline.effectDistance = new Vector2(2f, -2f);
 
         BuildPerchedMascot();
         BuildHeader();
@@ -190,8 +194,11 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void BuildHeader()
     {
-        GameObject header = LabSafetyUIFactory.Panel(phoneFrame, "AITutorHeader", new Vector2(0.025f, 0.855f), new Vector2(0.975f, 0.985f), new Color(0.16f, 0.20f, 0.27f, 0.92f));
+        GameObject header = LabSafetyUIFactory.Panel(phoneFrame, "AITutorHeader", new Vector2(0.025f, 0.855f), new Vector2(0.975f, 0.985f), new Color(0.12f, 0.17f, 0.25f, 0.90f));
         LabSafetyUIFactory.AddSoftShadow(header, new Vector2(0f, -3f), 0.12f);
+        Outline headerOutline = header.AddComponent<Outline>();
+        headerOutline.effectColor = new Color(1f, 1f, 1f, 0.12f);
+        headerOutline.effectDistance = new Vector2(1.5f, -1.5f);
 
         GameObject aiBadge = LabSafetyUIFactory.Panel(header.transform, "AITutorAIBadge", new Vector2(0.04f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.78f, 0.61f, 0.30f, 0.96f));
         TMP_Text aiText = LabSafetyUIFactory.Text(aiBadge.transform, "AITutorAIBadgeText", 16, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, new Color(0.03f, 0.10f, 0.18f, 1f));
@@ -211,7 +218,7 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void BuildMessages()
     {
-        GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.04f, 0.205f), new Vector2(0.96f, 0.825f), new Color(0.86f, 0.90f, 0.96f, 0.10f));
+        GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.04f, 0.205f), new Vector2(0.96f, 0.825f), new Color(0.86f, 0.90f, 0.96f, 0.06f));
         Mask mask = viewportObject.AddComponent<Mask>();
         mask.showMaskGraphic = false;
 
@@ -242,13 +249,21 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void BuildComposer()
     {
-        GameObject composer = LabSafetyUIFactory.Panel(phoneFrame, "AITutorComposer", new Vector2(0.025f, 0.025f), new Vector2(0.975f, 0.175f), new Color(0.10f, 0.13f, 0.19f, 0.92f));
+        GameObject composer = LabSafetyUIFactory.Panel(phoneFrame, "AITutorComposer", new Vector2(0.025f, 0.025f), new Vector2(0.975f, 0.175f), new Color(0.08f, 0.12f, 0.19f, 0.88f));
+        Outline composerOutline = composer.AddComponent<Outline>();
+        composerOutline.effectColor = new Color(1f, 1f, 1f, 0.10f);
+        composerOutline.effectDistance = new Vector2(1.5f, -1.5f);
 
-        voiceButton = LabSafetyUIFactory.Button(composer.transform, "AITutorVoice", "MIC", 12, new Vector2(0.03f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.02f, 0.12f, 0.23f, 0.95f), LabSafetyUIFactory.Gold);
+        voiceButton = LabSafetyUIFactory.Button(composer.transform, "AITutorVoice", string.Empty, 12, new Vector2(0.03f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.02f, 0.08f, 0.16f, 0.96f), LabSafetyUIFactory.Gold);
         voiceLabel = voiceButton.GetComponentInChildren<TMP_Text>();
+        if (voiceLabel != null)
+        {
+            voiceLabel.text = string.Empty;
+        }
+        BuildMicrophoneIcon(voiceButton.transform);
         voiceButton.onClick.AddListener(ToggleVoiceRecording);
 
-        GameObject inputRoot = LabSafetyUIFactory.Panel(composer.transform, "AITutorInputRoot", new Vector2(0.18f, 0.18f), new Vector2(0.77f, 0.82f), new Color(0.94f, 0.97f, 1f, 0.90f));
+        GameObject inputRoot = LabSafetyUIFactory.Panel(composer.transform, "AITutorInputRoot", new Vector2(0.18f, 0.18f), new Vector2(0.77f, 0.82f), new Color(0.94f, 0.97f, 1f, 0.88f));
         inputField = inputRoot.AddComponent<TMP_InputField>();
         inputField.lineType = TMP_InputField.LineType.MultiLineNewline;
         inputField.targetGraphic = inputRoot.GetComponent<Image>();
@@ -290,6 +305,35 @@ public class AITutorPanelUI : MonoBehaviour
         shadow.effectColor = new Color(0f, 0f, 0f, 0.22f);
         shadow.effectDistance = new Vector2(0f, -5f);
         launcherRoot.SetActive(false);
+    }
+
+    private void BuildMicrophoneIcon(Transform parent)
+    {
+        voiceIconParts.Clear();
+        AddVoiceIconPart(parent, "MicHead", new Vector2(0.40f, 0.40f), new Vector2(0.60f, 0.72f), LabSafetyUIFactory.Gold);
+        AddVoiceIconPart(parent, "MicStem", new Vector2(0.48f, 0.26f), new Vector2(0.52f, 0.43f), LabSafetyUIFactory.Gold);
+        AddVoiceIconPart(parent, "MicBase", new Vector2(0.36f, 0.22f), new Vector2(0.64f, 0.27f), LabSafetyUIFactory.Gold);
+        AddVoiceIconPart(parent, "MicLeftArc", new Vector2(0.32f, 0.36f), new Vector2(0.37f, 0.58f), LabSafetyUIFactory.Gold);
+        AddVoiceIconPart(parent, "MicRightArc", new Vector2(0.63f, 0.36f), new Vector2(0.68f, 0.58f), LabSafetyUIFactory.Gold);
+    }
+
+    private void AddVoiceIconPart(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
+    {
+        GameObject part = LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, color);
+        Image image = part.GetComponent<Image>();
+        image.raycastTarget = false;
+        voiceIconParts.Add(image);
+    }
+
+    private void SetVoiceIconColor(Color color)
+    {
+        for (int i = 0; i < voiceIconParts.Count; i++)
+        {
+            if (voiceIconParts[i] != null)
+            {
+                voiceIconParts[i].color = color;
+            }
+        }
     }
 
     private void RefreshDeviceLabel()
@@ -470,7 +514,7 @@ public class AITutorPanelUI : MonoBehaviour
         rowLayout.childForceExpandWidth = false;
         rowLayout.childForceExpandHeight = false;
 
-        GameObject bubble = LabSafetyUIFactory.Panel(row.transform, "Bubble", Vector2.zero, Vector2.zero, mine ? new Color(0.78f, 0.61f, 0.30f, 0.88f) : new Color(0.91f, 0.95f, 1f, 0.82f));
+        GameObject bubble = LabSafetyUIFactory.Panel(row.transform, "Bubble", Vector2.zero, Vector2.zero, mine ? new Color(0.78f, 0.61f, 0.30f, 0.90f) : new Color(0.92f, 0.96f, 1f, 0.88f));
         RectTransform bubbleRect = bubble.GetComponent<RectTransform>();
         bubbleRect.anchorMin = new Vector2(0f, 1f);
         bubbleRect.anchorMax = new Vector2(0f, 1f);
@@ -578,14 +622,15 @@ public class AITutorPanelUI : MonoBehaviour
         Image image = voiceButton.targetGraphic as Image;
         if (image != null)
         {
-            image.color = active ? LabSafetyUIFactory.Gold : new Color(0.02f, 0.12f, 0.23f, 0.95f);
+            image.color = active ? LabSafetyUIFactory.Gold : new Color(0.02f, 0.08f, 0.16f, 0.96f);
         }
 
         if (voiceLabel != null)
         {
-            voiceLabel.text = active ? "REC" : "MIC";
-            voiceLabel.color = active ? LabSafetyUIFactory.TextDark : LabSafetyUIFactory.Gold;
+            voiceLabel.text = string.Empty;
         }
+
+        SetVoiceIconColor(active ? LabSafetyUIFactory.TextDark : LabSafetyUIFactory.Gold);
     }
 
     private void ApplySafeArea(bool force = false)

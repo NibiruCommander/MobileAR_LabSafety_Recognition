@@ -124,10 +124,10 @@ public class AdmissionRoutePanelUI : MonoBehaviour
         panelRoot = LabSafetyUIFactory.Panel(parent, "AdmissionRoutePanel", Vector2.zero, Vector2.one, Color.clear);
         panelRoot.GetComponent<Image>().raycastTarget = false;
 
-        GameObject card = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionGlassPanel", new Vector2(0.04f, 0.54f), new Vector2(0.48f, 0.90f), new Color(0.03f, 0.08f, 0.15f, 0.58f));
+        GameObject card = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionGlassPanel", new Vector2(0.04f, 0.54f), new Vector2(0.48f, 0.90f), new Color(0.05f, 0.09f, 0.15f, 0.66f));
         LabSafetyUIFactory.AddSoftShadow(card, new Vector2(0f, -10f), 0.18f);
         Outline outline = card.AddComponent<Outline>();
-        outline.effectColor = new Color(1f, 1f, 1f, 0.24f);
+        outline.effectColor = new Color(1f, 1f, 1f, 0.28f);
         outline.effectDistance = new Vector2(2f, -2f);
 
         TMP_Text title = LabSafetyUIFactory.Text(card.transform, "AdmissionTitle", 28, new Vector2(0.07f, 0.84f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, Color.white);
@@ -149,8 +149,11 @@ public class AdmissionRoutePanelUI : MonoBehaviour
         exitRouteButton = LabSafetyUIFactory.Button(card.transform, "StartAdmissionExitRoute", LocalizationManager.IsChinese ? "启动出口路线" : "Start Exit Route", 20, new Vector2(0.56f, 0.025f), new Vector2(0.93f, 0.095f), new Color(1f, 1f, 1f, 0.82f), LabSafetyUIFactory.TextDark);
         exitRouteButton.onClick.AddListener(StartExitRoute);
 
-        GameObject debug = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionDebugGlass", new Vector2(0.70f, 0.58f), new Vector2(0.96f, 0.86f), new Color(0.03f, 0.08f, 0.15f, 0.48f));
+        GameObject debug = LabSafetyUIFactory.Panel(panelRoot.transform, "AdmissionDebugGlass", new Vector2(0.70f, 0.58f), new Vector2(0.96f, 0.86f), new Color(0.05f, 0.09f, 0.15f, 0.62f));
         LabSafetyUIFactory.AddSoftShadow(debug, new Vector2(0f, -8f), 0.14f);
+        Outline debugOutline = debug.AddComponent<Outline>();
+        debugOutline.effectColor = new Color(1f, 1f, 1f, 0.20f);
+        debugOutline.effectDistance = new Vector2(2f, -2f);
         TMP_Text debugTitle = LabSafetyUIFactory.Text(debug.transform, "AdmissionDebugTitle", 19, new Vector2(0.07f, 0.82f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
         debugTitle.text = LocalizationManager.IsChinese ? "Editor 调试打卡" : "Editor Check-in";
         AddDebugButton(debug.transform, "DebugFirstAid", "急救箱", AdmissionProgressManager.FirstAidCheckpoint, 0.61f, 0.78f);

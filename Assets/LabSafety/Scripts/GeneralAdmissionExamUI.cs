@@ -38,7 +38,7 @@ public class GeneralAdmissionExamUI : MonoBehaviour
     private bool examStarted;
     private bool examFinished;
 
-    private static readonly Color GlassPage = new Color(0.97f, 0.985f, 1f, 0.86f);
+    private static readonly Color GlassPage = new Color(0.97f, 0.985f, 1f, 0.96f);
     private static readonly Color GlassPanel = new Color(1f, 1f, 1f, 0.56f);
     private static readonly Color Ink = new Color(0.07f, 0.10f, 0.16f, 1f);
     private static readonly Color Muted = new Color(0.38f, 0.43f, 0.52f, 1f);
@@ -118,7 +118,7 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         closeButton = LabSafetyUIFactory.Button(pageRoot.transform, "CloseExamButton", LocalizationManager.IsChinese ? "关闭" : "Close", 23, new Vector2(0.80f, 0.88f), new Vector2(0.92f, 0.95f), AccentSoft, Accent);
         closeButton.onClick.AddListener(Hide);
 
-        progressText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamProgress", 25, new Vector2(0.12f, 0.79f), new Vector2(0.88f, 0.84f), TextAlignmentOptions.Center, Muted);
+        progressText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamProgress", 28, new Vector2(0.12f, 0.79f), new Vector2(0.88f, 0.84f), TextAlignmentOptions.Center, Muted);
         questionText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamQuestion", 32, new Vector2(0.14f, 0.62f), new Vector2(0.86f, 0.77f), TextAlignmentOptions.TopLeft, Ink);
         questionText.fontStyle = FontStyles.Bold;
         questionText.enableWordWrapping = true;
@@ -142,11 +142,11 @@ public class GeneralAdmissionExamUI : MonoBehaviour
             optionButtons.Add(option);
         }
 
-        resultText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamResult", 25, new Vector2(0.14f, 0.15f), new Vector2(0.86f, 0.255f), TextAlignmentOptions.TopLeft, Ink);
+        resultText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamResult", 28, new Vector2(0.14f, 0.15f), new Vector2(0.86f, 0.255f), TextAlignmentOptions.TopLeft, Ink);
         resultText.enableWordWrapping = true;
         resultText.enableAutoSizing = true;
-        resultText.fontSizeMin = 22f;
-        resultText.fontSizeMax = 25f;
+        resultText.fontSizeMin = 24f;
+        resultText.fontSizeMax = 28f;
 
         submitButton = LabSafetyUIFactory.Button(pageRoot.transform, "SubmitExamAnswer", LocalizationManager.IsChinese ? "提交" : "Submit", 27, new Vector2(0.24f, 0.055f), new Vector2(0.47f, 0.13f), Accent, Color.white);
         submitButton.onClick.AddListener(SubmitCurrent);
@@ -159,22 +159,25 @@ public class GeneralAdmissionExamUI : MonoBehaviour
 
     private void BuildExitConfirm()
     {
-        confirmRoot = LabSafetyUIFactory.Panel(panelRoot.transform, "ExamExitConfirm", new Vector2(0.16f, 0.34f), new Vector2(0.84f, 0.62f), new Color(0.03f, 0.08f, 0.15f, 0.88f));
-        LabSafetyUIFactory.AddSoftShadow(confirmRoot, new Vector2(0f, -14f), 0.20f);
-        TMP_Text title = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmTitle", 32, new Vector2(0.08f, 0.68f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, Color.white);
+        confirmRoot = LabSafetyUIFactory.Panel(panelRoot.transform, "ExamExitConfirm", new Vector2(0.18f, 0.34f), new Vector2(0.82f, 0.62f), new Color(0.96f, 0.98f, 1f, 1f));
+        LabSafetyUIFactory.AddSoftShadow(confirmRoot, new Vector2(0f, -14f), 0.24f);
+        Outline outline = confirmRoot.AddComponent<Outline>();
+        outline.effectColor = new Color(0.55f, 0.66f, 0.82f, 0.28f);
+        outline.effectDistance = new Vector2(2f, -2f);
+        TMP_Text title = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmTitle", 36, new Vector2(0.08f, 0.68f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, Ink);
         title.fontStyle = FontStyles.Bold;
         title.text = LocalizationManager.IsChinese ? "确认退出考试？" : "Exit this exam?";
-        TMP_Text body = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmBody", 23, new Vector2(0.10f, 0.38f), new Vector2(0.90f, 0.66f), TextAlignmentOptions.Center, new Color(0.88f, 0.93f, 1f, 1f));
+        TMP_Text body = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmBody", 27, new Vector2(0.10f, 0.40f), new Vector2(0.90f, 0.64f), TextAlignmentOptions.Center, Muted);
         body.text = LocalizationManager.IsChinese
             ? "本次未完成答题不会保留，历史最高分不会丢失。"
             : "This unfinished attempt will not be saved. Your previous best score stays.";
-        Button cancel = LabSafetyUIFactory.Button(confirmRoot.transform, "CancelExitExam", LocalizationManager.IsChinese ? "继续答题" : "Continue", 23, new Vector2(0.12f, 0.14f), new Vector2(0.44f, 0.30f), AccentSoft, Accent);
+        Button cancel = LabSafetyUIFactory.Button(confirmRoot.transform, "CancelExitExam", LocalizationManager.IsChinese ? "继续答题" : "Continue", 26, new Vector2(0.12f, 0.14f), new Vector2(0.44f, 0.30f), AccentSoft, Accent);
         cancel.onClick.AddListener(() =>
         {
             confirmRoot.SetActive(false);
             currentScreen = ExamScreen.Question;
         });
-        Button exit = LabSafetyUIFactory.Button(confirmRoot.transform, "ConfirmExitExam", LocalizationManager.IsChinese ? "退出" : "Exit", 23, new Vector2(0.56f, 0.14f), new Vector2(0.88f, 0.30f), ExitDanger, Color.white);
+        Button exit = LabSafetyUIFactory.Button(confirmRoot.transform, "ConfirmExitExam", LocalizationManager.IsChinese ? "退出" : "Exit", 26, new Vector2(0.56f, 0.14f), new Vector2(0.88f, 0.30f), ExitDanger, Color.white);
         exit.onClick.AddListener(ForceHide);
         confirmRoot.SetActive(false);
     }

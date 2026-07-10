@@ -64,18 +64,21 @@ public class ARExperienceToolbarUI : MonoBehaviour
 
     private void Build(Transform parent)
     {
-        panelRoot = LabSafetyUIFactory.Panel(parent, "ARExperienceToolbar", new Vector2(0.04f, 0.02f), new Vector2(0.96f, 0.105f), new Color(0.03f, 0.08f, 0.15f, 0.74f));
+        panelRoot = LabSafetyUIFactory.Panel(parent, "ARExperienceToolbar", new Vector2(0.04f, 0.02f), new Vector2(0.96f, 0.105f), new Color(0.05f, 0.09f, 0.15f, 0.66f));
         LabSafetyUIFactory.AddSoftShadow(panelRoot, new Vector2(0f, -8f), 0.16f);
+        Outline outline = panelRoot.AddComponent<Outline>();
+        outline.effectColor = new Color(1f, 1f, 1f, 0.16f);
+        outline.effectDistance = new Vector2(2f, -2f);
 
-        AddButton("device", LocalizationManager.IsChinese ? "设备识别" : "Devices", new Vector2(0.02f, 0.16f), new Vector2(0.24f, 0.84f), () => recognitionManager?.EnterARTrainingMode());
-        AddButton("navigation", LocalizationManager.IsChinese ? "应急导航" : "Navigation", new Vector2(0.26f, 0.16f), new Vector2(0.50f, 0.84f), () => recognitionManager?.EnterEmergencyNavigationMode(null));
-        AddButton("admission", LocalizationManager.IsChinese ? "安全准入" : "Admission", new Vector2(0.52f, 0.16f), new Vector2(0.76f, 0.84f), () => recognitionManager?.EnterAdmissionRouteMode());
-        AddButton("home", "Home", new Vector2(0.78f, 0.16f), new Vector2(0.98f, 0.84f), () => recognitionManager?.EnterHomeMode());
+        AddButton("home", LocalizationManager.T("common.home"), new Vector2(0.02f, 0.16f), new Vector2(0.22f, 0.84f), () => recognitionManager?.EnterHomeMode());
+        AddButton("device", LocalizationManager.IsChinese ? "设备识别" : "Devices", new Vector2(0.24f, 0.16f), new Vector2(0.46f, 0.84f), () => recognitionManager?.EnterARTrainingMode());
+        AddButton("navigation", LocalizationManager.IsChinese ? "应急导航" : "Navigation", new Vector2(0.48f, 0.16f), new Vector2(0.72f, 0.84f), () => recognitionManager?.EnterEmergencyNavigationMode(null));
+        AddButton("admission", LocalizationManager.IsChinese ? "安全准入" : "Admission", new Vector2(0.74f, 0.16f), new Vector2(0.98f, 0.84f), () => recognitionManager?.EnterAdmissionRouteMode());
     }
 
     private void AddButton(string key, string label, Vector2 min, Vector2 max, UnityEngine.Events.UnityAction action)
     {
-        Button button = LabSafetyUIFactory.Button(panelRoot.transform, "ARMode_" + key, label, 21, min, max, new Color(1f, 1f, 1f, 0.24f), Color.white);
+        Button button = LabSafetyUIFactory.Button(panelRoot.transform, "ARMode_" + key, label, 22, min, max, new Color(1f, 1f, 1f, 0.20f), Color.white);
         button.onClick.AddListener(action);
         modeButtons[key] = button;
     }
