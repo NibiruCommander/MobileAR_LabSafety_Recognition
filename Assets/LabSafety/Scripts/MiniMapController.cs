@@ -97,29 +97,31 @@ public class MiniMapController : MonoBehaviour
         openButton.transition = Selectable.Transition.None;
         openButton.onClick.AddListener(OpenExpandedMap);
 
-        expandedMapRoot = LabSafetyUIFactory.Panel(overlayParent, "ExpandedMapOverlay", Vector2.zero, Vector2.one, LabSafetyUIFactory.PageBackground);
+        expandedMapRoot = LabSafetyUIFactory.Panel(overlayParent, "ExpandedMapOverlay", Vector2.zero, Vector2.one, new Color(0.88f, 0.93f, 1f, 0.70f));
         LabSafetyUIFactory.LocalizedTextElement(expandedMapRoot.transform, "ExpandedTitle", "map.title", 34, new Vector2(0.05f, 0.90f), new Vector2(0.56f, 0.98f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
         expandedSurface = CreateSurface(expandedMapRoot.transform, "ExpandedMapSurface", new Vector2(0.05f, 0.16f), new Vector2(0.95f, 0.88f));
         MapClickHandler clickHandler = expandedSurface.gameObject.AddComponent<MapClickHandler>();
         clickHandler.Clicked += HandleExpandedMapClick;
 
-        Button markButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "MarkHazardButton", "map.markHazard", 16, new Vector2(0.05f, 0.04f), new Vector2(0.22f, 0.12f), LabSafetyUIFactory.Red, Color.white);
+        Color glassButton = new Color(1f, 1f, 1f, 0.48f);
+        Color glassText = new Color(0.10f, 0.18f, 0.30f, 1f);
+        Button markButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "MarkHazardButton", "map.markHazard", 16, new Vector2(0.05f, 0.04f), new Vector2(0.22f, 0.12f), new Color(0.82f, 0.18f, 0.22f, 0.72f), Color.white);
         markButton.onClick.AddListener(BeginMarkHazard);
-        Button setPositionButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "SetPositionButton", "map.setPosition", 16, new Vector2(0.24f, 0.04f), new Vector2(0.41f, 0.12f), LabSafetyUIFactory.TechBlue, Color.white);
+        Button setPositionButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "SetPositionButton", "map.setPosition", 16, new Vector2(0.24f, 0.04f), new Vector2(0.41f, 0.12f), new Color(0.12f, 0.32f, 0.90f, 0.72f), Color.white);
         setPositionButton.onClick.AddListener(BeginSetPosition);
-        Button undoButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "UndoHazardButton", "map.undoHazard", 16, new Vector2(0.43f, 0.04f), new Vector2(0.60f, 0.12f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        Button undoButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "UndoHazardButton", "map.undoHazard", 16, new Vector2(0.43f, 0.04f), new Vector2(0.60f, 0.12f), glassButton, glassText);
         undoButton.onClick.AddListener(UndoLastHazard);
-        Button clearButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "ClearHazardsButton", "map.clearHazards", 16, new Vector2(0.62f, 0.04f), new Vector2(0.79f, 0.12f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        Button clearButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "ClearHazardsButton", "map.clearHazards", 16, new Vector2(0.62f, 0.04f), new Vector2(0.79f, 0.12f), glassButton, glassText);
         clearButton.onClick.AddListener(ClearHazards);
-        Button closeButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "CloseMapButton", "common.close", 16, new Vector2(0.81f, 0.04f), new Vector2(0.95f, 0.12f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        Button closeButton = LabSafetyUIFactory.LocalizedButton(expandedMapRoot.transform, "CloseMapButton", "common.close", 16, new Vector2(0.81f, 0.04f), new Vector2(0.95f, 0.12f), new Color(1f, 1f, 1f, 0.56f), glassText);
         closeButton.onClick.AddListener(CloseExpandedMap);
         ConfigureToolbarButtonText(markButton);
         ConfigureToolbarButtonText(setPositionButton);
         ConfigureToolbarButtonText(undoButton);
         ConfigureToolbarButtonText(clearButton);
         ConfigureToolbarButtonText(closeButton);
-        expandedHint = LabSafetyUIFactory.Text(expandedMapRoot.transform, "MapHint", 18, new Vector2(0.34f, 0.90f), new Vector2(0.82f, 0.98f), TextAlignmentOptions.Right, LabSafetyUIFactory.Gold);
-        Button languageButton = LabSafetyUIFactory.Button(expandedMapRoot.transform, "MapLanguageButton", LocalizationManager.IsChinese ? "EN" : "CN", 18, new Vector2(0.86f, 0.91f), new Vector2(0.95f, 0.97f), LabSafetyUIFactory.CardWhite, LabSafetyUIFactory.TechBlue);
+        expandedHint = LabSafetyUIFactory.Text(expandedMapRoot.transform, "MapHint", 18, new Vector2(0.34f, 0.90f), new Vector2(0.82f, 0.98f), TextAlignmentOptions.Right, new Color(0.56f, 0.44f, 0.20f, 1f));
+        Button languageButton = LabSafetyUIFactory.Button(expandedMapRoot.transform, "MapLanguageButton", LocalizationManager.IsChinese ? "EN" : "CN", 18, new Vector2(0.86f, 0.91f), new Vector2(0.95f, 0.97f), new Color(1f, 1f, 1f, 0.62f), LabSafetyUIFactory.TechBlue);
         LabSafetyUIFactory.AddSoftShadow(languageButton.gameObject, new Vector2(0f, -5f), 0.10f);
         expandedLanguageButtonText = languageButton.GetComponentInChildren<TMP_Text>();
         languageButton.onClick.AddListener(() => LocalizationManager.EnsureInstance().ToggleLanguage());
@@ -167,7 +169,10 @@ public class MiniMapController : MonoBehaviour
 
     private RectTransform CreateSurface(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)
     {
-        GameObject surface = LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, new Color(0.88f, 0.94f, 0.98f, 1f));
+        GameObject surface = LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, new Color(0.90f, 0.96f, 1f, 0.62f));
+        Outline outline = surface.AddComponent<Outline>();
+        outline.effectColor = new Color(1f, 1f, 1f, 0.35f);
+        outline.effectDistance = new Vector2(2f, -2f);
         return surface.GetComponent<RectTransform>();
     }
 
@@ -906,8 +911,9 @@ public class MiniMapController : MonoBehaviour
 
     private void CreateMapLegend(RectTransform surface)
     {
-        GameObject legend = LabSafetyUIFactory.Panel(surface, "ExpandedMapLegend", new Vector2(0.015f, 0.015f), new Vector2(0.245f, 0.205f), new Color(1f, 1f, 1f, 0.92f));
+        GameObject legend = LabSafetyUIFactory.Panel(surface, "ExpandedMapLegend", new Vector2(0.015f, 0.015f), new Vector2(0.245f, 0.205f), new Color(1f, 1f, 1f, 0.58f));
         LabSafetyUIFactory.AddSoftShadow(legend, new Vector2(0f, -5f), 0.10f);
+        AddGlassOutline(legend, 0.26f);
         LabSafetyUIFactory.LocalizedTextElement(legend.transform, "LegendTitle", "map.legend", 13, new Vector2(0.08f, 0.78f), new Vector2(0.92f, 0.96f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
         bool hasBeaconAnchors = GetRenderableBeaconAnchors().Count > 0;
         CreateLegendRow(legend.transform, "LegendExit", hasBeaconAnchors ? 0.62f : 0.58f, LabSafetyUIFactory.Gold, "E", "map.exit");
@@ -949,8 +955,9 @@ public class MiniMapController : MonoBehaviour
 
     private void CreateRouteSummary(RectTransform surface)
     {
-        GameObject summary = LabSafetyUIFactory.Panel(surface, "RouteSummary", new Vector2(0.015f, 0.805f), new Vector2(0.42f, 0.98f), new Color(1f, 1f, 1f, 0.95f));
+        GameObject summary = LabSafetyUIFactory.Panel(surface, "RouteSummary", new Vector2(0.015f, 0.805f), new Vector2(0.42f, 0.98f), new Color(1f, 1f, 1f, 0.58f));
         LabSafetyUIFactory.AddSoftShadow(summary, new Vector2(0f, -5f), 0.10f);
+        AddGlassOutline(summary, 0.26f);
         TMP_Text title = LabSafetyUIFactory.LocalizedTextElement(summary.transform, "RouteSummaryTitle", "map.routeSummary", 13, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TechBlue);
         TMP_Text body = LabSafetyUIFactory.Text(summary.transform, "RouteSummaryBody", 12, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.73f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
         title.text = LocalizationManager.T("map.routeSummary");
@@ -985,8 +992,9 @@ public class MiniMapController : MonoBehaviour
             return;
         }
 
-        GameObject steps = LabSafetyUIFactory.Panel(surface, "RouteSteps", new Vector2(0.27f, 0.015f), new Vector2(0.69f, 0.205f), new Color(1f, 1f, 1f, 0.94f));
+        GameObject steps = LabSafetyUIFactory.Panel(surface, "RouteSteps", new Vector2(0.27f, 0.015f), new Vector2(0.69f, 0.205f), new Color(1f, 1f, 1f, 0.58f));
         LabSafetyUIFactory.AddSoftShadow(steps, new Vector2(0f, -5f), 0.10f);
+        AddGlassOutline(steps, 0.26f);
         LabSafetyUIFactory.LocalizedTextElement(steps.transform, "RouteStepsTitle", "map.routeSteps", 13, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.95f), TextAlignmentOptions.Left, LabSafetyUIFactory.TechBlue);
         TMP_Text body = LabSafetyUIFactory.Text(steps.transform, "RouteStepsBody", 12, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.73f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
         body.text = BuildRouteStepsText();
@@ -1082,8 +1090,9 @@ public class MiniMapController : MonoBehaviour
             return;
         }
 
-        GameObject list = LabSafetyUIFactory.Panel(surface, "FacilityRouteList", new Vector2(0.72f, 0.23f), new Vector2(0.985f, 0.61f), new Color(1f, 1f, 1f, 0.94f));
+        GameObject list = LabSafetyUIFactory.Panel(surface, "FacilityRouteList", new Vector2(0.72f, 0.23f), new Vector2(0.985f, 0.61f), new Color(1f, 1f, 1f, 0.58f));
         LabSafetyUIFactory.AddSoftShadow(list, new Vector2(0f, -5f), 0.10f);
+        AddGlassOutline(list, 0.26f);
         LabSafetyUIFactory.LocalizedTextElement(list.transform, "FacilityRouteListTitle", "map.facilities", 13, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.98f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
 
         int count = Mathf.Min(6, items.Count);
@@ -1101,7 +1110,7 @@ public class MiniMapController : MonoBehaviour
             bool reachable = item.reachable;
             float rowTop = 0.84f - i * rowHeight;
             float rowBottom = Mathf.Max(0.04f, rowTop - rowHeight + 0.018f);
-            Color background = active ? facility.MarkerColor : reachable ? LabSafetyUIFactory.CardWhite : new Color(0.90f, 0.92f, 0.95f, 1f);
+            Color background = active ? facility.MarkerColor : reachable ? new Color(1f, 1f, 1f, 0.50f) : new Color(0.90f, 0.92f, 0.95f, 0.48f);
             Color foreground = active ? Color.white : reachable ? LabSafetyUIFactory.TechBlue : LabSafetyUIFactory.TextMuted;
             string distanceLabel = reachable ? $" · {item.distance:0.0} m" : " · -";
             Button button = LabSafetyUIFactory.Button(list.transform, "FacilityRoute_" + facility.id, facility.MapIconLabel + "  " + facility.DisplayName + distanceLabel, 11, new Vector2(0.06f, rowBottom), new Vector2(0.94f, rowTop), background, foreground);
@@ -1128,6 +1137,18 @@ public class MiniMapController : MonoBehaviour
                 });
             }
         }
+    }
+
+    private static void AddGlassOutline(GameObject target, float alpha)
+    {
+        if (target == null)
+        {
+            return;
+        }
+
+        Outline outline = target.AddComponent<Outline>();
+        outline.effectColor = new Color(1f, 1f, 1f, alpha);
+        outline.effectDistance = new Vector2(1.5f, -1.5f);
     }
 
     private List<FacilityRouteListItem> BuildFacilityRouteItems(IReadOnlyList<FacilityData> facilities)

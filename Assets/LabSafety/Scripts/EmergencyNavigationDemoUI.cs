@@ -297,6 +297,23 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
             navigationChromeRoot.SetActive(!expanded);
         }
 
+        if (recognitionManager == null)
+        {
+            recognitionManager = FindObjectOfType<RecognitionManager>();
+        }
+
+        if (recognitionManager != null && recognitionManager.arExperienceToolbarUI != null)
+        {
+            if (expanded)
+            {
+                recognitionManager.arExperienceToolbarUI.Hide();
+            }
+            else if (panel != null && panel.activeSelf)
+            {
+                recognitionManager.arExperienceToolbarUI.Show(recognitionManager, recognitionManager.currentMode);
+            }
+        }
+
         groundRouteController?.SetModalSuppressed(expanded);
         routeArrowUI?.SetModalSuppressed(expanded);
 

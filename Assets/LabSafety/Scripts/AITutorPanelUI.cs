@@ -714,6 +714,7 @@ public class AITutorPanelUI : MonoBehaviour
     {
         Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
         texture.wrapMode = TextureWrapMode.Clamp;
+        texture.filterMode = FilterMode.Bilinear;
         Color32[] colors = new Color32[size * size];
 
         for (int y = 0; y < size; y++)

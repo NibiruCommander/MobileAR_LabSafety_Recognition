@@ -167,19 +167,31 @@ public static class LabSafetyUIFactory
                 return roundedSprite;
             }
 
-            const int size = 96;
-            const int radius = 22;
+            const int size = 192;
+            const int radius = 44;
+            const int supersample = 4;
             Texture2D texture = new Texture2D(size, size, TextureFormat.ARGB32, false);
+            texture.wrapMode = TextureWrapMode.Clamp;
+            texture.filterMode = FilterMode.Bilinear;
             for (int y = 0; y < size; y++)
             {
                 for (int x = 0; x < size; x++)
                 {
-                    bool inside =
-                        IsInsideRoundedCorner(x, y, radius, radius, radius) &&
-                        IsInsideRoundedCorner(size - 1 - x, y, radius, radius, radius) &&
-                        IsInsideRoundedCorner(x, size - 1 - y, radius, radius, radius) &&
-                        IsInsideRoundedCorner(size - 1 - x, size - 1 - y, radius, radius, radius);
-                    texture.SetPixel(x, y, inside ? Color.white : Color.clear);
+                    float coverage = 0f;
+                    for (int sy = 0; sy < supersample; sy++)
+                    {
+                        for (int sx = 0; sx < supersample; sx++)
+                        {
+                            float px = x + (sx + 0.5f) / supersample;
+                            float py = y + (sy + 0.5f) / supersample;
+                            if (IsInsideRoundedRect(px, py, size, radius))
+                            {
+                                coverage += 1f;
+                            }
+                        }
+                    }
+
+                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, coverage / (supersample * supersample)));
                 }
             }
 
@@ -189,15 +201,15 @@ public static class LabSafetyUIFactory
         }
     }
 
-    private static bool IsInsideRoundedCorner(int x, int y, int radius, int centerX, int centerY)
+    private static bool IsInsideRoundedRect(float x, float y, int size, int radius)
     {
-        if (x >= radius || y >= radius)
+        float dx = x < radius ? radius - x : x > size - radius ? x - (size - radius) : 0f;
+        float dy = y < radius ? radius - y : y > size - radius ? y - (size - radius) : 0f;
+        if (dx <= 0f && dy <= 0f)
         {
             return true;
         }
 
-        int dx = x - centerX;
-        int dy = y - centerY;
         return dx * dx + dy * dy <= radius * radius;
     }
 }
