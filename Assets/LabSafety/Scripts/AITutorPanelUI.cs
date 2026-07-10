@@ -188,7 +188,7 @@ public class AITutorPanelUI : MonoBehaviour
             return;
         }
 
-        Image mascot = LabSafetyUIFactory.CreateImage(phoneFrame, "AITutorPerchedMascot", new Vector2(0.32f, 0.965f), new Vector2(0.68f, 1.20f), Color.white, birdSprite);
+        Image mascot = LabSafetyUIFactory.CreateImage(phoneFrame, "AITutorPerchedMascot", new Vector2(0.32f, 0.945f), new Vector2(0.68f, 1.18f), Color.white, birdSprite);
         mascot.raycastTarget = false;
         mascot.transform.SetAsLastSibling();
     }
@@ -536,7 +536,7 @@ public class AITutorPanelUI : MonoBehaviour
         rowLayout.childForceExpandWidth = false;
         rowLayout.childForceExpandHeight = false;
 
-        GameObject bubble = LabSafetyUIFactory.Panel(row.transform, "Bubble", Vector2.zero, Vector2.zero, mine ? new Color(0.78f, 0.61f, 0.30f, 0.90f) : new Color(0.92f, 0.96f, 1f, 0.88f));
+        GameObject bubble = LabSafetyUIFactory.Panel(row.transform, "Bubble", Vector2.zero, Vector2.zero, mine ? new Color(0.88f, 0.94f, 1f, 0.88f) : new Color(0.92f, 0.96f, 1f, 0.88f));
         RectTransform bubbleRect = bubble.GetComponent<RectTransform>();
         bubbleRect.anchorMin = new Vector2(0f, 1f);
         bubbleRect.anchorMax = new Vector2(0f, 1f);
@@ -545,25 +545,24 @@ public class AITutorPanelUI : MonoBehaviour
         LabSafetyUIFactory.AddSoftShadow(bubble, new Vector2(0f, -2f), 0.11f);
 
         VerticalLayoutGroup bubbleLayout = bubble.AddComponent<VerticalLayoutGroup>();
-        bubbleLayout.padding = new RectOffset(12, 12, 8, 10);
-        bubbleLayout.spacing = 3;
+        bubbleLayout.padding = new RectOffset(18, 18, 14, 16);
+        bubbleLayout.spacing = 5;
         bubbleLayout.childControlWidth = true;
         bubbleLayout.childControlHeight = true;
         bubbleLayout.childForceExpandWidth = true;
         bubbleLayout.childForceExpandHeight = false;
 
-        ContentSizeFitter fitter = bubble.AddComponent<ContentSizeFitter>();
-        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
-        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
         LayoutElement layoutElement = bubble.AddComponent<LayoutElement>();
-        layoutElement.preferredWidth = bubbleMaxWidth;
+        layoutElement.preferredWidth = Mathf.Min(bubbleMaxWidth, EstimateBubbleWidth(speaker, message));
+        layoutElement.minWidth = 132f;
+        layoutElement.flexibleWidth = 0f;
+        layoutElement.preferredHeight = -1f;
         layoutElement.flexibleWidth = 0f;
 
-        TMP_Text speakerText = CreateBubbleText(bubble.transform, "Speaker", speaker, 11, mine ? new Color(0.16f, 0.11f, 0.03f, 1f) : new Color(0.06f, 0.20f, 0.36f, 1f), FontStyles.Bold);
+        TMP_Text speakerText = CreateBubbleText(bubble.transform, "Speaker", speaker, 12, new Color(0.06f, 0.20f, 0.36f, 1f), FontStyles.Bold);
         speakerText.enableWordWrapping = false;
 
-        TMP_Text body = CreateBubbleText(bubble.transform, "Message", message, 13, mine ? LabSafetyUIFactory.TextDark : new Color(0.08f, 0.12f, 0.18f, 1f), FontStyles.Normal);
+        TMP_Text body = CreateBubbleText(bubble.transform, "Message", message, 14, new Color(0.08f, 0.12f, 0.18f, 1f), FontStyles.Normal);
         body.name = mine ? "UserMessage" : "TutorMessage";
 
         StartCoroutine(ScrollToBottomNextFrame());
@@ -585,8 +584,21 @@ public class AITutorPanelUI : MonoBehaviour
         tmp.raycastTarget = false;
 
         LayoutElement layout = textObject.AddComponent<LayoutElement>();
-        layout.preferredWidth = Mathf.Max(180f, bubbleMaxWidth - 24f);
+        layout.preferredWidth = Mathf.Max(96f, bubbleMaxWidth - 36f);
         return tmp;
+    }
+
+    private float EstimateBubbleWidth(string speaker, string message)
+    {
+        int longestLine = 0;
+        string combined = (speaker ?? string.Empty) + "\n" + (message ?? string.Empty);
+        string[] lines = combined.Split('\n');
+        for (int i = 0; i < lines.Length; i++)
+        {
+            longestLine = Mathf.Max(longestLine, lines[i] != null ? lines[i].Length : 0);
+        }
+
+        return Mathf.Clamp(longestLine * 8.5f + 72f, 152f, bubbleMaxWidth);
     }
 
     private void ReplaceLastTutorPlaceholder(string answer)

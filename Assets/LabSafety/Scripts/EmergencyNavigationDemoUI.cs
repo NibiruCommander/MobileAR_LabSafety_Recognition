@@ -228,9 +228,6 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         Color glassButton = new Color(1f, 1f, 1f, 0.20f);
         Color glassText = new Color(0.88f, 0.94f, 1f, 1f);
 
-        Button home = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "BackHomeButton", "common.home", 28, new Vector2(0.03f, 0.90f), new Vector2(0.20f, 0.96f), glass, glassText);
-        LabSafetyUIFactory.AddSoftShadow(home.gameObject, new Vector2(0f, -6f), 0.12f);
-        home.onClick.AddListener(() => Hide(true));
         Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 24, new Vector2(0.68f, 0.90f), new Vector2(0.97f, 0.96f), glass, glassText);
         LabSafetyUIFactory.AddSoftShadow(calibrate.gameObject, new Vector2(0f, -6f), 0.12f);
         calibrate.onClick.AddListener(groundRouteController.CalibrateAndStartPlacement);
