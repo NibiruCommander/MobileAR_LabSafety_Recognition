@@ -30,6 +30,7 @@ public class AITutorPanelUI : MonoBehaviour
     private TMP_Text voiceLabel;
     private Button voiceButton;
     private Sprite birdSprite;
+    private Sprite launcherSprite;
     private float bubbleMaxWidth = 250f;
     private bool hasIntroMessage;
     private bool isWaiting;
@@ -147,6 +148,7 @@ public class AITutorPanelUI : MonoBehaviour
     private void Build(Transform parent)
     {
         birdSprite = LoadTutorSprite("AITutor/HKUSTTutorBird");
+        launcherSprite = LoadTutorSprite("AITutor/HKUSTTutorLauncher");
 
         safeRoot = CreateRect("AITutorSafeArea", parent);
         Stretch(safeRoot);
@@ -274,7 +276,7 @@ public class AITutorPanelUI : MonoBehaviour
         launcherRect.offsetMax = Vector2.zero;
 
         Image image = launcherRoot.AddComponent<Image>();
-        image.sprite = birdSprite;
+        image.sprite = launcherSprite != null ? launcherSprite : birdSprite;
         image.preserveAspect = true;
         image.color = image.sprite == null ? Color.clear : Color.white;
         image.raycastTarget = true;
