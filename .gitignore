@@ -26,6 +26,11 @@ QCAR/
 *.opendb
 *.VC.db
 
+# Local AI secrets. Keep the committed OpenAIConfig.json as an empty template only.
+Assets/LabSafety/Data/Resources/AITutor/OpenAIConfig.local.json
+Assets/LabSafety/Data/Resources/AITutor/OpenAIConfig.local.json.meta
+openai_config.local.json
+
 # Unity generated solution metadata
 ExportedObj/
 *.pidb.meta

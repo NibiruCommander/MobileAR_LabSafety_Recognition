@@ -8,6 +8,7 @@ public static class LabSafetyIosBuildPostprocessor
 {
     private const string LocationUsageDescription = "Lab Safety uses iBeacon ranging to estimate your position for emergency navigation.";
     private const string BluetoothUsageDescription = "Lab Safety uses Bluetooth beacon signals to improve indoor emergency navigation.";
+    private const string MicrophoneUsageDescription = "Lab Safety uses the microphone for optional AI tutor voice questions.";
 
     [PostProcessBuild(100)]
     public static void OnPostProcessBuild(BuildTarget target, string pathToBuiltProject)
@@ -32,6 +33,7 @@ public static class LabSafetyIosBuildPostprocessor
         root.SetString("NSLocationAlwaysUsageDescription", LocationUsageDescription);
         root.SetString("NSLocationAlwaysAndWhenInUseUsageDescription", LocationUsageDescription);
         root.SetString("NSBluetoothAlwaysUsageDescription", BluetoothUsageDescription);
+        root.SetString("NSMicrophoneUsageDescription", MicrophoneUsageDescription);
 
         File.WriteAllText(plistPath, plist.WriteToString());
         Debug.Log("Lab Safety iOS permissions added to Info.plist.");
