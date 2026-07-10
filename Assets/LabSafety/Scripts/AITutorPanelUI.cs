@@ -30,7 +30,6 @@ public class AITutorPanelUI : MonoBehaviour
     private TMP_Text voiceLabel;
     private Button voiceButton;
     private Sprite birdSprite;
-    private Sprite launcherSprite;
     private float bubbleMaxWidth = 250f;
     private bool hasIntroMessage;
     private bool isWaiting;
@@ -148,7 +147,6 @@ public class AITutorPanelUI : MonoBehaviour
     private void Build(Transform parent)
     {
         birdSprite = LoadTutorSprite("AITutor/HKUSTTutorBird");
-        launcherSprite = LoadTutorSprite("AITutor/HKUSTTutorLauncher");
 
         safeRoot = CreateRect("AITutorSafeArea", parent);
         Stretch(safeRoot);
@@ -164,39 +162,54 @@ public class AITutorPanelUI : MonoBehaviour
         Image frameImage = panelRoot.AddComponent<Image>();
         frameImage.sprite = CreateRoundedSprite(256, 46, 4);
         frameImage.type = Image.Type.Sliced;
-        frameImage.color = new Color(0.05f, 0.09f, 0.15f, 0.92f);
+        frameImage.color = new Color(0.22f, 0.25f, 0.30f, 0.74f);
         Shadow frameShadow = panelRoot.AddComponent<Shadow>();
         frameShadow.effectColor = new Color(0f, 0f, 0f, 0.34f);
         frameShadow.effectDistance = new Vector2(0f, -10f);
 
+        BuildPerchedMascot();
         BuildHeader();
         BuildMessages();
         BuildComposer();
         BuildLauncher();
     }
 
+    private void BuildPerchedMascot()
+    {
+        if (birdSprite == null)
+        {
+            return;
+        }
+
+        Image mascot = LabSafetyUIFactory.CreateImage(phoneFrame, "AITutorPerchedMascot", new Vector2(0.32f, 0.965f), new Vector2(0.68f, 1.20f), Color.white, birdSprite);
+        mascot.raycastTarget = false;
+        mascot.transform.SetAsLastSibling();
+    }
+
     private void BuildHeader()
     {
-        GameObject header = LabSafetyUIFactory.Panel(phoneFrame, "AITutorHeader", new Vector2(0.025f, 0.855f), new Vector2(0.975f, 0.985f), new Color(0.02f, 0.07f, 0.14f, 0.94f));
+        GameObject header = LabSafetyUIFactory.Panel(phoneFrame, "AITutorHeader", new Vector2(0.025f, 0.855f), new Vector2(0.975f, 0.985f), new Color(0.16f, 0.20f, 0.27f, 0.92f));
         LabSafetyUIFactory.AddSoftShadow(header, new Vector2(0f, -3f), 0.12f);
 
-        Image icon = LabSafetyUIFactory.CreateImage(header.transform, "AITutorIcon", new Vector2(0.03f, 0.12f), new Vector2(0.18f, 0.88f), Color.white, launcherSprite != null ? launcherSprite : birdSprite);
-        icon.raycastTarget = false;
+        GameObject aiBadge = LabSafetyUIFactory.Panel(header.transform, "AITutorAIBadge", new Vector2(0.04f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.78f, 0.61f, 0.30f, 0.96f));
+        TMP_Text aiText = LabSafetyUIFactory.Text(aiBadge.transform, "AITutorAIBadgeText", 16, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, new Color(0.03f, 0.10f, 0.18f, 1f));
+        aiText.fontStyle = FontStyles.Bold;
+        aiText.text = "AI";
 
-        TMP_Text title = LabSafetyUIFactory.Text(header.transform, "AITutorTitle", 20, new Vector2(0.21f, 0.44f), new Vector2(0.77f, 0.86f), TextAlignmentOptions.Left, Color.white);
+        TMP_Text title = LabSafetyUIFactory.Text(header.transform, "AITutorTitle", 20, new Vector2(0.19f, 0.47f), new Vector2(0.77f, 0.88f), TextAlignmentOptions.Left, Color.white);
         title.fontStyle = FontStyles.Bold;
         title.text = "HKUST AI Tutor";
 
-        deviceLabel = LabSafetyUIFactory.Text(header.transform, "AITutorDevice", 12, new Vector2(0.21f, 0.13f), new Vector2(0.77f, 0.46f), TextAlignmentOptions.Left, new Color(0.86f, 0.91f, 0.98f, 0.94f));
+        deviceLabel = LabSafetyUIFactory.Text(header.transform, "AITutorDevice", 13, new Vector2(0.19f, 0.12f), new Vector2(0.77f, 0.48f), TextAlignmentOptions.Left, new Color(0.86f, 0.91f, 0.98f, 0.94f));
         deviceLabel.overflowMode = TextOverflowModes.Ellipsis;
 
-        Button close = LabSafetyUIFactory.Button(header.transform, "CloseAITutor", "X", 16, new Vector2(0.84f, 0.20f), new Vector2(0.955f, 0.82f), new Color(0.02f, 0.09f, 0.18f, 0.92f), LabSafetyUIFactory.Gold);
+        Button close = LabSafetyUIFactory.Button(header.transform, "CloseAITutor", "X", 16, new Vector2(0.86f, 0.18f), new Vector2(0.96f, 0.82f), new Color(0.05f, 0.09f, 0.18f, 0.94f), LabSafetyUIFactory.Gold);
         close.onClick.AddListener(Hide);
     }
 
     private void BuildMessages()
     {
-        GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.04f, 0.205f), new Vector2(0.96f, 0.825f), new Color(1f, 1f, 1f, 0.07f));
+        GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.04f, 0.205f), new Vector2(0.96f, 0.825f), new Color(0.86f, 0.90f, 0.96f, 0.10f));
         Mask mask = viewportObject.AddComponent<Mask>();
         mask.showMaskGraphic = false;
 
@@ -227,13 +240,13 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void BuildComposer()
     {
-        GameObject composer = LabSafetyUIFactory.Panel(phoneFrame, "AITutorComposer", new Vector2(0.025f, 0.025f), new Vector2(0.975f, 0.175f), new Color(0.02f, 0.07f, 0.14f, 0.95f));
+        GameObject composer = LabSafetyUIFactory.Panel(phoneFrame, "AITutorComposer", new Vector2(0.025f, 0.025f), new Vector2(0.975f, 0.175f), new Color(0.10f, 0.13f, 0.19f, 0.92f));
 
         voiceButton = LabSafetyUIFactory.Button(composer.transform, "AITutorVoice", "MIC", 12, new Vector2(0.03f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.02f, 0.12f, 0.23f, 0.95f), LabSafetyUIFactory.Gold);
         voiceLabel = voiceButton.GetComponentInChildren<TMP_Text>();
         voiceButton.onClick.AddListener(ToggleVoiceRecording);
 
-        GameObject inputRoot = LabSafetyUIFactory.Panel(composer.transform, "AITutorInputRoot", new Vector2(0.18f, 0.18f), new Vector2(0.77f, 0.82f), new Color(0.96f, 0.98f, 1f, 0.94f));
+        GameObject inputRoot = LabSafetyUIFactory.Panel(composer.transform, "AITutorInputRoot", new Vector2(0.18f, 0.18f), new Vector2(0.77f, 0.82f), new Color(0.94f, 0.97f, 1f, 0.90f));
         inputField = inputRoot.AddComponent<TMP_InputField>();
         inputField.lineType = TMP_InputField.LineType.MultiLineNewline;
         inputField.targetGraphic = inputRoot.GetComponent<Image>();
@@ -245,7 +258,7 @@ public class AITutorPanelUI : MonoBehaviour
         inputField.textComponent = inputText;
         inputField.placeholder = placeholder;
 
-        sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), new Color(0.78f, 0.61f, 0.30f, 0.96f), LabSafetyUIFactory.TextDark);
         sendLabel = sendButton.GetComponentInChildren<TMP_Text>();
         sendButton.onClick.AddListener(SendQuestion);
     }
@@ -261,7 +274,7 @@ public class AITutorPanelUI : MonoBehaviour
         launcherRect.offsetMax = Vector2.zero;
 
         Image image = launcherRoot.AddComponent<Image>();
-        image.sprite = launcherSprite != null ? launcherSprite : birdSprite;
+        image.sprite = birdSprite;
         image.preserveAspect = true;
         image.color = image.sprite == null ? Color.clear : Color.white;
         image.raycastTarget = true;
@@ -455,7 +468,7 @@ public class AITutorPanelUI : MonoBehaviour
         rowLayout.childForceExpandWidth = false;
         rowLayout.childForceExpandHeight = false;
 
-        GameObject bubble = LabSafetyUIFactory.Panel(row.transform, "Bubble", Vector2.zero, Vector2.zero, mine ? new Color(0.75f, 0.60f, 0.27f, 0.92f) : new Color(0.94f, 0.97f, 1f, 0.88f));
+        GameObject bubble = LabSafetyUIFactory.Panel(row.transform, "Bubble", Vector2.zero, Vector2.zero, mine ? new Color(0.78f, 0.61f, 0.30f, 0.88f) : new Color(0.91f, 0.95f, 1f, 0.82f));
         RectTransform bubbleRect = bubble.GetComponent<RectTransform>();
         bubbleRect.anchorMin = new Vector2(0f, 1f);
         bubbleRect.anchorMax = new Vector2(0f, 1f);
@@ -597,8 +610,8 @@ public class AITutorPanelUI : MonoBehaviour
         safeRoot.anchorMax = max;
 
         bool landscape = Screen.width >= Screen.height;
-        phoneFrame.anchorMin = landscape ? new Vector2(0.30f, 0.08f) : new Vector2(0.06f, 0.10f);
-        phoneFrame.anchorMax = landscape ? new Vector2(0.88f, 0.92f) : new Vector2(0.94f, 0.86f);
+        phoneFrame.anchorMin = landscape ? new Vector2(0.26f, 0.08f) : new Vector2(0.06f, 0.08f);
+        phoneFrame.anchorMax = landscape ? new Vector2(0.86f, 0.88f) : new Vector2(0.94f, 0.82f);
         phoneFrame.offsetMin = Vector2.zero;
         phoneFrame.offsetMax = Vector2.zero;
 
