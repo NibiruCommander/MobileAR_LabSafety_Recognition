@@ -133,17 +133,19 @@ public class LabSafetyUIAnimator : MonoBehaviour
     private static IEnumerator FillRoutine(RectTransform fillRect, float targetValue, float duration)
     {
         float start = fillRect.anchorMax.x;
+        float minX = fillRect.anchorMin.x;
+        float anchorMaxY = fillRect.anchorMax.y;
         float elapsed = 0f;
         while (elapsed < duration)
         {
             elapsed += Time.unscaledDeltaTime;
             float t = Smooth01(elapsed / duration);
-            fillRect.anchorMax = new Vector2(Mathf.Lerp(start, targetValue, t), 1f);
+            fillRect.anchorMax = new Vector2(Mathf.Max(minX, Mathf.Lerp(start, targetValue, t)), anchorMaxY);
             fillRect.offsetMax = Vector2.zero;
             yield return null;
         }
 
-        fillRect.anchorMax = new Vector2(targetValue, 1f);
+        fillRect.anchorMax = new Vector2(Mathf.Max(minX, targetValue), anchorMaxY);
         fillRect.offsetMax = Vector2.zero;
     }
 

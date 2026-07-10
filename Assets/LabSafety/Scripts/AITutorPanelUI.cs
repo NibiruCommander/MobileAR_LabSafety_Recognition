@@ -165,13 +165,14 @@ public class AITutorPanelUI : MonoBehaviour
         Image frameImage = panelRoot.AddComponent<Image>();
         frameImage.sprite = CreateRoundedSprite(256, 46, 4);
         frameImage.type = Image.Type.Sliced;
-        frameImage.color = new Color(1f, 1f, 1f, 0.035f);
+        frameImage.color = new Color(1f, 1f, 1f, 0.14f);
         Shadow frameShadow = panelRoot.AddComponent<Shadow>();
-        frameShadow.effectColor = new Color(0f, 0f, 0f, 0.20f);
+        frameShadow.effectColor = new Color(0f, 0f, 0f, 0.24f);
         frameShadow.effectDistance = new Vector2(0f, -10f);
         Outline frameOutline = panelRoot.AddComponent<Outline>();
-        frameOutline.effectColor = new Color(1f, 1f, 1f, 0.30f);
+        frameOutline.effectColor = new Color(1f, 1f, 1f, 0.42f);
         frameOutline.effectDistance = new Vector2(2f, -2f);
+        AddGlassSheen(phoneFrame);
 
         BuildPerchedMascot();
         BuildHeader();
@@ -190,6 +191,23 @@ public class AITutorPanelUI : MonoBehaviour
         Image mascot = LabSafetyUIFactory.CreateImage(phoneFrame, "AITutorPerchedMascot", new Vector2(0.32f, 0.965f), new Vector2(0.68f, 1.20f), Color.white, birdSprite);
         mascot.raycastTarget = false;
         mascot.transform.SetAsLastSibling();
+    }
+
+    private void AddGlassSheen(Transform parent)
+    {
+        GameObject topGlow = LabSafetyUIFactory.Panel(parent, "AITutorGlassTopGlow", new Vector2(0.03f, 0.84f), new Vector2(0.97f, 0.99f), new Color(1f, 1f, 1f, 0.075f));
+        Image topImage = topGlow.GetComponent<Image>();
+        if (topImage != null)
+        {
+            topImage.raycastTarget = false;
+        }
+
+        GameObject sideGlow = LabSafetyUIFactory.Panel(parent, "AITutorGlassSideGlow", new Vector2(0.02f, 0.08f), new Vector2(0.09f, 0.92f), new Color(1f, 1f, 1f, 0.055f));
+        Image sideImage = sideGlow.GetComponent<Image>();
+        if (sideImage != null)
+        {
+            sideImage.raycastTarget = false;
+        }
     }
 
     private void BuildHeader()

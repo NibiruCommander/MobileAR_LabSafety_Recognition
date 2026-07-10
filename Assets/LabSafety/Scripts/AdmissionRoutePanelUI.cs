@@ -135,8 +135,8 @@ public class AdmissionRoutePanelUI : MonoBehaviour
         title.text = LocalizationManager.IsChinese ? "实验室准入进度" : "Admission Progress";
 
         statusText = LabSafetyUIFactory.Text(card.transform, "AdmissionStatus", 22, new Vector2(0.07f, 0.75f), new Vector2(0.93f, 0.84f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
-        GameObject progressBack = LabSafetyUIFactory.Panel(card.transform, "AdmissionProgressBack", new Vector2(0.07f, 0.70f), new Vector2(0.93f, 0.735f), new Color(1f, 1f, 1f, 0.18f));
-        GameObject progressFill = LabSafetyUIFactory.Panel(progressBack.transform, "AdmissionProgressFill", Vector2.zero, new Vector2(0.01f, 1f), new Color(0.58f, 0.78f, 1f, 0.92f));
+        GameObject progressBack = LabSafetyUIFactory.Panel(card.transform, "AdmissionProgressBack", new Vector2(0.07f, 0.695f), new Vector2(0.93f, 0.745f), new Color(1f, 1f, 1f, 0.20f));
+        GameObject progressFill = LabSafetyUIFactory.Panel(progressBack.transform, "AdmissionProgressFill", new Vector2(0.012f, 0.16f), new Vector2(0.02f, 0.84f), new Color(0.58f, 0.78f, 1f, 0.96f));
         progressFillImage = progressFill.GetComponent<Image>();
         progressFillRect = progressFill.GetComponent<RectTransform>();
 
@@ -156,10 +156,10 @@ public class AdmissionRoutePanelUI : MonoBehaviour
         debugOutline.effectDistance = new Vector2(2f, -2f);
         TMP_Text debugTitle = LabSafetyUIFactory.Text(debug.transform, "AdmissionDebugTitle", 19, new Vector2(0.07f, 0.82f), new Vector2(0.93f, 0.96f), TextAlignmentOptions.Left, new Color(0.84f, 0.90f, 1f, 1f));
         debugTitle.text = LocalizationManager.IsChinese ? "Editor 调试打卡" : "Editor Check-in";
-        AddDebugButton(debug.transform, "DebugFirstAid", "急救箱", AdmissionProgressManager.FirstAidCheckpoint, 0.61f, 0.78f);
-        AddDebugButton(debug.transform, "DebugExtinguisher1", "灭火器 1", AdmissionProgressManager.FireExtinguisherOneCheckpoint, 0.42f, 0.59f);
-        AddDebugButton(debug.transform, "DebugExtinguisher2", "灭火器 2", AdmissionProgressManager.FireExtinguisherTwoCheckpoint, 0.23f, 0.40f);
-        AddDebugButton(debug.transform, "DebugExit", "出口路线", AdmissionProgressManager.SafetyExitOne, 0.04f, 0.21f);
+        AddDebugButton(debug.transform, "DebugFirstAid", LocalizationManager.IsChinese ? "急救箱" : "First Aid", AdmissionProgressManager.FirstAidCheckpoint, 0.61f, 0.78f);
+        AddDebugButton(debug.transform, "DebugExtinguisher1", LocalizationManager.IsChinese ? "灭火器 1" : "Extinguisher 1", AdmissionProgressManager.FireExtinguisherOneCheckpoint, 0.42f, 0.59f);
+        AddDebugButton(debug.transform, "DebugExtinguisher2", LocalizationManager.IsChinese ? "灭火器 2" : "Extinguisher 2", AdmissionProgressManager.FireExtinguisherTwoCheckpoint, 0.23f, 0.40f);
+        AddDebugButton(debug.transform, "DebugExit", LocalizationManager.IsChinese ? "出口路线" : "Exit Route", AdmissionProgressManager.SafetyExitOne, 0.04f, 0.21f);
     }
 
     private void AddDebugButton(Transform parent, string name, string label, string pointId, float yMin, float yMax)
@@ -279,7 +279,9 @@ public class AdmissionRoutePanelUI : MonoBehaviour
             return;
         }
 
-        text.text = done ? "✓" : (LocalizationManager.IsChinese ? "待完成" : "Pending");
+        text.text = done
+            ? (LocalizationManager.IsChinese ? "完成" : "Done")
+            : (LocalizationManager.IsChinese ? "待完成" : "Pending");
         text.color = done ? new Color(0.58f, 0.95f, 0.88f, 1f) : new Color(0.84f, 0.90f, 1f, 1f);
     }
 
