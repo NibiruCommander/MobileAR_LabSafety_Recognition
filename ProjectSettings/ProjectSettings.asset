@@ -495,7 +495,7 @@ PlayerSettings:
   enableCrashReportAPI: 0
   cameraUsageDescription: This app needs camera access for AR laboratory safety training.
   locationUsageDescription:
-  microphoneUsageDescription:
+  microphoneUsageDescription: Lab Safety uses the microphone for optional AI tutor voice questions and transcription.
   bluetoothUsageDescription:
   macOSTargetOSVersion: 10.13.0
   switchNMETAOverride:

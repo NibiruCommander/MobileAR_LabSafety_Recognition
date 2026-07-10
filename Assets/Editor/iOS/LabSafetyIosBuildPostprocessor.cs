@@ -8,7 +8,7 @@ public static class LabSafetyIosBuildPostprocessor
 {
     private const string LocationUsageDescription = "Lab Safety uses iBeacon ranging to estimate your position for emergency navigation.";
     private const string BluetoothUsageDescription = "Lab Safety uses Bluetooth beacon signals to improve indoor emergency navigation.";
-    private const string MicrophoneUsageDescription = "Lab Safety uses the microphone for optional AI tutor voice questions.";
+    private const string MicrophoneUsageDescription = "Lab Safety uses the microphone for optional AI tutor voice questions and transcription.";
 
     [PostProcessBuild(100)]
     public static void OnPostProcessBuild(BuildTarget target, string pathToBuiltProject)
