@@ -394,7 +394,7 @@ public class MiniMapController : MonoBehaviour
 
         bool portrait = overlayRect.rect.height > overlayRect.rect.width * 1.05f;
         drawerRect.anchorMin = new Vector2(0.05f, 0.14f);
-        drawerRect.anchorMax = new Vector2(0.95f, portrait ? 0.46f : 0.39f);
+        drawerRect.anchorMax = new Vector2(0.95f, portrait ? 0.42f : 0.34f);
         drawerRect.offsetMin = Vector2.zero;
         drawerRect.offsetMax = Vector2.zero;
 
@@ -422,11 +422,11 @@ public class MiniMapController : MonoBehaviour
             return;
         }
 
-        const float left = 0.05f;
-        const float right = 0.95f;
-        const float top = 0.88f;
+        const float left = 0.03f;
+        const float right = 0.97f;
+        const float top = 0.89f;
         bool portrait = overlayRect.rect.height > overlayRect.rect.width * 1.05f;
-        float bottom = portrait ? 0.48f : 0.41f;
+        float bottom = portrait ? 0.40f : 0.33f;
         float availableWidth = overlayRect.rect.width * (right - left);
         float availableHeight = overlayRect.rect.height * (top - bottom);
         float mapAspect = mapData.mapSize.x / mapData.mapSize.y;
