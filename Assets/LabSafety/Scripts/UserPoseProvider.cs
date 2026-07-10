@@ -9,11 +9,16 @@ public class UserPoseProvider : MonoBehaviour
     public bool useDebugHeading;
     [Range(0f, 360f)] public float debugHeading;
 
+    [Header("Mobile heading input")]
+    public bool useMobileGyroscope = true;
+    [Min(0f)] public float headingSmoothingSpeed = 14f;
+
     [Header("Runtime heading state")]
     public float rawDeviceYawDegrees;
     public float calibratedHeadingDegrees;
     public float headingOffsetDegrees;
     public bool isHeadingCalibrated;
+    public string headingSource = "Camera";
     public string lastLocalizationSource = "Manual";
     [Range(0f, 1f)] public float localizationConfidence = 1f;
     public bool HasLocalizedPosition { get; private set; }
@@ -37,10 +42,12 @@ public class UserPoseProvider : MonoBehaviour
     private Vector3 trackingOriginWorldPosition;
     private Vector2 trackingOriginMapPosition;
     private Vector2 lastNotifiedMapPosition;
+    private bool hasRawHeadingSample;
 
     public void Initialize(LabMapData mapData)
     {
         MapData = mapData;
+        EnableMobileHeadingSensor();
         headingOffsetDegrees = mapNorthYawOffset;
         if (CurrentNode == null && mapData != null && mapData.nodes.Count > 0)
         {
@@ -244,25 +251,35 @@ public class UserPoseProvider : MonoBehaviour
 
     private void RefreshHeading(bool force)
     {
+        float measuredHeading = rawDeviceYawDegrees;
         if (!useDebugHeading)
         {
-            if (trackingCamera == null)
+            if (TryGetMobileGyroscopeHeading(out float gyroHeading))
             {
-                trackingCamera = Camera.main;
+                measuredHeading = gyroHeading;
+                headingSource = "Gyroscope";
             }
-
-            if (trackingCamera != null)
+            else if (TryGetTrackingCameraHeading(out float cameraHeading))
             {
-                Vector3 forward = Vector3.ProjectOnPlane(trackingCamera.transform.forward, Vector3.up);
-                if (forward.sqrMagnitude > 0.001f)
-                {
-                    rawDeviceYawDegrees = Mathf.Repeat(Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg, 360f);
-                }
+                measuredHeading = cameraHeading;
+                headingSource = "AR Camera";
             }
         }
         else
         {
-            rawDeviceYawDegrees = Mathf.Repeat(debugHeading, 360f);
+            measuredHeading = Mathf.Repeat(debugHeading, 360f);
+            headingSource = "Debug";
+        }
+
+        if (force || !hasRawHeadingSample || headingSmoothingSpeed <= 0f)
+        {
+            rawDeviceYawDegrees = Mathf.Repeat(measuredHeading, 360f);
+            hasRawHeadingSample = true;
+        }
+        else
+        {
+            float blend = 1f - Mathf.Exp(-headingSmoothingSpeed * Mathf.Max(Time.unscaledDeltaTime, 0.001f));
+            rawDeviceYawDegrees = Mathf.Repeat(Mathf.LerpAngle(rawDeviceYawDegrees, measuredHeading, blend), 360f);
         }
 
         calibratedHeadingDegrees = Mathf.Repeat(rawDeviceYawDegrees + headingOffsetDegrees, 360f);
@@ -272,6 +289,61 @@ public class UserPoseProvider : MonoBehaviour
             lastNotifiedHeading = calibratedHeadingDegrees;
             PoseChanged?.Invoke();
         }
+    }
+
+    private void EnableMobileHeadingSensor()
+    {
+        if (!useMobileGyroscope || !Application.isMobilePlatform || !SystemInfo.supportsGyroscope)
+        {
+            return;
+        }
+
+        Input.gyro.enabled = true;
+        Input.gyro.updateInterval = 1f / 60f;
+    }
+
+    private bool TryGetMobileGyroscopeHeading(out float heading)
+    {
+        heading = 0f;
+        if (!useMobileGyroscope || !Application.isMobilePlatform || !SystemInfo.supportsGyroscope)
+        {
+            return false;
+        }
+
+        if (!Input.gyro.enabled)
+        {
+            EnableMobileHeadingSensor();
+        }
+
+        Quaternion attitude = Input.gyro.attitude;
+        Quaternion unityRotation = Quaternion.Euler(90f, 0f, 0f) * new Quaternion(attitude.x, attitude.y, -attitude.z, -attitude.w);
+        Vector3 forward = Vector3.ProjectOnPlane(unityRotation * Vector3.forward, Vector3.up);
+        if (forward.sqrMagnitude <= 0.001f)
+        {
+            return false;
+        }
+
+        heading = Mathf.Repeat(Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg, 360f);
+        return true;
+    }
+
+    private bool TryGetTrackingCameraHeading(out float heading)
+    {
+        heading = 0f;
+        EnsureTrackingCamera();
+        if (trackingCamera == null)
+        {
+            return false;
+        }
+
+        Vector3 forward = Vector3.ProjectOnPlane(trackingCamera.transform.forward, Vector3.up);
+        if (forward.sqrMagnitude <= 0.001f)
+        {
+            return false;
+        }
+
+        heading = Mathf.Repeat(Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg, 360f);
+        return true;
     }
 
     private void EnsureTrackingCamera()
