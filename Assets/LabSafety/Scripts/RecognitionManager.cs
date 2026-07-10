@@ -441,6 +441,7 @@ public class RecognitionManager : MonoBehaviour
             }
 
             SetTargetInfoCardsSuppressed(true);
+            arExperienceToolbarUI?.Hide();
             aiTutorPanelUI.Show(this);
             arExperienceToolbarUI?.SetAIActive(true);
         }
@@ -456,6 +457,7 @@ public class RecognitionManager : MonoBehaviour
         if (currentMode == LabSafetyAppMode.ARTraining)
         {
             SetTargetInfoCardsSuppressed(false);
+            ShowARExperienceToolbar(LabSafetyAppMode.ARTraining);
             ShowAITutorLauncherIfAvailable();
         }
         else

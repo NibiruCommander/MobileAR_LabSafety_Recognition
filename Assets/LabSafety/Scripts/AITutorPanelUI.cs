@@ -31,6 +31,7 @@ public class AITutorPanelUI : MonoBehaviour
     private Button voiceButton;
     private Sprite birdSprite;
     private Sprite launcherSprite;
+    private float bubbleMaxWidth = 250f;
     private bool hasIntroMessage;
     private bool isWaiting;
     private bool isRecording;
@@ -163,30 +164,30 @@ public class AITutorPanelUI : MonoBehaviour
         Image frameImage = panelRoot.AddComponent<Image>();
         frameImage.sprite = CreateRoundedSprite(256, 46, 4);
         frameImage.type = Image.Type.Sliced;
-        frameImage.color = new Color(0.05f, 0.10f, 0.18f, 0.78f);
-        panelRoot.AddComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.30f);
-        panelRoot.GetComponent<Shadow>().effectDistance = new Vector2(0f, -10f);
+        frameImage.color = new Color(0.05f, 0.09f, 0.15f, 0.92f);
+        Shadow frameShadow = panelRoot.AddComponent<Shadow>();
+        frameShadow.effectColor = new Color(0f, 0f, 0f, 0.34f);
+        frameShadow.effectDistance = new Vector2(0f, -10f);
 
         BuildHeader();
         BuildMessages();
         BuildComposer();
-        BuildMascot();
         BuildLauncher();
     }
 
     private void BuildHeader()
     {
-        GameObject header = LabSafetyUIFactory.Panel(phoneFrame, "AITutorHeader", new Vector2(0.02f, 0.86f), new Vector2(0.98f, 0.985f), new Color(0.02f, 0.07f, 0.14f, 0.78f));
+        GameObject header = LabSafetyUIFactory.Panel(phoneFrame, "AITutorHeader", new Vector2(0.025f, 0.855f), new Vector2(0.975f, 0.985f), new Color(0.02f, 0.07f, 0.14f, 0.94f));
         LabSafetyUIFactory.AddSoftShadow(header, new Vector2(0f, -3f), 0.12f);
 
-        Image icon = LabSafetyUIFactory.CreateImage(header.transform, "AITutorIcon", new Vector2(0.035f, 0.19f), new Vector2(0.15f, 0.82f), Color.white, launcherSprite != null ? launcherSprite : birdSprite);
+        Image icon = LabSafetyUIFactory.CreateImage(header.transform, "AITutorIcon", new Vector2(0.03f, 0.12f), new Vector2(0.18f, 0.88f), Color.white, launcherSprite != null ? launcherSprite : birdSprite);
         icon.raycastTarget = false;
 
-        TMP_Text title = LabSafetyUIFactory.Text(header.transform, "AITutorTitle", 21, new Vector2(0.18f, 0.43f), new Vector2(0.76f, 0.86f), TextAlignmentOptions.Left, Color.white);
+        TMP_Text title = LabSafetyUIFactory.Text(header.transform, "AITutorTitle", 20, new Vector2(0.21f, 0.44f), new Vector2(0.77f, 0.86f), TextAlignmentOptions.Left, Color.white);
         title.fontStyle = FontStyles.Bold;
         title.text = "HKUST AI Tutor";
 
-        deviceLabel = LabSafetyUIFactory.Text(header.transform, "AITutorDevice", 12, new Vector2(0.18f, 0.14f), new Vector2(0.77f, 0.46f), TextAlignmentOptions.Left, new Color(0.86f, 0.91f, 0.98f, 0.94f));
+        deviceLabel = LabSafetyUIFactory.Text(header.transform, "AITutorDevice", 12, new Vector2(0.21f, 0.13f), new Vector2(0.77f, 0.46f), TextAlignmentOptions.Left, new Color(0.86f, 0.91f, 0.98f, 0.94f));
         deviceLabel.overflowMode = TextOverflowModes.Ellipsis;
 
         Button close = LabSafetyUIFactory.Button(header.transform, "CloseAITutor", "X", 16, new Vector2(0.84f, 0.20f), new Vector2(0.955f, 0.82f), new Color(0.02f, 0.09f, 0.18f, 0.92f), LabSafetyUIFactory.Gold);
@@ -195,7 +196,7 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void BuildMessages()
     {
-        GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.03f, 0.21f), new Vector2(0.97f, 0.835f), new Color(1f, 1f, 1f, 0.08f));
+        GameObject viewportObject = LabSafetyUIFactory.Panel(phoneFrame, "AITutorMessagesViewport", new Vector2(0.04f, 0.205f), new Vector2(0.96f, 0.825f), new Color(1f, 1f, 1f, 0.07f));
         Mask mask = viewportObject.AddComponent<Mask>();
         mask.showMaskGraphic = false;
 
@@ -213,8 +214,8 @@ public class AITutorPanelUI : MonoBehaviour
         scrollRect.content = messageContent;
 
         VerticalLayoutGroup layout = messageContent.gameObject.AddComponent<VerticalLayoutGroup>();
-        layout.padding = new RectOffset(0, 0, 14, 14);
-        layout.spacing = 9;
+        layout.padding = new RectOffset(0, 0, 16, 16);
+        layout.spacing = 10;
         layout.childControlWidth = true;
         layout.childControlHeight = true;
         layout.childForceExpandWidth = true;
@@ -226,7 +227,7 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void BuildComposer()
     {
-        GameObject composer = LabSafetyUIFactory.Panel(phoneFrame, "AITutorComposer", new Vector2(0.02f, 0.02f), new Vector2(0.98f, 0.18f), new Color(0.02f, 0.07f, 0.14f, 0.82f));
+        GameObject composer = LabSafetyUIFactory.Panel(phoneFrame, "AITutorComposer", new Vector2(0.025f, 0.025f), new Vector2(0.975f, 0.175f), new Color(0.02f, 0.07f, 0.14f, 0.95f));
 
         voiceButton = LabSafetyUIFactory.Button(composer.transform, "AITutorVoice", "MIC", 12, new Vector2(0.03f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.02f, 0.12f, 0.23f, 0.95f), LabSafetyUIFactory.Gold);
         voiceLabel = voiceButton.GetComponentInChildren<TMP_Text>();
@@ -247,17 +248,6 @@ public class AITutorPanelUI : MonoBehaviour
         sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         sendLabel = sendButton.GetComponentInChildren<TMP_Text>();
         sendButton.onClick.AddListener(SendQuestion);
-    }
-
-    private void BuildMascot()
-    {
-        if (birdSprite == null)
-        {
-            return;
-        }
-
-        Image bird = LabSafetyUIFactory.CreateImage(phoneFrame, "AITutorBirdPerch", new Vector2(0.58f, 0.81f), new Vector2(0.92f, 1.02f), Color.white, birdSprite);
-        bird.raycastTarget = false;
     }
 
     private void BuildLauncher()
@@ -460,7 +450,7 @@ public class AITutorPanelUI : MonoBehaviour
 
         HorizontalLayoutGroup rowLayout = row.AddComponent<HorizontalLayoutGroup>();
         rowLayout.childAlignment = mine ? TextAnchor.UpperRight : TextAnchor.UpperLeft;
-        rowLayout.childControlWidth = false;
+        rowLayout.childControlWidth = true;
         rowLayout.childControlHeight = true;
         rowLayout.childForceExpandWidth = false;
         rowLayout.childForceExpandHeight = false;
@@ -482,11 +472,11 @@ public class AITutorPanelUI : MonoBehaviour
         bubbleLayout.childForceExpandHeight = false;
 
         ContentSizeFitter fitter = bubble.AddComponent<ContentSizeFitter>();
-        fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
         fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
         LayoutElement layoutElement = bubble.AddComponent<LayoutElement>();
-        layoutElement.preferredWidth = 270f;
+        layoutElement.preferredWidth = bubbleMaxWidth;
         layoutElement.flexibleWidth = 0f;
 
         TMP_Text speakerText = CreateBubbleText(bubble.transform, "Speaker", speaker, 11, mine ? new Color(0.16f, 0.11f, 0.03f, 1f) : new Color(0.06f, 0.20f, 0.36f, 1f), FontStyles.Bold);
@@ -514,7 +504,7 @@ public class AITutorPanelUI : MonoBehaviour
         tmp.raycastTarget = false;
 
         LayoutElement layout = textObject.AddComponent<LayoutElement>();
-        layout.preferredWidth = 246f;
+        layout.preferredWidth = Mathf.Max(180f, bubbleMaxWidth - 24f);
         return tmp;
     }
 
@@ -607,10 +597,14 @@ public class AITutorPanelUI : MonoBehaviour
         safeRoot.anchorMax = max;
 
         bool landscape = Screen.width >= Screen.height;
-        phoneFrame.anchorMin = landscape ? new Vector2(0.54f, 0.05f) : new Vector2(0.08f, 0.08f);
-        phoneFrame.anchorMax = landscape ? new Vector2(0.97f, 0.90f) : new Vector2(0.92f, 0.82f);
+        phoneFrame.anchorMin = landscape ? new Vector2(0.30f, 0.08f) : new Vector2(0.06f, 0.10f);
+        phoneFrame.anchorMax = landscape ? new Vector2(0.88f, 0.92f) : new Vector2(0.94f, 0.86f);
         phoneFrame.offsetMin = Vector2.zero;
         phoneFrame.offsetMax = Vector2.zero;
+
+        float frameWidth = Screen.width * Mathf.Max(0.1f, phoneFrame.anchorMax.x - phoneFrame.anchorMin.x);
+        float scaleFactor = GetComponentInParent<Canvas>() != null ? GetComponentInParent<Canvas>().scaleFactor : 1f;
+        bubbleMaxWidth = Mathf.Clamp((frameWidth / Mathf.Max(0.1f, scaleFactor)) * 0.72f, 220f, landscape ? 360f : 300f);
 
         if (launcherRoot != null)
         {
