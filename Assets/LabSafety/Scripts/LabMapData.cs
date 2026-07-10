@@ -110,6 +110,7 @@ public class MapObstacle
     public string obstacleType;
     public Vector2 center;
     public Vector2 size = Vector2.one;
+    public float navigationClearance = -1f;
 
     public string DisplayName => LocalizationManager.IsChinese
         ? FirstNonEmpty(displayNameCN, displayNameEN, id)

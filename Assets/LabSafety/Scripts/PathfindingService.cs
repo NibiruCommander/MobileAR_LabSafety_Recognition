@@ -433,6 +433,11 @@ public class PathfindingService
             return defaultClearance;
         }
 
+        if (obstacle.navigationClearance > 0f)
+        {
+            return obstacle.navigationClearance;
+        }
+
         string type = obstacle.obstacleType ?? string.Empty;
         if (type == "wall" || type == "wall_or_storage")
         {

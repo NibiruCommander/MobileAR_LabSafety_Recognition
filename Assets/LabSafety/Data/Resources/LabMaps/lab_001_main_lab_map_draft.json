@@ -248,6 +248,7 @@
       "id": "cnc_lathe",
       "label": "数控车床",
       "type": "machine",
+      "navigationClearance": 0.15,
       "x": 15.29,
       "y": 11.45,
       "width": 2.5,

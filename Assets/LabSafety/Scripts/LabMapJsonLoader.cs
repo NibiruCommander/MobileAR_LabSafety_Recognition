@@ -118,7 +118,8 @@ public static class LabMapJsonLoader
                 displayNameEN = ToEnglishLabel(item.id, item.label),
                 obstacleType = item.type,
                 center = new Vector2(item.x + item.width * 0.5f, item.y + item.height * 0.5f),
-                size = new Vector2(item.width, item.height)
+                size = new Vector2(item.width, item.height),
+                navigationClearance = item.navigationClearance > 0f ? item.navigationClearance : -1f
             });
         }
 
@@ -399,6 +400,7 @@ public static class LabMapJsonLoader
         public float y;
         public float width;
         public float height;
+        public float navigationClearance;
     }
 
     [Serializable]
