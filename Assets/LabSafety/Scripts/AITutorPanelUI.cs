@@ -11,6 +11,7 @@ public class AITutorPanelUI : MonoBehaviour
 {
     private const int MaxRecordingSeconds = 30;
     private const int RecordingFrequency = 16000;
+    private static readonly Color TutorGold = new Color(0.86f, 0.66f, 0.23f, 1f);
 
     public RecognitionManager recognitionManager;
     public SafetyContentManager safetyContentManager;
@@ -230,7 +231,7 @@ public class AITutorPanelUI : MonoBehaviour
         deviceLabel = LabSafetyUIFactory.Text(header.transform, "AITutorDevice", 13, new Vector2(0.19f, 0.12f), new Vector2(0.77f, 0.48f), TextAlignmentOptions.Left, new Color(0.86f, 0.91f, 0.98f, 0.94f));
         deviceLabel.overflowMode = TextOverflowModes.Ellipsis;
 
-        Button close = LabSafetyUIFactory.Button(header.transform, "CloseAITutor", "X", 16, new Vector2(0.86f, 0.18f), new Vector2(0.96f, 0.82f), new Color(0.05f, 0.09f, 0.18f, 0.94f), LabSafetyUIFactory.Gold);
+        Button close = LabSafetyUIFactory.Button(header.transform, "CloseAITutor", "X", 16, new Vector2(0.86f, 0.18f), new Vector2(0.96f, 0.82f), new Color(0.05f, 0.09f, 0.18f, 0.94f), TutorGold);
         close.onClick.AddListener(Hide);
     }
 
@@ -276,7 +277,7 @@ public class AITutorPanelUI : MonoBehaviour
         composerOutline.effectColor = new Color(1f, 1f, 1f, 0.10f);
         composerOutline.effectDistance = new Vector2(1.5f, -1.5f);
 
-        voiceButton = LabSafetyUIFactory.Button(composer.transform, "AITutorVoice", string.Empty, 12, new Vector2(0.03f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.02f, 0.08f, 0.16f, 0.96f), LabSafetyUIFactory.Gold);
+        voiceButton = LabSafetyUIFactory.Button(composer.transform, "AITutorVoice", string.Empty, 12, new Vector2(0.03f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.02f, 0.08f, 0.16f, 0.96f), TutorGold);
         voiceLabel = voiceButton.GetComponentInChildren<TMP_Text>();
         if (voiceLabel != null)
         {
@@ -297,7 +298,7 @@ public class AITutorPanelUI : MonoBehaviour
         inputField.textComponent = inputText;
         inputField.placeholder = placeholder;
 
-        sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), TutorGold, LabSafetyUIFactory.TextDark);
         sendLabel = sendButton.GetComponentInChildren<TMP_Text>();
         sendButton.onClick.AddListener(SendQuestion);
     }
@@ -332,11 +333,11 @@ public class AITutorPanelUI : MonoBehaviour
     private void BuildMicrophoneIcon(Transform parent)
     {
         voiceIconParts.Clear();
-        AddVoiceIconPart(parent, "MicHead", new Vector2(0.40f, 0.40f), new Vector2(0.60f, 0.72f), LabSafetyUIFactory.Gold);
-        AddVoiceIconPart(parent, "MicStem", new Vector2(0.48f, 0.26f), new Vector2(0.52f, 0.43f), LabSafetyUIFactory.Gold);
-        AddVoiceIconPart(parent, "MicBase", new Vector2(0.36f, 0.22f), new Vector2(0.64f, 0.27f), LabSafetyUIFactory.Gold);
-        AddVoiceIconPart(parent, "MicLeftArc", new Vector2(0.32f, 0.36f), new Vector2(0.37f, 0.58f), LabSafetyUIFactory.Gold);
-        AddVoiceIconPart(parent, "MicRightArc", new Vector2(0.63f, 0.36f), new Vector2(0.68f, 0.58f), LabSafetyUIFactory.Gold);
+        AddVoiceIconPart(parent, "MicHead", new Vector2(0.40f, 0.40f), new Vector2(0.60f, 0.72f), TutorGold);
+        AddVoiceIconPart(parent, "MicStem", new Vector2(0.48f, 0.26f), new Vector2(0.52f, 0.43f), TutorGold);
+        AddVoiceIconPart(parent, "MicBase", new Vector2(0.36f, 0.22f), new Vector2(0.64f, 0.27f), TutorGold);
+        AddVoiceIconPart(parent, "MicLeftArc", new Vector2(0.32f, 0.36f), new Vector2(0.37f, 0.58f), TutorGold);
+        AddVoiceIconPart(parent, "MicRightArc", new Vector2(0.63f, 0.36f), new Vector2(0.68f, 0.58f), TutorGold);
     }
 
     private void AddVoiceIconPart(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
@@ -656,7 +657,7 @@ public class AITutorPanelUI : MonoBehaviour
         Image image = voiceButton.targetGraphic as Image;
         if (image != null)
         {
-            image.color = active ? LabSafetyUIFactory.Gold : new Color(0.02f, 0.08f, 0.16f, 0.96f);
+            image.color = active ? TutorGold : new Color(0.02f, 0.08f, 0.16f, 0.96f);
         }
 
         if (voiceLabel != null)
@@ -664,7 +665,7 @@ public class AITutorPanelUI : MonoBehaviour
             voiceLabel.text = string.Empty;
         }
 
-        SetVoiceIconColor(active ? LabSafetyUIFactory.TextDark : LabSafetyUIFactory.Gold);
+        SetVoiceIconColor(active ? LabSafetyUIFactory.TextDark : TutorGold);
     }
 
     private void ApplySafeArea(bool force = false)
