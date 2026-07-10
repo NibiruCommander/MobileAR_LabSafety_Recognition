@@ -15,20 +15,20 @@ public class SafetyDetailPanelUI : MonoBehaviour
     public Button closeButton;
 
     private static readonly Color Navy = new Color(0.03f, 0.12f, 0.24f, 1f);
-    private static readonly Color DeepBlue = new Color(0.90f, 0.95f, 1f, 1f);
-    private static readonly Color TechBlue = new Color(0.12f, 0.44f, 0.86f, 1f);
+    private static readonly Color DeepBlue = new Color(0.84f, 0.90f, 1f, 1f);
+    private static readonly Color TechBlue = new Color(0.24f, 0.55f, 0.95f, 1f);
     private static readonly Color Gold = new Color(0.73f, 0.56f, 0.18f, 1f);
-    private static readonly Color CardWhite = new Color(1f, 1f, 1f, 0.98f);
-    private static readonly Color PageBackground = new Color(0.95f, 0.96f, 0.985f, 1f);
-    private static readonly Color TextDark = new Color(0.07f, 0.09f, 0.13f, 1f);
-    private static readonly Color TextMuted = new Color(0.44f, 0.48f, 0.54f, 1f);
-    private static readonly Color Success = new Color(0.83f, 0.93f, 0.97f, 1f);
-    private static readonly Color SuccessText = new Color(0.02f, 0.20f, 0.38f, 1f);
+    private static readonly Color CardWhite = new Color(1f, 1f, 1f, 0.16f);
+    private static readonly Color PageBackground = new Color(0.05f, 0.09f, 0.15f, 0.66f);
+    private static readonly Color TextDark = Color.white;
+    private static readonly Color TextMuted = new Color(0.84f, 0.90f, 1f, 1f);
+    private static readonly Color Success = new Color(0.25f, 0.78f, 0.67f, 0.30f);
+    private static readonly Color SuccessText = new Color(0.66f, 1f, 0.90f, 1f);
     private static readonly Color Error = new Color(0.72f, 0.18f, 0.18f, 1f);
-    private static readonly Color Disabled = new Color(0.46f, 0.51f, 0.57f, 1f);
-    private static readonly Color QuizOptionIdle = new Color(0.98f, 0.995f, 1f, 1f);
-    private static readonly Color QuizOptionSelected = new Color(0.88f, 0.94f, 1f, 1f);
-    private static readonly Color ChipBlue = new Color(0.90f, 0.95f, 1f, 1f);
+    private static readonly Color Disabled = new Color(1f, 1f, 1f, 0.18f);
+    private static readonly Color QuizOptionIdle = new Color(1f, 1f, 1f, 0.16f);
+    private static readonly Color QuizOptionSelected = new Color(0.30f, 0.55f, 0.90f, 0.42f);
+    private static readonly Color ChipBlue = new Color(0.20f, 0.45f, 0.75f, 0.32f);
     private static Sprite roundedSprite;
 
     private enum QuizOptionVisualState
@@ -226,6 +226,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
     {
         panel = CreatePanel(canvasTransform, "SafetyDetailPanel", new Vector2(0.06f, 0.05f), new Vector2(0.94f, 0.84f), PageBackground);
         AddSoftShadow(panel);
+        Outline panelOutline = panel.AddComponent<Outline>();
+        panelOutline.effectColor = new Color(1f, 1f, 1f, 0.28f);
+        panelOutline.effectDistance = new Vector2(2f, -2f);
 
         firstLevelPage = CreatePage(panel.transform, "FirstLevelPage");
         secondLevelPage = CreatePage(panel.transform, "SecondLevelPage");
@@ -276,7 +279,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         progressText = CreateText(firstLevelPage.transform, "ProgressText", 30, new Vector2(0.06f, 0.75f), new Vector2(0.94f, 0.80f), TextAlignmentOptions.Left, TextDark);
         progressText.fontStyle = FontStyles.Bold;
 
-        GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.71f), new Vector2(0.94f, 0.74f), new Color(0.86f, 0.90f, 0.95f, 1f));
+        GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.71f), new Vector2(0.94f, 0.74f), new Color(1f, 1f, 1f, 0.22f));
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressBarFill", Vector2.zero, new Vector2(0.01f, 1f), TechBlue);
         progressFillImage = progressFill.GetComponent<Image>();
 
@@ -288,18 +291,18 @@ public class SafetyDetailPanelUI : MonoBehaviour
         CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.54f, 0.45f), new Vector2(0.94f, 0.52f), () => OpenModule(ModuleType.Quiz));
         CreateModuleButton(ModuleType.Sources, "module.sources", new Vector2(0.06f, 0.36f), new Vector2(0.94f, 0.43f), () => OpenModule(ModuleType.Sources));
 
-        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 32, new Vector2(0.30f, 0.08f), new Vector2(0.70f, 0.15f), CardWhite, TechBlue);
+        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 32, new Vector2(0.30f, 0.08f), new Vector2(0.70f, 0.15f), CardWhite, Color.white);
         LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "training.scanBack");
         closeButton.onClick.AddListener(Hide);
     }
 
     private void BuildSecondLevelPage()
     {
-        Button backButton = CreateButton(secondLevelPage.transform, "BackButton", "Back", 30, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), CardWhite, TechBlue);
+        Button backButton = CreateButton(secondLevelPage.transform, "BackButton", "Back", 30, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), CardWhite, Color.white);
         LocalizedText.Bind(backButton.GetComponentInChildren<TMP_Text>(), "common.back");
         backButton.onClick.AddListener(HandleBackButton);
 
-        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondCloseButton", "Close", 30, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, TechBlue);
+        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondCloseButton", "Close", 30, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, Color.white);
         LocalizedText.Bind(secondCloseButton.GetComponentInChildren<TMP_Text>(), "common.close");
         secondCloseButton.onClick.AddListener(HandleSecondCloseButton);
 
@@ -441,7 +444,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private void CreateModuleButton(ModuleType moduleType, string localizationKey, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Events.UnityAction action)
     {
         string label = LocalizationManager.T(localizationKey);
-        Button button = CreateButton(firstLevelPage.transform, moduleType + "Button", label, 32, anchorMin, anchorMax, CardWhite, TechBlue);
+        Button button = CreateButton(firstLevelPage.transform, moduleType + "Button", label, 32, anchorMin, anchorMax, CardWhite, Color.white);
         AddSoftShadow(button.gameObject);
         GameObject completionRule = CreatePanel(button.transform, moduleType + "CompletionRule", new Vector2(0f, 0f), new Vector2(1f, 0.055f), Gold);
         completionRule.GetComponent<Image>().raycastTarget = false;
@@ -1187,7 +1190,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
             {
                 string label = LocalizationManager.T(binding.localizationKey);
                 binding.text.text = label;
-                binding.text.color = completed ? SuccessText : TechBlue;
+                binding.text.color = completed ? SuccessText : Color.white;
             }
 
             if (binding.completionRule != null)
@@ -1299,7 +1302,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         {
             case QuizOptionVisualState.Selected:
                 SetButtonColor(button, QuizOptionSelected);
-                if (text != null) text.color = TechBlue;
+                if (text != null) text.color = Color.white;
                 break;
             case QuizOptionVisualState.Correct:
                 SetButtonColor(button, Success);

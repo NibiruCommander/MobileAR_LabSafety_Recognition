@@ -110,10 +110,10 @@ public class ARTargetInfoCard : MonoBehaviour
                 labelText.text = LocalizationManager.IsChinese
                     ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度：100%  |  风险：{riskLevel}"
                     : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress: 100%  |  Risk: {riskLevel}";
-                labelText.color = new Color(0.02f, 0.20f, 0.38f, 1f);
+                labelText.color = new Color(0.66f, 1f, 0.90f, 1f);
                 if (panelImage != null)
                 {
-                    panelImage.color = new Color(0.83f, 0.93f, 0.97f, 0.96f);
+                    panelImage.color = new Color(0.05f, 0.09f, 0.15f, 0.78f);
                 }
             }
             else
@@ -121,10 +121,10 @@ public class ARTargetInfoCard : MonoBehaviour
                 labelText.text = LocalizationManager.IsChinese
                     ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度：{progressPercent}%  |  风险：{riskLevel}"
                     : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress: {progressPercent}%  |  Risk: {riskLevel}";
-                labelText.color = new Color(0.03f, 0.12f, 0.24f, 1f);
+                labelText.color = Color.white;
                 if (panelImage != null)
                 {
-                    panelImage.color = new Color(1f, 1f, 1f, 0.96f);
+                    panelImage.color = new Color(0.05f, 0.09f, 0.15f, 0.78f);
                 }
             }
         }
@@ -186,13 +186,16 @@ public class ARTargetInfoCard : MonoBehaviour
         GameObject buttonObject = new GameObject("Label Button");
         buttonObject.transform.SetParent(cardRoot.transform, false);
         panelImage = buttonObject.AddComponent<Image>();
-        panelImage.color = new Color(1f, 1f, 1f, 0.96f);
+        panelImage.color = new Color(0.05f, 0.09f, 0.15f, 0.78f);
         panelImage.sprite = CreateRoundedSprite();
         panelImage.type = Image.Type.Sliced;
         Shadow shadow = buttonObject.AddComponent<Shadow>();
         shadow.effectColor = new Color(0f, 0f, 0f, 0.18f);
         shadow.effectDistance = new Vector2(0f, -8f);
         shadow.useGraphicAlpha = true;
+        Outline outline = buttonObject.AddComponent<Outline>();
+        outline.effectColor = new Color(1f, 1f, 1f, 0.28f);
+        outline.effectDistance = new Vector2(2f, -2f);
         button = buttonObject.AddComponent<Button>();
         button.targetGraphic = panelImage;
         button.transition = Selectable.Transition.None;
@@ -212,7 +215,7 @@ public class ARTargetInfoCard : MonoBehaviour
         labelText.fontSize = labelFontSize;
         labelText.fontStyle = FontStyle.Bold;
         labelText.lineSpacing = 0.95f;
-        labelText.color = new Color(0.03f, 0.12f, 0.24f, 1f);
+        labelText.color = Color.white;
         labelText.alignment = TextAnchor.MiddleCenter;
         labelText.horizontalOverflow = HorizontalWrapMode.Wrap;
         labelText.verticalOverflow = VerticalWrapMode.Truncate;

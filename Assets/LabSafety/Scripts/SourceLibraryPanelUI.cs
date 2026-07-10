@@ -8,12 +8,12 @@ using UnityEngine.Video;
 public class SourceLibraryPanelUI : MonoBehaviour
 {
     private static readonly Color Navy = new Color(0.03f, 0.12f, 0.24f, 1f);
-    private static readonly Color DeepBlue = new Color(0.90f, 0.95f, 1f, 1f);
-    private static readonly Color TechBlue = new Color(0.12f, 0.44f, 0.86f, 1f);
+    private static readonly Color DeepBlue = new Color(0.20f, 0.45f, 0.75f, 0.32f);
+    private static readonly Color TechBlue = new Color(0.24f, 0.55f, 0.95f, 1f);
     private static readonly Color Gold = new Color(0.73f, 0.56f, 0.18f, 1f);
-    private static readonly Color CardWhite = new Color(1f, 1f, 1f, 0.98f);
-    private static readonly Color PageBackground = new Color(0.95f, 0.96f, 0.985f, 1f);
-    private static readonly Color TextDark = new Color(0.07f, 0.09f, 0.13f, 1f);
+    private static readonly Color CardWhite = new Color(1f, 1f, 1f, 0.16f);
+    private static readonly Color PageBackground = Color.clear;
+    private static readonly Color TextDark = Color.white;
     private static Sprite roundedSprite;
 
     private GameObject root;
@@ -45,25 +45,27 @@ public class SourceLibraryPanelUI : MonoBehaviour
 
         titleText = CreateText(root.transform, "SourceLibraryTitle", 46, new Vector2(0.08f, 0.91f), new Vector2(0.78f, 0.98f), TextAlignmentOptions.Left, TextDark);
         titleText.fontStyle = FontStyles.Bold;
-        Button closeButton = CreateButton(root.transform, "SourceLibraryClose", "Close", 31, new Vector2(0.80f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, TechBlue);
+        Button closeButton = CreateButton(root.transform, "SourceLibraryClose", "Close", 31, new Vector2(0.80f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, Color.white);
         LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "common.close");
         closeButton.onClick.AddListener(Hide);
 
         GameObject listPanel = CreatePanel(root.transform, "SourceListPanel", new Vector2(0.05f, 0.10f), new Vector2(0.35f, 0.88f), CardWhite);
         AddSoftShadow(listPanel);
+        AddGlassOutline(listPanel);
         BuildSourceList(listPanel.transform);
 
         GameObject previewPanel = CreatePanel(root.transform, "SourcePreviewPanel", new Vector2(0.38f, 0.10f), new Vector2(0.95f, 0.88f), CardWhite);
         AddSoftShadow(previewPanel);
+        AddGlassOutline(previewPanel);
         previewImage = CreateRawImage(previewPanel.transform, "SourcePreviewImage", new Vector2(0.05f, 0.18f), new Vector2(0.95f, 0.92f));
         previewText = CreateText(previewPanel.transform, "SourcePreviewText", 30, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.16f), TextAlignmentOptions.Center, TextDark);
         previewText.fontStyle = FontStyles.Bold;
 
-        previousButton = CreateButton(previewPanel.transform, "SourcePrevious", "<", 32, new Vector2(0.05f, 0.02f), new Vector2(0.20f, 0.08f), CardWhite, TechBlue);
+        previousButton = CreateButton(previewPanel.transform, "SourcePrevious", "<", 32, new Vector2(0.05f, 0.02f), new Vector2(0.20f, 0.08f), CardWhite, Color.white);
         previousButton.onClick.AddListener(() => ChangePage(-1));
         playPauseButton = CreateButton(previewPanel.transform, "SourcePlayPause", "Play", 31, new Vector2(0.32f, 0.02f), new Vector2(0.68f, 0.08f), TechBlue, Color.white);
         playPauseButton.onClick.AddListener(ToggleVideoPlayback);
-        nextButton = CreateButton(previewPanel.transform, "SourceNext", ">", 32, new Vector2(0.80f, 0.02f), new Vector2(0.95f, 0.08f), CardWhite, TechBlue);
+        nextButton = CreateButton(previewPanel.transform, "SourceNext", ">", 32, new Vector2(0.80f, 0.02f), new Vector2(0.95f, 0.08f), CardWhite, Color.white);
         nextButton.onClick.AddListener(() => ChangePage(1));
 
         videoPlayer = root.AddComponent<VideoPlayer>();
@@ -163,7 +165,7 @@ public class SourceLibraryPanelUI : MonoBehaviour
         for (int i = 0; i < assets.Count; i++)
         {
             SourceAssetData asset = assets[i];
-            Button button = CreateButton(listContent, "SourceAsset" + i, GetSourceButtonLabel(asset), 25, new Vector2(0f, 1f), new Vector2(1f, 1f), DeepBlue, TechBlue);
+            Button button = CreateButton(listContent, "SourceAsset" + i, GetSourceButtonLabel(asset), 25, new Vector2(0f, 1f), new Vector2(1f, 1f), DeepBlue, Color.white);
             RectTransform rect = button.GetComponent<RectTransform>();
             rect.anchorMin = new Vector2(0f, 1f);
             rect.anchorMax = new Vector2(1f, 1f);
@@ -508,6 +510,18 @@ public class SourceLibraryPanelUI : MonoBehaviour
         shadow.effectColor = new Color(0f, 0f, 0f, 0.12f);
         shadow.effectDistance = new Vector2(0f, -7f);
         shadow.useGraphicAlpha = true;
+    }
+
+    private static void AddGlassOutline(GameObject target)
+    {
+        if (target == null || target.GetComponent<Outline>() != null)
+        {
+            return;
+        }
+
+        Outline outline = target.AddComponent<Outline>();
+        outline.effectColor = new Color(1f, 1f, 1f, 0.22f);
+        outline.effectDistance = new Vector2(2f, -2f);
     }
 
     private static RawImage CreateRawImage(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)

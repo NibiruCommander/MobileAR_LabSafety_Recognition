@@ -105,15 +105,19 @@ public class MiniMapController : MonoBehaviour
         openButton.transition = Selectable.Transition.None;
         openButton.onClick.AddListener(OpenExpandedMap);
 
-        expandedMapRoot = LabSafetyUIFactory.Panel(overlayParent, "ExpandedMapOverlay", Vector2.zero, Vector2.one, new Color(0.88f, 0.93f, 1f, 0.42f));
-        LabSafetyUIFactory.LocalizedTextElement(expandedMapRoot.transform, "ExpandedTitle", "map.title", 34, new Vector2(0.05f, 0.90f), new Vector2(0.56f, 0.98f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        expandedMapRoot = LabSafetyUIFactory.Panel(overlayParent, "ExpandedMapOverlay", Vector2.zero, Vector2.one, Color.clear);
+        GameObject expandedHeader = LabSafetyUIFactory.Panel(expandedMapRoot.transform, "ExpandedMapHeader", new Vector2(0.05f, 0.90f), new Vector2(0.95f, 0.98f), new Color(0.05f, 0.09f, 0.15f, 0.66f));
+        LabSafetyUIFactory.AddSoftShadow(expandedHeader, new Vector2(0f, -6f), 0.14f);
+        AddGlassOutline(expandedHeader, 0.28f);
+        TMP_Text expandedTitle = LabSafetyUIFactory.LocalizedTextElement(expandedHeader.transform, "ExpandedTitle", "map.title", 34, new Vector2(0.035f, 0.12f), new Vector2(0.38f, 0.88f), TextAlignmentOptions.Left, Color.white);
+        expandedTitle.fontStyle = FontStyles.Bold;
         expandedSurface = CreateSurface(expandedMapRoot.transform, "ExpandedMapSurface", new Vector2(0.05f, 0.15f), new Vector2(0.95f, 0.88f));
         expandedSurface.gameObject.AddComponent<RectMask2D>();
         MapClickHandler clickHandler = expandedSurface.gameObject.AddComponent<MapClickHandler>();
         clickHandler.Clicked += HandleExpandedMapClick;
 
-        expandedHint = LabSafetyUIFactory.Text(expandedMapRoot.transform, "MapHint", 18, new Vector2(0.34f, 0.90f), new Vector2(0.82f, 0.98f), TextAlignmentOptions.Right, new Color(0.56f, 0.44f, 0.20f, 1f));
-        Button languageButton = LabSafetyUIFactory.Button(expandedMapRoot.transform, "MapLanguageButton", LocalizationManager.IsChinese ? "EN" : "CN", 18, new Vector2(0.86f, 0.91f), new Vector2(0.95f, 0.97f), new Color(1f, 1f, 1f, 0.62f), LabSafetyUIFactory.TechBlue);
+        expandedHint = LabSafetyUIFactory.Text(expandedHeader.transform, "MapHint", 18, new Vector2(0.38f, 0.12f), new Vector2(0.84f, 0.88f), TextAlignmentOptions.Right, new Color(0.84f, 0.90f, 1f, 1f));
+        Button languageButton = LabSafetyUIFactory.Button(expandedHeader.transform, "MapLanguageButton", LocalizationManager.IsChinese ? "EN" : "CN", 18, new Vector2(0.87f, 0.14f), new Vector2(0.98f, 0.86f), new Color(1f, 1f, 1f, 0.18f), Color.white);
         LabSafetyUIFactory.AddSoftShadow(languageButton.gameObject, new Vector2(0f, -5f), 0.10f);
         expandedLanguageButtonText = languageButton.GetComponentInChildren<TMP_Text>();
         languageButton.onClick.AddListener(() => LocalizationManager.EnsureInstance().ToggleLanguage());
@@ -195,9 +199,9 @@ public class MiniMapController : MonoBehaviour
 
     private void BuildExpandedMapControlBar()
     {
-        GameObject bar = LabSafetyUIFactory.Panel(expandedMapRoot.transform, "ExpandedMapControlBar", new Vector2(0.05f, 0.035f), new Vector2(0.95f, 0.125f), new Color(0.05f, 0.09f, 0.15f, 0.58f));
+        GameObject bar = LabSafetyUIFactory.Panel(expandedMapRoot.transform, "ExpandedMapControlBar", new Vector2(0.05f, 0.035f), new Vector2(0.95f, 0.125f), new Color(0.05f, 0.09f, 0.15f, 0.66f));
         LabSafetyUIFactory.AddSoftShadow(bar, new Vector2(0f, -8f), 0.14f);
-        AddGlassOutline(bar, 0.22f);
+        AddGlassOutline(bar, 0.28f);
 
         Button closeButton = LabSafetyUIFactory.LocalizedButton(bar.transform, "ExpandedMapClose", "common.close", 28, new Vector2(0.02f, 0.16f), new Vector2(0.98f, 0.84f), new Color(1f, 1f, 1f, 0.58f), LabSafetyUIFactory.TextDark);
         closeButton.onClick.AddListener(CloseExpandedMap);
@@ -208,7 +212,7 @@ public class MiniMapController : MonoBehaviour
     {
         drawerRoot = LabSafetyUIFactory.Panel(expandedMapRoot.transform, "ExpandedMapActions", new Vector2(0.05f, 0.14f), new Vector2(0.95f, 0.42f), new Color(0.05f, 0.09f, 0.15f, 0.66f));
         LabSafetyUIFactory.AddSoftShadow(drawerRoot, new Vector2(0f, -8f), 0.15f);
-        AddGlassOutline(drawerRoot, 0.20f);
+        AddGlassOutline(drawerRoot, 0.28f);
 
         facilitiesSectionRoot = CreatePersistentActionSection(drawerRoot.transform, "FacilitiesSection", "map.drawerFacilities", out facilitiesGridContent);
         toolsSectionRoot = CreatePersistentActionSection(drawerRoot.transform, "ToolsSection", "map.drawerTools", out toolsGridContent);
@@ -217,7 +221,7 @@ public class MiniMapController : MonoBehaviour
 
     private GameObject CreatePersistentActionSection(Transform parent, string name, string titleKey, out RectTransform content)
     {
-        GameObject section = LabSafetyUIFactory.Panel(parent, name, Vector2.zero, Vector2.one, new Color(1f, 1f, 1f, 0.08f));
+        GameObject section = LabSafetyUIFactory.Panel(parent, name, Vector2.zero, Vector2.one, new Color(1f, 1f, 1f, 0.12f));
         TMP_Text title = LabSafetyUIFactory.LocalizedTextElement(section.transform, name + "Title", titleKey, 30, new Vector2(0.04f, 0.80f), new Vector2(0.96f, 0.97f), TextAlignmentOptions.Left, Color.white);
         title.fontStyle = FontStyles.Bold;
 
