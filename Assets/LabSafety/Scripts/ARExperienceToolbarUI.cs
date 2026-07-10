@@ -56,13 +56,10 @@ public class ARExperienceToolbarUI : MonoBehaviour
         SetButtonState("device", activeMode == LabSafetyAppMode.ARTraining);
         SetButtonState("navigation", activeMode == LabSafetyAppMode.EmergencyNavigation);
         SetButtonState("admission", activeMode == LabSafetyAppMode.AdmissionRoute);
-        SetButtonState("ai", false);
-        SetAIAvailable(activeMode == LabSafetyAppMode.ARTraining);
     }
 
     public void SetAIActive(bool active)
     {
-        SetButtonState("ai", active);
     }
 
     private void Build(Transform parent)
@@ -70,11 +67,10 @@ public class ARExperienceToolbarUI : MonoBehaviour
         panelRoot = LabSafetyUIFactory.Panel(parent, "ARExperienceToolbar", new Vector2(0.04f, 0.02f), new Vector2(0.96f, 0.105f), new Color(0.03f, 0.08f, 0.15f, 0.74f));
         LabSafetyUIFactory.AddSoftShadow(panelRoot, new Vector2(0f, -8f), 0.16f);
 
-        AddButton("device", LocalizationManager.IsChinese ? "设备识别" : "Devices", new Vector2(0.02f, 0.16f), new Vector2(0.20f, 0.84f), () => recognitionManager?.EnterARTrainingMode());
-        AddButton("ai", LocalizationManager.IsChinese ? "AI 导师" : "AI Tutor", new Vector2(0.215f, 0.16f), new Vector2(0.385f, 0.84f), () => recognitionManager?.ToggleAITutorPanel());
-        AddButton("navigation", LocalizationManager.IsChinese ? "应急导航" : "Navigation", new Vector2(0.40f, 0.16f), new Vector2(0.585f, 0.84f), () => recognitionManager?.EnterEmergencyNavigationMode(null));
-        AddButton("admission", LocalizationManager.IsChinese ? "安全准入" : "Admission", new Vector2(0.60f, 0.16f), new Vector2(0.785f, 0.84f), () => recognitionManager?.EnterAdmissionRouteMode());
-        AddButton("home", "Home", new Vector2(0.80f, 0.16f), new Vector2(0.98f, 0.84f), () => recognitionManager?.EnterHomeMode());
+        AddButton("device", LocalizationManager.IsChinese ? "设备识别" : "Devices", new Vector2(0.02f, 0.16f), new Vector2(0.24f, 0.84f), () => recognitionManager?.EnterARTrainingMode());
+        AddButton("navigation", LocalizationManager.IsChinese ? "应急导航" : "Navigation", new Vector2(0.26f, 0.16f), new Vector2(0.50f, 0.84f), () => recognitionManager?.EnterEmergencyNavigationMode(null));
+        AddButton("admission", LocalizationManager.IsChinese ? "安全准入" : "Admission", new Vector2(0.52f, 0.16f), new Vector2(0.76f, 0.84f), () => recognitionManager?.EnterAdmissionRouteMode());
+        AddButton("home", "Home", new Vector2(0.78f, 0.16f), new Vector2(0.98f, 0.84f), () => recognitionManager?.EnterHomeMode());
     }
 
     private void AddButton(string key, string label, Vector2 min, Vector2 max, UnityEngine.Events.UnityAction action)
@@ -106,20 +102,6 @@ public class ARExperienceToolbarUI : MonoBehaviour
         }
 
         LabSafetyUIFactory.ApplyButtonColors(button, background);
-    }
-
-    private void SetAIAvailable(bool available)
-    {
-        if (!modeButtons.TryGetValue("ai", out Button aiButton) || aiButton == null)
-        {
-            return;
-        }
-
-        aiButton.gameObject.SetActive(available);
-        if (!available)
-        {
-            SetButtonState("ai", false);
-        }
     }
 
     private static void EnsureEventSystem()

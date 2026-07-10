@@ -139,7 +139,14 @@ public class LabTrainingProgressHUD : MonoBehaviour
         if (progressFillImage != null)
         {
             progressFillRect = progressFillImage.GetComponent<RectTransform>();
-            LabSafetyUIAnimator.AnimateFill(this, progressFillRect, progress, 0.24f);
+            if (isActiveAndEnabled)
+            {
+                LabSafetyUIAnimator.AnimateFill(this, progressFillRect, progress, 0.24f);
+            }
+            else if (progressFillRect != null)
+            {
+                progressFillRect.anchorMax = new Vector2(Mathf.Clamp01(progress), progressFillRect.anchorMax.y);
+            }
         }
 
         if (progress >= 1f && requiredCount > 0)

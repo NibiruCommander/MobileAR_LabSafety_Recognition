@@ -17,6 +17,7 @@ public class AITutorPanelUI : MonoBehaviour
     public AITutorIntegrationAdapter adapter;
     public OpenAIChatClient openAIClient;
     public GameObject panelRoot;
+    public GameObject launcherRoot;
     public TMP_InputField inputField;
     public Button sendButton;
 
@@ -55,7 +56,7 @@ public class AITutorPanelUI : MonoBehaviour
 
         AITutorPanelUI ui = canvasObject.AddComponent<AITutorPanelUI>();
         ui.Build(canvasObject.transform);
-        ui.Hide();
+        ui.HideForModeChange();
         return ui;
     }
 
@@ -77,6 +78,11 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         panelRoot.SetActive(true);
+        if (launcherRoot != null)
+        {
+            launcherRoot.SetActive(false);
+        }
+
         panelRoot.transform.SetAsLastSibling();
         ApplySafeArea(true);
         RefreshDeviceLabel();
@@ -103,6 +109,39 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         recognitionManager?.OnAITutorPanelClosed();
+    }
+
+    public void ShowLauncher(RecognitionManager manager)
+    {
+        recognitionManager = manager != null ? manager : recognitionManager;
+        if (panelRoot == null || launcherRoot == null)
+        {
+            Build(transform);
+        }
+
+        if (panelRoot != null)
+        {
+            panelRoot.SetActive(false);
+        }
+
+        launcherRoot.SetActive(true);
+        launcherRoot.transform.SetAsLastSibling();
+        ApplySafeArea(true);
+    }
+
+    public void HideForModeChange()
+    {
+        StopRecordingIfNeeded();
+
+        if (panelRoot != null)
+        {
+            panelRoot.SetActive(false);
+        }
+
+        if (launcherRoot != null)
+        {
+            launcherRoot.SetActive(false);
+        }
     }
 
     private void Build(Transform parent)
@@ -132,6 +171,7 @@ public class AITutorPanelUI : MonoBehaviour
         BuildMessages();
         BuildComposer();
         BuildMascot();
+        BuildLauncher();
     }
 
     private void BuildHeader()
@@ -218,6 +258,33 @@ public class AITutorPanelUI : MonoBehaviour
 
         Image bird = LabSafetyUIFactory.CreateImage(phoneFrame, "AITutorBirdPerch", new Vector2(0.58f, 0.81f), new Vector2(0.92f, 1.02f), Color.white, birdSprite);
         bird.raycastTarget = false;
+    }
+
+    private void BuildLauncher()
+    {
+        launcherRoot = new GameObject("AITutorFloatingLauncher", typeof(RectTransform));
+        launcherRoot.transform.SetParent(safeRoot, false);
+        RectTransform launcherRect = launcherRoot.GetComponent<RectTransform>();
+        launcherRect.anchorMin = new Vector2(0.80f, 0.70f);
+        launcherRect.anchorMax = new Vector2(0.97f, 0.90f);
+        launcherRect.offsetMin = Vector2.zero;
+        launcherRect.offsetMax = Vector2.zero;
+
+        Image image = launcherRoot.AddComponent<Image>();
+        image.sprite = launcherSprite != null ? launcherSprite : birdSprite;
+        image.preserveAspect = true;
+        image.color = Color.white;
+        image.raycastTarget = true;
+
+        Button button = launcherRoot.AddComponent<Button>();
+        button.targetGraphic = image;
+        button.onClick.AddListener(() => recognitionManager?.ToggleAITutorPanel());
+        LabSafetyUIAnimator.AddPressFeedback(button);
+
+        Shadow shadow = launcherRoot.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0f, 0f, 0.22f);
+        shadow.effectDistance = new Vector2(0f, -5f);
+        launcherRoot.SetActive(false);
     }
 
     private void RefreshDeviceLabel()
@@ -544,6 +611,15 @@ public class AITutorPanelUI : MonoBehaviour
         phoneFrame.anchorMax = landscape ? new Vector2(0.97f, 0.90f) : new Vector2(0.92f, 0.82f);
         phoneFrame.offsetMin = Vector2.zero;
         phoneFrame.offsetMax = Vector2.zero;
+
+        if (launcherRoot != null)
+        {
+            RectTransform launcherRect = launcherRoot.GetComponent<RectTransform>();
+            launcherRect.anchorMin = landscape ? new Vector2(0.86f, 0.62f) : new Vector2(0.78f, 0.69f);
+            launcherRect.anchorMax = landscape ? new Vector2(0.97f, 0.86f) : new Vector2(0.97f, 0.90f);
+            launcherRect.offsetMin = Vector2.zero;
+            launcherRect.offsetMax = Vector2.zero;
+        }
     }
 
     private static byte[] EncodeWav(AudioClip clip, int sampleCount)

@@ -283,10 +283,10 @@ public class LabHomeDashboardUI : MonoBehaviour
         progressFillRect = progressFill.GetComponent<RectTransform>();
         progressBack.SetActive(false);
 
-        Button arButton = CreateFeatureButton(panel.transform, "ARExperienceButton", LocalizationManager.IsChinese ? "进入 AR 体验" : "Enter AR Experience", "AR", new Vector2(0.06f, 0.355f), new Vector2(0.48f, 0.46f));
+        Button arButton = CreateFeatureButton(panel.transform, "ARExperienceButton", "进入 AR 体验\nAR Experience", "AR", new Vector2(0.06f, 0.355f), new Vector2(0.48f, 0.46f));
         arButton.onClick.AddListener(StartARExperience);
 
-        Button examButton = CreateFeatureButton(panel.transform, "GeneralAdmissionExamButton", LocalizationManager.IsChinese ? "通识安全考试" : "General Safety Exam", "80", new Vector2(0.52f, 0.355f), new Vector2(0.94f, 0.46f));
+        Button examButton = CreateFeatureButton(panel.transform, "GeneralAdmissionExamButton", "通识安全考试\nGeneral Safety Exam", "80", new Vector2(0.52f, 0.355f), new Vector2(0.94f, 0.46f));
         examButton.onClick.AddListener(OpenGeneralAdmissionExam);
 
         GameObject tutorCard = CreatePanel(panel.transform, "TutorCard", new Vector2(0.06f, 0.07f), new Vector2(0.58f, 0.22f), CardWhite);
@@ -382,6 +382,7 @@ public class LabHomeDashboardUI : MonoBehaviour
         if (title != null)
         {
             title.alignment = TextAlignmentOptions.Left;
+            title.fontSize = label.Contains("\n") ? 23 : 27;
             RectTransform titleRect = title.GetComponent<RectTransform>();
             titleRect.anchorMin = new Vector2(0.30f, 0.20f);
             titleRect.anchorMax = new Vector2(0.94f, 0.82f);
