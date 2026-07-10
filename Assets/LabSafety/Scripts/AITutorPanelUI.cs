@@ -297,7 +297,7 @@ public class AITutorPanelUI : MonoBehaviour
         inputField.textComponent = inputText;
         inputField.placeholder = placeholder;
 
-        sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), new Color(0.78f, 0.61f, 0.30f, 0.96f), LabSafetyUIFactory.TextDark);
+        sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         sendLabel = sendButton.GetComponentInChildren<TMP_Text>();
         sendButton.onClick.AddListener(SendQuestion);
     }
