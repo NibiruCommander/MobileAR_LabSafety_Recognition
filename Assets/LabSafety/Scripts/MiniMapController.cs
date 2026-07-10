@@ -46,6 +46,7 @@ public class MiniMapController : MonoBehaviour
     private string expandedHintLocalizationKey;
     private int hazardSequence;
     private static Sprite hazardCircleSprite;
+    private static Sprite mapBlockSprite;
 
     public void Initialize(LabMapData data, UserPoseProvider pose, NavigationManager navigationManager, FacilityManager manager = null, BeaconLocalizationBridge bridge = null)
     {
@@ -235,9 +236,9 @@ public class MiniMapController : MonoBehaviour
         Button close = LabSafetyUIFactory.Button(drawerRoot.transform, "DrawerClose", "×", 20, new Vector2(0.86f, 0.80f), new Vector2(0.96f, 0.96f), new Color(1f, 1f, 1f, 0.18f), Color.white);
         close.onClick.AddListener(() => ToggleDrawer(ExpandedMapDrawer.None));
 
+        // RectMask2D does not depend on a visible image alpha, so transparent glass viewports still clip correctly.
         GameObject viewportObject = LabSafetyUIFactory.Panel(drawerRoot.transform, "DrawerViewport", new Vector2(0.035f, 0.08f), new Vector2(0.965f, 0.78f), Color.clear);
-        Mask mask = viewportObject.AddComponent<Mask>();
-        mask.showMaskGraphic = false;
+        viewportObject.AddComponent<RectMask2D>();
         ScrollRect scroll = drawerRoot.AddComponent<ScrollRect>();
         scroll.horizontal = false;
         scroll.vertical = true;
@@ -249,8 +250,8 @@ public class MiniMapController : MonoBehaviour
         drawerContent.anchorMin = new Vector2(0f, 1f);
         drawerContent.anchorMax = new Vector2(1f, 1f);
         drawerContent.pivot = new Vector2(0.5f, 1f);
-        drawerContent.offsetMin = Vector2.zero;
-        drawerContent.offsetMax = Vector2.zero;
+        drawerContent.anchoredPosition = Vector2.zero;
+        drawerContent.sizeDelta = Vector2.zero;
         scroll.content = drawerContent;
 
         VerticalLayoutGroup layout = drawerContent.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -435,6 +436,9 @@ public class MiniMapController : MonoBehaviour
                 BuildToolsDrawer();
                 break;
         }
+
+        Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(drawerContent);
     }
 
     private static void SetDrawerButtonVisual(Button button, bool active)
@@ -743,7 +747,7 @@ public class MiniMapController : MonoBehaviour
 
         foreach (MapObstacle obstacle in mapData.obstacles)
         {
-            CreateObstacle(surface, obstacle, false);
+            CreateObstacle(surface, obstacle, showLabels);
         }
 
         foreach (LabEdge edge in mapData.edges)
@@ -772,8 +776,10 @@ public class MiniMapController : MonoBehaviour
                     CreateTargetHighlight(surface, node.mapPosition, facility.MarkerColor, showLabels);
                 }
 
-                string label = showLabels && activeTarget
-                    ? LocalizationManager.T("map.currentTarget") + ": " + facility.DisplayName
+                string label = showLabels
+                    ? (activeTarget
+                        ? LocalizationManager.T("map.currentTarget") + ": " + facility.DisplayName
+                        : facility.DisplayName)
                     : string.Empty;
                 CreateIcon(surface, "Point_" + facility.id, node.mapPosition, facility.MapIconLabel, facility.MarkerColor, label, activeTarget ? 34f : 26f);
             }
@@ -1064,15 +1070,65 @@ public class MiniMapController : MonoBehaviour
             obstacle.size.x / mapData.mapSize.x * viewport.width,
             obstacle.size.y / mapData.mapSize.y * viewport.height);
         GameObject block = LabSafetyUIFactory.Panel(surface, "Obstacle_" + obstacle.id, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), GetObstacleColor(obstacle));
+        Image blockImage = block.GetComponent<Image>();
+        blockImage.sprite = GetMapBlockSprite();
+        blockImage.raycastTarget = false;
+        Outline outline = block.AddComponent<Outline>();
+        outline.effectColor = new Color(0.22f, 0.32f, 0.44f, 0.20f);
+        outline.effectDistance = new Vector2(1f, -1f);
         RectTransform rect = block.GetComponent<RectTransform>();
         rect.anchoredPosition = center;
         rect.sizeDelta = size;
         if (showLabel && !string.IsNullOrWhiteSpace(obstacle.DisplayName))
         {
-            int fontSize = Mathf.Clamp(Mathf.RoundToInt(Mathf.Min(size.x, size.y) * 0.26f), 10, 16);
-            TMP_Text label = LabSafetyUIFactory.Text(block.transform, "Label", fontSize, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
+            TMP_Text label = LabSafetyUIFactory.Text(block.transform, "Label", 14, new Vector2(0.06f, 0.08f), new Vector2(0.94f, 0.92f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
             label.text = obstacle.DisplayName;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 7f;
+            label.fontSizeMax = 14f;
+            label.overflowMode = TextOverflowModes.Ellipsis;
+            label.fontStyle = FontStyles.Normal;
         }
+    }
+
+    private static Sprite GetMapBlockSprite()
+    {
+        if (mapBlockSprite != null)
+        {
+            return mapBlockSprite;
+        }
+
+        const int size = 128;
+        const int radius = 10;
+        Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        {
+            name = "Map Block",
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp
+        };
+
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dx = Mathf.Max(radius - x, x - (size - radius - 1), 0f);
+                float dy = Mathf.Max(radius - y, y - (size - radius - 1), 0f);
+                float edge = radius - Mathf.Sqrt(dx * dx + dy * dy);
+                texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(edge + 0.5f)));
+            }
+        }
+
+        texture.Apply();
+        mapBlockSprite = Sprite.Create(
+            texture,
+            new Rect(0f, 0f, size, size),
+            new Vector2(0.5f, 0.5f),
+            100f,
+            0,
+            SpriteMeshType.FullRect,
+            new Vector4(radius, radius, radius, radius));
+        mapBlockSprite.name = "Map Block Sprite";
+        return mapBlockSprite;
     }
 
     private static Color GetObstacleColor(MapObstacle obstacle)
@@ -1101,7 +1157,7 @@ public class MiniMapController : MonoBehaviour
                 continue;
             }
 
-            string label = showLabels ? string.Empty : string.Empty;
+            string label = showLabels ? GetBeaconAnchorDisplayName(anchor) : string.Empty;
             CreateIcon(surface, "BeaconAnchor_" + index, position, "B", LabSafetyUIFactory.Green, label, 24f);
             index++;
         }
@@ -1639,11 +1695,20 @@ public class MiniMapController : MonoBehaviour
         LabSafetyUIFactory.Text(icon.transform, name + "Symbol", Mathf.RoundToInt(size * 0.55f), Vector2.zero, Vector2.one, TextAlignmentOptions.Center, Color.white).text = symbol;
         if (!string.IsNullOrWhiteSpace(label))
         {
-            GameObject labelPanel = LabSafetyUIFactory.Panel(icon.transform, name + "LabelPanel", new Vector2(1.05f, -0.10f), new Vector2(5.65f, 1.10f), new Color(1f, 1f, 1f, 0.90f));
+            Rect viewport = GetMapViewport(surface);
+            bool placeOnLeft = local.x > viewport.center.x + viewport.width * 0.24f;
+            Vector2 labelMin = placeOnLeft ? new Vector2(-4.80f, -0.16f) : new Vector2(1.12f, -0.16f);
+            Vector2 labelMax = placeOnLeft ? new Vector2(-0.12f, 1.16f) : new Vector2(5.80f, 1.16f);
+            GameObject labelPanel = LabSafetyUIFactory.Panel(icon.transform, name + "LabelPanel", labelMin, labelMax, new Color(0.97f, 0.985f, 1f, 0.92f));
             Image labelImage = labelPanel.GetComponent<Image>();
+            labelImage.sprite = GetMapBlockSprite();
             labelImage.raycastTarget = false;
-            TMP_Text labelText = LabSafetyUIFactory.Text(labelPanel.transform, name + "Label", 14, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.90f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+            TMP_Text labelText = LabSafetyUIFactory.Text(labelPanel.transform, name + "Label", 13, new Vector2(0.08f, 0.10f), new Vector2(0.92f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
             labelText.text = label;
+            labelText.enableAutoSizing = true;
+            labelText.fontSizeMin = 9f;
+            labelText.fontSizeMax = 13f;
+            labelText.overflowMode = TextOverflowModes.Ellipsis;
         }
         return icon;
     }
