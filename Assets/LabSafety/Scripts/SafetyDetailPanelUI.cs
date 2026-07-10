@@ -278,11 +278,12 @@ public class SafetyDetailPanelUI : MonoBehaviour
     {
         titleText = CreateText(firstLevelPage.transform, "DeviceTitle", 52, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.97f), TextAlignmentOptions.Left, TextDark);
         titleText.fontStyle = FontStyles.Bold;
-        subtitleText = CreateText(firstLevelPage.transform, "DeviceSubtitle", 30, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, TextMuted);
-        progressText = CreateText(firstLevelPage.transform, "ProgressText", 30, new Vector2(0.06f, 0.75f), new Vector2(0.94f, 0.80f), TextAlignmentOptions.Left, TextDark);
+        subtitleText = CreateText(firstLevelPage.transform, "DeviceSubtitle", 38, new Vector2(0.06f, 0.81f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, TextMuted);
+        subtitleText.fontStyle = FontStyles.Bold;
+        progressText = CreateText(firstLevelPage.transform, "ProgressText", 36, new Vector2(0.06f, 0.74f), new Vector2(0.94f, 0.81f), TextAlignmentOptions.Left, TextDark);
         progressText.fontStyle = FontStyles.Bold;
 
-        GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.71f), new Vector2(0.94f, 0.74f), new Color(1f, 1f, 1f, 0.56f));
+        GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.70f), new Vector2(0.94f, 0.73f), new Color(1f, 1f, 1f, 0.56f));
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressBarFill", Vector2.zero, new Vector2(0.01f, 1f), TechBlue);
         progressFillImage = progressFill.GetComponent<Image>();
 
@@ -355,7 +356,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
         moduleTextRect.anchoredPosition = new Vector2(0f, -24f);
         moduleTextRect.sizeDelta = new Vector2(0f, 650f);
 
-        moduleScrollHintText = CreateText(moduleContentRoot.transform, "ModuleScrollHint", 28, new Vector2(0.06f, 0.15f), new Vector2(0.94f, 0.23f), TextAlignmentOptions.Center, ContentInk);
+        moduleScrollHintText = CreateText(moduleContentRoot.transform, "ModuleScrollHint", 34, new Vector2(0.06f, 0.15f), new Vector2(0.94f, 0.23f), TextAlignmentOptions.Center, ContentInk);
+        moduleScrollHintText.fontStyle = FontStyles.Bold;
         moduleScrollHintText.text = "Scroll to the bottom to unlock completion.";
 
         moduleCompleteButton = CreateButton(moduleContentRoot.transform, "ModuleCompleteButton", "Complete This Item", 32, new Vector2(0.18f, 0.04f), new Vector2(0.82f, 0.13f), Disabled, ContentInk);
@@ -419,7 +421,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
             quizOptionTexts.Add(optionText);
         }
 
-        quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 29, new Vector2(0.06f, 0.04f), new Vector2(0.58f, 0.25f), TextAlignmentOptions.TopLeft, ContentInk);
+        quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 34, new Vector2(0.06f, 0.04f), new Vector2(0.58f, 0.25f), TextAlignmentOptions.TopLeft, ContentInk);
+        quizFeedbackText.fontStyle = FontStyles.Bold;
 
         quizSubmitButton = CreateButton(quizQuestionsRoot.transform, "QuizSubmit", "Submit", 31, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.12f), TechBlue, Color.white);
         LocalizedText.Bind(quizSubmitButton.GetComponentInChildren<TMP_Text>(), "quiz.submit");
