@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -49,14 +48,15 @@ public sealed class LocalSpeechTranscriptionClient : MonoBehaviour
             yield break;
         }
 
-        List<IMultipartFormSection> form = new List<IMultipartFormSection>
+        string language = LocalizationManager.IsChinese ? "zh" : "en";
+        string rawApiUrl = CurrentApiUrl.Replace("/api/transcribe", "/api/transcribe-wav")
+            + "?language=" + UnityWebRequest.EscapeURL(language);
+        using (UnityWebRequest request = new UnityWebRequest(rawApiUrl, UnityWebRequest.kHttpVerbPOST))
         {
-            new MultipartFormFileSection("file", wavBytes, "voice.wav", "audio/wav"),
-            new MultipartFormDataSection("language", LocalizationManager.IsChinese ? "zh" : "en")
-        };
-
-        using (UnityWebRequest request = UnityWebRequest.Post(CurrentApiUrl, form))
-        {
+            request.uploadHandler = new UploadHandlerRaw(wavBytes);
+            request.downloadHandler = new DownloadHandlerBuffer();
+            request.SetRequestHeader("Content-Type", "audio/wav");
+            request.SetRequestHeader("Accept", "application/json");
             request.timeout = requestTimeoutSeconds;
             yield return request.SendWebRequest();
 

@@ -5,7 +5,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel
 
@@ -52,12 +52,29 @@ async def transcribe(
     language: str | None = Form(default=None),
 ) -> TranscriptionResponse:
     audio = await file.read()
+    suffix = Path(file.filename or "voice.wav").suffix or ".wav"
+    return await _transcribe_audio(audio, suffix, language)
+
+
+@app.post("/api/transcribe-wav", response_model=TranscriptionResponse)
+async def transcribe_wav(
+    request: Request,
+    language: str | None = None,
+) -> TranscriptionResponse:
+    audio = await request.body()
+    return await _transcribe_audio(audio, ".wav", language)
+
+
+async def _transcribe_audio(
+    audio: bytes,
+    suffix: str,
+    language: str | None,
+) -> TranscriptionResponse:
     if not audio:
         raise HTTPException(status_code=400, detail="No audio data was uploaded.")
     if len(audio) > MAX_AUDIO_BYTES:
         raise HTTPException(status_code=413, detail="Audio upload exceeds the 16 MB limit.")
 
-    suffix = Path(file.filename or "voice.wav").suffix or ".wav"
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as temporary:
         temporary.write(audio)
         temporary_path = temporary.name

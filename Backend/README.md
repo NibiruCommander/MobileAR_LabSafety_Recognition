@@ -17,6 +17,7 @@ The service listens on `0.0.0.0:8000` so an iPhone on the same local network can
 
 - `GET /health`
 - `POST /api/transcribe` with multipart field `file` and optional `language=zh|en`
+- `POST /api/transcribe-wav?language=zh|en` with a raw `audio/wav` request body (used by Unity)
 
 The default model is `small` with an experiment-equipment hotword prompt. Use `base` only when lower memory use matters more than recognition accuracy:
 
