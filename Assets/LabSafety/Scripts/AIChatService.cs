@@ -388,6 +388,10 @@ public class AiTutorRequest
     public string labId;
     public string activeEquipmentId;
     public string activeEquipmentName;
+    public string activeEquipmentRisk;
+    public string activeEquipmentOperation;
+    public string activeEquipmentPrecautions;
+    public string activeEquipmentEmergency;
     public string question;
     public string language;
     public string[] mentionedEquipmentIds;

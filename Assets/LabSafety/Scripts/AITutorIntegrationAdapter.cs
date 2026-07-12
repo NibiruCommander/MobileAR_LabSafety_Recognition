@@ -13,6 +13,7 @@ public class AITutorIntegrationAdapter : MonoBehaviour
 {
     public AIChatService fallbackService;
     public MonoBehaviour externalProviderBehaviour;
+    public OllamaChatClient ollamaClient;
 
     private IExternalAITutorProvider externalProvider;
 
@@ -31,6 +32,7 @@ public class AITutorIntegrationAdapter : MonoBehaviour
     private void Awake()
     {
         DontDestroyOnLoad(gameObject);
+        ollamaClient = ollamaClient != null ? ollamaClient : OllamaChatClient.EnsureInstance();
         ResolveExternalProvider();
         fallbackService = fallbackService != null ? fallbackService : AIChatService.EnsureInstance();
     }
@@ -81,7 +83,16 @@ public class AITutorIntegrationAdapter : MonoBehaviour
             return;
         }
 
-        externalProvider = FindObjectsOfType<MonoBehaviour>().OfType<IExternalAITutorProvider>().FirstOrDefault();
+        ollamaClient = ollamaClient != null ? ollamaClient : FindObjectOfType<OllamaChatClient>();
+        if (ollamaClient != null && ollamaClient.IsEnabled)
+        {
+            externalProvider = ollamaClient;
+            return;
+        }
+
+        externalProvider = FindObjectsOfType<MonoBehaviour>()
+            .OfType<IExternalAITutorProvider>()
+            .FirstOrDefault(item => !(item is OllamaChatClient));
     }
 
     private static AiTutorRequest BuildRequest(EquipmentData activeEquipment, string question, IReadOnlyList<EquipmentData> availableEquipments, string scene)
@@ -91,6 +102,10 @@ public class AITutorIntegrationAdapter : MonoBehaviour
             labId = "lab_001_main_lab",
             activeEquipmentId = activeEquipment != null ? activeEquipment.Id : string.Empty,
             activeEquipmentName = activeEquipment != null ? activeEquipment.LocalizedDisplayName : string.Empty,
+            activeEquipmentRisk = activeEquipment != null ? activeEquipment.LocalizedRiskDescription : string.Empty,
+            activeEquipmentOperation = activeEquipment != null ? activeEquipment.LocalizedOperationGuide : string.Empty,
+            activeEquipmentPrecautions = activeEquipment != null ? activeEquipment.LocalizedPrecautions : string.Empty,
+            activeEquipmentEmergency = activeEquipment != null ? activeEquipment.LocalizedEmergencyResponse : string.Empty,
             question = question,
             language = LocalizationManager.IsChinese ? "zh-CN" : "en-US",
             mentionedEquipmentIds = Array.Empty<string>(),

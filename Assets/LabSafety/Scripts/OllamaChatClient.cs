@@ -1,0 +1,318 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Text;
+using UnityEngine;
+using UnityEngine.Networking;
+
+public sealed class OllamaChatClient : MonoBehaviour, IExternalAITutorProvider
+{
+    private const string DefaultEditorApiUrl = "http://127.0.0.1:11434/api/chat";
+    private const string DefaultDeviceApiUrl = "http://192.168.10.64:11434/api/chat";
+    private const string DefaultModel = "minicpm-v4.6:q4_0";
+    private const string CommittedConfigResource = "AITutor/OllamaConfig";
+    private const string LocalConfigResource = "AITutor/OllamaConfig.local";
+    private const string LocalConfigFileName = "ollama_config.local.json";
+
+    [Header("Ollama")]
+    [SerializeField] private bool enabledProvider = true;
+    [SerializeField] private string editorApiUrl = DefaultEditorApiUrl;
+    [SerializeField] private string deviceApiUrl = DefaultDeviceApiUrl;
+    [SerializeField] private string model = DefaultModel;
+    [SerializeField, Range(0f, 2f)] private float temperature = 0.25f;
+    [SerializeField, Range(64, 4096)] private int maxTokens = 700;
+    [SerializeField, Range(512, 32768)] private int contextLength = 4096;
+    [SerializeField, Min(5)] private int requestTimeoutSeconds = 120;
+    [SerializeField] private string keepAlive = "10m";
+
+    public bool IsEnabled => enabledProvider;
+    public string CurrentApiUrl => Application.isEditor ? NormalizedEditorApiUrl : NormalizedDeviceApiUrl;
+    public string ModelName => string.IsNullOrWhiteSpace(model) ? DefaultModel : model.Trim();
+
+    public static OllamaChatClient EnsureInstance()
+    {
+        OllamaChatClient client = FindObjectOfType<OllamaChatClient>();
+        if (client != null)
+        {
+            return client;
+        }
+
+        GameObject clientObject = new GameObject("OllamaChatClient");
+        return clientObject.AddComponent<OllamaChatClient>();
+    }
+
+    private void Awake()
+    {
+        DontDestroyOnLoad(gameObject);
+        LoadConfig();
+    }
+
+    public IEnumerator AskAsync(AiTutorRequest request, Action<AiTutorResponse> onComplete)
+    {
+        if (!enabledProvider)
+        {
+            onComplete?.Invoke(AiTutorResponse.FromError(LocalizationManager.IsChinese
+                ? "本地 Ollama 服务当前已关闭。"
+                : "The local Ollama provider is disabled."));
+            yield break;
+        }
+
+        if (request == null || string.IsNullOrWhiteSpace(request.question))
+        {
+            onComplete?.Invoke(AiTutorResponse.FromError(LocalizationManager.IsChinese ? "请先输入问题。" : "Please enter a question first."));
+            yield break;
+        }
+
+        OllamaChatRequest payload = new OllamaChatRequest
+        {
+            model = ModelName,
+            stream = false,
+            think = false,
+            keep_alive = string.IsNullOrWhiteSpace(keepAlive) ? "10m" : keepAlive.Trim(),
+            messages = BuildMessages(request),
+            options = new OllamaOptions
+            {
+                temperature = temperature,
+                num_predict = maxTokens,
+                num_ctx = contextLength
+            }
+        };
+
+        byte[] body = Encoding.UTF8.GetBytes(JsonUtility.ToJson(payload));
+        using (UnityWebRequest webRequest = new UnityWebRequest(CurrentApiUrl, UnityWebRequest.kHttpVerbPOST))
+        {
+            webRequest.uploadHandler = new UploadHandlerRaw(body);
+            webRequest.downloadHandler = new DownloadHandlerBuffer();
+            webRequest.timeout = requestTimeoutSeconds;
+            webRequest.SetRequestHeader("Content-Type", "application/json");
+            webRequest.SetRequestHeader("Accept", "application/json");
+
+            yield return webRequest.SendWebRequest();
+
+            string responseBody = webRequest.downloadHandler != null ? webRequest.downloadHandler.text : string.Empty;
+            if (webRequest.result != UnityWebRequest.Result.Success)
+            {
+                onComplete?.Invoke(AiTutorResponse.FromError(BuildNetworkError(responseBody, webRequest)));
+                yield break;
+            }
+
+            OllamaChatResponse response;
+            try
+            {
+                response = JsonUtility.FromJson<OllamaChatResponse>(responseBody);
+            }
+            catch (Exception exception)
+            {
+                onComplete?.Invoke(AiTutorResponse.FromError(LocalizationManager.IsChinese
+                    ? "Ollama 返回格式无法解析：" + exception.Message
+                    : "The Ollama response could not be parsed: " + exception.Message));
+                yield break;
+            }
+
+            string answer = response != null && response.message != null ? response.message.content : string.Empty;
+            if (string.IsNullOrWhiteSpace(answer))
+            {
+                string error = response != null ? response.error : string.Empty;
+                onComplete?.Invoke(AiTutorResponse.FromError(string.IsNullOrWhiteSpace(error)
+                    ? (LocalizationManager.IsChinese ? "Ollama 没有返回可显示的回答。" : "Ollama returned no displayable answer.")
+                    : error));
+                yield break;
+            }
+
+            onComplete?.Invoke(new AiTutorResponse
+            {
+                answer = answer.Trim(),
+                usedEquipmentIds = string.IsNullOrWhiteSpace(request.activeEquipmentId)
+                    ? Array.Empty<string>()
+                    : new[] { request.activeEquipmentId },
+                citations = Array.Empty<AiTutorCitation>(),
+                needsClarification = false,
+                safetyEscalation = false
+            });
+        }
+    }
+
+    private static OllamaChatMessage[] BuildMessages(AiTutorRequest request)
+    {
+        string equipmentName = string.IsNullOrWhiteSpace(request.activeEquipmentName)
+            ? (LocalizationManager.IsChinese ? "未识别" : "Not recognized")
+            : request.activeEquipmentName;
+        string scene = request.clientContext != null && !string.IsNullOrWhiteSpace(request.clientContext.scene)
+            ? request.clientContext.scene
+            : "ARExperience";
+
+        string systemPrompt = LocalizationManager.IsChinese
+            ? "你是 HKUST(GZ) 实验室安全 AI 导师。使用简洁、明确的中文回答，并把学生安全放在首位。"
+              + "\n当前 AR 模式：" + scene
+              + "\n当前设备：" + equipmentName
+              + "\n设备风险资料：" + SafeContext(request.activeEquipmentRisk)
+              + "\n设备操作资料：" + SafeContext(request.activeEquipmentOperation)
+              + "\n设备注意事项：" + SafeContext(request.activeEquipmentPrecautions)
+              + "\n设备应急资料：" + SafeContext(request.activeEquipmentEmergency)
+              + "\n规则：优先依据以上项目资料回答；没有资料时只提供通用安全建议。不要编造学校制度、准入权限、设备参数、设施位置或真实路线。不确定时明确说明需要正式资料或现场人员确认。"
+            : "You are the HKUST(GZ) laboratory safety AI tutor. Give concise, practical, student-centered safety guidance."
+              + "\nCurrent AR mode: " + scene
+              + "\nCurrent equipment: " + equipmentName
+              + "\nRisk context: " + SafeContext(request.activeEquipmentRisk)
+              + "\nOperation context: " + SafeContext(request.activeEquipmentOperation)
+              + "\nPrecautions: " + SafeContext(request.activeEquipmentPrecautions)
+              + "\nEmergency context: " + SafeContext(request.activeEquipmentEmergency)
+              + "\nRules: Prefer the supplied project context. Do not invent institutional policy, permissions, specifications, facility locations, or real routes. State clearly when formal data or staff confirmation is needed.";
+
+        return new[]
+        {
+            new OllamaChatMessage { role = "system", content = systemPrompt },
+            new OllamaChatMessage { role = "user", content = request.question.Trim() }
+        };
+    }
+
+    private static string SafeContext(string value)
+    {
+        return string.IsNullOrWhiteSpace(value) ? (LocalizationManager.IsChinese ? "暂无" : "Not available") : value.Trim();
+    }
+
+    private string BuildNetworkError(string responseBody, UnityWebRequest webRequest)
+    {
+        string apiError = string.Empty;
+        try
+        {
+            OllamaErrorResponse parsed = JsonUtility.FromJson<OllamaErrorResponse>(responseBody);
+            apiError = parsed != null ? parsed.error : string.Empty;
+        }
+        catch
+        {
+            apiError = string.Empty;
+        }
+
+        string detail = !string.IsNullOrWhiteSpace(apiError)
+            ? apiError
+            : webRequest.responseCode + " " + webRequest.error;
+        return LocalizationManager.IsChinese
+            ? $"无法连接 Ollama（{CurrentApiUrl}）：{detail}。请确认电脑和手机在同一网络、Ollama 正在运行，并且 Mac 防火墙允许连接。"
+            : $"Could not reach Ollama ({CurrentApiUrl}): {detail}. Confirm that both devices share a network, Ollama is running, and the Mac firewall allows the connection.";
+    }
+
+    private void LoadConfig()
+    {
+        ApplyDefaults();
+        TextAsset committedConfig = Resources.Load<TextAsset>(CommittedConfigResource);
+        if (committedConfig != null) ApplyConfigJson(committedConfig.text);
+        TextAsset localResourceConfig = Resources.Load<TextAsset>(LocalConfigResource);
+        if (localResourceConfig != null) ApplyConfigJson(localResourceConfig.text);
+        TryApplyLocalFile(Path.Combine(Application.streamingAssetsPath, LocalConfigFileName));
+        TryApplyLocalFile(Path.Combine(Application.persistentDataPath, LocalConfigFileName));
+    }
+
+    private void ApplyDefaults()
+    {
+        enabledProvider = true;
+        editorApiUrl = DefaultEditorApiUrl;
+        deviceApiUrl = DefaultDeviceApiUrl;
+        model = DefaultModel;
+        temperature = 0.25f;
+        maxTokens = 700;
+        contextLength = 4096;
+        requestTimeoutSeconds = 120;
+        keepAlive = "10m";
+    }
+
+    private void TryApplyLocalFile(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return;
+        try
+        {
+            ApplyConfigJson(File.ReadAllText(path, Encoding.UTF8));
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning("Ollama local config load failed: " + exception.Message);
+        }
+    }
+
+    private void ApplyConfigJson(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return;
+        try
+        {
+            OllamaProviderConfig config = JsonUtility.FromJson<OllamaProviderConfig>(json);
+            if (config == null) return;
+            enabledProvider = config.enabled;
+            if (!string.IsNullOrWhiteSpace(config.editorApiUrl)) editorApiUrl = config.editorApiUrl.Trim();
+            if (!string.IsNullOrWhiteSpace(config.deviceApiUrl)) deviceApiUrl = config.deviceApiUrl.Trim();
+            if (!string.IsNullOrWhiteSpace(config.model)) model = config.model.Trim();
+            if (config.temperature >= 0f) temperature = Mathf.Clamp(config.temperature, 0f, 2f);
+            if (config.maxTokens > 0) maxTokens = Mathf.Clamp(config.maxTokens, 64, 4096);
+            if (config.contextLength > 0) contextLength = Mathf.Clamp(config.contextLength, 512, 32768);
+            if (config.requestTimeoutSeconds > 0) requestTimeoutSeconds = Mathf.Max(5, config.requestTimeoutSeconds);
+            if (!string.IsNullOrWhiteSpace(config.keepAlive)) keepAlive = config.keepAlive.Trim();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning("Ollama config parse failed: " + exception.Message);
+        }
+    }
+
+    private string NormalizedEditorApiUrl => NormalizeApiUrl(editorApiUrl, DefaultEditorApiUrl);
+    private string NormalizedDeviceApiUrl => NormalizeApiUrl(deviceApiUrl, DefaultDeviceApiUrl);
+
+    private static string NormalizeApiUrl(string value, string fallback)
+    {
+        string result = string.IsNullOrWhiteSpace(value) ? fallback : value.Trim();
+        result = result.TrimEnd('/');
+        return result.EndsWith("/api/chat", StringComparison.OrdinalIgnoreCase) ? result : result + "/api/chat";
+    }
+
+    [Serializable]
+    private sealed class OllamaProviderConfig
+    {
+        public bool enabled = true;
+        public string editorApiUrl;
+        public string deviceApiUrl;
+        public string model;
+        public float temperature = 0.25f;
+        public int maxTokens;
+        public int contextLength;
+        public int requestTimeoutSeconds;
+        public string keepAlive;
+    }
+
+    [Serializable]
+    private sealed class OllamaChatRequest
+    {
+        public string model;
+        public OllamaChatMessage[] messages;
+        public bool stream;
+        public bool think;
+        public string keep_alive;
+        public OllamaOptions options;
+    }
+
+    [Serializable]
+    private sealed class OllamaOptions
+    {
+        public float temperature;
+        public int num_predict;
+        public int num_ctx;
+    }
+
+    [Serializable]
+    private sealed class OllamaChatMessage
+    {
+        public string role;
+        public string content;
+    }
+
+    [Serializable]
+    private sealed class OllamaChatResponse
+    {
+        public OllamaChatMessage message;
+        public bool done;
+        public string error;
+    }
+
+    [Serializable]
+    private sealed class OllamaErrorResponse
+    {
+        public string error;
+    }
+}

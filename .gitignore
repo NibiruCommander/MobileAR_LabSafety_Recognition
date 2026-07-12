@@ -30,6 +30,9 @@ QCAR/
 Assets/LabSafety/Data/Resources/AITutor/OpenAIConfig.local.json
 Assets/LabSafety/Data/Resources/AITutor/OpenAIConfig.local.json.meta
 openai_config.local.json
+Assets/LabSafety/Data/Resources/AITutor/OllamaConfig.local.json
+Assets/LabSafety/Data/Resources/AITutor/OllamaConfig.local.json.meta
+ollama_config.local.json
 
 # Unity generated solution metadata
 ExportedObj/
