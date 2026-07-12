@@ -13,6 +13,7 @@ public sealed class LocalSpeechTranscriptionClient : MonoBehaviour
     [SerializeField] private string editorApiUrl = DefaultEditorApiUrl;
     [SerializeField] private string deviceApiUrl = DefaultDeviceApiUrl;
     [SerializeField, Min(10)] private int requestTimeoutSeconds = 180;
+    private UnityWebRequest activeRequest;
 
     public string CurrentApiUrl => Application.isEditor ? NormalizeUrl(editorApiUrl, DefaultEditorApiUrl) : NormalizeUrl(deviceApiUrl, DefaultDeviceApiUrl);
 
@@ -26,6 +27,18 @@ public sealed class LocalSpeechTranscriptionClient : MonoBehaviour
 
         GameObject root = new GameObject("LocalSpeechTranscriptionClient");
         return root.AddComponent<LocalSpeechTranscriptionClient>();
+    }
+
+    public void CancelActiveRequest()
+    {
+        if (activeRequest == null)
+        {
+            return;
+        }
+
+        activeRequest.Abort();
+        activeRequest.Dispose();
+        activeRequest = null;
     }
 
     private void Awake()
@@ -51,14 +64,17 @@ public sealed class LocalSpeechTranscriptionClient : MonoBehaviour
         string language = LocalizationManager.IsChinese ? "zh" : "en";
         string rawApiUrl = CurrentApiUrl.Replace("/api/transcribe", "/api/transcribe-wav")
             + "?language=" + UnityWebRequest.EscapeURL(language);
+        CancelActiveRequest();
         using (UnityWebRequest request = new UnityWebRequest(rawApiUrl, UnityWebRequest.kHttpVerbPOST))
         {
+            activeRequest = request;
             request.uploadHandler = new UploadHandlerRaw(wavBytes);
             request.downloadHandler = new DownloadHandlerBuffer();
             request.SetRequestHeader("Content-Type", "audio/wav");
             request.SetRequestHeader("Accept", "application/json");
             request.timeout = requestTimeoutSeconds;
             yield return request.SendWebRequest();
+            if (ReferenceEquals(activeRequest, request)) activeRequest = null;
 
             string body = request.downloadHandler != null ? request.downloadHandler.text : string.Empty;
             if (request.result != UnityWebRequest.Result.Success)
@@ -88,6 +104,11 @@ public sealed class LocalSpeechTranscriptionClient : MonoBehaviour
 
             onComplete?.Invoke(response.text.Trim());
         }
+    }
+
+    private void OnDestroy()
+    {
+        CancelActiveRequest();
     }
 
     private string BuildError(UnityWebRequest request, string body)

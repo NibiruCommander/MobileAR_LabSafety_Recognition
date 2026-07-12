@@ -48,6 +48,7 @@ public class AITutorPanelUI : MonoBehaviour
     private bool hasIntroMessage;
     private bool isWaiting;
     private bool isRecording;
+    private bool isTranscribing;
     private AudioClip recordingClip;
     private string recordingDevice;
     private bool voiceComposerMode;
@@ -538,7 +539,7 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void HandleVoicePressStarted(Vector2 screenPosition)
     {
-        if (!voiceComposerMode || voicePressActive || isRecording)
+        if (!voiceComposerMode || voicePressActive || isRecording || isTranscribing)
         {
             return;
         }
@@ -703,6 +704,8 @@ public class AITutorPanelUI : MonoBehaviour
         {
             StopCoroutine(activeSpeechRequest);
         }
+        isTranscribing = true;
+        SetVoiceTranscribingPresentation(true);
         activeSpeechRequest = StartCoroutine(TranscribeVoice(wavBytes, autoSend));
     }
 
@@ -710,7 +713,6 @@ public class AITutorPanelUI : MonoBehaviour
     {
         speechClient = speechClient != null ? speechClient : LocalSpeechTranscriptionClient.EnsureInstance();
         SetWaiting(true);
-        SetVoiceRecordingVisual(true);
 
         string transcript = string.Empty;
         string error = string.Empty;
@@ -720,7 +722,8 @@ public class AITutorPanelUI : MonoBehaviour
             value => transcript = value,
             value => error = value);
 
-        SetVoiceRecordingVisual(false);
+        isTranscribing = false;
+        SetVoiceTranscribingPresentation(false);
         SetWaiting(false);
         activeSpeechRequest = null;
         Debug.Log(string.IsNullOrWhiteSpace(error)
@@ -837,9 +840,11 @@ public class AITutorPanelUI : MonoBehaviour
 
         if (activeSpeechRequest != null)
         {
+            speechClient?.CancelActiveRequest();
             StopCoroutine(activeSpeechRequest);
             activeSpeechRequest = null;
-            SetVoiceRecordingVisual(false);
+            isTranscribing = false;
+            SetVoiceTranscribingPresentation(false);
         }
 
         SetWaiting(false);
@@ -1070,6 +1075,24 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         SetVoiceIconColor(active ? LabSafetyUIFactory.TextDark : TutorGold);
+    }
+
+    private void SetVoiceTranscribingPresentation(bool active)
+    {
+        if (voiceHoldLabel != null)
+        {
+            voiceHoldLabel.text = active
+                ? (LocalizationManager.IsChinese ? "正在转写，请稍候..." : "Transcribing, please wait...")
+                : (LocalizationManager.IsChinese ? "按住说话" : "Hold to talk");
+        }
+
+        Image holdImage = voiceHoldRoot != null ? voiceHoldRoot.GetComponent<Image>() : null;
+        if (holdImage != null)
+        {
+            holdImage.color = active
+                ? new Color(0.80f, 0.86f, 0.93f, 0.92f)
+                : new Color(0.94f, 0.97f, 1f, 0.92f);
+        }
     }
 
     private void ApplySafeArea(bool force = false)

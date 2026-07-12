@@ -23,6 +23,7 @@ app = FastAPI(title="Lab Safety Local AI Backend", version="0.1.0")
 
 _model = None
 _model_lock = threading.Lock()
+_inference_lock = threading.Lock()
 
 
 class HealthResponse(BaseModel):
@@ -111,6 +112,8 @@ def _get_model():
                 WHISPER_MODEL,
                 device=WHISPER_DEVICE,
                 compute_type=WHISPER_COMPUTE_TYPE,
+                cpu_threads=4,
+                num_workers=1,
             )
     return _model
 
@@ -118,14 +121,15 @@ def _get_model():
 def _transcribe_file(path: str, language: str | None) -> tuple[str, str, float]:
     model = _get_model()
     normalized_language = language.strip() if language and language.strip() else None
-    segments, info = model.transcribe(
-        path,
-        language=normalized_language,
-        beam_size=5,
-        vad_filter=False,
-        condition_on_previous_text=False,
-        initial_prompt=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
-        hotwords=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
-    )
-    text = "".join(segment.text for segment in segments).strip()
+    with _inference_lock:
+        segments, info = model.transcribe(
+            path,
+            language=normalized_language,
+            beam_size=3,
+            vad_filter=False,
+            condition_on_previous_text=False,
+            initial_prompt=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
+            hotwords=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
+        )
+        text = "".join(segment.text for segment in segments).strip()
     return text, info.language or "", float(info.language_probability or 0.0)
