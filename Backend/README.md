@@ -18,10 +18,10 @@ The service listens on `0.0.0.0:8000` so an iPhone on the same local network can
 - `GET /health`
 - `POST /api/transcribe` with multipart field `file` and optional `language=zh|en`
 
-The default model is `base` with an experiment-equipment hotword prompt. Override it before startup when higher accuracy is needed:
+The default model is `small` with an experiment-equipment hotword prompt. Use `base` only when lower memory use matters more than recognition accuracy:
 
 ```bash
-LAB_SAFETY_WHISPER_MODEL=small Backend/start_local.sh
+LAB_SAFETY_WHISPER_MODEL=base Backend/start_local.sh
 ```
 
 The first transcription downloads the selected Whisper model. Later requests use the local model cache.

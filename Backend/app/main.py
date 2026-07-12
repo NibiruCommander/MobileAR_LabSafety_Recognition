@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 
 MAX_AUDIO_BYTES = 16 * 1024 * 1024
-WHISPER_MODEL = os.getenv("LAB_SAFETY_WHISPER_MODEL", "base")
+WHISPER_MODEL = os.getenv("LAB_SAFETY_WHISPER_MODEL", "small")
 WHISPER_DEVICE = os.getenv("LAB_SAFETY_WHISPER_DEVICE", "cpu")
 WHISPER_COMPUTE_TYPE = os.getenv("LAB_SAFETY_WHISPER_COMPUTE_TYPE", "int8")
 WHISPER_HOTWORDS = os.getenv(

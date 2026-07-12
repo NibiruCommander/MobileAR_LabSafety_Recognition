@@ -34,7 +34,14 @@ public class AITutorPanelUI : MonoBehaviour
     private TMP_Text voiceLabel;
     private TMP_Text inputPlaceholder;
     private Button voiceButton;
+    private GameObject textInputRoot;
+    private GameObject voiceHoldRoot;
+    private GameObject voiceGestureHint;
+    private TMP_Text voiceHoldLabel;
+    private TMP_Text cancelGestureLabel;
+    private TMP_Text convertGestureLabel;
     private readonly List<Image> voiceIconParts = new List<Image>();
+    private readonly List<Image> keyboardIconParts = new List<Image>();
     private Sprite birdSprite;
     private Sprite launcherSprite;
     private float bubbleMaxWidth = 300f;
@@ -43,6 +50,9 @@ public class AITutorPanelUI : MonoBehaviour
     private bool isRecording;
     private AudioClip recordingClip;
     private string recordingDevice;
+    private bool voiceComposerMode;
+    private bool voicePressActive;
+    private VoiceReleaseAction voiceReleaseAction;
     private Rect lastSafeArea;
 
     public static AITutorPanelUI CreateDefault()
@@ -275,16 +285,17 @@ public class AITutorPanelUI : MonoBehaviour
             voiceLabel.text = string.Empty;
         }
         BuildMicrophoneIcon(voiceButton.transform);
-        voiceButton.onClick.AddListener(ToggleVoiceRecording);
+        BuildKeyboardIcon(voiceButton.transform);
+        voiceButton.onClick.AddListener(() => SetVoiceComposerMode(!voiceComposerMode));
 
-        GameObject inputRoot = LabSafetyUIFactory.Panel(composer.transform, "AITutorInputRoot", new Vector2(0.18f, 0.18f), new Vector2(0.77f, 0.82f), new Color(0.94f, 0.97f, 1f, 0.88f));
-        inputField = inputRoot.AddComponent<TMP_InputField>();
+        textInputRoot = LabSafetyUIFactory.Panel(composer.transform, "AITutorInputRoot", new Vector2(0.18f, 0.18f), new Vector2(0.77f, 0.82f), new Color(0.94f, 0.97f, 1f, 0.88f));
+        inputField = textInputRoot.AddComponent<TMP_InputField>();
         inputField.lineType = TMP_InputField.LineType.MultiLineNewline;
-        inputField.targetGraphic = inputRoot.GetComponent<Image>();
+        inputField.targetGraphic = textInputRoot.GetComponent<Image>();
 
-        TMP_Text inputText = LabSafetyUIFactory.Text(inputRoot.transform, "Text", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        TMP_Text inputText = LabSafetyUIFactory.Text(textInputRoot.transform, "Text", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
         inputText.overflowMode = TextOverflowModes.ScrollRect;
-        inputPlaceholder = LabSafetyUIFactory.Text(inputRoot.transform, "Placeholder", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        inputPlaceholder = LabSafetyUIFactory.Text(textInputRoot.transform, "Placeholder", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
         inputPlaceholder.text = LocalizationManager.IsChinese ? "向导师提问..." : "Ask the tutor...";
         inputField.textComponent = inputText;
         inputField.placeholder = inputPlaceholder;
@@ -292,6 +303,23 @@ public class AITutorPanelUI : MonoBehaviour
         sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), TutorGold, LabSafetyUIFactory.TextDark);
         sendLabel = sendButton.GetComponentInChildren<TMP_Text>();
         sendButton.onClick.AddListener(SendQuestion);
+
+        voiceHoldRoot = LabSafetyUIFactory.Panel(composer.transform, "AITutorHoldToTalk", new Vector2(0.18f, 0.18f), new Vector2(0.97f, 0.82f), new Color(0.94f, 0.97f, 1f, 0.92f));
+        voiceHoldLabel = LabSafetyUIFactory.Text(voiceHoldRoot.transform, "AITutorHoldToTalkLabel", 14, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
+        voiceHoldLabel.fontStyle = FontStyles.Bold;
+        AITutorHoldToTalkGesture gesture = voiceHoldRoot.AddComponent<AITutorHoldToTalkGesture>();
+        gesture.PointerPressed = HandleVoicePressStarted;
+        gesture.PointerDragged = HandleVoicePressDragged;
+        gesture.PointerReleased = HandleVoicePressReleased;
+
+        voiceGestureHint = LabSafetyUIFactory.Panel(phoneFrame, "AITutorVoiceGestureHint", new Vector2(0.12f, 0.18f), new Vector2(0.88f, 0.285f), new Color(0.04f, 0.08f, 0.14f, 0.90f));
+        cancelGestureLabel = LabSafetyUIFactory.Text(voiceGestureHint.transform, "CancelVoiceHint", 13, new Vector2(0.04f, 0.12f), new Vector2(0.48f, 0.88f), TextAlignmentOptions.Center, Color.white);
+        convertGestureLabel = LabSafetyUIFactory.Text(voiceGestureHint.transform, "ConvertVoiceHint", 13, new Vector2(0.52f, 0.12f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.Center, Color.white);
+        cancelGestureLabel.text = LocalizationManager.IsChinese ? "← 松开取消" : "← Release to cancel";
+        convertGestureLabel.text = LocalizationManager.IsChinese ? "松开转文字 →" : "Convert to text →";
+        voiceGestureHint.SetActive(false);
+
+        SetVoiceComposerMode(false);
     }
 
     private void BuildLauncher()
@@ -329,6 +357,29 @@ public class AITutorPanelUI : MonoBehaviour
         AddVoiceIconPart(parent, "MicBase", new Vector2(0.36f, 0.22f), new Vector2(0.64f, 0.27f), TutorGold);
         AddVoiceIconPart(parent, "MicLeftArc", new Vector2(0.32f, 0.36f), new Vector2(0.37f, 0.58f), TutorGold);
         AddVoiceIconPart(parent, "MicRightArc", new Vector2(0.63f, 0.36f), new Vector2(0.68f, 0.58f), TutorGold);
+    }
+
+    private void BuildKeyboardIcon(Transform parent)
+    {
+        keyboardIconParts.Clear();
+        AddKeyboardIconPart(parent, "KeyboardFrame", new Vector2(0.28f, 0.30f), new Vector2(0.72f, 0.68f));
+        for (int row = 0; row < 2; row++)
+        {
+            for (int column = 0; column < 3; column++)
+            {
+                float x = 0.33f + column * 0.13f;
+                float y = 0.36f + row * 0.15f;
+                AddKeyboardIconPart(parent, $"KeyboardKey{row}{column}", new Vector2(x, y), new Vector2(x + 0.07f, y + 0.07f));
+            }
+        }
+    }
+
+    private void AddKeyboardIconPart(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)
+    {
+        GameObject part = LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, TutorGold);
+        Image image = part.GetComponent<Image>();
+        image.raycastTarget = false;
+        keyboardIconParts.Add(image);
     }
 
     private void AddVoiceIconPart(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
@@ -426,20 +477,82 @@ public class AITutorPanelUI : MonoBehaviour
         return answer + "\n\n" + prefix + " · " + string.Join("；", labels);
     }
 
-    private void ToggleVoiceRecording()
+    private void SetVoiceComposerMode(bool voiceMode)
     {
-        if (isWaiting && !isRecording)
-        {
-            return;
-        }
-
         if (isRecording)
         {
-            StopVoiceRecording();
             return;
         }
 
+        voiceComposerMode = voiceMode;
+        if (textInputRoot != null) textInputRoot.SetActive(!voiceMode);
+        if (sendButton != null) sendButton.gameObject.SetActive(!voiceMode);
+        if (voiceHoldRoot != null) voiceHoldRoot.SetActive(voiceMode);
+
+        foreach (Image image in voiceIconParts)
+        {
+            if (image != null) image.gameObject.SetActive(!voiceMode);
+        }
+
+        foreach (Image image in keyboardIconParts)
+        {
+            if (image != null) image.gameObject.SetActive(voiceMode);
+        }
+
+        ResetVoiceHoldPresentation();
+    }
+
+    private void HandleVoicePressStarted(Vector2 screenPosition)
+    {
+        if (isWaiting || !voiceComposerMode)
+        {
+            return;
+        }
+
+        voicePressActive = true;
+        voiceReleaseAction = VoiceReleaseAction.Send;
+        if (voiceGestureHint != null) voiceGestureHint.SetActive(true);
+        UpdateVoiceGesturePresentation();
         StartVoiceRecording();
+    }
+
+    private void HandleVoicePressDragged(Vector2 delta)
+    {
+        if (!voicePressActive)
+        {
+            return;
+        }
+
+        voiceReleaseAction = delta.y < 72f
+            ? VoiceReleaseAction.Send
+            : delta.x < 0f ? VoiceReleaseAction.Cancel : VoiceReleaseAction.ConvertToText;
+        UpdateVoiceGesturePresentation();
+    }
+
+    private void HandleVoicePressReleased(Vector2 delta)
+    {
+        if (!voicePressActive)
+        {
+            return;
+        }
+
+        HandleVoicePressDragged(delta);
+        voicePressActive = false;
+        if (voiceGestureHint != null) voiceGestureHint.SetActive(false);
+
+        if (!isRecording)
+        {
+            ResetVoiceHoldPresentation();
+            return;
+        }
+
+        if (voiceReleaseAction == VoiceReleaseAction.Cancel)
+        {
+            CancelVoiceRecording();
+            return;
+        }
+
+        StopVoiceRecording(voiceReleaseAction == VoiceReleaseAction.Send);
     }
 
     private void StartVoiceRecording()
@@ -472,7 +585,10 @@ public class AITutorPanelUI : MonoBehaviour
             yield break;
         }
 
-        BeginMicrophoneRecording();
+        if (voicePressActive)
+        {
+            BeginMicrophoneRecording();
+        }
     }
 #endif
 
@@ -498,7 +614,7 @@ public class AITutorPanelUI : MonoBehaviour
         Debug.Log("AI tutor recording with microphone: " + recordingDevice);
     }
 
-    private void StopVoiceRecording()
+    private void StopVoiceRecording(bool autoSend)
     {
         int position = Microphone.GetPosition(recordingDevice);
         Microphone.End(recordingDevice);
@@ -516,10 +632,10 @@ public class AITutorPanelUI : MonoBehaviour
         byte[] wavBytes = EncodeWav(recordingClip, position);
         recordingClip = null;
         recordingDevice = null;
-        StartCoroutine(TranscribeAndSend(wavBytes));
+        StartCoroutine(TranscribeVoice(wavBytes, autoSend));
     }
 
-    private IEnumerator TranscribeAndSend(byte[] wavBytes)
+    private IEnumerator TranscribeVoice(byte[] wavBytes, bool autoSend)
     {
         speechClient = speechClient != null ? speechClient : LocalSpeechTranscriptionClient.EnsureInstance();
         SetWaiting(true);
@@ -542,7 +658,57 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         inputField.text = transcript;
-        SendQuestion();
+        if (autoSend)
+        {
+            SendQuestion();
+        }
+        else
+        {
+            SetVoiceComposerMode(false);
+            inputField.ActivateInputField();
+        }
+    }
+
+    private void CancelVoiceRecording()
+    {
+        Microphone.End(recordingDevice);
+        recordingClip = null;
+        recordingDevice = null;
+        isRecording = false;
+        SetVoiceRecordingVisual(false);
+        ResetVoiceHoldPresentation();
+    }
+
+    private void UpdateVoiceGesturePresentation()
+    {
+        if (voiceHoldLabel != null)
+        {
+            voiceHoldLabel.text = voiceReleaseAction == VoiceReleaseAction.Cancel
+                ? (LocalizationManager.IsChinese ? "松开取消" : "Release to cancel")
+                : voiceReleaseAction == VoiceReleaseAction.ConvertToText
+                    ? (LocalizationManager.IsChinese ? "松开转文字" : "Release to convert")
+                    : (LocalizationManager.IsChinese ? "松开发送，上滑选择" : "Release to send, slide up for options");
+        }
+
+        if (cancelGestureLabel != null)
+        {
+            cancelGestureLabel.color = voiceReleaseAction == VoiceReleaseAction.Cancel ? TutorGold : Color.white;
+        }
+
+        if (convertGestureLabel != null)
+        {
+            convertGestureLabel.color = voiceReleaseAction == VoiceReleaseAction.ConvertToText ? TutorGold : Color.white;
+        }
+    }
+
+    private void ResetVoiceHoldPresentation()
+    {
+        if (voiceHoldLabel != null)
+        {
+            voiceHoldLabel.text = LocalizationManager.IsChinese ? "按住说话" : "Hold to talk";
+        }
+
+        if (voiceGestureHint != null) voiceGestureHint.SetActive(false);
     }
 
     private void StopRecordingIfNeeded()
@@ -556,7 +722,9 @@ public class AITutorPanelUI : MonoBehaviour
         recordingClip = null;
         recordingDevice = null;
         isRecording = false;
+        voicePressActive = false;
         SetVoiceRecordingVisual(false);
+        ResetVoiceHoldPresentation();
     }
 
     private void AddBubble(string speaker, string message, bool mine)
@@ -680,12 +848,37 @@ public class AITutorPanelUI : MonoBehaviour
             if (texts[i] != null && texts[i].name == "TutorMessage" && texts[i].text == "...")
             {
                 texts[i].text = answer;
+                RecalculateBubbleWidth(texts[i], answer);
                 StartCoroutine(ScrollToBottomNextFrame());
                 return;
             }
         }
 
         AddBubble(LocalizationManager.IsChinese ? "导师" : "Tutor", answer, false);
+    }
+
+    private void RecalculateBubbleWidth(TMP_Text body, string message)
+    {
+        if (body == null || body.transform.parent == null)
+        {
+            return;
+        }
+
+        float bubbleWidth = CalculateBubbleWidth(body, message);
+        LayoutElement bodyLayout = body.GetComponent<LayoutElement>();
+        if (bodyLayout != null)
+        {
+            bodyLayout.preferredWidth = Mathf.Max(30f, bubbleWidth - 24f);
+        }
+
+        LayoutElement bubbleLayout = body.transform.parent.GetComponent<LayoutElement>();
+        if (bubbleLayout != null)
+        {
+            bubbleLayout.preferredWidth = bubbleWidth;
+            bubbleLayout.minWidth = bubbleWidth;
+        }
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(messageContent);
     }
 
     private IEnumerator ScrollToBottomNextFrame()
@@ -925,5 +1118,37 @@ public class AITutorPanelUI : MonoBehaviour
         GameObject eventSystemObject = new GameObject("EventSystem");
         eventSystemObject.AddComponent<EventSystem>();
         eventSystemObject.AddComponent<StandaloneInputModule>();
+    }
+
+    private enum VoiceReleaseAction
+    {
+        Send,
+        Cancel,
+        ConvertToText
+    }
+}
+
+public sealed class AITutorHoldToTalkGesture : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+{
+    public Action<Vector2> PointerPressed;
+    public Action<Vector2> PointerDragged;
+    public Action<Vector2> PointerReleased;
+
+    private Vector2 pressPosition;
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        pressPosition = eventData.position;
+        PointerPressed?.Invoke(eventData.position);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        PointerDragged?.Invoke(eventData.position - pressPosition);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        PointerReleased?.Invoke(eventData.position - pressPosition);
     }
 }
