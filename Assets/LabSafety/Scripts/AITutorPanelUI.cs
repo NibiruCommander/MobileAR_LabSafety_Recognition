@@ -54,8 +54,6 @@ public class AITutorPanelUI : MonoBehaviour
     private bool voicePressActive;
     private VoiceReleaseAction voiceReleaseAction;
     private Vector2 voicePressStartPosition;
-    private Vector2 voiceLastPointerPosition;
-    private int voicePressStartedFrame;
     private float recordingStartedAt;
     private Coroutine activeTutorRequest;
     private Coroutine activeSpeechRequest;
@@ -88,7 +86,7 @@ public class AITutorPanelUI : MonoBehaviour
     private void Update()
     {
         ApplySafeArea();
-        RecoverLostVoiceRelease();
+        UpdateVoiceRecordingTimer();
     }
 
     public void Show(RecognitionManager manager)
@@ -329,8 +327,8 @@ public class AITutorPanelUI : MonoBehaviour
         voiceGestureHint = LabSafetyUIFactory.Panel(phoneFrame, "AITutorVoiceGestureHint", new Vector2(0.12f, 0.18f), new Vector2(0.88f, 0.285f), new Color(0.04f, 0.08f, 0.14f, 0.90f));
         cancelGestureLabel = LabSafetyUIFactory.Text(voiceGestureHint.transform, "CancelVoiceHint", 13, new Vector2(0.04f, 0.12f), new Vector2(0.48f, 0.88f), TextAlignmentOptions.Center, Color.white);
         convertGestureLabel = LabSafetyUIFactory.Text(voiceGestureHint.transform, "ConvertVoiceHint", 13, new Vector2(0.52f, 0.12f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.Center, Color.white);
-        cancelGestureLabel.text = LocalizationManager.IsChinese ? "← 松开取消" : "← Release to cancel";
-        convertGestureLabel.text = LocalizationManager.IsChinese ? "松开转文字 →" : "Convert to text →";
+        cancelGestureLabel.text = LocalizationManager.IsChinese ? "← 左上滑取消" : "← Slide up-left to cancel";
+        convertGestureLabel.text = LocalizationManager.IsChinese ? "右上滑转文字 →" : "Slide up-right to convert →";
         CanvasGroup hintGroup = voiceGestureHint.AddComponent<CanvasGroup>();
         hintGroup.interactable = false;
         hintGroup.blocksRaycasts = false;
@@ -540,7 +538,7 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void HandleVoicePressStarted(Vector2 screenPosition)
     {
-        if (!voiceComposerMode)
+        if (!voiceComposerMode || voicePressActive || isRecording)
         {
             return;
         }
@@ -548,8 +546,6 @@ public class AITutorPanelUI : MonoBehaviour
         CancelActiveRequests();
         voicePressActive = true;
         voicePressStartPosition = screenPosition;
-        voiceLastPointerPosition = screenPosition;
-        voicePressStartedFrame = Time.frameCount;
         voiceReleaseAction = VoiceReleaseAction.Send;
         if (voiceGestureHint != null) voiceGestureHint.SetActive(true);
         UpdateVoiceGesturePresentation();
@@ -563,8 +559,7 @@ public class AITutorPanelUI : MonoBehaviour
             return;
         }
 
-        voiceLastPointerPosition = voicePressStartPosition + delta;
-        voiceReleaseAction = delta.y < 72f
+        voiceReleaseAction = delta.y < 48f
             ? VoiceReleaseAction.Send
             : delta.x < 0f ? VoiceReleaseAction.Cancel : VoiceReleaseAction.ConvertToText;
         UpdateVoiceGesturePresentation();
@@ -594,34 +589,6 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         StopVoiceRecording(voiceReleaseAction == VoiceReleaseAction.Send);
-    }
-
-    private void RecoverLostVoiceRelease()
-    {
-        if (!voicePressActive || Time.frameCount <= voicePressStartedFrame + 1)
-        {
-            return;
-        }
-
-        bool pointerStillHeld;
-        Vector2 pointerPosition = voiceLastPointerPosition;
-        if (Input.touchCount > 0)
-        {
-            Touch touch = Input.GetTouch(0);
-            pointerStillHeld = touch.phase != TouchPhase.Ended && touch.phase != TouchPhase.Canceled;
-            pointerPosition = touch.position;
-        }
-        else
-        {
-            pointerStillHeld = Input.GetMouseButton(0);
-            pointerPosition = Input.mousePosition;
-        }
-
-        voiceLastPointerPosition = pointerPosition;
-        if (!pointerStillHeld)
-        {
-            HandleVoicePressReleased(pointerPosition - voicePressStartPosition);
-        }
     }
 
     private void HandleVoiceGestureCancelled()
@@ -676,6 +643,11 @@ public class AITutorPanelUI : MonoBehaviour
 
     private void BeginMicrophoneRecording()
     {
+        if (isRecording || (!string.IsNullOrEmpty(recordingDevice) && Microphone.IsRecording(recordingDevice)))
+        {
+            return;
+        }
+
         if (Microphone.devices == null || Microphone.devices.Length == 0)
         {
             AddBubble(LocalizationManager.IsChinese ? "系统" : "System", LocalizationManager.IsChinese ? "未找到可用麦克风。" : "No microphone is available.", false);
@@ -807,6 +779,19 @@ public class AITutorPanelUI : MonoBehaviour
         {
             convertGestureLabel.color = voiceReleaseAction == VoiceReleaseAction.ConvertToText ? TutorGold : Color.white;
         }
+    }
+
+    private void UpdateVoiceRecordingTimer()
+    {
+        if (!voicePressActive || !isRecording || voiceHoldLabel == null || voiceReleaseAction != VoiceReleaseAction.Send)
+        {
+            return;
+        }
+
+        float seconds = Mathf.Max(0f, Time.unscaledTime - recordingStartedAt);
+        voiceHoldLabel.text = LocalizationManager.IsChinese
+            ? $"正在录音 {seconds:0.0}s · 松开发送"
+            : $"Recording {seconds:0.0}s · Release to send";
     }
 
     private void ResetVoiceHoldPresentation()
@@ -1280,14 +1265,6 @@ public sealed class AITutorHoldToTalkGesture : MonoBehaviour, IPointerDownHandle
 
     private Vector2 pressPosition;
     private bool pressed;
-
-    private void Update()
-    {
-        if (pressed && Input.GetMouseButtonUp(0))
-        {
-            ReleaseAt(Input.mousePosition);
-        }
-    }
 
     private void OnDisable()
     {
