@@ -125,9 +125,15 @@ def _transcribe_file(path: str, language: str | None) -> tuple[str, str, float]:
         segments, info = model.transcribe(
             path,
             language=normalized_language,
-            beam_size=3,
-            vad_filter=False,
+            beam_size=1,
+            best_of=1,
+            temperature=0.0,
+            vad_filter=True,
+            vad_parameters={"min_silence_duration_ms": 300},
             condition_on_previous_text=False,
+            without_timestamps=True,
+            max_new_tokens=64,
+            hallucination_silence_threshold=1.0,
             initial_prompt=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
             hotwords=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
         )

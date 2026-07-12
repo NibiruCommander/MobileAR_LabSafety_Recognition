@@ -696,10 +696,23 @@ public class AITutorPanelUI : MonoBehaviour
             return;
         }
 
-        byte[] wavBytes = EncodeWav(recordingClip, position);
-        Debug.Log($"AI tutor voice captured: seconds={recordedSeconds:0.00}, samples={position}, wavBytes={wavBytes.Length}, autoSend={autoSend}");
+        byte[] wavBytes = EncodeWav(recordingClip, position, out float rmsLevel, out float peakLevel);
+        Debug.Log($"AI tutor voice captured: seconds={recordedSeconds:0.00}, samples={position}, wavBytes={wavBytes.Length}, rms={rmsLevel:0.000000}, peak={peakLevel:0.000000}, autoSend={autoSend}");
+#if UNITY_EDITOR
+        string debugRecordingPath = Path.Combine(Application.temporaryCachePath, "AITutorLastRecording.wav");
+        File.WriteAllBytes(debugRecordingPath, wavBytes);
+        Debug.Log("AI tutor debug recording saved: " + debugRecordingPath);
+#endif
         recordingClip = null;
         recordingDevice = null;
+        if (rmsLevel < 0.0008f || peakLevel < 0.005f)
+        {
+            AddBubble(string.Empty, LocalizationManager.IsChinese
+                ? "麦克风已开启，但录到的声音音量过低。请检查 macOS 的输入音量，并确认 Unity 已获准使用麦克风。"
+                : "The microphone is active, but the recorded level is too low. Check the system input level and Unity microphone permission.", false);
+            return;
+        }
+
         if (activeSpeechRequest != null)
         {
             StopCoroutine(activeSpeechRequest);
@@ -1138,11 +1151,21 @@ public class AITutorPanelUI : MonoBehaviour
         }
     }
 
-    private static byte[] EncodeWav(AudioClip clip, int sampleCount)
+    private static byte[] EncodeWav(AudioClip clip, int sampleCount, out float rmsLevel, out float peakLevel)
     {
         int channels = clip.channels;
         float[] samples = new float[sampleCount * channels];
         clip.GetData(samples, 0);
+        double squareSum = 0d;
+        float peak = 0f;
+        for (int i = 0; i < samples.Length; i++)
+        {
+            float absolute = Mathf.Abs(samples[i]);
+            peak = Mathf.Max(peak, absolute);
+            squareSum += samples[i] * samples[i];
+        }
+        rmsLevel = samples.Length > 0 ? Mathf.Sqrt((float)(squareSum / samples.Length)) : 0f;
+        peakLevel = peak;
 
         using (MemoryStream stream = new MemoryStream())
         using (BinaryWriter writer = new BinaryWriter(stream))
