@@ -32,6 +32,7 @@ public class AITutorPanelUI : MonoBehaviour
     private TMP_Text deviceLabel;
     private TMP_Text sendLabel;
     private TMP_Text voiceLabel;
+    private TMP_Text inputPlaceholder;
     private Button voiceButton;
     private readonly List<Image> voiceIconParts = new List<Image>();
     private Sprite birdSprite;
@@ -41,6 +42,7 @@ public class AITutorPanelUI : MonoBehaviour
     private bool isWaiting;
     private bool isRecording;
     private AudioClip recordingClip;
+    private string recordingDevice;
     private Rect lastSafeArea;
 
     public static AITutorPanelUI CreateDefault()
@@ -282,10 +284,10 @@ public class AITutorPanelUI : MonoBehaviour
 
         TMP_Text inputText = LabSafetyUIFactory.Text(inputRoot.transform, "Text", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
         inputText.overflowMode = TextOverflowModes.ScrollRect;
-        TMP_Text placeholder = LabSafetyUIFactory.Text(inputRoot.transform, "Placeholder", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
-        placeholder.text = LocalizationManager.IsChinese ? "向导师提问..." : "Ask the tutor...";
+        inputPlaceholder = LabSafetyUIFactory.Text(inputRoot.transform, "Placeholder", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        inputPlaceholder.text = LocalizationManager.IsChinese ? "向导师提问..." : "Ask the tutor...";
         inputField.textComponent = inputText;
-        inputField.placeholder = placeholder;
+        inputField.placeholder = inputPlaceholder;
 
         sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), TutorGold, LabSafetyUIFactory.TextDark);
         sendLabel = sendButton.GetComponentInChildren<TMP_Text>();
@@ -482,27 +484,38 @@ public class AITutorPanelUI : MonoBehaviour
             return;
         }
 
-        recordingClip = Microphone.Start(null, false, MaxRecordingSeconds, RecordingFrequency);
+        recordingDevice = Microphone.devices[0];
+        recordingClip = Microphone.Start(recordingDevice, false, MaxRecordingSeconds, RecordingFrequency);
+        if (recordingClip == null)
+        {
+            AddBubble(string.Empty, LocalizationManager.IsChinese ? "麦克风启动失败，请检查 Unity 或系统麦克风权限。" : "The microphone could not start. Check Unity and system microphone permissions.", false);
+            recordingDevice = null;
+            return;
+        }
+
         isRecording = true;
         SetVoiceRecordingVisual(true);
+        Debug.Log("AI tutor recording with microphone: " + recordingDevice);
     }
 
     private void StopVoiceRecording()
     {
-        int position = Microphone.GetPosition(null);
-        Microphone.End(null);
+        int position = Microphone.GetPosition(recordingDevice);
+        Microphone.End(recordingDevice);
         isRecording = false;
         SetVoiceRecordingVisual(false);
 
-        if (recordingClip == null || position <= 0)
+        if (recordingClip == null || position < RecordingFrequency / 2)
         {
-            AddBubble(LocalizationManager.IsChinese ? "系统" : "System", LocalizationManager.IsChinese ? "没有录到语音。" : "No voice was recorded.", false);
+            AddBubble(string.Empty, LocalizationManager.IsChinese ? "录音时间太短。请点一次开始，说完后再点一次结束。" : "The recording was too short. Tap once to start and again after speaking.", false);
             recordingClip = null;
+            recordingDevice = null;
             return;
         }
 
         byte[] wavBytes = EncodeWav(recordingClip, position);
         recordingClip = null;
+        recordingDevice = null;
         StartCoroutine(TranscribeAndSend(wavBytes));
     }
 
@@ -539,8 +552,9 @@ public class AITutorPanelUI : MonoBehaviour
             return;
         }
 
-        Microphone.End(null);
+        Microphone.End(recordingDevice);
         recordingClip = null;
+        recordingDevice = null;
         isRecording = false;
         SetVoiceRecordingVisual(false);
     }
@@ -719,6 +733,13 @@ public class AITutorPanelUI : MonoBehaviour
         if (voiceLabel != null)
         {
             voiceLabel.text = string.Empty;
+        }
+
+        if (inputPlaceholder != null)
+        {
+            inputPlaceholder.text = active
+                ? (LocalizationManager.IsChinese ? "正在录音，再点一次结束" : "Recording... tap again to stop")
+                : (LocalizationManager.IsChinese ? "向导师提问..." : "Ask the tutor...");
         }
 
         SetVoiceIconColor(active ? LabSafetyUIFactory.TextDark : TutorGold);

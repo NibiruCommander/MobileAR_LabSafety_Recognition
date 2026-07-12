@@ -105,7 +105,7 @@ def _transcribe_file(path: str, language: str | None) -> tuple[str, str, float]:
         path,
         language=normalized_language,
         beam_size=5,
-        vad_filter=True,
+        vad_filter=False,
         condition_on_previous_text=False,
         initial_prompt=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
         hotwords=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,

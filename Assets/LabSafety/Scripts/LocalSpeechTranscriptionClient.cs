@@ -106,6 +106,18 @@ public sealed class LocalSpeechTranscriptionClient : MonoBehaviour
             }
         }
 
+        if (request.responseCode == 422)
+        {
+            return LocalizationManager.IsChinese
+                ? "没有识别到清晰语音。请点一次麦克风开始，说完后再点一次结束，并确认系统输入音量正常。"
+                : "No clear speech was detected. Tap once to start, tap again after speaking, and check the system input level.";
+        }
+
+        if (request.responseCode >= 400 && request.responseCode < 500)
+        {
+            return LocalizationManager.IsChinese ? "语音识别请求未完成：" + detail : "The speech request could not be completed: " + detail;
+        }
+
         return LocalizationManager.IsChinese
             ? $"无法连接本地语音服务（{CurrentApiUrl}）：{detail}。请先在 Mac 运行 Backend/start_local.sh。"
             : $"Could not reach the local speech service ({CurrentApiUrl}): {detail}. Start Backend/start_local.sh on the Mac.";
