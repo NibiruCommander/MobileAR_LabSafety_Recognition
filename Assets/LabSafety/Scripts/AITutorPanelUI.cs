@@ -35,7 +35,7 @@ public class AITutorPanelUI : MonoBehaviour
     private readonly List<Image> voiceIconParts = new List<Image>();
     private Sprite birdSprite;
     private Sprite launcherSprite;
-    private float bubbleMaxWidth = 250f;
+    private float bubbleMaxWidth = 300f;
     private bool hasIntroMessage;
     private bool isWaiting;
     private bool isRecording;
@@ -232,14 +232,17 @@ public class AITutorPanelUI : MonoBehaviour
         scrollRect = viewportObject.AddComponent<ScrollRect>();
         scrollRect.horizontal = false;
         scrollRect.movementType = ScrollRect.MovementType.Clamped;
+        scrollRect.inertia = true;
+        scrollRect.decelerationRate = 0.24f;
+        scrollRect.scrollSensitivity = 72f;
         scrollRect.viewport = viewportObject.GetComponent<RectTransform>();
 
         messageContent = CreateRect("AITutorMessageContent", viewportObject.transform);
         messageContent.anchorMin = new Vector2(0f, 1f);
         messageContent.anchorMax = new Vector2(1f, 1f);
         messageContent.pivot = new Vector2(0.5f, 1f);
-        messageContent.offsetMin = new Vector2(12f, 0f);
-        messageContent.offsetMax = new Vector2(-12f, 0f);
+        messageContent.offsetMin = new Vector2(6f, 0f);
+        messageContent.offsetMax = new Vector2(-6f, 0f);
         scrollRect.content = messageContent;
 
         VerticalLayoutGroup layout = messageContent.gameObject.AddComponent<VerticalLayoutGroup>();
@@ -530,22 +533,18 @@ public class AITutorPanelUI : MonoBehaviour
         LabSafetyUIFactory.AddSoftShadow(bubble, new Vector2(0f, -2f), 0.11f);
 
         VerticalLayoutGroup bubbleLayout = bubble.AddComponent<VerticalLayoutGroup>();
-        bubbleLayout.padding = new RectOffset(18, 18, 14, 16);
-        bubbleLayout.spacing = 5;
+        bubbleLayout.padding = new RectOffset(12, 12, 9, 11);
+        bubbleLayout.spacing = 0;
         bubbleLayout.childControlWidth = true;
         bubbleLayout.childControlHeight = true;
         bubbleLayout.childForceExpandWidth = true;
         bubbleLayout.childForceExpandHeight = false;
 
         LayoutElement layoutElement = bubble.AddComponent<LayoutElement>();
-        layoutElement.preferredWidth = Mathf.Min(bubbleMaxWidth, EstimateBubbleWidth(speaker, message));
-        layoutElement.minWidth = 132f;
+        layoutElement.preferredWidth = bubbleMaxWidth;
+        layoutElement.minWidth = bubbleMaxWidth;
         layoutElement.flexibleWidth = 0f;
         layoutElement.preferredHeight = -1f;
-        layoutElement.flexibleWidth = 0f;
-
-        TMP_Text speakerText = CreateBubbleText(bubble.transform, "Speaker", speaker, 12, new Color(0.06f, 0.20f, 0.36f, 1f), FontStyles.Bold);
-        speakerText.enableWordWrapping = false;
 
         TMP_Text body = CreateBubbleText(bubble.transform, "Message", message, 14, new Color(0.08f, 0.12f, 0.18f, 1f), FontStyles.Normal);
         body.name = mine ? "UserMessage" : "TutorMessage";
@@ -569,21 +568,8 @@ public class AITutorPanelUI : MonoBehaviour
         tmp.raycastTarget = false;
 
         LayoutElement layout = textObject.AddComponent<LayoutElement>();
-        layout.preferredWidth = Mathf.Max(96f, bubbleMaxWidth - 36f);
+        layout.preferredWidth = Mathf.Max(96f, bubbleMaxWidth - 24f);
         return tmp;
-    }
-
-    private float EstimateBubbleWidth(string speaker, string message)
-    {
-        int longestLine = 0;
-        string combined = (speaker ?? string.Empty) + "\n" + (message ?? string.Empty);
-        string[] lines = combined.Split('\n');
-        for (int i = 0; i < lines.Length; i++)
-        {
-            longestLine = Mathf.Max(longestLine, lines[i] != null ? lines[i].Length : 0);
-        }
-
-        return Mathf.Clamp(longestLine * 8.5f + 72f, 152f, bubbleMaxWidth);
     }
 
     private void ReplaceLastTutorPlaceholder(string answer)
@@ -683,7 +669,7 @@ public class AITutorPanelUI : MonoBehaviour
 
         float frameWidth = Screen.width * Mathf.Max(0.1f, phoneFrame.anchorMax.x - phoneFrame.anchorMin.x);
         float scaleFactor = GetComponentInParent<Canvas>() != null ? GetComponentInParent<Canvas>().scaleFactor : 1f;
-        bubbleMaxWidth = Mathf.Clamp((frameWidth / Mathf.Max(0.1f, scaleFactor)) * 0.72f, 220f, landscape ? 360f : 300f);
+        bubbleMaxWidth = Mathf.Clamp((frameWidth / Mathf.Max(0.1f, scaleFactor)) * 0.90f, 260f, landscape ? 440f : 340f);
 
         if (launcherRoot != null)
         {
