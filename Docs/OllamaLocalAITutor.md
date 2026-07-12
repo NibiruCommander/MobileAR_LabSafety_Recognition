@@ -57,3 +57,14 @@ python3 LabSafetyContent/tools/build_content_indexes.py
 ```
 
 Camera snapshot/image upload can be added to the same provider later. Speech transcription is not supplied by MiniCPM-V 4.6 and remains a separate ASR/FastAPI concern. Automatic web fallback is also not enabled: a production backend must perform the search, apply source and safety policy, and return explicit `network` citations rather than letting the model pretend it searched the web.
+
+## Local speech recognition
+
+The microphone now sends recorded WAV audio to a local FastAPI service backed by `faster-whisper`; no OpenAI key is required.
+
+```bash
+PYTHON_BIN=/path/to/python3.12 Backend/setup_local.sh
+Backend/start_local.sh
+```
+
+Unity Editor uses `http://127.0.0.1:8000/api/transcribe`. The iPhone uses the hotspot address configured in `Assets/LabSafety/Data/Resources/AITutor/SpeechConfig.json`. Keep the backend process running while testing voice input.

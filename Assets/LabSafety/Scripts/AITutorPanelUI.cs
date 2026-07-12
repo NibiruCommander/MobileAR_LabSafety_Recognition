@@ -11,6 +11,7 @@ public class AITutorPanelUI : MonoBehaviour
 {
     private const int MaxRecordingSeconds = 30;
     private const int RecordingFrequency = 16000;
+    private static Sprite messageBubbleSprite;
     private static readonly Color TutorGold = new Color(0.86f, 0.66f, 0.23f, 1f);
     private static readonly Color GlassPanel = new Color(0.05f, 0.09f, 0.15f, 0.66f);
     private static readonly Color GlassRow = new Color(1f, 1f, 1f, 0.14f);
@@ -18,7 +19,7 @@ public class AITutorPanelUI : MonoBehaviour
     public RecognitionManager recognitionManager;
     public SafetyContentManager safetyContentManager;
     public AITutorIntegrationAdapter adapter;
-    public OpenAIChatClient openAIClient;
+    public LocalSpeechTranscriptionClient speechClient;
     public GameObject panelRoot;
     public GameObject launcherRoot;
     public TMP_InputField inputField;
@@ -74,7 +75,7 @@ public class AITutorPanelUI : MonoBehaviour
     {
         recognitionManager = manager != null ? manager : recognitionManager;
         safetyContentManager = safetyContentManager != null ? safetyContentManager : FindObjectOfType<SafetyContentManager>();
-        openAIClient = openAIClient != null ? openAIClient : OpenAIChatClient.EnsureInstance();
+        speechClient = speechClient != null ? speechClient : LocalSpeechTranscriptionClient.EnsureInstance();
         adapter = adapter != null ? adapter : AITutorIntegrationAdapter.EnsureInstance();
 
         if (panelRoot == null)
@@ -225,12 +226,13 @@ public class AITutorPanelUI : MonoBehaviour
         Image viewportImage = viewportObject.GetComponent<Image>();
         if (viewportImage != null)
         {
-            viewportImage.raycastTarget = false;
+            viewportImage.raycastTarget = true;
         }
         viewportObject.AddComponent<RectMask2D>();
 
         scrollRect = viewportObject.AddComponent<ScrollRect>();
         scrollRect.horizontal = false;
+        scrollRect.vertical = true;
         scrollRect.movementType = ScrollRect.MovementType.Clamped;
         scrollRect.inertia = true;
         scrollRect.decelerationRate = 0.24f;
@@ -506,13 +508,13 @@ public class AITutorPanelUI : MonoBehaviour
 
     private IEnumerator TranscribeAndSend(byte[] wavBytes)
     {
-        openAIClient = openAIClient != null ? openAIClient : OpenAIChatClient.EnsureInstance();
+        speechClient = speechClient != null ? speechClient : LocalSpeechTranscriptionClient.EnsureInstance();
         SetWaiting(true);
         SetVoiceRecordingVisual(true);
 
         string transcript = string.Empty;
         string error = string.Empty;
-        yield return openAIClient.TranscribeAudio(
+        yield return speechClient.TranscribeAudio(
             wavBytes,
             value => transcript = value,
             value => error = value);
@@ -556,6 +558,14 @@ public class AITutorPanelUI : MonoBehaviour
         rowLayout.childForceExpandHeight = false;
 
         GameObject bubble = LabSafetyUIFactory.Panel(row.transform, "Bubble", Vector2.zero, Vector2.zero, mine ? new Color(0.82f, 0.90f, 0.98f, 0.95f) : new Color(0.92f, 0.96f, 1f, 0.95f));
+        Image bubbleImage = bubble.GetComponent<Image>();
+        if (bubbleImage != null)
+        {
+            messageBubbleSprite = messageBubbleSprite != null ? messageBubbleSprite : CreateRoundedSprite(256, 24, 4);
+            bubbleImage.sprite = messageBubbleSprite;
+            bubbleImage.type = Image.Type.Sliced;
+            bubbleImage.raycastTarget = false;
+        }
         RectTransform bubbleRect = bubble.GetComponent<RectTransform>();
         bubbleRect.anchorMin = new Vector2(0f, 1f);
         bubbleRect.anchorMax = new Vector2(0f, 1f);
@@ -614,8 +624,38 @@ public class AITutorPanelUI : MonoBehaviour
     {
         const float horizontalPadding = 24f;
         float availableTextWidth = Mathf.Max(30f, bubbleMaxWidth - horizontalPadding);
-        Vector2 preferred = text.GetPreferredValues(message ?? string.Empty, availableTextWidth, 0f);
-        return Mathf.Clamp(preferred.x + horizontalPadding + 2f, 54f, bubbleMaxWidth);
+        string value = message ?? string.Empty;
+        float measuredWidth = 0f;
+        string[] lines = value.Split('\n');
+        foreach (string line in lines)
+        {
+            measuredWidth = Mathf.Max(measuredWidth, text.GetPreferredValues(line).x);
+            measuredWidth = Mathf.Max(measuredWidth, EstimateLineWidth(line, text.fontSize));
+        }
+
+        return Mathf.Clamp(Mathf.Min(measuredWidth, availableTextWidth) + horizontalPadding, 68f, bubbleMaxWidth);
+    }
+
+    private static float EstimateLineWidth(string line, float fontSize)
+    {
+        float width = 0f;
+        foreach (char character in line ?? string.Empty)
+        {
+            if (char.IsWhiteSpace(character))
+            {
+                width += fontSize * 0.34f;
+            }
+            else if (character > 255)
+            {
+                width += fontSize;
+            }
+            else
+            {
+                width += fontSize * 0.58f;
+            }
+        }
+
+        return width;
     }
 
     private void ReplaceLastTutorPlaceholder(string answer)

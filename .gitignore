@@ -34,6 +34,12 @@ Assets/LabSafety/Data/Resources/AITutor/OllamaConfig.local.json
 Assets/LabSafety/Data/Resources/AITutor/OllamaConfig.local.json.meta
 ollama_config.local.json
 
+# Local FastAPI / speech runtime
+Backend/.venv/
+Backend/models/
+Backend/__pycache__/
+Backend/app/__pycache__/
+
 # Unity generated solution metadata
 ExportedObj/
 *.pidb.meta
