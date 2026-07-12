@@ -53,6 +53,10 @@ public class AITutorPanelUI : MonoBehaviour
     private bool voiceComposerMode;
     private bool voicePressActive;
     private VoiceReleaseAction voiceReleaseAction;
+    private Vector2 voicePressStartPosition;
+    private Vector2 voiceLastPointerPosition;
+    private int voicePressStartedFrame;
+    private float recordingStartedAt;
     private Coroutine activeTutorRequest;
     private Coroutine activeSpeechRequest;
     private int tutorRequestVersion;
@@ -84,6 +88,7 @@ public class AITutorPanelUI : MonoBehaviour
     private void Update()
     {
         ApplySafeArea();
+        RecoverLostVoiceRelease();
     }
 
     public void Show(RecognitionManager manager)
@@ -107,6 +112,7 @@ public class AITutorPanelUI : MonoBehaviour
         panelRoot.transform.SetAsLastSibling();
         ApplySafeArea(true);
         RefreshDeviceLabel();
+        SetVoiceComposerMode(true);
 
         if (!hasIntroMessage || (messageContent != null && messageContent.childCount == 0))
         {
@@ -124,7 +130,7 @@ public class AITutorPanelUI : MonoBehaviour
     {
         StopRecordingIfNeeded();
         CancelActiveRequests();
-        SetVoiceComposerMode(false);
+        SetVoiceComposerMode(true);
 
         if (panelRoot != null)
         {
@@ -375,16 +381,16 @@ public class AITutorPanelUI : MonoBehaviour
     private void BuildKeyboardIcon(Transform parent)
     {
         keyboardIconParts.Clear();
-        AddKeyboardIconPart(parent, "KeyboardFrame", new Vector2(0.28f, 0.30f), new Vector2(0.72f, 0.68f));
         for (int row = 0; row < 2; row++)
         {
             for (int column = 0; column < 3; column++)
             {
-                float x = 0.33f + column * 0.13f;
-                float y = 0.36f + row * 0.15f;
-                AddKeyboardIconPart(parent, $"KeyboardKey{row}{column}", new Vector2(x, y), new Vector2(x + 0.07f, y + 0.07f));
+                float x = 0.31f + column * 0.14f;
+                float y = 0.43f + row * 0.14f;
+                AddKeyboardIconPart(parent, $"KeyboardKey{row}{column}", new Vector2(x, y), new Vector2(x + 0.09f, y + 0.08f));
             }
         }
+        AddKeyboardIconPart(parent, "KeyboardSpace", new Vector2(0.36f, 0.30f), new Vector2(0.64f, 0.37f));
     }
 
     private void AddKeyboardIconPart(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax)
@@ -541,6 +547,9 @@ public class AITutorPanelUI : MonoBehaviour
 
         CancelActiveRequests();
         voicePressActive = true;
+        voicePressStartPosition = screenPosition;
+        voiceLastPointerPosition = screenPosition;
+        voicePressStartedFrame = Time.frameCount;
         voiceReleaseAction = VoiceReleaseAction.Send;
         if (voiceGestureHint != null) voiceGestureHint.SetActive(true);
         UpdateVoiceGesturePresentation();
@@ -554,6 +563,7 @@ public class AITutorPanelUI : MonoBehaviour
             return;
         }
 
+        voiceLastPointerPosition = voicePressStartPosition + delta;
         voiceReleaseAction = delta.y < 72f
             ? VoiceReleaseAction.Send
             : delta.x < 0f ? VoiceReleaseAction.Cancel : VoiceReleaseAction.ConvertToText;
@@ -584,6 +594,34 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         StopVoiceRecording(voiceReleaseAction == VoiceReleaseAction.Send);
+    }
+
+    private void RecoverLostVoiceRelease()
+    {
+        if (!voicePressActive || Time.frameCount <= voicePressStartedFrame + 1)
+        {
+            return;
+        }
+
+        bool pointerStillHeld;
+        Vector2 pointerPosition = voiceLastPointerPosition;
+        if (Input.touchCount > 0)
+        {
+            Touch touch = Input.GetTouch(0);
+            pointerStillHeld = touch.phase != TouchPhase.Ended && touch.phase != TouchPhase.Canceled;
+            pointerPosition = touch.position;
+        }
+        else
+        {
+            pointerStillHeld = Input.GetMouseButton(0);
+            pointerPosition = Input.mousePosition;
+        }
+
+        voiceLastPointerPosition = pointerPosition;
+        if (!pointerStillHeld)
+        {
+            HandleVoicePressReleased(pointerPosition - voicePressStartPosition);
+        }
     }
 
     private void HandleVoiceGestureCancelled()
@@ -644,7 +682,7 @@ public class AITutorPanelUI : MonoBehaviour
             return;
         }
 
-        recordingDevice = Microphone.devices[0];
+        recordingDevice = SelectRecordingDevice(Microphone.devices);
         recordingClip = Microphone.Start(recordingDevice, false, MaxRecordingSeconds, RecordingFrequency);
         if (recordingClip == null)
         {
@@ -654,6 +692,7 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         isRecording = true;
+        recordingStartedAt = Time.unscaledTime;
         SetVoiceRecordingVisual(true);
         Debug.Log("AI tutor recording with microphone: " + recordingDevice);
     }
@@ -661,13 +700,23 @@ public class AITutorPanelUI : MonoBehaviour
     private void StopVoiceRecording(bool autoSend)
     {
         int position = Microphone.GetPosition(recordingDevice);
+        float recordedSeconds = Time.unscaledTime - recordingStartedAt;
         Microphone.End(recordingDevice);
         isRecording = false;
         SetVoiceRecordingVisual(false);
+        ResetVoiceHoldPresentation();
 
-        if (recordingClip == null || position < RecordingFrequency / 2)
+        if (recordingClip == null || recordedSeconds < 0.45f)
         {
-            AddBubble(string.Empty, LocalizationManager.IsChinese ? "录音时间太短。请点一次开始，说完后再点一次结束。" : "The recording was too short. Tap once to start and again after speaking.", false);
+            AddBubble(string.Empty, LocalizationManager.IsChinese ? "录音时间太短，请按住说完后再松开。" : "The recording was too short. Hold the bar while speaking, then release.", false);
+            recordingClip = null;
+            recordingDevice = null;
+            return;
+        }
+
+        if (position <= 0)
+        {
+            AddBubble(string.Empty, LocalizationManager.IsChinese ? "麦克风没有产生有效采样，请检查系统输入设备或麦克风权限。" : "The microphone produced no samples. Check the system input device and microphone permission.", false);
             recordingClip = null;
             recordingDevice = null;
             return;
@@ -726,6 +775,16 @@ public class AITutorPanelUI : MonoBehaviour
         isRecording = false;
         SetVoiceRecordingVisual(false);
         ResetVoiceHoldPresentation();
+    }
+
+    private static string SelectRecordingDevice(string[] devices)
+    {
+        if (devices == null || devices.Length == 0) return null;
+        string preferred = Array.Find(devices, name => !string.IsNullOrWhiteSpace(name) &&
+            (name.IndexOf("MacBook", StringComparison.OrdinalIgnoreCase) >= 0 ||
+             name.IndexOf("Built-in", StringComparison.OrdinalIgnoreCase) >= 0 ||
+             name.IndexOf("内建", StringComparison.OrdinalIgnoreCase) >= 0));
+        return string.IsNullOrWhiteSpace(preferred) ? devices[0] : preferred;
     }
 
     private void UpdateVoiceGesturePresentation()
