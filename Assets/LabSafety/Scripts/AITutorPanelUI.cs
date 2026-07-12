@@ -58,6 +58,7 @@ public class AITutorPanelUI : MonoBehaviour
     private float recordingStartedAt;
     private Coroutine activeTutorRequest;
     private Coroutine activeSpeechRequest;
+    private Coroutine microphonePermissionRequest;
     private int tutorRequestVersion;
     private Rect lastSafeArea;
 
@@ -112,6 +113,7 @@ public class AITutorPanelUI : MonoBehaviour
         ApplySafeArea(true);
         RefreshDeviceLabel();
         SetVoiceComposerMode(true);
+        EnsureMicrophonePermission();
 
         if (!hasIntroMessage || (messageContent != null && messageContent.childCount == 0))
         {
@@ -616,23 +618,43 @@ public class AITutorPanelUI : MonoBehaviour
             return;
         }
 #endif
-#if UNITY_IOS && !UNITY_EDITOR
+#if (UNITY_IOS && !UNITY_EDITOR) || UNITY_EDITOR_OSX || (UNITY_STANDALONE_OSX && !UNITY_EDITOR)
         if (!Application.HasUserAuthorization(UserAuthorization.Microphone))
         {
-            StartCoroutine(RequestMicrophoneThenStart());
+            RequestMicrophonePermission();
             return;
         }
 #endif
         BeginMicrophoneRecording();
     }
 
-#if UNITY_IOS && !UNITY_EDITOR
-    private IEnumerator RequestMicrophoneThenStart()
+    private void EnsureMicrophonePermission()
     {
-        yield return Application.RequestUserAuthorization(UserAuthorization.Microphone);
+#if (UNITY_IOS && !UNITY_EDITOR) || UNITY_EDITOR_OSX || (UNITY_STANDALONE_OSX && !UNITY_EDITOR)
         if (!Application.HasUserAuthorization(UserAuthorization.Microphone))
         {
-            AddBubble(LocalizationManager.IsChinese ? "系统" : "System", LocalizationManager.IsChinese ? "没有麦克风权限，无法语音提问。" : "Microphone permission is required for voice questions.", false);
+            RequestMicrophonePermission();
+        }
+#endif
+    }
+
+    private void RequestMicrophonePermission()
+    {
+        if (microphonePermissionRequest == null)
+        {
+            microphonePermissionRequest = StartCoroutine(RequestMicrophonePermissionRoutine());
+        }
+    }
+
+    private IEnumerator RequestMicrophonePermissionRoutine()
+    {
+        yield return Application.RequestUserAuthorization(UserAuthorization.Microphone);
+        microphonePermissionRequest = null;
+        if (!Application.HasUserAuthorization(UserAuthorization.Microphone))
+        {
+            AddBubble(string.Empty, LocalizationManager.IsChinese
+                ? "Unity 尚未获得麦克风权限。请在系统设置 → 隐私与安全性 → 麦克风中允许 Unity，然后重新打开 Play。"
+                : "Unity does not have microphone permission. Allow Unity in System Settings > Privacy & Security > Microphone, then restart Play mode.", false);
             yield break;
         }
 
@@ -641,7 +663,6 @@ public class AITutorPanelUI : MonoBehaviour
             BeginMicrophoneRecording();
         }
     }
-#endif
 
     private void BeginMicrophoneRecording()
     {
