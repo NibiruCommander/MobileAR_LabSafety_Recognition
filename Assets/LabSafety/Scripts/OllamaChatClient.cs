@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using UnityEngine;
@@ -122,10 +123,8 @@ public sealed class OllamaChatClient : MonoBehaviour, IExternalAITutorProvider
             onComplete?.Invoke(new AiTutorResponse
             {
                 answer = answer.Trim(),
-                usedEquipmentIds = string.IsNullOrWhiteSpace(request.activeEquipmentId)
-                    ? Array.Empty<string>()
-                    : new[] { request.activeEquipmentId },
-                citations = Array.Empty<AiTutorCitation>(),
+                usedEquipmentIds = BuildUsedEquipmentIds(request),
+                citations = BuildCitations(request),
                 needsClarification = false,
                 safetyEscalation = false
             });
@@ -140,6 +139,8 @@ public sealed class OllamaChatClient : MonoBehaviour, IExternalAITutorProvider
         string scene = request.clientContext != null && !string.IsNullOrWhiteSpace(request.clientContext.scene)
             ? request.clientContext.scene
             : "ARExperience";
+        string retrievedContext = BuildRetrievedContext(request.retrievedChunks);
+        bool hasRetrievedContext = request.retrievedChunks != null && request.retrievedChunks.Length > 0;
 
         string systemPrompt = LocalizationManager.IsChinese
             ? "你是 HKUST(GZ) 实验室安全 AI 导师。使用简洁、明确的中文回答，并把学生安全放在首位。"
@@ -149,7 +150,11 @@ public sealed class OllamaChatClient : MonoBehaviour, IExternalAITutorProvider
               + "\n设备操作资料：" + SafeContext(request.activeEquipmentOperation)
               + "\n设备注意事项：" + SafeContext(request.activeEquipmentPrecautions)
               + "\n设备应急资料：" + SafeContext(request.activeEquipmentEmergency)
-              + "\n规则：优先依据以上项目资料回答；没有资料时只提供通用安全建议。不要编造学校制度、准入权限、设备参数、设施位置或真实路线。不确定时明确说明需要正式资料或现场人员确认。"
+              + "\n运行时检索资料：\n" + retrievedContext
+              + (hasRetrievedContext
+                  ? "\n规则：回答当前或明确点名设备的问题时，必须以运行时检索资料为主要依据。可以比较检索资料中出现的设备，但不得扩展到未检索设备。"
+                  : "\n规则：当前没有命中设备资料，只能回答实验室通用安全常识；不得声称已经查询本地文件或网络。")
+              + "\n如果检索资料不能回答问题，请明确说“本地实验室资料中暂未找到”，不要自行假装联网。不要编造学校制度、准入权限、设备参数、设施位置或真实路线。"
             : "You are the HKUST(GZ) laboratory safety AI tutor. Give concise, practical, student-centered safety guidance."
               + "\nCurrent AR mode: " + scene
               + "\nCurrent equipment: " + equipmentName
@@ -157,7 +162,11 @@ public sealed class OllamaChatClient : MonoBehaviour, IExternalAITutorProvider
               + "\nOperation context: " + SafeContext(request.activeEquipmentOperation)
               + "\nPrecautions: " + SafeContext(request.activeEquipmentPrecautions)
               + "\nEmergency context: " + SafeContext(request.activeEquipmentEmergency)
-              + "\nRules: Prefer the supplied project context. Do not invent institutional policy, permissions, specifications, facility locations, or real routes. State clearly when formal data or staff confirmation is needed.";
+              + "\nRuntime retrieved material:\n" + retrievedContext
+              + (hasRetrievedContext
+                  ? "\nRules: Ground equipment answers in the runtime retrieved material. Compare only equipment present in that material."
+                  : "\nRules: No equipment material was retrieved, so provide general laboratory safety guidance only and do not claim to have searched files or the web.")
+              + "\nIf the material is insufficient, say that the local laboratory material does not contain the answer. Never pretend to have searched the internet. Do not invent institutional policy, permissions, specifications, facility locations, or real routes.";
 
         return new[]
         {
@@ -169,6 +178,70 @@ public sealed class OllamaChatClient : MonoBehaviour, IExternalAITutorProvider
     private static string SafeContext(string value)
     {
         return string.IsNullOrWhiteSpace(value) ? (LocalizationManager.IsChinese ? "暂无" : "Not available") : value.Trim();
+    }
+
+    private static string BuildRetrievedContext(AiTutorRetrievedChunk[] chunks)
+    {
+        if (chunks == null || chunks.Length == 0)
+        {
+            return LocalizationManager.IsChinese ? "未命中设备知识分块。" : "No equipment knowledge chunks were retrieved.";
+        }
+
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < chunks.Length; i++)
+        {
+            AiTutorRetrievedChunk chunk = chunks[i];
+            if (chunk == null) continue;
+            builder.Append("[").Append(chunk.equipmentName).Append(" · ").Append(chunk.section).Append("]\n");
+            builder.Append(chunk.text).Append("\n");
+        }
+
+        return builder.ToString().Trim();
+    }
+
+    private static string[] BuildUsedEquipmentIds(AiTutorRequest request)
+    {
+        HashSet<string> ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (request.retrievedChunks != null)
+        {
+            foreach (AiTutorRetrievedChunk chunk in request.retrievedChunks)
+            {
+                if (chunk != null && !string.IsNullOrWhiteSpace(chunk.equipmentId)) ids.Add(chunk.equipmentId);
+            }
+        }
+
+        if (ids.Count == 0 && !string.IsNullOrWhiteSpace(request.activeEquipmentId)) ids.Add(request.activeEquipmentId);
+        string[] result = new string[ids.Count];
+        ids.CopyTo(result);
+        return result;
+    }
+
+    private static AiTutorCitation[] BuildCitations(AiTutorRequest request)
+    {
+        List<AiTutorCitation> citations = new List<AiTutorCitation>();
+        HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (request.retrievedChunks == null) return citations.ToArray();
+
+        foreach (AiTutorRetrievedChunk chunk in request.retrievedChunks)
+        {
+            if (chunk == null || chunk.sourceDocuments == null) continue;
+            foreach (string source in chunk.sourceDocuments)
+            {
+                if (string.IsNullOrWhiteSpace(source)) continue;
+                string key = chunk.equipmentId + "|" + source + "|" + chunk.section;
+                if (!seen.Add(key)) continue;
+                citations.Add(new AiTutorCitation
+                {
+                    sourceType = "local",
+                    equipmentId = chunk.equipmentId,
+                    sourceDocument = source,
+                    page = 0,
+                    section = chunk.section
+                });
+            }
+        }
+
+        return citations.ToArray();
     }
 
     private string BuildNetworkError(string responseBody, UnityWebRequest webRequest)

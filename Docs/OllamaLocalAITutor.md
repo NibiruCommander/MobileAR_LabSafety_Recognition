@@ -48,4 +48,12 @@ The Mac IP can change when switching networks. `127.0.0.1` only works in the Uni
 
 Direct Ollama access has no application authentication and should only be used for the isolated prototype network. The production HKUST(GZ) deployment should expose FastAPI to Unity and keep Ollama behind FastAPI. FastAPI will own authentication, RAG/knowledge-base retrieval, moderation, audit logging, rate limits, and the stable response contract.
 
-MiniCPM-V 4.6 handles text and vision. The current Unity integration sends text plus recognized-equipment context. Camera snapshot/image upload can be added to the same provider later. Speech transcription is not supplied by MiniCPM-V 4.6 and remains a separate ASR/FastAPI concern.
+MiniCPM-V 4.6 handles text and vision. The Unity runtime loads the generated 84-chunk knowledge export from `Resources/AITutor/Lab001Knowledge.json`. Retrieval is restricted to the active recognized equipment plus equipment names explicitly mentioned in the question. With no active or named equipment, the tutor answers general laboratory-safety questions without claiming a local citation.
+
+The generated runtime export comes from `LabSafetyContent/rag/lab_001_main_lab_knowledge.jsonl`. Rebuild both indexes with:
+
+```bash
+python3 LabSafetyContent/tools/build_content_indexes.py
+```
+
+Camera snapshot/image upload can be added to the same provider later. Speech transcription is not supplied by MiniCPM-V 4.6 and remains a separate ASR/FastAPI concern. Automatic web fallback is also not enabled: a production backend must perform the search, apply source and safety policy, and return explicit `network` citations rather than letting the model pretend it searched the web.

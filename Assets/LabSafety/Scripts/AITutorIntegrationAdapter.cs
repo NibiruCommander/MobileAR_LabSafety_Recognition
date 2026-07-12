@@ -53,7 +53,9 @@ public class AITutorIntegrationAdapter : MonoBehaviour
         ResolveExternalProvider();
         if (externalProvider != null)
         {
-            yield return externalProvider.AskAsync(BuildRequest(activeEquipment, question, availableEquipments, scene), onComplete);
+            AiTutorRequest request = BuildRequest(activeEquipment, question, availableEquipments, scene);
+            LocalRagRetriever.EnrichRequest(request, availableEquipments);
+            yield return externalProvider.AskAsync(request, onComplete);
             yield break;
         }
 
@@ -110,6 +112,7 @@ public class AITutorIntegrationAdapter : MonoBehaviour
             language = LocalizationManager.IsChinese ? "zh-CN" : "en-US",
             mentionedEquipmentIds = Array.Empty<string>(),
             availableEquipmentIds = availableEquipments == null ? Array.Empty<string>() : availableEquipments.Where(item => item != null).Select(item => item.Id).ToArray(),
+            retrievedChunks = Array.Empty<AiTutorRetrievedChunk>(),
             clientContext = new AiTutorClientContext
             {
                 scene = string.IsNullOrWhiteSpace(scene) ? "ARExperience" : scene,

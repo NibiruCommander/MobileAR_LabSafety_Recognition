@@ -396,7 +396,20 @@ public class AiTutorRequest
     public string language;
     public string[] mentionedEquipmentIds;
     public string[] availableEquipmentIds;
+    public AiTutorRetrievedChunk[] retrievedChunks;
     public AiTutorClientContext clientContext;
+}
+
+[Serializable]
+public class AiTutorRetrievedChunk
+{
+    public string chunkId;
+    public string equipmentId;
+    public string equipmentName;
+    public string section;
+    public string text;
+    public string status;
+    public string[] sourceDocuments;
 }
 
 [Serializable]
@@ -439,6 +452,7 @@ public class AiTutorResponse
 [Serializable]
 public class AiTutorCitation
 {
+    public string sourceType;
     public string equipmentId;
     public string sourceDocument;
     public int page;

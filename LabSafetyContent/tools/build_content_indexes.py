@@ -434,6 +434,34 @@ def write_rag_outputs(
     )
 
 
+def write_unity_rag_export(
+    repo_root: Path,
+    lab_id: str,
+    records: list[dict[str, Any]],
+) -> None:
+    runtime_path = (
+        repo_root
+        / "Assets"
+        / "LabSafety"
+        / "Data"
+        / "Resources"
+        / "AITutor"
+        / "Lab001Knowledge.json"
+    )
+    write_text(
+        runtime_path,
+        json.dumps(
+            {
+                "labId": lab_id,
+                "chunks": records,
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        + "\n",
+    )
+
+
 def review_message(summary: EquipmentSummary) -> str:
     if summary.status == "source_incomplete":
         return "Source incomplete: request full SOP before formal use."
@@ -1302,6 +1330,19 @@ def validate_outputs(repo_root: Path, lab_id: str, records: list[dict[str, Any]]
     if manifest["chunkCount"] != loaded_count:
         raise ValueError("Manifest chunk count does not match JSONL.")
 
+    runtime_path = (
+        repo_root
+        / "Assets"
+        / "LabSafety"
+        / "Data"
+        / "Resources"
+        / "AITutor"
+        / "Lab001Knowledge.json"
+    )
+    runtime_data = read_json(runtime_path)
+    if runtime_data.get("labId") != lab_id or len(runtime_data.get("chunks", [])) != loaded_count:
+        raise ValueError("Unity runtime RAG export does not match the source JSONL.")
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build LabSafetyContent RAG and review indexes.")
@@ -1322,6 +1363,7 @@ def main() -> None:
     records, summaries = build_rag_records(equipment_root, lab_id)
     if not args.validate_only:
         write_rag_outputs(rag_dir, lab_id, records, summaries)
+        write_unity_rag_export(repo_root, lab_id, records)
         write_review_outputs(review_dir, lab_id, summaries)
         write_equipment_review_packets(review_dir, lab_id, equipment_root, summaries)
         write_admin_review_packets(repo_root, lab_id, equipment_root)

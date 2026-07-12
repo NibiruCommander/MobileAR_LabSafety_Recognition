@@ -384,11 +384,42 @@ public class AITutorPanelUI : MonoBehaviour
 
         StartCoroutine(adapter.AskAsync(equipment, question, available, mode, response =>
         {
-            ReplaceLastTutorPlaceholder(response != null && !string.IsNullOrWhiteSpace(response.answer)
-                ? response.answer
-                : (LocalizationManager.IsChinese ? "AI 服务暂时没有返回内容。" : "AI service returned no content."));
+            ReplaceLastTutorPlaceholder(FormatAnswerWithSources(response));
             SetWaiting(false);
         }));
+    }
+
+    private static string FormatAnswerWithSources(AiTutorResponse response)
+    {
+        string answer = response != null && !string.IsNullOrWhiteSpace(response.answer)
+            ? response.answer.Trim()
+            : (LocalizationManager.IsChinese ? "AI 服务暂时没有返回内容。" : "AI service returned no content.");
+
+        if (response == null || response.citations == null || response.citations.Length == 0)
+        {
+            return answer;
+        }
+
+        List<string> labels = new List<string>();
+        string sourceType = "local";
+        foreach (AiTutorCitation citation in response.citations)
+        {
+            if (citation == null || string.IsNullOrWhiteSpace(citation.sourceDocument)) continue;
+            sourceType = string.IsNullOrWhiteSpace(citation.sourceType) ? sourceType : citation.sourceType;
+            string label = Path.GetFileName(citation.sourceDocument.Trim());
+            if (!labels.Contains(label)) labels.Add(label);
+            if (labels.Count >= 2) break;
+        }
+
+        if (labels.Count == 0)
+        {
+            return answer;
+        }
+
+        string prefix = string.Equals(sourceType, "network", StringComparison.OrdinalIgnoreCase)
+            ? (LocalizationManager.IsChinese ? "来源：网络" : "Source: Web")
+            : (LocalizationManager.IsChinese ? "来源：实验室资料" : "Source: Lab material");
+        return answer + "\n\n" + prefix + " · " + string.Join("；", labels);
     }
 
     private void ToggleVoiceRecording()
@@ -540,14 +571,21 @@ public class AITutorPanelUI : MonoBehaviour
         bubbleLayout.childForceExpandWidth = true;
         bubbleLayout.childForceExpandHeight = false;
 
+        TMP_Text body = CreateBubbleText(bubble.transform, "Message", message, 14, new Color(0.08f, 0.12f, 0.18f, 1f), FontStyles.Normal);
+        body.name = mine ? "UserMessage" : "TutorMessage";
+
+        float bubbleWidth = CalculateBubbleWidth(body, message);
         LayoutElement layoutElement = bubble.AddComponent<LayoutElement>();
-        layoutElement.preferredWidth = bubbleMaxWidth;
-        layoutElement.minWidth = bubbleMaxWidth;
+        layoutElement.preferredWidth = bubbleWidth;
+        layoutElement.minWidth = bubbleWidth;
         layoutElement.flexibleWidth = 0f;
         layoutElement.preferredHeight = -1f;
 
-        TMP_Text body = CreateBubbleText(bubble.transform, "Message", message, 14, new Color(0.08f, 0.12f, 0.18f, 1f), FontStyles.Normal);
-        body.name = mine ? "UserMessage" : "TutorMessage";
+        LayoutElement bodyLayout = body.GetComponent<LayoutElement>();
+        if (bodyLayout != null)
+        {
+            bodyLayout.preferredWidth = Mathf.Max(30f, bubbleWidth - 24f);
+        }
 
         StartCoroutine(ScrollToBottomNextFrame());
     }
@@ -570,6 +608,14 @@ public class AITutorPanelUI : MonoBehaviour
         LayoutElement layout = textObject.AddComponent<LayoutElement>();
         layout.preferredWidth = Mathf.Max(96f, bubbleMaxWidth - 24f);
         return tmp;
+    }
+
+    private float CalculateBubbleWidth(TMP_Text text, string message)
+    {
+        const float horizontalPadding = 24f;
+        float availableTextWidth = Mathf.Max(30f, bubbleMaxWidth - horizontalPadding);
+        Vector2 preferred = text.GetPreferredValues(message ?? string.Empty, availableTextWidth, 0f);
+        return Mathf.Clamp(preferred.x + horizontalPadding + 2f, 54f, bubbleMaxWidth);
     }
 
     private void ReplaceLastTutorPlaceholder(string answer)
