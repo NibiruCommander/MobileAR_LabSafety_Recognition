@@ -575,6 +575,7 @@ public class AITutorPanelUI : MonoBehaviour
         HandleVoicePressDragged(delta);
         voicePressActive = false;
         if (voiceGestureHint != null) voiceGestureHint.SetActive(false);
+        Debug.Log($"AI tutor voice released: action={voiceReleaseAction}, delta={delta}");
 
         if (!isRecording)
         {
@@ -695,6 +696,7 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         byte[] wavBytes = EncodeWav(recordingClip, position);
+        Debug.Log($"AI tutor voice captured: seconds={recordedSeconds:0.00}, samples={position}, wavBytes={wavBytes.Length}, autoSend={autoSend}");
         recordingClip = null;
         recordingDevice = null;
         if (activeSpeechRequest != null)
@@ -712,6 +714,7 @@ public class AITutorPanelUI : MonoBehaviour
 
         string transcript = string.Empty;
         string error = string.Empty;
+        Debug.Log($"AI tutor transcription request started: wavBytes={wavBytes.Length}");
         yield return speechClient.TranscribeAudio(
             wavBytes,
             value => transcript = value,
@@ -720,6 +723,9 @@ public class AITutorPanelUI : MonoBehaviour
         SetVoiceRecordingVisual(false);
         SetWaiting(false);
         activeSpeechRequest = null;
+        Debug.Log(string.IsNullOrWhiteSpace(error)
+            ? $"AI tutor transcription completed: {transcript}"
+            : $"AI tutor transcription failed: {error}");
 
         if (!string.IsNullOrWhiteSpace(error))
         {
@@ -1256,7 +1262,7 @@ public class AITutorPanelUI : MonoBehaviour
     }
 }
 
-public sealed class AITutorHoldToTalkGesture : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+public sealed class AITutorHoldToTalkGesture : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler, IEndDragHandler
 {
     public Action<Vector2> PointerPressed;
     public Action<Vector2> PointerDragged;
@@ -1264,7 +1270,22 @@ public sealed class AITutorHoldToTalkGesture : MonoBehaviour, IPointerDownHandle
     public Action PointerCancelled;
 
     private Vector2 pressPosition;
+    private Vector2 lastPosition;
     private bool pressed;
+
+    private void Update()
+    {
+        if (!pressed || EventSystem.current == null || EventSystem.current.currentInputModule == null)
+        {
+            return;
+        }
+
+        BaseInput activeInput = EventSystem.current.currentInputModule.input;
+        if (activeInput != null && activeInput.GetMouseButtonUp(0))
+        {
+            ReleaseAt(activeInput.mousePosition);
+        }
+    }
 
     private void OnDisable()
     {
@@ -1279,18 +1300,25 @@ public sealed class AITutorHoldToTalkGesture : MonoBehaviour, IPointerDownHandle
     public void OnPointerDown(PointerEventData eventData)
     {
         pressPosition = eventData.position;
+        lastPosition = eventData.position;
         pressed = true;
         PointerPressed?.Invoke(eventData.position);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
+        lastPosition = eventData.position;
         PointerDragged?.Invoke(eventData.position - pressPosition);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
         ReleaseAt(eventData.position);
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        ReleaseAt(eventData != null ? eventData.position : lastPosition);
     }
 
     private void ReleaseAt(Vector2 position)
