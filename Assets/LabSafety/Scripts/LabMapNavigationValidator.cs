@@ -43,6 +43,8 @@ public static class LabMapNavigationValidator
         IReadOnlyList<FacilityData> facilities = FacilityManager.BuildFacilities(mapData);
         string beaconOneKey = "01122334-4556-6778-899a-abbccddeeff0-256-1024";
         string beaconTwoKey = "01122334-4556-6778-899a-abbccddeeff0-10008-35607";
+        string beaconThreeKey = "01122334-4556-6778-899a-abbccddeeff0-1800-1286";
+        string beaconFourKey = "01122334-4556-6778-899a-abbccddeeff0-1800-1287";
 
         Require(report, exitCount >= 2, $"Expected at least 2 exits, found {exitCount}.");
         Require(report, extinguisherCount >= 2, $"Expected at least 2 fire extinguishers, found {extinguisherCount}.");
@@ -55,6 +57,21 @@ public static class LabMapNavigationValidator
             "Measured map is missing the EW80ECCCD2 iBeacon anchor.");
         Require(report, mapData.beaconAnchors != null && mapData.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == beaconTwoKey && anchor.hasMapPosition),
             "Measured map is missing the EW80ECCCD3 iBeacon anchor.");
+        Require(report, mapData.beaconAnchors != null && mapData.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == beaconThreeKey && anchor.hasMapPosition),
+            "Measured map is missing the RFstar_FA39 iBeacon anchor.");
+        Require(report, mapData.beaconAnchors != null && mapData.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == beaconFourKey && anchor.hasMapPosition),
+            "Measured map is missing the RFstar_FA49 iBeacon anchor.");
+        if (mapData.beaconAnchors != null)
+        {
+            int uniqueBeaconCount = mapData.beaconAnchors
+                .Where(anchor => anchor != null && !string.IsNullOrWhiteSpace(anchor.beaconId))
+                .Select(anchor => anchor.beaconId)
+                .Distinct()
+                .Count();
+            Require(report, mapData.beaconAnchors.Count >= 4, $"Expected at least 4 measured beacon anchors, found {mapData.beaconAnchors.Count}.");
+            Require(report, uniqueBeaconCount == mapData.beaconAnchors.Count,
+                "Measured map beacon anchors must have unique uuid/major/minor identities.");
+        }
 
         foreach (EmergencyPoint point in mapData.emergencyPoints)
         {

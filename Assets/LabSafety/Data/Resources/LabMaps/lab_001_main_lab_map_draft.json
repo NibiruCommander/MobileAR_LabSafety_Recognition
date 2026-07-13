@@ -395,6 +395,32 @@
       "mapX": 18.4,
       "mapY": 12.1,
       "hasMapPosition": true
+    },
+    {
+      "localName": "RFstar_FA39",
+      "deviceId": "12253753",
+      "macAddress": "12253753",
+      "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+      "major": 1800,
+      "minor": 1286,
+      "labelEN": "Upper Left Work Area Beacon",
+      "labelCN": "左上工位区信标",
+      "mapX": 5.2,
+      "mapY": 12.15,
+      "hasMapPosition": true
+    },
+    {
+      "localName": "RFstar_FA49",
+      "deviceId": "12253769",
+      "macAddress": "12253769",
+      "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+      "major": 1800,
+      "minor": 1287,
+      "labelEN": "Exit 2 Lower Right Beacon",
+      "labelCN": "安全出口2右下信标",
+      "mapX": 14.9,
+      "mapY": 1.25,
+      "hasMapPosition": true
     }
   ],
   "walkability": {
