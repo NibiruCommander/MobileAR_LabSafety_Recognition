@@ -405,8 +405,8 @@
       "minor": 1286,
       "labelEN": "Upper Left Work Area Beacon",
       "labelCN": "左上工位区信标",
-      "mapX": 5.2,
-      "mapY": 12.15,
+      "mapX": 3.96,
+      "mapY": 11.43,
       "hasMapPosition": true
     },
     {
@@ -418,8 +418,8 @@
       "minor": 1287,
       "labelEN": "Exit 2 Lower Right Beacon",
       "labelCN": "安全出口2右下信标",
-      "mapX": 14.9,
-      "mapY": 1.25,
+      "mapX": 14.0,
+      "mapY": 1.3,
       "hasMapPosition": true
     }
   ],
