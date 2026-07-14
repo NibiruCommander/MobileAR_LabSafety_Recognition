@@ -66,12 +66,6 @@ public class ARDirectionMarkerUI : MonoBehaviour
             return;
         }
 
-        if (!userPose.isHeadingCalibrated)
-        {
-            SetMarkersVisible(false);
-            return;
-        }
-
         UpdateMarker(FacilityCategory.Exit);
         UpdateMarker(FacilityCategory.FireExtinguisher);
         UpdateMarker(FacilityCategory.FirstAidKit);

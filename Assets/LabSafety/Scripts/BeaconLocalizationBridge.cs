@@ -9,13 +9,13 @@ public class BeaconLocalizationBridge : MonoBehaviour
     public LabMapData mapData;
     public bool autoRegisterMockNodeAnchors = true;
     public string mockBeaconIdPrefix = "mock-beacon-";
-    [Min(0.5f)] public float staleTimeoutSeconds = 8f;
+    [Min(0.5f)] public float staleTimeoutSeconds = 5f;
     [Range(0f, 1f)] public float staleConfidence = 0.2f;
     [Header("RSSI smoothing")]
-    [Min(0.2f)] public float readingMemorySeconds = 4f;
-    [Range(0.05f, 1f)] public float rssiSmoothingFactor = 0.35f;
-    [Range(0.05f, 1f)] public float positionSmoothingFactor = 0.28f;
-    [Min(0f)] public float positionDeadbandMeters = 0.45f;
+    [Min(0.2f)] public float readingMemorySeconds = 2.5f;
+    [Range(0.05f, 1f)] public float rssiSmoothingFactor = 0.48f;
+    [Range(0.05f, 1f)] public float positionSmoothingFactor = 0.38f;
+    [Min(0f)] public float positionDeadbandMeters = 0.18f;
     [Min(0.1f)] public float snapToStrongBeaconDistanceMeters = 1.4f;
     [Range(0.05f, 0.95f)] public float dominantBeaconWeightShare = 0.78f;
     public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
@@ -423,21 +423,30 @@ public class BeaconLocalizationBridge : MonoBehaviour
                 blended = Vector2.Lerp(blended, dominantPosition.position, 0.82f);
             }
 
+            float estimateConfidence = EstimateConfidence(weightedPositions.Count, strongestWeight);
             if (lastEstimate.hasMapPosition &&
                 !string.IsNullOrWhiteSpace(lastEstimate.source) &&
                 IsCurrentBeaconSource(lastEstimate.source))
             {
                 float delta = Vector2.Distance(lastEstimate.mapPosition, blended);
-                blended = delta <= positionDeadbandMeters
-                    ? lastEstimate.mapPosition
-                    : Vector2.Lerp(lastEstimate.mapPosition, blended, positionSmoothingFactor);
+                if (delta <= positionDeadbandMeters)
+                {
+                    blended = lastEstimate.mapPosition;
+                }
+                else
+                {
+                    float movementFactor = Mathf.InverseLerp(positionDeadbandMeters, 3.5f, delta);
+                    float confidenceFactor = Mathf.Lerp(0.82f, 1.25f, estimateConfidence);
+                    float adaptiveSmoothing = Mathf.Clamp(positionSmoothingFactor + movementFactor * 0.30f, 0.18f, 0.72f) * confidenceFactor;
+                    blended = Vector2.Lerp(lastEstimate.mapPosition, blended, Mathf.Clamp01(adaptiveSmoothing));
+                }
             }
 
             estimate = new BeaconLocalizationEstimate
             {
                 source = "Beacon RSSI",
                 mapPosition = blended,
-                confidence = EstimateConfidence(weightedPositions.Count, strongestWeight),
+                confidence = estimateConfidence,
                 hasMapPosition = true,
                 strongestBeaconId = BuildBeaconKey(strongestReading),
                 strongestBeaconName = GetAnchorDisplayName(strongestAnchor),

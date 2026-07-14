@@ -25,7 +25,7 @@ public class ARGroundRouteController : MonoBehaviour
 
     public bool IsGroundReady => state == ARGroundRouteState.GroundAnchored;
     public bool IsFallbackActive => state == ARGroundRouteState.Fallback;
-    public bool IsContinuouslySearchingForGround => sessionActive && !groundAnchored && userPose != null && userPose.isHeadingCalibrated;
+    public bool IsContinuouslySearchingForGround => sessionActive && !groundAnchored;
     public string StatusLocalizationKey
     {
         get
@@ -101,7 +101,7 @@ public class ARGroundRouteController : MonoBehaviour
             planeIndicatorRenderer.enabled = false;
         }
 
-        if (!sessionActive || groundAnchored || userPose == null || !userPose.isHeadingCalibrated)
+        if (!sessionActive || groundAnchored || userPose == null)
         {
             return;
         }
@@ -132,8 +132,9 @@ public class ARGroundRouteController : MonoBehaviour
         {
             planeFinder.enabled = true;
         }
-        userPose?.ResetHeadingCalibration();
-        SetState(ARGroundRouteState.WaitingForCalibration, true);
+        userPose?.BeginRelativePositionTracking();
+        searchStartedAt = Time.unscaledTime;
+        SetState(ARGroundRouteState.SearchingForGround, true);
         SetRouteVisible(false);
         if (Application.isPlaying) EnsureGroundPlaneRuntime();
     }
@@ -152,7 +153,6 @@ public class ARGroundRouteController : MonoBehaviour
             return;
         }
 
-        userPose.CalibrateHeadingToMapNorth();
         userPose.BeginRelativePositionTracking();
         if (groundAnchored)
         {
@@ -177,7 +177,7 @@ public class ARGroundRouteController : MonoBehaviour
     {
         bool navigating = navigation != null &&
             (navigation.state == EmergencyNavigationState.NavigatingToExit || navigation.state == EmergencyNavigationState.NavigatingToTool);
-        if (!navigating || !groundAnchored || modalSuppressed || userPose == null || !userPose.isHeadingCalibrated ||
+        if (!navigating || !groundAnchored || modalSuppressed || userPose == null ||
             navigation.NextNode == null)
         {
             SetRouteVisible(false);
@@ -195,7 +195,10 @@ public class ARGroundRouteController : MonoBehaviour
         Vector3 routeOrigin = cameraPosition + cameraForward * routeStartDistance;
         routeOrigin.y = groundHeight + routeHeightOffset;
         routeRoot.transform.position = routeOrigin;
-        routeRoot.transform.rotation = Quaternion.Euler(0f, userPose.rawDeviceYawDegrees, 0f);
+        if (cameraForward.sqrMagnitude > 0.001f)
+        {
+            routeRoot.transform.rotation = Quaternion.LookRotation(cameraForward, Vector3.up);
+        }
         float remainingDistanceMetres = delta.magnitude / Mathf.Max(0.01f, userPose.mapUnitsPerMeter);
         float visualLength = Mathf.Clamp(remainingDistanceMetres, 1.5f, routeLength);
         ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(relativeAngle, visualLength, routeWidth, routeSegments));
@@ -257,7 +260,7 @@ public class ARGroundRouteController : MonoBehaviour
 
     private void HandleAutomaticHitTest(HitTestResult hitTestResult)
     {
-        if (!sessionActive || groundAnchored || modalSuppressed || userPose == null || !userPose.isHeadingCalibrated || contentPositioning == null)
+        if (!sessionActive || groundAnchored || modalSuppressed || userPose == null || contentPositioning == null)
         {
             return;
         }

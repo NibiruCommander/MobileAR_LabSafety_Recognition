@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <CoreLocation/CoreLocation.h>
+#import <UIKit/UIKit.h>
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
@@ -14,7 +15,9 @@ extern "C" void UnitySendMessage(const char *obj, const char *method, const char
 @property(nonatomic, copy) NSString *gameObjectName;
 @property(nonatomic, copy) NSString *payloadMethodName;
 @property(nonatomic, copy) NSString *statusMethodName;
+@property(nonatomic, copy) NSString *headingMethodName;
 @property(nonatomic, assign) BOOL requestedStart;
+@property(nonatomic, assign) CLDeviceOrientation lastHeadingOrientation;
 @end
 
 @implementation LabSafetyIBeaconScanner
@@ -36,6 +39,8 @@ extern "C" void UnitySendMessage(const char *obj, const char *method, const char
     {
         _locationManager = [[CLLocationManager alloc] init];
         _locationManager.delegate = self;
+        _locationManager.headingFilter = 1.0;
+        _lastHeadingOrientation = CLDeviceOrientationPortrait;
     }
     return self;
 }
@@ -44,10 +49,12 @@ extern "C" void UnitySendMessage(const char *obj, const char *method, const char
            gameObject:(NSString *)gameObjectName
         payloadMethod:(NSString *)payloadMethodName
          statusMethod:(NSString *)statusMethodName
+        headingMethod:(NSString *)headingMethodName
 {
     self.gameObjectName = gameObjectName;
     self.payloadMethodName = payloadMethodName;
     self.statusMethodName = statusMethodName;
+    self.headingMethodName = headingMethodName;
     self.beaconUUID = [[NSUUID alloc] initWithUUIDString:uuidString];
     self.requestedStart = YES;
 
@@ -83,6 +90,8 @@ extern "C" void UnitySendMessage(const char *obj, const char *method, const char
 - (void)stop
 {
     self.requestedStart = NO;
+    [self.locationManager stopUpdatingHeading];
+    [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
     if (@available(iOS 13.0, *))
     {
         if (self.rangingConstraint != nil)
@@ -108,6 +117,13 @@ extern "C" void UnitySendMessage(const char *obj, const char *method, const char
         return;
     }
 
+    [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
+    [self updateHeadingOrientation];
+    if ([CLLocationManager headingAvailable])
+    {
+        [self.locationManager startUpdatingHeading];
+    }
+
     if (@available(iOS 13.0, *))
     {
         CLBeaconIdentityConstraint *constraint = [[CLBeaconIdentityConstraint alloc] initWithUUID:self.beaconUUID];
@@ -121,6 +137,39 @@ extern "C" void UnitySendMessage(const char *obj, const char *method, const char
     }
 
     [self sendStatus:@"iBeacon scanner running."];
+}
+
+- (BOOL)updateHeadingOrientation
+{
+    UIDeviceOrientation deviceOrientation = [UIDevice currentDevice].orientation;
+    CLDeviceOrientation headingOrientation = self.lastHeadingOrientation;
+    switch (deviceOrientation)
+    {
+        case UIDeviceOrientationPortrait:
+            headingOrientation = CLDeviceOrientationPortrait;
+            break;
+        case UIDeviceOrientationPortraitUpsideDown:
+            headingOrientation = CLDeviceOrientationPortraitUpsideDown;
+            break;
+        case UIDeviceOrientationLandscapeLeft:
+            headingOrientation = CLDeviceOrientationLandscapeLeft;
+            break;
+        case UIDeviceOrientationLandscapeRight:
+            headingOrientation = CLDeviceOrientationLandscapeRight;
+            break;
+        default:
+            break;
+    }
+
+    if (headingOrientation == self.lastHeadingOrientation &&
+        self.locationManager.headingOrientation == headingOrientation)
+    {
+        return NO;
+    }
+
+    self.lastHeadingOrientation = headingOrientation;
+    self.locationManager.headingOrientation = headingOrientation;
+    return YES;
 }
 
 - (BOOL)isAuthorized:(CLAuthorizationStatus)status
@@ -167,6 +216,32 @@ extern "C" void UnitySendMessage(const char *obj, const char *method, const char
 {
     NSString *message = [NSString stringWithFormat:@"iBeacon scanner error: %@", error.localizedDescription ?: @"unknown error"];
     [self sendStatus:message];
+}
+
+- (void)locationManager:(CLLocationManager *)manager didUpdateHeading:(CLHeading *)newHeading
+{
+    if ([self updateHeadingOrientation])
+    {
+        return;
+    }
+
+    if (newHeading.headingAccuracy < 0.0)
+    {
+        return;
+    }
+
+    CLLocationDirection heading = newHeading.trueHeading >= 0.0
+        ? newHeading.trueHeading
+        : newHeading.magneticHeading;
+    NSString *json = [NSString stringWithFormat:@"{\"heading\":%.3f,\"accuracy\":%.3f,\"source\":\"iOS CoreLocation\"}",
+        heading,
+        newHeading.headingAccuracy];
+    [self sendHeading:json];
+}
+
+- (BOOL)locationManagerShouldDisplayHeadingCalibration:(CLLocationManager *)manager
+{
+    return NO;
 }
 
 - (void)locationManager:(CLLocationManager *)manager didRangeBeacons:(NSArray<CLBeacon *> *)beacons inRegion:(CLBeaconRegion *)region
@@ -260,15 +335,26 @@ extern "C" void UnitySendMessage(const char *obj, const char *method, const char
     UnitySendMessage(self.gameObjectName.UTF8String, self.statusMethodName.UTF8String, status.UTF8String);
 }
 
+- (void)sendHeading:(NSString *)headingPayload
+{
+    if (self.gameObjectName.length == 0 || self.headingMethodName.length == 0)
+    {
+        return;
+    }
+
+    UnitySendMessage(self.gameObjectName.UTF8String, self.headingMethodName.UTF8String, headingPayload.UTF8String);
+}
+
 @end
 
-extern "C" void _LabSafetyIBeacon_Start(const char *uuid, const char *gameObjectName, const char *payloadMethod, const char *statusMethod)
+extern "C" void _LabSafetyIBeacon_Start(const char *uuid, const char *gameObjectName, const char *payloadMethod, const char *statusMethod, const char *headingMethod)
 {
     NSString *uuidString = uuid != NULL ? [NSString stringWithUTF8String:uuid] : @"";
     NSString *objectName = gameObjectName != NULL ? [NSString stringWithUTF8String:gameObjectName] : @"";
     NSString *payloadName = payloadMethod != NULL ? [NSString stringWithUTF8String:payloadMethod] : @"";
     NSString *statusName = statusMethod != NULL ? [NSString stringWithUTF8String:statusMethod] : @"";
-    [[LabSafetyIBeaconScanner shared] startWithUUID:uuidString gameObject:objectName payloadMethod:payloadName statusMethod:statusName];
+    NSString *headingName = headingMethod != NULL ? [NSString stringWithUTF8String:headingMethod] : @"";
+    [[LabSafetyIBeaconScanner shared] startWithUUID:uuidString gameObject:objectName payloadMethod:payloadName statusMethod:statusName headingMethod:headingName];
 }
 
 extern "C" void _LabSafetyIBeacon_Stop()

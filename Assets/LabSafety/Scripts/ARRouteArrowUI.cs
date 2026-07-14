@@ -79,7 +79,7 @@ public class ARRouteArrowUI : MonoBehaviour
         }
 
         bool navigating = navigation.state == EmergencyNavigationState.NavigatingToExit || navigation.state == EmergencyNavigationState.NavigatingToTool;
-        bool active = navigating && userPose.isHeadingCalibrated && !modalSuppressed && groundRoute != null && groundRoute.IsFallbackActive;
+        bool active = navigating && !modalSuppressed && groundRoute != null && !groundRoute.IsGroundReady;
         root.SetActive(active);
         if (!active || navigation.NextNode == null)
         {

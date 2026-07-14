@@ -7,6 +7,7 @@ public class IosBeaconScannerController : MonoBehaviour
     public const string LabBeaconUuid = "01122334-4556-6778-899A-ABBCCDDEEFF0";
 
     public BeaconLocalizationBridge beaconLocalizationBridge;
+    public UserPoseProvider userPoseProvider;
     public string beaconUuid = LabBeaconUuid;
     public string lastStatus = "iBeacon scanner idle.";
     public bool IsScanning { get; private set; }
@@ -27,7 +28,7 @@ public class IosBeaconScannerController : MonoBehaviour
 
 #if UNITY_IOS && !UNITY_EDITOR
     [DllImport("__Internal")]
-    private static extern void _LabSafetyIBeacon_Start(string uuid, string gameObjectName, string payloadMethod, string statusMethod);
+    private static extern void _LabSafetyIBeacon_Start(string uuid, string gameObjectName, string payloadMethod, string statusMethod, string headingMethod);
 
     [DllImport("__Internal")]
     private static extern void _LabSafetyIBeacon_Stop();
@@ -36,6 +37,9 @@ public class IosBeaconScannerController : MonoBehaviour
     public void Initialize(BeaconLocalizationBridge bridge)
     {
         beaconLocalizationBridge = bridge != null ? bridge : beaconLocalizationBridge;
+        userPoseProvider = beaconLocalizationBridge != null && beaconLocalizationBridge.userPoseProvider != null
+            ? beaconLocalizationBridge.userPoseProvider
+            : GetComponent<UserPoseProvider>();
     }
 
     public void StartScanning()
@@ -48,7 +52,7 @@ public class IosBeaconScannerController : MonoBehaviour
 
         IsScanning = true;
 #if UNITY_IOS && !UNITY_EDITOR
-        _LabSafetyIBeacon_Start(beaconUuid, gameObject.name, nameof(ReceiveIBeaconJsonPayload), nameof(ReceiveIBeaconStatus));
+        _LabSafetyIBeacon_Start(beaconUuid, gameObject.name, nameof(ReceiveIBeaconJsonPayload), nameof(ReceiveIBeaconStatus), nameof(ReceiveIBeaconHeading));
         SetStatus("iBeacon scanner starting.");
 #else
         SetStatus("iBeacon scanner ready for iPhone build. Editor uses mock/manual positioning.");
@@ -92,9 +96,38 @@ public class IosBeaconScannerController : MonoBehaviour
         SetStatus(status);
     }
 
+    public void ReceiveIBeaconHeading(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return;
+        }
+
+        IosHeadingPayload payload = JsonUtility.FromJson<IosHeadingPayload>(json);
+        if (payload == null)
+        {
+            return;
+        }
+
+        if (userPoseProvider == null)
+        {
+            userPoseProvider = GetComponent<UserPoseProvider>();
+        }
+
+        userPoseProvider?.ApplyExternalHeading(payload.heading, payload.accuracy, payload.source);
+    }
+
     private void SetStatus(string status)
     {
         lastStatus = string.IsNullOrWhiteSpace(status) ? "iBeacon scanner status unavailable." : status;
         StatusChanged?.Invoke(lastStatus);
     }
+}
+
+[Serializable]
+public class IosHeadingPayload
+{
+    public float heading;
+    public float accuracy = -1f;
+    public string source;
 }

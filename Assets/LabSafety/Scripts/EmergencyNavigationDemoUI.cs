@@ -228,10 +228,6 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         Color glassButton = new Color(1f, 1f, 1f, 0.20f);
         Color glassText = new Color(0.88f, 0.94f, 1f, 1f);
 
-        Button calibrate = LabSafetyUIFactory.LocalizedButton(navigationChromeRoot.transform, "CalibrateDirectionButton", "navigation.calibrate", 32, new Vector2(0.68f, 0.895f), new Vector2(0.97f, 0.965f), glass, glassText);
-        LabSafetyUIFactory.AddSoftShadow(calibrate.gameObject, new Vector2(0f, -6f), 0.12f);
-        calibrate.onClick.AddListener(groundRouteController.CalibrateAndStartPlacement);
-
         GameObject statusCard = LabSafetyUIFactory.Panel(navigationChromeRoot.transform, "StatusCard", new Vector2(0.12f, 0.785f), new Vector2(0.88f, 0.89f), glass);
         LabSafetyUIFactory.AddSoftShadow(statusCard, new Vector2(0f, -8f), 0.13f);
         Outline statusOutline = statusCard.AddComponent<Outline>();
@@ -432,13 +428,9 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
 
         string groundStatus;
-        if (!userPoseProvider.isHeadingCalibrated)
+        if (groundRouteController.state == ARGroundRouteState.SearchingForGround)
         {
-            groundStatus = LocalizationManager.T("navigation.calibrationRequired");
-        }
-        else if (groundRouteController.state == ARGroundRouteState.SearchingForGround)
-        {
-            groundStatus = LocalizationManager.T("navigation.calibrated") + " " + LocalizationManager.T("navigation.detectingGround");
+            groundStatus = LocalizationManager.T("navigation.detectingGround");
         }
         else
         {
@@ -498,9 +490,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPoseProvider.GetCurrentHeadingDegrees(), targetBearing);
         string directionKey = GetDirectionLocalizationKey(relativeAngle);
         string targetName = navigationManager.CurrentTarget != null ? navigationManager.CurrentTarget.DisplayName : string.Empty;
-        string angle = userPoseProvider.isHeadingCalibrated
-            ? $"{Mathf.RoundToInt(Mathf.Abs(relativeAngle))}°"
-            : LocalizationManager.T("navigation.calibrationRequired");
+        string angle = $"{Mathf.RoundToInt(Mathf.Abs(relativeAngle))}°";
         string nextDistance = $"{delta.magnitude:0.0} m";
 
         routeGuidanceBody.text =
