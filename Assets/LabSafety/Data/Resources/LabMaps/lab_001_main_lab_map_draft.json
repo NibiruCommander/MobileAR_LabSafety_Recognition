@@ -379,6 +379,9 @@
       "minor": 1024,
       "labelEN": "Exit 1 Left Beacon",
       "labelCN": "安全出口1左侧信标",
+      "referenceRssiAtOneMeter": -61,
+      "pathLossExponent": 2.2,
+      "signalReliability": 1.0,
       "mapX": 4.85,
       "mapY": 1.25,
       "hasMapPosition": true
@@ -392,6 +395,9 @@
       "minor": 35607,
       "labelEN": "First Aid Beacon",
       "labelCN": "急救箱信标",
+      "referenceRssiAtOneMeter": -61,
+      "pathLossExponent": 2.2,
+      "signalReliability": 1.0,
       "mapX": 18.4,
       "mapY": 12.1,
       "hasMapPosition": true
@@ -405,6 +411,9 @@
       "minor": 1286,
       "labelEN": "Upper Left Work Area Beacon",
       "labelCN": "左上工位区信标",
+      "referenceRssiAtOneMeter": -48,
+      "pathLossExponent": 2.2,
+      "signalReliability": 0.85,
       "mapX": 3.96,
       "mapY": 11.43,
       "hasMapPosition": true
@@ -418,6 +427,9 @@
       "minor": 1287,
       "labelEN": "Exit 2 Lower Right Beacon",
       "labelCN": "安全出口2右下信标",
+      "referenceRssiAtOneMeter": -48,
+      "pathLossExponent": 2.2,
+      "signalReliability": 0.85,
       "mapX": 14.0,
       "mapY": 1.3,
       "hasMapPosition": true

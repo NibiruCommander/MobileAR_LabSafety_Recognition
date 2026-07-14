@@ -12,12 +12,13 @@ public class BeaconLocalizationBridge : MonoBehaviour
     [Min(0.5f)] public float staleTimeoutSeconds = 5f;
     [Range(0f, 1f)] public float staleConfidence = 0.2f;
     [Header("RSSI smoothing")]
-    [Min(0.2f)] public float readingMemorySeconds = 2.5f;
-    [Range(0.05f, 1f)] public float rssiSmoothingFactor = 0.48f;
-    [Range(0.05f, 1f)] public float positionSmoothingFactor = 0.38f;
-    [Min(0f)] public float positionDeadbandMeters = 0.18f;
+    [Min(0.2f)] public float readingMemorySeconds = 2.2f;
+    [Range(0.05f, 1f)] public float rssiSmoothingFactor = 0.62f;
+    [Range(0.05f, 1f)] public float positionSmoothingFactor = 0.52f;
+    [Min(0f)] public float positionDeadbandMeters = 0.28f;
     [Min(0.1f)] public float snapToStrongBeaconDistanceMeters = 1.4f;
-    [Range(0.05f, 0.95f)] public float dominantBeaconWeightShare = 0.78f;
+    [Min(1.05f)] public float closeBeaconDistanceRatio = 1.55f;
+    [Min(0.1f)] public float closeBeaconDistanceGapMeters = 0.8f;
     public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
     public BeaconLocalizationEstimate lastEstimate;
 
@@ -27,6 +28,9 @@ public class BeaconLocalizationBridge : MonoBehaviour
     private float lastEstimateRealtime = -1f;
     private bool staleApplied;
     private readonly Dictionary<string, SmoothedBeaconReading> smoothedReadings = new Dictionary<string, SmoothedBeaconReading>();
+    private PathfindingService mapConstraintPathfinding;
+    private readonly List<Vector2> walkableMapCandidates = new List<Vector2>();
+    private float mapCandidateCellSize;
 
     private void Awake()
     {
@@ -77,6 +81,8 @@ public class BeaconLocalizationBridge : MonoBehaviour
     {
         userPoseProvider = poseProvider != null ? poseProvider : userPoseProvider;
         mapData = data != null ? data : mapData;
+        mapConstraintPathfinding = mapData != null ? new PathfindingService(mapData) : null;
+        RebuildWalkableMapCandidates();
         EnsureDefaultBeaconAnchors();
     }
 
@@ -139,7 +145,8 @@ public class BeaconLocalizationBridge : MonoBehaviour
         RegisterBeaconAnchor(beaconId, nodeId, mapPosition, hasMapPosition, string.Empty, string.Empty);
     }
 
-    public void RegisterBeaconAnchor(string beaconId, string nodeId, Vector2 mapPosition, bool hasMapPosition, string displayNameEN, string displayNameCN)
+    public void RegisterBeaconAnchor(string beaconId, string nodeId, Vector2 mapPosition, bool hasMapPosition, string displayNameEN, string displayNameCN,
+        float referenceRssiAtOneMeter = -59f, float pathLossExponent = 2.2f, float signalReliability = 1f)
     {
         beaconId = NormalizeBeaconId(beaconId);
         if (string.IsNullOrWhiteSpace(beaconId))
@@ -164,6 +171,12 @@ public class BeaconLocalizationBridge : MonoBehaviour
         existing.nodeId = nodeId;
         existing.mapPosition = mapPosition;
         existing.hasMapPosition = hasMapPosition;
+        changed |= Mathf.Abs(existing.referenceRssiAtOneMeter - referenceRssiAtOneMeter) > 0.01f;
+        changed |= Mathf.Abs(existing.pathLossExponent - pathLossExponent) > 0.01f;
+        changed |= Mathf.Abs(existing.signalReliability - signalReliability) > 0.01f;
+        existing.referenceRssiAtOneMeter = referenceRssiAtOneMeter < 0f ? referenceRssiAtOneMeter : -59f;
+        existing.pathLossExponent = Mathf.Max(1.2f, pathLossExponent);
+        existing.signalReliability = Mathf.Clamp01(signalReliability);
         changed |= ApplyAnchorDisplayNames(existing, displayNameEN, displayNameCN);
 
         if (changed)
@@ -213,7 +226,8 @@ public class BeaconLocalizationBridge : MonoBehaviour
         foreach (BeaconAnchorDefinition anchor in mapData.beaconAnchors.Where(anchor => anchor != null && !string.IsNullOrWhiteSpace(anchor.beaconId)))
         {
             bool existed = FindAnchor(anchor.beaconId) != null;
-            RegisterBeaconAnchor(anchor.beaconId, anchor.nodeId, anchor.mapPosition, anchor.hasMapPosition, anchor.displayNameEN, anchor.displayNameCN);
+            RegisterBeaconAnchor(anchor.beaconId, anchor.nodeId, anchor.mapPosition, anchor.hasMapPosition, anchor.displayNameEN, anchor.displayNameCN,
+                anchor.referenceRssiAtOneMeter, anchor.pathLossExponent, anchor.signalReliability);
             added += existed ? 0 : 1;
         }
 
@@ -293,11 +307,13 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
                 if (anchor.hasMapPosition)
                 {
-                    RegisterBeaconAnchor(beaconKey, string.Empty, new Vector2(anchor.mapX, anchor.mapY), true, anchor.displayNameEN, anchor.displayNameCN);
+                    RegisterBeaconAnchor(beaconKey, string.Empty, new Vector2(anchor.mapX, anchor.mapY), true, anchor.displayNameEN, anchor.displayNameCN,
+                        anchor.referenceRssiAtOneMeter, anchor.pathLossExponent, anchor.signalReliability);
                 }
                 else
                 {
-                    RegisterBeaconAnchor(beaconKey, anchor.nodeId, Vector2.zero, false, anchor.displayNameEN, anchor.displayNameCN);
+                    RegisterBeaconAnchor(beaconKey, anchor.nodeId, Vector2.zero, false, anchor.displayNameEN, anchor.displayNameCN,
+                        anchor.referenceRssiAtOneMeter, anchor.pathLossExponent, anchor.signalReliability);
                 }
             }
         }
@@ -361,10 +377,10 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
         EnsureDefaultBeaconAnchors();
         UpdateSmoothedReadings(readings);
-        List<WeightedBeaconPosition> weightedPositions = new List<WeightedBeaconPosition>();
+        List<BeaconRangeObservation> observations = new List<BeaconRangeObservation>();
         BeaconSignalReading strongestReading = default;
         BeaconAnchorDefinition strongestAnchor = null;
-        float strongestWeight = -1f;
+        float strongestNormalizedSignal = float.NegativeInfinity;
 
         foreach (SmoothedBeaconReading smoothedReading in GetActiveSmoothedReadings())
         {
@@ -381,71 +397,89 @@ public class BeaconLocalizationBridge : MonoBehaviour
                 continue;
             }
 
-            float weight = CalculateReadingWeight(reading);
-            if (weight > strongestWeight)
+            float referenceRssi = anchor.referenceRssiAtOneMeter < 0f ? anchor.referenceRssiAtOneMeter : -59f;
+            float normalizedSignal = reading.rssi - referenceRssi;
+            if (normalizedSignal > strongestNormalizedSignal)
             {
-                strongestWeight = weight;
+                strongestNormalizedSignal = normalizedSignal;
                 strongestReading = reading;
                 strongestAnchor = anchor;
             }
 
             if (TryResolveAnchorPosition(anchor, out Vector2 position))
             {
-                weightedPositions.Add(new WeightedBeaconPosition
+                float ageSeconds = Mathf.Max(0f, Time.realtimeSinceStartup - smoothedReading.lastSeenRealtime);
+                float freshness = Mathf.Exp(-ageSeconds / Mathf.Max(0.5f, readingMemorySeconds));
+                float spread = smoothedReading.GetRssiSpread();
+                float stability = Mathf.Lerp(1f, 0.35f, Mathf.InverseLerp(4f, 16f, spread));
+                observations.Add(new BeaconRangeObservation
                 {
-                    position = position,
-                    weight = weight
+                    reading = reading,
+                    anchor = anchor,
+                    anchorPosition = position,
+                    estimatedDistanceMeters = EstimateDistanceMeters(reading.rssi, anchor),
+                    reliability = Mathf.Clamp01(anchor.signalReliability) * freshness * stability
                 });
             }
         }
 
-        if (weightedPositions.Count > 0)
+        if (observations.Count > 0)
         {
-            float totalWeight = Mathf.Max(0.0001f, weightedPositions.Sum(item => item.weight));
-            Vector2 blended = Vector2.zero;
-            WeightedBeaconPosition dominantPosition = default;
-            float dominantWeight = -1f;
-            foreach (WeightedBeaconPosition item in weightedPositions)
+            observations.Sort((left, right) => left.estimatedDistanceMeters.CompareTo(right.estimatedDistanceMeters));
+            BeaconRangeObservation strongestObservation = observations[0];
+            strongestReading = strongestObservation.reading;
+            strongestAnchor = strongestObservation.anchor;
+            bool clearlyNearest = observations.Count == 1 ||
+                (observations[1].estimatedDistanceMeters >= strongestObservation.estimatedDistanceMeters * closeBeaconDistanceRatio &&
+                 observations[1].estimatedDistanceMeters - strongestObservation.estimatedDistanceMeters >= closeBeaconDistanceGapMeters);
+            bool closeBeaconLock = strongestObservation.estimatedDistanceMeters <= snapToStrongBeaconDistanceMeters &&
+                strongestObservation.reliability >= 0.3f && clearlyNearest;
+
+            Vector2 solvedPosition;
+            float fitQuality;
+            if (closeBeaconLock)
             {
-                blended += item.position * (item.weight / totalWeight);
-                if (item.weight > dominantWeight)
-                {
-                    dominantWeight = item.weight;
-                    dominantPosition = item;
-                }
+                solvedPosition = ConstrainToWalkable(strongestObservation.anchorPosition);
+                fitQuality = 0.92f;
+            }
+            else if (observations.Count >= 2 && TrySolveMapConstrainedPosition(observations, out solvedPosition, out fitQuality))
+            {
+                solvedPosition = ConstrainToWalkable(solvedPosition);
+            }
+            else if (TryGetPriorPosition(out solvedPosition))
+            {
+                fitQuality = 0.18f;
+            }
+            else
+            {
+                return false;
             }
 
-            if (weightedPositions.Count == 1 ||
-                (dominantWeight / totalWeight >= dominantBeaconWeightShare &&
-                 strongestReading.distanceMeters > 0f &&
-                 strongestReading.distanceMeters <= snapToStrongBeaconDistanceMeters))
-            {
-                blended = Vector2.Lerp(blended, dominantPosition.position, 0.82f);
-            }
-
-            float estimateConfidence = EstimateConfidence(weightedPositions.Count, strongestWeight);
+            float estimateConfidence = EstimateConfidence(observations.Count, strongestObservation.estimatedDistanceMeters, fitQuality, closeBeaconLock);
             if (lastEstimate.hasMapPosition &&
                 !string.IsNullOrWhiteSpace(lastEstimate.source) &&
                 IsCurrentBeaconSource(lastEstimate.source))
             {
-                float delta = Vector2.Distance(lastEstimate.mapPosition, blended);
+                float delta = Vector2.Distance(lastEstimate.mapPosition, solvedPosition);
                 if (delta <= positionDeadbandMeters)
                 {
-                    blended = lastEstimate.mapPosition;
+                    solvedPosition = lastEstimate.mapPosition;
                 }
                 else
                 {
                     float movementFactor = Mathf.InverseLerp(positionDeadbandMeters, 3.5f, delta);
-                    float confidenceFactor = Mathf.Lerp(0.82f, 1.25f, estimateConfidence);
-                    float adaptiveSmoothing = Mathf.Clamp(positionSmoothingFactor + movementFactor * 0.30f, 0.18f, 0.72f) * confidenceFactor;
-                    blended = Vector2.Lerp(lastEstimate.mapPosition, blended, Mathf.Clamp01(adaptiveSmoothing));
+                    float adaptiveSmoothing = closeBeaconLock
+                        ? Mathf.Lerp(0.72f, 0.88f, movementFactor)
+                        : Mathf.Clamp(positionSmoothingFactor + movementFactor * 0.20f, 0.35f, 0.74f);
+                    solvedPosition = Vector2.Lerp(lastEstimate.mapPosition, solvedPosition, adaptiveSmoothing);
+                    solvedPosition = ConstrainToWalkable(solvedPosition);
                 }
             }
 
             estimate = new BeaconLocalizationEstimate
             {
-                source = "Beacon RSSI",
-                mapPosition = blended,
+                source = "Beacon RSSI + Map",
+                mapPosition = solvedPosition,
                 confidence = estimateConfidence,
                 hasMapPosition = true,
                 strongestBeaconId = BuildBeaconKey(strongestReading),
@@ -461,7 +495,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
             {
                 source = "Beacon RSSI",
                 nodeId = strongestAnchor.nodeId,
-                confidence = EstimateConfidence(1, strongestWeight),
+                confidence = EstimateConfidence(1, EstimateDistanceMeters(strongestReading.rssi, strongestAnchor), 0.25f, false),
                 hasMapPosition = false,
                 strongestBeaconId = BuildBeaconKey(strongestReading),
                 strongestBeaconName = GetAnchorDisplayName(strongestAnchor),
@@ -578,33 +612,199 @@ public class BeaconLocalizationBridge : MonoBehaviour
         return FirstNonEmpty(anchor.displayNameEN, anchor.displayNameCN, anchor.beaconId);
     }
 
-    private static float CalculateReadingWeight(BeaconSignalReading reading)
+    private static float EstimateDistanceMeters(float rssi, BeaconAnchorDefinition anchor)
     {
-        if (reading.distanceMeters > 0.05f)
+        if (rssi >= 0f || anchor == null)
         {
-            float distanceWeight = 1f / Mathf.Max(0.18f, reading.distanceMeters * reading.distanceMeters);
-            if (reading.rssi < 0f)
-            {
-                float signalWeight = Mathf.Clamp01((reading.rssi + 100f) / 50f) + 0.08f;
-                return distanceWeight * 0.65f + signalWeight * 0.35f;
-            }
-
-            return distanceWeight;
+            return 30f;
         }
 
-        if (reading.rssi < 0f)
-        {
-            return Mathf.Clamp01((reading.rssi + 100f) / 60f) + 0.05f;
-        }
-
-        return Mathf.Clamp01(reading.confidence) + 0.05f;
+        float referenceRssi = anchor.referenceRssiAtOneMeter < 0f ? anchor.referenceRssiAtOneMeter : -59f;
+        float exponent = Mathf.Clamp(anchor.pathLossExponent, 1.2f, 4f);
+        float distance = Mathf.Pow(10f, (referenceRssi - rssi) / (10f * exponent));
+        return Mathf.Clamp(distance, 0.2f, 30f);
     }
 
-    private static float EstimateConfidence(int anchorCount, float strongestWeight)
+    private bool TrySolveMapConstrainedPosition(IReadOnlyList<BeaconRangeObservation> observations, out Vector2 position, out float fitQuality)
     {
-        float anchorFactor = Mathf.Clamp01(anchorCount / 3f);
-        float signalFactor = Mathf.Clamp01(strongestWeight);
-        return Mathf.Clamp01(0.35f + anchorFactor * 0.35f + signalFactor * 0.30f);
+        position = Vector2.zero;
+        fitQuality = 0f;
+        EnsureMapConstraintPathfinding();
+        if (mapData == null || mapConstraintPathfinding == null || observations == null || observations.Count < 2)
+        {
+            return false;
+        }
+
+        EnsureWalkableMapCandidates();
+        if (walkableMapCandidates.Count == 0)
+        {
+            return false;
+        }
+
+        List<BeaconMapCandidate> bestCandidates = new List<BeaconMapCandidate>(8);
+        bool hasPrevious = TryGetPriorPosition(out Vector2 previousPosition);
+        float elapsed = lastEstimateRealtime >= 0f
+            ? Mathf.Clamp(Time.realtimeSinceStartup - lastEstimateRealtime, 0.2f, 2f)
+            : 1f;
+
+        foreach (Vector2 candidate in walkableMapCandidates)
+        {
+            float cost = CalculateRangeFitCost(candidate, observations);
+            if (hasPrevious)
+            {
+                float movement = Vector2.Distance(previousPosition, candidate);
+                float plausibleMovement = 0.75f + elapsed * 2.2f;
+                float excessMovement = Mathf.Max(0f, movement - plausibleMovement);
+                cost += excessMovement * excessMovement * 1.35f;
+                cost += Mathf.Min(movement, 3f) * 0.025f;
+            }
+
+            AddBestCandidate(bestCandidates, new BeaconMapCandidate { position = candidate, cost = cost }, 8);
+        }
+
+        if (bestCandidates.Count == 0)
+        {
+            return false;
+        }
+
+        float bestCost = bestCandidates[0].cost;
+        float totalWeight = 0f;
+        Vector2 weightedPosition = Vector2.zero;
+        foreach (BeaconMapCandidate candidate in bestCandidates)
+        {
+            float weight = Mathf.Exp(-(candidate.cost - bestCost) / 0.65f);
+            totalWeight += weight;
+            weightedPosition += candidate.position * weight;
+        }
+
+        position = totalWeight > 0.0001f ? weightedPosition / totalWeight : bestCandidates[0].position;
+        fitQuality = Mathf.Clamp01(1f / (1f + Mathf.Sqrt(Mathf.Max(0f, bestCost))));
+        return true;
+    }
+
+    private static float CalculateRangeFitCost(Vector2 candidate, IReadOnlyList<BeaconRangeObservation> observations)
+    {
+        float weightedCost = 0f;
+        float totalReliability = 0f;
+        foreach (BeaconRangeObservation observation in observations)
+        {
+            float actualDistance = Vector2.Distance(candidate, observation.anchorPosition);
+            float residualScale = Mathf.Max(0.9f, observation.estimatedDistanceMeters * 0.35f);
+            float normalizedResidual = Mathf.Abs(actualDistance - observation.estimatedDistanceMeters) / residualScale;
+            float huber = normalizedResidual <= 1f
+                ? 0.5f * normalizedResidual * normalizedResidual
+                : normalizedResidual - 0.5f;
+            float reliability = Mathf.Max(0.05f, observation.reliability);
+            weightedCost += huber * reliability;
+            totalReliability += reliability;
+        }
+
+        return weightedCost / Mathf.Max(0.05f, totalReliability);
+    }
+
+    private static void AddBestCandidate(List<BeaconMapCandidate> candidates, BeaconMapCandidate candidate, int capacity)
+    {
+        int insertIndex = candidates.FindIndex(existing => candidate.cost < existing.cost);
+        if (insertIndex < 0)
+        {
+            if (candidates.Count < capacity)
+            {
+                candidates.Add(candidate);
+            }
+            return;
+        }
+
+        candidates.Insert(insertIndex, candidate);
+        if (candidates.Count > capacity)
+        {
+            candidates.RemoveAt(candidates.Count - 1);
+        }
+    }
+
+    private Vector2 ConstrainToWalkable(Vector2 position)
+    {
+        EnsureMapConstraintPathfinding();
+        if (mapConstraintPathfinding == null || mapConstraintPathfinding.IsMapPositionWalkable(position))
+        {
+            return position;
+        }
+
+        return mapConstraintPathfinding.TryProjectToNearestWalkablePosition(position, out Vector2 walkable)
+            ? walkable
+            : position;
+    }
+
+    private void EnsureMapConstraintPathfinding()
+    {
+        EnsureMapData();
+        if (mapConstraintPathfinding == null && mapData != null)
+        {
+            mapConstraintPathfinding = new PathfindingService(mapData);
+        }
+    }
+
+    private void EnsureWalkableMapCandidates()
+    {
+        EnsureMapConstraintPathfinding();
+        float desiredCellSize = mapData != null ? Mathf.Clamp(mapData.gridCellSize, 0.25f, 0.5f) : 0f;
+        if (walkableMapCandidates.Count == 0 || Mathf.Abs(mapCandidateCellSize - desiredCellSize) > 0.001f)
+        {
+            RebuildWalkableMapCandidates();
+        }
+    }
+
+    private void RebuildWalkableMapCandidates()
+    {
+        walkableMapCandidates.Clear();
+        EnsureMapConstraintPathfinding();
+        if (mapData == null || mapConstraintPathfinding == null)
+        {
+            return;
+        }
+
+        mapCandidateCellSize = Mathf.Clamp(mapData.gridCellSize, 0.25f, 0.5f);
+        int columns = Mathf.Max(1, Mathf.CeilToInt(mapData.mapSize.x / mapCandidateCellSize));
+        int rows = Mathf.Max(1, Mathf.CeilToInt(mapData.mapSize.y / mapCandidateCellSize));
+        for (int y = 0; y < rows; y++)
+        {
+            for (int x = 0; x < columns; x++)
+            {
+                Vector2 candidate = new Vector2(
+                    Mathf.Min(mapData.mapSize.x, (x + 0.5f) * mapCandidateCellSize),
+                    Mathf.Min(mapData.mapSize.y, (y + 0.5f) * mapCandidateCellSize));
+                if (mapConstraintPathfinding.IsMapPositionWalkable(candidate))
+                {
+                    walkableMapCandidates.Add(candidate);
+                }
+            }
+        }
+    }
+
+    private bool TryGetPriorPosition(out Vector2 position)
+    {
+        if (userPoseProvider != null && userPoseProvider.HasLocalizedPosition &&
+            IsCurrentBeaconSource(userPoseProvider.lastLocalizationSource))
+        {
+            position = userPoseProvider.CurrentMapPosition;
+            return true;
+        }
+
+        if (lastEstimate.hasMapPosition && IsCurrentBeaconSource(lastEstimate.source))
+        {
+            position = lastEstimate.mapPosition;
+            return true;
+        }
+
+        position = Vector2.zero;
+        return false;
+    }
+
+    private static float EstimateConfidence(int anchorCount, float nearestDistanceMeters, float fitQuality, bool closeBeaconLock)
+    {
+        float anchorFactor = Mathf.Clamp01((anchorCount - 1f) / 2f);
+        float signalFactor = 1f - Mathf.InverseLerp(0.6f, 10f, nearestDistanceMeters);
+        float confidence = 0.22f + anchorFactor * 0.28f + signalFactor * 0.24f + Mathf.Clamp01(fitQuality) * 0.26f;
+        return closeBeaconLock ? Mathf.Max(0.76f, confidence) : Mathf.Clamp01(confidence);
     }
 
     private static string BuildBeaconKey(BeaconSignalReading reading)
@@ -705,10 +905,19 @@ public class BeaconLocalizationBridge : MonoBehaviour
         return string.Empty;
     }
 
-    private struct WeightedBeaconPosition
+    private struct BeaconRangeObservation
+    {
+        public BeaconSignalReading reading;
+        public BeaconAnchorDefinition anchor;
+        public Vector2 anchorPosition;
+        public float estimatedDistanceMeters;
+        public float reliability;
+    }
+
+    private struct BeaconMapCandidate
     {
         public Vector2 position;
-        public float weight;
+        public float cost;
     }
 
     private void UpdateSmoothedReadings(IReadOnlyList<BeaconSignalReading> readings)
@@ -716,6 +925,11 @@ public class BeaconLocalizationBridge : MonoBehaviour
         float now = Time.realtimeSinceStartup;
         foreach (BeaconSignalReading reading in readings)
         {
+            if (reading.rssi >= 0f || reading.rssi < -115f)
+            {
+                continue;
+            }
+
             string beaconId = BuildBeaconKey(reading);
             if (string.IsNullOrWhiteSpace(beaconId))
             {
@@ -744,7 +958,14 @@ public class BeaconLocalizationBridge : MonoBehaviour
                 smoothed.proximityUuid = FirstNonEmpty(reading.proximityUuid, smoothed.proximityUuid);
                 smoothed.major = reading.major != 0 ? reading.major : smoothed.major;
                 smoothed.minor = reading.minor != 0 ? reading.minor : smoothed.minor;
-                smoothed.smoothedRssi = Mathf.Lerp(smoothed.smoothedRssi, reading.rssi, alpha);
+                smoothed.AddRssiSample(reading.rssi);
+                bool consistentShift = smoothed.TryGetConsistentRecentShift(out float shiftedRssi);
+                float targetRssi = consistentShift ? shiftedRssi : smoothed.GetMedianRssi();
+                float jump = Mathf.Abs(targetRssi - smoothed.smoothedRssi);
+                float adaptiveAlpha = consistentShift
+                    ? Mathf.Max(alpha, 0.72f)
+                    : jump >= 12f ? Mathf.Min(alpha, 0.28f) : alpha;
+                smoothed.smoothedRssi = Mathf.Lerp(smoothed.smoothedRssi, targetRssi, adaptiveAlpha);
                 if (reading.distanceMeters > 0.05f)
                 {
                     smoothed.smoothedDistanceMeters = smoothed.smoothedDistanceMeters > 0.05f
@@ -754,6 +975,11 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
                 smoothed.confidence = Mathf.Lerp(smoothed.confidence, reading.confidence, alpha);
                 smoothed.lastSeenRealtime = now;
+            }
+
+            if (smoothed.recentRssiSamples.Count == 0)
+            {
+                smoothed.AddRssiSample(reading.rssi);
             }
 
             smoothedReadings[beaconId] = smoothed;
@@ -790,7 +1016,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
         }
     }
 
-    private struct SmoothedBeaconReading
+    private class SmoothedBeaconReading
     {
         public string beaconId;
         public string uuid;
@@ -801,6 +1027,56 @@ public class BeaconLocalizationBridge : MonoBehaviour
         public float smoothedDistanceMeters;
         public float confidence;
         public float lastSeenRealtime;
+        public readonly List<float> recentRssiSamples = new List<float>(3);
+
+        public void AddRssiSample(float rssi)
+        {
+            recentRssiSamples.Add(rssi);
+            while (recentRssiSamples.Count > 3)
+            {
+                recentRssiSamples.RemoveAt(0);
+            }
+        }
+
+        public float GetMedianRssi()
+        {
+            if (recentRssiSamples.Count == 0)
+            {
+                return smoothedRssi;
+            }
+
+            float[] sorted = recentRssiSamples.OrderBy(value => value).ToArray();
+            return sorted[sorted.Length / 2];
+        }
+
+        public float GetRssiSpread()
+        {
+            if (recentRssiSamples.Count < 2)
+            {
+                return 0f;
+            }
+
+            return recentRssiSamples.Max() - recentRssiSamples.Min();
+        }
+
+        public bool TryGetConsistentRecentShift(out float shiftedRssi)
+        {
+            shiftedRssi = smoothedRssi;
+            if (recentRssiSamples.Count < 2)
+            {
+                return false;
+            }
+
+            float latest = recentRssiSamples[recentRssiSamples.Count - 1];
+            float previous = recentRssiSamples[recentRssiSamples.Count - 2];
+            if (Mathf.Abs(latest - previous) > 5f || Mathf.Abs((latest + previous) * 0.5f - smoothedRssi) < 8f)
+            {
+                return false;
+            }
+
+            shiftedRssi = (latest + previous) * 0.5f;
+            return true;
+        }
 
         public BeaconSignalReading ToSignalReading()
         {
@@ -839,6 +1115,9 @@ public class BeaconAnchorDefinition
     public string nodeId;
     public string displayNameEN;
     public string displayNameCN;
+    public float referenceRssiAtOneMeter = -59f;
+    public float pathLossExponent = 2.2f;
+    [Range(0f, 1f)] public float signalReliability = 1f;
     public Vector2 mapPosition;
     public bool hasMapPosition;
 }
@@ -880,6 +1159,9 @@ public class BeaconAnchorPayload
     public string nodeId;
     public string displayNameEN;
     public string displayNameCN;
+    public float referenceRssiAtOneMeter = -59f;
+    public float pathLossExponent = 2.2f;
+    [Range(0f, 1f)] public float signalReliability = 1f;
     public float mapX;
     public float mapY;
     public bool hasMapPosition;

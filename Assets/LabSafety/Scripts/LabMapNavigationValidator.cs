@@ -25,6 +25,7 @@ public static class LabMapNavigationValidator
         ValidateWalkableProjection(mapData, report);
         ValidateDynamicHazardRerouting(mapData, report);
         ValidateBeaconLocalization(mapData, report);
+        ValidateMixedBeaconCalibration(mapData, report);
         return report;
     }
 
@@ -384,6 +385,67 @@ public static class LabMapNavigationValidator
             else
             {
                 UnityEngine.Object.DestroyImmediate(validationObject);
+            }
+        }
+    }
+
+    private static void ValidateMixedBeaconCalibration(LabMapData mapData, LabMapNavigationValidationReport report)
+    {
+        const string uuid = "01122334-4556-6778-899A-ABBCCDDEEFF0";
+        string d2Key = (uuid + "-256-1024").ToLowerInvariant();
+        string fa49Key = (uuid + "-1800-1287").ToLowerInvariant();
+        BeaconAnchorDefinition d2Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == d2Key);
+        BeaconAnchorDefinition fa49Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == fa49Key);
+        Require(report, d2Anchor != null && Mathf.Abs(d2Anchor.referenceRssiAtOneMeter + 61f) < 0.01f,
+            "EW80 D2 must use its advertised -61 dBm one-metre calibration.");
+        Require(report, fa49Anchor != null && Mathf.Abs(fa49Anchor.referenceRssiAtOneMeter + 48f) < 0.01f,
+            "RFstar FA49 must use its configured -48 dBm one-metre calibration.");
+        if (d2Anchor == null || fa49Anchor == null)
+        {
+            return;
+        }
+
+        GameObject mixedObject = new GameObject("Mixed Beacon Calibration Validation");
+        GameObject farOnlyObject = new GameObject("Far Beacon Initialization Validation");
+        try
+        {
+            BeaconLocalizationBridge mixedBridge = mixedObject.AddComponent<BeaconLocalizationBridge>();
+            mixedBridge.autoRegisterMockNodeAnchors = false;
+            mixedBridge.Initialize(null, mapData);
+            bool mixedApplied = mixedBridge.TryBuildEstimateFromReadings(new[]
+            {
+                new BeaconSignalReading { uuid = uuid, major = 256, minor = 1024, rssi = -63f, confidence = 0.9f },
+                new BeaconSignalReading { uuid = uuid, major = 1800, minor = 1287, rssi = -60f, confidence = 0.9f }
+            }, out BeaconLocalizationEstimate mixedEstimate);
+            Require(report, mixedApplied, "Mixed-hardware beacon readings did not produce a calibrated estimate.");
+            Require(report, mixedEstimate.strongestBeaconId == d2Key,
+                "Mixed-hardware ranging incorrectly preferred raw RSSI over calibrated distance.");
+            Require(report, Vector2.Distance(mixedEstimate.mapPosition, d2Anchor.mapPosition) <= 0.8f,
+                "Close calibrated D2 reading did not lock near the D2 anchor.");
+
+            BeaconLocalizationBridge farOnlyBridge = farOnlyObject.AddComponent<BeaconLocalizationBridge>();
+            farOnlyBridge.autoRegisterMockNodeAnchors = false;
+            farOnlyBridge.Initialize(null, mapData);
+            bool farOnlyApplied = farOnlyBridge.TryBuildEstimateFromReadings(new[]
+            {
+                new BeaconSignalReading { uuid = uuid, major = 1800, minor = 1287, rssi = -70f, confidence = 0.5f }
+            }, out _);
+            Require(report, !farOnlyApplied,
+                "A single distant beacon must not initialize the user directly at its anchor.");
+            report.Pass("Mixed EW80/RFstar calibration and distant single-beacon rejection are valid.",
+                LabMapValidationCheckCategory.BeaconLocalization);
+        }
+        finally
+        {
+            if (Application.isPlaying)
+            {
+                UnityEngine.Object.Destroy(mixedObject);
+                UnityEngine.Object.Destroy(farOnlyObject);
+            }
+            else
+            {
+                UnityEngine.Object.DestroyImmediate(mixedObject);
+                UnityEngine.Object.DestroyImmediate(farOnlyObject);
             }
         }
     }

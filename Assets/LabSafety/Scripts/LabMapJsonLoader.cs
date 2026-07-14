@@ -149,6 +149,9 @@ public static class LabMapJsonLoader
                 nodeId = item.nodeId,
                 displayNameEN = FirstNonEmpty(item.labelEN, item.displayNameEN, item.label),
                 displayNameCN = FirstNonEmpty(item.labelCN, item.displayNameCN, item.label),
+                referenceRssiAtOneMeter = item.referenceRssiAtOneMeter < 0f ? item.referenceRssiAtOneMeter : -59f,
+                pathLossExponent = item.pathLossExponent > 0f ? item.pathLossExponent : 2.2f,
+                signalReliability = item.signalReliability > 0f ? Mathf.Clamp01(item.signalReliability) : 1f,
                 mapPosition = new Vector2(item.mapX != 0f ? item.mapX : item.x, item.mapY != 0f ? item.mapY : item.y),
                 hasMapPosition = hasMapPosition
             });
@@ -427,6 +430,9 @@ public static class LabMapJsonLoader
         public string labelCN;
         public string displayNameEN;
         public string displayNameCN;
+        public float referenceRssiAtOneMeter = -59f;
+        public float pathLossExponent = 2.2f;
+        public float signalReliability = 1f;
         public float x;
         public float y;
         public float mapX;
