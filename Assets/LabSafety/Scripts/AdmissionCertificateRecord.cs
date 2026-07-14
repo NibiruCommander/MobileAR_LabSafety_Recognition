@@ -19,6 +19,8 @@ public class AdmissionCertificateRecord
     public bool firstAidChecked;
     public bool extinguisher1Checked;
     public bool extinguisher2Checked;
+    public bool safetyExit1Checked;
+    public bool safetyExit2Checked;
     public bool exitRouteCompleted;
     public bool admissionCertificateEligible;
     public string exitRouteTargetId;
@@ -54,7 +56,9 @@ public class AdmissionCertificateRecord
             record.firstAidChecked = admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FirstAidCheckpoint);
             record.extinguisher1Checked = admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherOneCheckpoint);
             record.extinguisher2Checked = admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherTwoCheckpoint);
-            record.exitRouteCompleted = admissionProgressManager.exitRouteCompleted;
+            record.safetyExit1Checked = admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.SafetyExitOne);
+            record.safetyExit2Checked = admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.SafetyExitTwo);
+            record.exitRouteCompleted = admissionProgressManager.ExitCheckpointsComplete;
             record.exitRouteTargetId = admissionProgressManager.exitRouteTargetId;
             record.admissionCertificateEligible = admissionProgressManager.CertificateEligible;
         }
@@ -87,7 +91,9 @@ public class AdmissionCertificateRecord
         builder.Append("firstAidChecked=").Append(firstAidChecked).Append(';');
         builder.Append("extinguisher1Checked=").Append(extinguisher1Checked).Append(';');
         builder.Append("extinguisher2Checked=").Append(extinguisher2Checked).Append(';');
-        builder.Append("exitRouteCompleted=").Append(exitRouteCompleted).Append(';');
+        builder.Append("safetyExit1Checked=").Append(safetyExit1Checked).Append(';');
+        builder.Append("safetyExit2Checked=").Append(safetyExit2Checked).Append(';');
+        builder.Append("exitCheckpointsCompleted=").Append(exitRouteCompleted).Append(';');
         builder.Append("eligible=").Append(admissionCertificateEligible).Append(';');
         builder.Append("issuedAt=").Append(issuedAtLocal).Append(';');
         builder.Append("equipment=").Append(string.Join(",", trackedEquipmentIds));

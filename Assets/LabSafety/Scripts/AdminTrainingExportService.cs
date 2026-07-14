@@ -31,7 +31,7 @@ public class AdminTrainingExportService : MonoBehaviour
     public static string BuildTrainingProgressCsv(SafetyContentManager content, TrainingProgressManager progress, AdmissionProgressManager admissionProgress)
     {
         StringBuilder builder = new StringBuilder();
-        builder.AppendLine("laboratoryId,laboratoryName,studentDisplayName,studentIdentifier,equipmentId,equipmentNameCN,equipmentNameEN,isReferenceOnly,targetReady,contentReviewStatus,overview,risk,operation,safetyRules,emergency,quiz,completedRequired,totalRequired,progressPercent,generalExamScore,generalExamPassed,firstAidChecked,extinguisher1Checked,extinguisher2Checked,exitRouteCompleted,admissionCertificateEligible,certificateId");
+        builder.AppendLine("laboratoryId,laboratoryName,studentDisplayName,studentIdentifier,equipmentId,equipmentNameCN,equipmentNameEN,isReferenceOnly,targetReady,contentReviewStatus,overview,risk,operation,safetyRules,emergency,quiz,completedRequired,totalRequired,progressPercent,generalExamScore,generalExamPassed,firstAidChecked,extinguisher1Checked,extinguisher2Checked,safetyExit1Checked,safetyExit2Checked,exitCheckpointsCompleted,admissionCertificateEligible,certificateId");
 
         if (content == null || progress == null || content.equipments == null)
         {
@@ -76,6 +76,8 @@ public class AdminTrainingExportService : MonoBehaviour
             builder.Append(record.firstAidChecked ? "true" : "false").Append(',');
             builder.Append(record.extinguisher1Checked ? "true" : "false").Append(',');
             builder.Append(record.extinguisher2Checked ? "true" : "false").Append(',');
+            builder.Append(record.safetyExit1Checked ? "true" : "false").Append(',');
+            builder.Append(record.safetyExit2Checked ? "true" : "false").Append(',');
             builder.Append(record.exitRouteCompleted ? "true" : "false").Append(',');
             builder.Append(record.admissionCertificateEligible ? "true" : "false").Append(',');
             builder.Append(Escape(record.certificateId)).AppendLine();

@@ -32,7 +32,7 @@ public class CertificatePanelUI : MonoBehaviour
         GameObject certificatePage = LabSafetyUIFactory.Panel(panelRoot.transform, "CertificatePage", new Vector2(0.06f, 0.10f), new Vector2(0.94f, 0.88f), LabSafetyUIFactory.CardWhite);
         titleText = LabSafetyUIFactory.LocalizedTextElement(certificatePage.transform, "CertificateTitle", "certificate.title", 38, new Vector2(0.08f, 0.82f), new Vector2(0.92f, 0.94f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
         completionText = LabSafetyUIFactory.LocalizedTextElement(certificatePage.transform, "CertificateCompletion", "certificate.completion", 26, new Vector2(0.10f, 0.72f), new Vector2(0.90f, 0.80f), TextAlignmentOptions.Center, LabSafetyUIFactory.Green);
-        metadataText = LabSafetyUIFactory.Text(certificatePage.transform, "CertificateMetadata", 22, new Vector2(0.10f, 0.50f), new Vector2(0.90f, 0.70f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextDark);
+        metadataText = LabSafetyUIFactory.Text(certificatePage.transform, "CertificateMetadata", 20, new Vector2(0.10f, 0.47f), new Vector2(0.90f, 0.71f), TextAlignmentOptions.TopLeft, LabSafetyUIFactory.TextDark);
 
         GameObject qrPlaceholder = LabSafetyUIFactory.Panel(certificatePage.transform, "QRCodePlaceholder", new Vector2(0.29f, 0.20f), new Vector2(0.71f, 0.47f), Color.white);
         Outline outline = qrPlaceholder.AddComponent<Outline>();
@@ -77,8 +77,8 @@ public class CertificatePanelUI : MonoBehaviour
         if (metadataText != null)
         {
             metadataText.text = LocalizationManager.IsChinese
-                ? $"证书编号：{record.certificateId}\n实验室：{record.laboratoryName}\n学生：{record.studentDisplayName} / {record.studentIdentifier}\n签发时间：{record.issuedAtLocal}\n急救箱：{YesNo(record.firstAidChecked)}\n灭火器 1：{YesNo(record.extinguisher1Checked)}\n灭火器 2：{YesNo(record.extinguisher2Checked)}\n出口路线：{YesNo(record.exitRouteCompleted)}"
-                : $"Certificate ID: {record.certificateId}\nLab: {record.laboratoryName}\nStudent: {record.studentDisplayName} / {record.studentIdentifier}\nIssued: {record.issuedAtLocal}\nFirst aid: {YesNo(record.firstAidChecked)}\nExtinguisher 1: {YesNo(record.extinguisher1Checked)}\nExtinguisher 2: {YesNo(record.extinguisher2Checked)}\nExit route: {YesNo(record.exitRouteCompleted)}";
+                ? $"证书编号：{record.certificateId}\n实验室：{record.laboratoryName}\n学生：{record.studentDisplayName} / {record.studentIdentifier}\n签发时间：{record.issuedAtLocal}\n急救箱：{YesNo(record.firstAidChecked)}\n灭火器 1：{YesNo(record.extinguisher1Checked)}\n灭火器 2：{YesNo(record.extinguisher2Checked)}\n安全出口一：{YesNo(record.safetyExit1Checked)}\n安全出口二：{YesNo(record.safetyExit2Checked)}"
+                : $"Certificate ID: {record.certificateId}\nLab: {record.laboratoryName}\nStudent: {record.studentDisplayName} / {record.studentIdentifier}\nIssued: {record.issuedAtLocal}\nFirst aid: {YesNo(record.firstAidChecked)}\nExtinguisher 1: {YesNo(record.extinguisher1Checked)}\nExtinguisher 2: {YesNo(record.extinguisher2Checked)}\nSafety exit 1: {YesNo(record.safetyExit1Checked)}\nSafety exit 2: {YesNo(record.safetyExit2Checked)}";
         }
 
         if (verificationText != null)

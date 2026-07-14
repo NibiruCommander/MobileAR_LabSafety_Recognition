@@ -195,8 +195,8 @@ public class GeneralAdmissionExamUI : MonoBehaviour
             ? "考试规则说明"
             : "Exam Rules";
         resultText.text = LocalizationManager.IsChinese
-            ? "1. 本考试满分 100 分，80 分及以上通过。\n2. 系统只保存你的历史最高分。\n3. 中途退出时，本次未完成答题不会保留。\n4. 通过考试只是准入证书条件之一，还需要完成急救箱、两个灭火器和出口路线打卡。"
-            : "1. Full score is 100. You pass at 80 or above.\n2. Only your best score is saved.\n3. If you exit midway, this unfinished attempt is discarded.\n4. Passing the exam is only one certificate condition; first aid, two extinguishers, and exit route check-ins are also required.";
+            ? "1. 本考试满分 100 分，80 分及以上通过。\n2. 系统只保存你的历史最高分。\n3. 中途退出时，本次未完成答题不会保留。\n4. 通过考试只是准入证书条件之一，还需要完成急救箱、两个灭火器和两个安全出口打卡。"
+            : "1. Full score is 100. You pass at 80 or above.\n2. Only your best score is saved.\n3. If you exit midway, this unfinished attempt is discarded.\n4. Passing the exam is only one certificate condition; first aid, two extinguishers, and two safety exit check-ins are also required.";
         SetBottomActions(false, true);
         SetButtonText(nextButton, LocalizationManager.IsChinese ? "开始考试" : "Start Exam");
         nextButton.interactable = true;
@@ -446,7 +446,8 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         builder.AppendLine(StatusLine(LocalizationManager.IsChinese ? "急救箱打卡" : "First aid check-in", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FirstAidCheckpoint)));
         builder.AppendLine(StatusLine(LocalizationManager.IsChinese ? "灭火器 1 打卡" : "Extinguisher 1 check-in", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherOneCheckpoint)));
         builder.AppendLine(StatusLine(LocalizationManager.IsChinese ? "灭火器 2 打卡" : "Extinguisher 2 check-in", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.FireExtinguisherTwoCheckpoint)));
-        builder.Append(StatusLine(LocalizationManager.IsChinese ? "出口路线" : "Exit route", admissionProgressManager.exitRouteCompleted));
+        builder.AppendLine(StatusLine(LocalizationManager.IsChinese ? "安全出口一打卡" : "Safety exit 1 check-in", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.SafetyExitOne)));
+        builder.Append(StatusLine(LocalizationManager.IsChinese ? "安全出口二打卡" : "Safety exit 2 check-in", admissionProgressManager.IsCheckpointCompleted(AdmissionProgressManager.SafetyExitTwo)));
         return builder.ToString();
     }
 

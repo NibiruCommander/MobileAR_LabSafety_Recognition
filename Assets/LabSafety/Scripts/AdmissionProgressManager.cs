@@ -32,6 +32,12 @@ public class AdmissionProgressManager : MonoBehaviour
         FireExtinguisherTwoCheckpoint
     };
 
+    public static readonly string[] RequiredExitCheckpoints =
+    {
+        SafetyExitOne,
+        SafetyExitTwo
+    };
+
     public static AdmissionProgressManager EnsureInstance()
     {
         if (instance != null)
@@ -65,7 +71,8 @@ public class AdmissionProgressManager : MonoBehaviour
 
     public bool GeneralExamPassed => highestGeneralExamScore >= DefaultPassingScore;
     public bool FacilityCheckpointsComplete => RequiredFacilityCheckpoints.All(IsCheckpointCompleted);
-    public bool CertificateEligible => GeneralExamPassed && FacilityCheckpointsComplete && exitRouteCompleted;
+    public bool ExitCheckpointsComplete => RequiredExitCheckpoints.All(IsCheckpointCompleted);
+    public bool CertificateEligible => GeneralExamPassed && FacilityCheckpointsComplete && ExitCheckpointsComplete;
 
     public void RecordGeneralExamScore(int score)
     {
@@ -92,18 +99,18 @@ public class AdmissionProgressManager : MonoBehaviour
             return false;
         }
 
-        if (normalized == SafetyExitOne || normalized == SafetyExitTwo)
+        if (!RequiredFacilityCheckpoints.Contains(normalized) && !RequiredExitCheckpoints.Contains(normalized))
         {
-            MarkExitRouteCompleted(normalized);
-            return true;
+            return false;
         }
 
-        if (!RequiredFacilityCheckpoints.Contains(normalized) || checkedPointIds.Contains(normalized))
+        if (checkedPointIds.Contains(normalized))
         {
             return false;
         }
 
         checkedPointIds.Add(normalized);
+        RefreshExitCheckpointCompatibilityFields();
         SaveAndNotify();
         return true;
     }
@@ -113,16 +120,27 @@ public class AdmissionProgressManager : MonoBehaviour
         string normalized = NormalizePointId(exitPointId);
         if (normalized != SafetyExitOne && normalized != SafetyExitTwo)
         {
-            normalized = string.Empty;
+            return;
         }
 
-        bool changed = !exitRouteCompleted || exitRouteTargetId != normalized;
-        exitRouteCompleted = true;
-        exitRouteTargetId = normalized;
-        exitRouteCompletedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-        if (changed)
+        ReportAdmissionCheckpointDetected(normalized);
+    }
+
+    private void RefreshExitCheckpointCompatibilityFields()
+    {
+        bool allExitsChecked = ExitCheckpointsComplete;
+        exitRouteCompleted = allExitsChecked;
+        if (allExitsChecked)
         {
-            SaveAndNotify();
+            exitRouteTargetId = string.Join("+", RequiredExitCheckpoints);
+            if (string.IsNullOrWhiteSpace(exitRouteCompletedAt))
+            {
+                exitRouteCompletedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            }
+        }
+        else
+        {
+            exitRouteTargetId = checkedPointIds.FirstOrDefault(id => RequiredExitCheckpoints.Contains(id)) ?? string.Empty;
         }
     }
 
@@ -135,8 +153,8 @@ public class AdmissionProgressManager : MonoBehaviour
     {
         int done = (GeneralExamPassed ? 1 : 0) +
                    checkedPointIds.Count(id => RequiredFacilityCheckpoints.Contains(id)) +
-                   (exitRouteCompleted ? 1 : 0);
-        return done / 5f * 100f;
+                   checkedPointIds.Count(id => RequiredExitCheckpoints.Contains(id));
+        return done / 6f * 100f;
     }
 
     [ContextMenu("Reset Admission Progress")]
@@ -190,10 +208,15 @@ public class AdmissionProgressManager : MonoBehaviour
 
         highestGeneralExamScore = snapshot.highestGeneralExamScore;
         generalExamPassedAt = snapshot.generalExamPassedAt;
-        checkedPointIds = snapshot.checkedPointIds ?? new List<string>();
+        checkedPointIds = (snapshot.checkedPointIds ?? new List<string>())
+            .Select(NormalizePointId)
+            .Where(id => RequiredFacilityCheckpoints.Contains(id) || RequiredExitCheckpoints.Contains(id))
+            .Distinct()
+            .ToList();
         exitRouteCompleted = snapshot.exitRouteCompleted;
         exitRouteTargetId = snapshot.exitRouteTargetId;
         exitRouteCompletedAt = snapshot.exitRouteCompletedAt;
+        RefreshExitCheckpointCompatibilityFields();
     }
 
     public static string NormalizePointId(string raw)
@@ -209,12 +232,12 @@ public class AdmissionProgressManager : MonoBehaviour
             return FirstAidCheckpoint;
         }
 
-        if (value.Contains("fire_extinguisher_1") || value.Contains("extinguisher_1") || value.Contains("extinguisher_01") || value.Contains("灭火器_1") || value.Contains("灭火器1"))
+        if (value.Contains("fire_extinguisher_001") || value.Contains("extinguisher_001") || value.Contains("fire_extinguisher_1") || value.Contains("extinguisher_1") || value.Contains("extinguisher_01") || value.Contains("灭火器_1") || value.Contains("灭火器1"))
         {
             return FireExtinguisherOneCheckpoint;
         }
 
-        if (value.Contains("fire_extinguisher_2") || value.Contains("extinguisher_2") || value.Contains("extinguisher_02") || value.Contains("灭火器_2") || value.Contains("灭火器2"))
+        if (value.Contains("fire_extinguisher_002") || value.Contains("extinguisher_002") || value.Contains("fire_extinguisher_2") || value.Contains("extinguisher_2") || value.Contains("extinguisher_02") || value.Contains("灭火器_2") || value.Contains("灭火器2"))
         {
             return FireExtinguisherTwoCheckpoint;
         }
