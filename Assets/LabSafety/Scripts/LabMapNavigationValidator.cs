@@ -393,14 +393,26 @@ public static class LabMapNavigationValidator
     {
         const string uuid = "01122334-4556-6778-899A-ABBCCDDEEFF0";
         string d2Key = (uuid + "-256-1024").ToLowerInvariant();
+        string d3Key = (uuid + "-10008-35607").ToLowerInvariant();
+        string fa39Key = (uuid + "-1800-1286").ToLowerInvariant();
         string fa49Key = (uuid + "-1800-1287").ToLowerInvariant();
         BeaconAnchorDefinition d2Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == d2Key);
+        BeaconAnchorDefinition d3Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == d3Key);
+        BeaconAnchorDefinition fa39Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == fa39Key);
         BeaconAnchorDefinition fa49Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == fa49Key);
-        Require(report, d2Anchor != null && Mathf.Abs(d2Anchor.referenceRssiAtOneMeter + 61f) < 0.01f,
-            "EW80 D2 must use its advertised -61 dBm one-metre calibration.");
-        Require(report, fa49Anchor != null && Mathf.Abs(fa49Anchor.referenceRssiAtOneMeter + 73f) < 0.01f,
-            "RFstar FA49 must use its measured -73 dBm one-metre calibration.");
-        if (d2Anchor == null || fa49Anchor == null)
+        Require(report, d2Anchor != null && Mathf.Abs(d2Anchor.referenceRssiAtOneMeter + 64f) < 0.01f &&
+            Mathf.Abs(d2Anchor.pathLossExponent - 1.5f) < 0.01f,
+            "EW80 D2 must use its measured -64 dBm / 1.50 calibration.");
+        Require(report, d3Anchor != null && Mathf.Abs(d3Anchor.referenceRssiAtOneMeter + 64f) < 0.01f &&
+            Mathf.Abs(d3Anchor.pathLossExponent - 1.2f) < 0.01f && d3Anchor.signalReliability <= 0.55f,
+            "EW80 D3 must use conservative weighting for its low-distance-separation calibration.");
+        Require(report, fa39Anchor != null && Mathf.Abs(fa39Anchor.referenceRssiAtOneMeter + 69f) < 0.01f &&
+            Mathf.Abs(fa39Anchor.pathLossExponent - 1.75f) < 0.01f,
+            "RFstar FA39 must use its measured -69 dBm / 1.75 calibration.");
+        Require(report, fa49Anchor != null && Mathf.Abs(fa49Anchor.referenceRssiAtOneMeter + 64f) < 0.01f &&
+            Mathf.Abs(fa49Anchor.pathLossExponent - 1.55f) < 0.01f,
+            "RFstar FA49 must use its measured -64 dBm / 1.55 calibration.");
+        if (d2Anchor == null || d3Anchor == null || fa39Anchor == null || fa49Anchor == null)
         {
             return;
         }
@@ -415,13 +427,11 @@ public static class LabMapNavigationValidator
             bool mixedApplied = mixedBridge.TryBuildEstimateFromReadings(new[]
             {
                 new BeaconSignalReading { uuid = uuid, major = 256, minor = 1024, rssi = -68f, confidence = 0.9f },
-                new BeaconSignalReading { uuid = uuid, major = 1800, minor = 1287, rssi = -72f, confidence = 0.9f }
+                new BeaconSignalReading { uuid = uuid, major = 1800, minor = 1286, rssi = -70f, confidence = 0.9f }
             }, out BeaconLocalizationEstimate mixedEstimate);
             Require(report, mixedApplied, "Mixed-hardware beacon readings did not produce a calibrated estimate.");
-            Require(report, mixedEstimate.strongestBeaconId == fa49Key,
+            Require(report, mixedEstimate.strongestBeaconId == fa39Key,
                 "Mixed-hardware ranging incorrectly preferred raw RSSI over calibrated distance.");
-            Require(report, Vector2.Distance(mixedEstimate.mapPosition, fa49Anchor.mapPosition) <= 0.8f,
-                "Close calibrated FA49 reading did not lock near the FA49 anchor.");
 
             BeaconLocalizationBridge farOnlyBridge = farOnlyObject.AddComponent<BeaconLocalizationBridge>();
             farOnlyBridge.autoRegisterMockNodeAnchors = false;

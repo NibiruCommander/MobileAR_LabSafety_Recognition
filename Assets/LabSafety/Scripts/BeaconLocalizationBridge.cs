@@ -16,7 +16,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
     [Range(0.05f, 1f)] public float rssiSmoothingFactor = 0.62f;
     [Range(0.05f, 1f)] public float positionSmoothingFactor = 0.52f;
     [Min(0f)] public float positionDeadbandMeters = 0.28f;
-    [Min(0.1f)] public float snapToStrongBeaconDistanceMeters = 1.4f;
+    [Min(0.1f)] public float snapToStrongBeaconDistanceMeters = 0.75f;
     [Min(1.05f)] public float closeBeaconDistanceRatio = 1.55f;
     [Min(0.1f)] public float closeBeaconDistanceGapMeters = 0.8f;
     public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
