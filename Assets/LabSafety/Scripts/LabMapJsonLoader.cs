@@ -152,6 +152,7 @@ public static class LabMapJsonLoader
                 referenceRssiAtOneMeter = item.referenceRssiAtOneMeter < 0f ? item.referenceRssiAtOneMeter : -59f,
                 pathLossExponent = item.pathLossExponent > 0f ? item.pathLossExponent : 2.2f,
                 signalReliability = item.signalReliability > 0f ? Mathf.Clamp01(item.signalReliability) : 1f,
+                proximityReliability = item.proximityReliability > 0f ? Mathf.Clamp01(item.proximityReliability) : 1f,
                 mapPosition = new Vector2(item.mapX != 0f ? item.mapX : item.x, item.mapY != 0f ? item.mapY : item.y),
                 hasMapPosition = hasMapPosition
             });
@@ -433,6 +434,7 @@ public static class LabMapJsonLoader
         public float referenceRssiAtOneMeter = -59f;
         public float pathLossExponent = 2.2f;
         public float signalReliability = 1f;
+        public float proximityReliability = 1f;
         public float x;
         public float y;
         public float mapX;

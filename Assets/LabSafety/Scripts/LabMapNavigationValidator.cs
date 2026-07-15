@@ -404,7 +404,8 @@ public static class LabMapNavigationValidator
             Mathf.Abs(d2Anchor.pathLossExponent - 1.5f) < 0.01f,
             "EW80 D2 must use its measured -64 dBm / 1.50 calibration.");
         Require(report, d3Anchor != null && Mathf.Abs(d3Anchor.referenceRssiAtOneMeter + 64f) < 0.01f &&
-            Mathf.Abs(d3Anchor.pathLossExponent - 1.8f) < 0.01f && d3Anchor.signalReliability <= 0.3f,
+            Mathf.Abs(d3Anchor.pathLossExponent - 1.8f) < 0.01f && d3Anchor.signalReliability <= 0.3f &&
+            d3Anchor.proximityReliability >= 0.8f,
             "EW80 D3 must use conservative weighting for its low-distance-separation calibration.");
         Require(report, fa39Anchor != null && Mathf.Abs(fa39Anchor.referenceRssiAtOneMeter + 69f) < 0.01f &&
             Mathf.Abs(fa39Anchor.pathLossExponent - 1.75f) < 0.01f,

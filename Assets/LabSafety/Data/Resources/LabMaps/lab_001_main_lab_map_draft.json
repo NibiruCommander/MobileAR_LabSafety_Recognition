@@ -382,6 +382,7 @@
       "referenceRssiAtOneMeter": -64,
       "pathLossExponent": 1.5,
       "signalReliability": 0.75,
+      "proximityReliability": 0.9,
       "mapX": 4.85,
       "mapY": 1.25,
       "hasMapPosition": true
@@ -398,6 +399,7 @@
       "referenceRssiAtOneMeter": -64,
       "pathLossExponent": 1.8,
       "signalReliability": 0.3,
+      "proximityReliability": 0.85,
       "mapX": 18.4,
       "mapY": 12.1,
       "hasMapPosition": true
@@ -414,6 +416,7 @@
       "referenceRssiAtOneMeter": -69,
       "pathLossExponent": 1.75,
       "signalReliability": 0.7,
+      "proximityReliability": 0.85,
       "mapX": 3.96,
       "mapY": 11.43,
       "hasMapPosition": true
@@ -430,6 +433,7 @@
       "referenceRssiAtOneMeter": -64,
       "pathLossExponent": 1.55,
       "signalReliability": 0.85,
+      "proximityReliability": 0.9,
       "mapX": 14.0,
       "mapY": 1.3,
       "hasMapPosition": true
