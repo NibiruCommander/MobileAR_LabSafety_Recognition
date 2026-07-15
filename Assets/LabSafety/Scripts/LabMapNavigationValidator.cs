@@ -398,8 +398,8 @@ public static class LabMapNavigationValidator
         BeaconAnchorDefinition fa49Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == fa49Key);
         Require(report, d2Anchor != null && Mathf.Abs(d2Anchor.referenceRssiAtOneMeter + 61f) < 0.01f,
             "EW80 D2 must use its advertised -61 dBm one-metre calibration.");
-        Require(report, fa49Anchor != null && Mathf.Abs(fa49Anchor.referenceRssiAtOneMeter + 48f) < 0.01f,
-            "RFstar FA49 must use its configured -48 dBm one-metre calibration.");
+        Require(report, fa49Anchor != null && Mathf.Abs(fa49Anchor.referenceRssiAtOneMeter + 73f) < 0.01f,
+            "RFstar FA49 must use its measured -73 dBm one-metre calibration.");
         if (d2Anchor == null || fa49Anchor == null)
         {
             return;
@@ -414,14 +414,14 @@ public static class LabMapNavigationValidator
             mixedBridge.Initialize(null, mapData);
             bool mixedApplied = mixedBridge.TryBuildEstimateFromReadings(new[]
             {
-                new BeaconSignalReading { uuid = uuid, major = 256, minor = 1024, rssi = -63f, confidence = 0.9f },
-                new BeaconSignalReading { uuid = uuid, major = 1800, minor = 1287, rssi = -60f, confidence = 0.9f }
+                new BeaconSignalReading { uuid = uuid, major = 256, minor = 1024, rssi = -68f, confidence = 0.9f },
+                new BeaconSignalReading { uuid = uuid, major = 1800, minor = 1287, rssi = -72f, confidence = 0.9f }
             }, out BeaconLocalizationEstimate mixedEstimate);
             Require(report, mixedApplied, "Mixed-hardware beacon readings did not produce a calibrated estimate.");
-            Require(report, mixedEstimate.strongestBeaconId == d2Key,
+            Require(report, mixedEstimate.strongestBeaconId == fa49Key,
                 "Mixed-hardware ranging incorrectly preferred raw RSSI over calibrated distance.");
-            Require(report, Vector2.Distance(mixedEstimate.mapPosition, d2Anchor.mapPosition) <= 0.8f,
-                "Close calibrated D2 reading did not lock near the D2 anchor.");
+            Require(report, Vector2.Distance(mixedEstimate.mapPosition, fa49Anchor.mapPosition) <= 0.8f,
+                "Close calibrated FA49 reading did not lock near the FA49 anchor.");
 
             BeaconLocalizationBridge farOnlyBridge = farOnlyObject.AddComponent<BeaconLocalizationBridge>();
             farOnlyBridge.autoRegisterMockNodeAnchors = false;
