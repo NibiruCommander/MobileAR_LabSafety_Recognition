@@ -3,6 +3,18 @@ using UnityEngine;
 
 public static class GroundRouteMeshBuilder
 {
+    public static Vector3 MapDeltaToRouteLocal(Vector2 mapDelta, float headingDegrees, float mapUnitsPerMeter)
+    {
+        float radians = headingDegrees * Mathf.Deg2Rad;
+        float cos = Mathf.Cos(radians);
+        float sin = Mathf.Sin(radians);
+        float scale = Mathf.Max(0.01f, mapUnitsPerMeter);
+        return new Vector3(
+            (mapDelta.x * cos - mapDelta.y * sin) / scale,
+            0f,
+            (mapDelta.x * sin + mapDelta.y * cos) / scale);
+    }
+
     public static float GetRelativeTurnDegrees(float currentHeadingDegrees, float targetBearingDegrees)
     {
         return Mathf.DeltaAngle(currentHeadingDegrees, targetBearingDegrees);
@@ -92,6 +104,140 @@ public static class GroundRouteMeshBuilder
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
         return mesh;
+    }
+
+    public static Mesh BuildRibbon(IReadOnlyList<Vector3> path, float width)
+    {
+        Mesh mesh = new Mesh { name = "AR Ground Route Ribbon" };
+        if (path == null || path.Count < 2)
+        {
+            return mesh;
+        }
+
+        Vector3[] directions = BuildPolylineDirections(path);
+        List<Vector3> vertices = new List<Vector3>(path.Count * 2);
+        List<Vector2> uvs = new List<Vector2>(path.Count * 2);
+        List<int> triangles = new List<int>((path.Count - 1) * 6);
+        float totalLength = GetPolylineLength(path);
+        float traversed = 0f;
+        for (int i = 0; i < path.Count; i++)
+        {
+            if (i > 0)
+            {
+                traversed += Vector3.Distance(path[i - 1], path[i]);
+            }
+
+            Vector3 right = Vector3.Cross(Vector3.up, directions[i]).normalized;
+            float halfWidth = width * Mathf.Lerp(0.42f, 0.5f, traversed / Mathf.Max(0.01f, totalLength));
+            vertices.Add(path[i] - right * halfWidth);
+            vertices.Add(path[i] + right * halfWidth);
+            float v = traversed / Mathf.Max(0.01f, totalLength);
+            uvs.Add(new Vector2(0f, v));
+            uvs.Add(new Vector2(1f, v));
+            if (i >= path.Count - 1)
+            {
+                continue;
+            }
+
+            int start = i * 2;
+            triangles.Add(start);
+            triangles.Add(start + 2);
+            triangles.Add(start + 1);
+            triangles.Add(start + 1);
+            triangles.Add(start + 2);
+            triangles.Add(start + 3);
+        }
+
+        mesh.SetVertices(vertices);
+        mesh.SetUVs(0, uvs);
+        mesh.SetTriangles(triangles, 0);
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        return mesh;
+    }
+
+    public static Mesh BuildChevrons(IReadOnlyList<Vector3> path, float width, float spacing = 1.35f)
+    {
+        Mesh mesh = new Mesh { name = "AR Ground Route Chevrons" };
+        if (path == null || path.Count < 2)
+        {
+            return mesh;
+        }
+
+        List<Vector3> vertices = new List<Vector3>();
+        List<int> triangles = new List<int>();
+        float totalLength = GetPolylineLength(path);
+        float distance = Mathf.Min(0.75f, totalLength * 0.35f);
+        while (distance < totalLength - 0.15f)
+        {
+            SamplePolyline(path, distance, out Vector3 center, out Vector3 forward);
+            center += Vector3.up * 0.006f;
+            Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+            float arrowWidth = width * 0.34f;
+            float arrowLength = Mathf.Min(0.38f, spacing * 0.3f);
+            int start = vertices.Count;
+            vertices.Add(center + forward * arrowLength);
+            vertices.Add(center - forward * arrowLength * 0.35f + right * arrowWidth);
+            vertices.Add(center - forward * arrowLength * 0.02f);
+            vertices.Add(center - forward * arrowLength * 0.35f - right * arrowWidth);
+            triangles.Add(start);
+            triangles.Add(start + 1);
+            triangles.Add(start + 2);
+            triangles.Add(start);
+            triangles.Add(start + 2);
+            triangles.Add(start + 3);
+            distance += Mathf.Max(0.7f, spacing);
+        }
+
+        mesh.SetVertices(vertices);
+        mesh.SetTriangles(triangles, 0);
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        return mesh;
+    }
+
+    private static Vector3[] BuildPolylineDirections(IReadOnlyList<Vector3> path)
+    {
+        Vector3[] directions = new Vector3[path.Count];
+        for (int i = 0; i < path.Count; i++)
+        {
+            Vector3 direction;
+            if (i == 0) direction = path[1] - path[0];
+            else if (i == path.Count - 1) direction = path[i] - path[i - 1];
+            else direction = path[i + 1] - path[i - 1];
+            directions[i] = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
+        }
+        return directions;
+    }
+
+    private static float GetPolylineLength(IReadOnlyList<Vector3> path)
+    {
+        float length = 0f;
+        for (int i = 1; i < path.Count; i++)
+        {
+            length += Vector3.Distance(path[i - 1], path[i]);
+        }
+        return length;
+    }
+
+    private static void SamplePolyline(IReadOnlyList<Vector3> path, float distance, out Vector3 point, out Vector3 direction)
+    {
+        float traversed = 0f;
+        for (int i = 1; i < path.Count; i++)
+        {
+            Vector3 segment = path[i] - path[i - 1];
+            float segmentLength = segment.magnitude;
+            if (traversed + segmentLength >= distance && segmentLength > 0.0001f)
+            {
+                direction = segment / segmentLength;
+                point = Vector3.Lerp(path[i - 1], path[i], (distance - traversed) / segmentLength);
+                return;
+            }
+            traversed += segmentLength;
+        }
+
+        direction = (path[path.Count - 1] - path[path.Count - 2]).normalized;
+        point = path[path.Count - 1];
     }
 
     private static void BuildPath(float turnDegrees, float length, int segmentCount, out Vector3[] centers, out Vector3[] directions)

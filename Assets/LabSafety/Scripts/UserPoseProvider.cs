@@ -13,8 +13,10 @@ public class UserPoseProvider : MonoBehaviour
     public bool useMobileGyroscope = true;
     public bool useMobileCompass = true;
     [Min(0f)] public float headingSmoothingSpeed = 14f;
-    [Min(0f)] public float compassCorrectionSpeed = 2.5f;
-    [Min(1f)] public float maxAcceptedCompassAccuracy = 65f;
+    [Min(0f)] public float compassCorrectionSpeed = 0.5f;
+    [Min(0f)] public float compassCorrectionDeadbandDegrees = 2.5f;
+    [Min(0.1f)] public float maxCompassCorrectionDegreesPerSecond = 3f;
+    [Min(1f)] public float maxAcceptedCompassAccuracy = 35f;
 
     [Header("Runtime heading state")]
     public float rawDeviceYawDegrees;
@@ -45,6 +47,7 @@ public class UserPoseProvider : MonoBehaviour
     private float lastNotifiedHeading = float.NaN;
     private Vector3 trackingOriginWorldPosition;
     private Vector2 trackingOriginMapPosition;
+    private float trackingWorldToMapYawOffsetDegrees;
     private Vector2 lastNotifiedMapPosition;
     private bool hasRawHeadingSample;
     private bool hasReferenceToCompassOffset;
@@ -163,6 +166,7 @@ public class UserPoseProvider : MonoBehaviour
 
         trackingOriginWorldPosition = trackingCamera.transform.position;
         trackingOriginMapPosition = CurrentMapPosition;
+        trackingWorldToMapYawOffsetDegrees = GetWorldToMapYawOffsetDegrees();
         lastNotifiedMapPosition = CurrentMapPosition;
         isRelativePositionTracking = true;
         PoseChanged?.Invoke();
@@ -187,7 +191,7 @@ public class UserPoseProvider : MonoBehaviour
         }
 
         Vector3 worldDelta = trackingCamera.transform.position - trackingOriginWorldPosition;
-        float radians = headingOffsetDegrees * Mathf.Deg2Rad;
+        float radians = trackingWorldToMapYawOffsetDegrees * Mathf.Deg2Rad;
         float cos = Mathf.Cos(radians);
         float sin = Mathf.Sin(radians);
         Vector2 mapDelta = new Vector2(
@@ -265,6 +269,22 @@ public class UserPoseProvider : MonoBehaviour
         return calibratedHeadingDegrees;
     }
 
+    public float GetARRouteHeadingDegrees()
+    {
+        if (TryGetTrackingCameraHeading(out float cameraHeading) && hasReferenceToCompassOffset)
+        {
+            return Mathf.Repeat(cameraHeading + referenceToCompassOffset + headingOffsetDegrees, 360f);
+        }
+
+        return calibratedHeadingDegrees;
+    }
+
+    public float GetWorldToMapYawOffsetDegrees()
+    {
+        float compassOffset = hasReferenceToCompassOffset ? referenceToCompassOffset : 0f;
+        return Mathf.DeltaAngle(0f, compassOffset + headingOffsetDegrees);
+    }
+
     public float GetMapNorthWorldYawDegrees()
     {
         return Mathf.Repeat(-headingOffsetDegrees, 360f);
@@ -301,8 +321,16 @@ public class UserPoseProvider : MonoBehaviour
                     float sampleDelta = lastProcessedCompassSampleTime >= 0d
                         ? Mathf.Clamp((float)(compassSampleTime - lastProcessedCompassSampleTime), 0.016f, 1f)
                         : Mathf.Max(Time.unscaledDeltaTime, 0.001f);
-                    float correction = 1f - Mathf.Exp(-correctionSpeed * sampleDelta);
-                    referenceToCompassOffset = Mathf.LerpAngle(referenceToCompassOffset, targetOffset, correction);
+                    float offsetError = Mathf.DeltaAngle(referenceToCompassOffset, targetOffset);
+                    if (Mathf.Abs(offsetError) > compassCorrectionDeadbandDegrees)
+                    {
+                        float correction = 1f - Mathf.Exp(-correctionSpeed * sampleDelta);
+                        float desiredStep = offsetError * correction;
+                        float maxStep = maxCompassCorrectionDegreesPerSecond * sampleDelta * Mathf.Lerp(0.35f, 1f, quality);
+                        referenceToCompassOffset = Mathf.DeltaAngle(
+                            0f,
+                            referenceToCompassOffset + Mathf.Clamp(desiredStep, -maxStep, maxStep));
+                    }
                 }
 
                 lastProcessedCompassSampleTime = compassSampleTime;
@@ -461,6 +489,7 @@ public class UserPoseProvider : MonoBehaviour
         accuracy = externalHeadingAccuracy;
         sampleTime = externalHeadingRealtime;
         return hasExternalHeading && externalHeadingRealtime >= 0f &&
+            (accuracy < 0f || accuracy <= maxAcceptedCompassAccuracy) &&
             Time.realtimeSinceStartup - externalHeadingRealtime <= 2f;
     }
 
@@ -504,6 +533,7 @@ public class UserPoseProvider : MonoBehaviour
         {
             trackingOriginWorldPosition = trackingCamera.transform.position;
             trackingOriginMapPosition = CurrentMapPosition;
+            trackingWorldToMapYawOffsetDegrees = GetWorldToMapYawOffsetDegrees();
         }
     }
 

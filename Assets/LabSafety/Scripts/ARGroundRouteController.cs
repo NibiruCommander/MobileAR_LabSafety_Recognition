@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Vuforia;
 
@@ -14,11 +15,11 @@ public class ARGroundRouteController : MonoBehaviour
 {
     public float fallbackActivationDelay = 6f;
     public float estimatedDeviceHeight = 1.4f;
-    public float routeLength = 4f;
-    public float routeWidth = 0.55f;
+    public float routeLength = 8f;
+    public float routeWidth = 0.62f;
     public float routeHeightOffset = 0.015f;
-    public float routeStartDistance = 0.45f;
-    public int routeSegments = 10;
+    public float routeStartDistance = 0.6f;
+    public int routeSegments = 18;
     public ARGroundRouteState state = ARGroundRouteState.WaitingForCalibration;
 
     public event Action StateChanged;
@@ -101,8 +102,17 @@ public class ARGroundRouteController : MonoBehaviour
             planeIndicatorRenderer.enabled = false;
         }
 
-        if (!sessionActive || groundAnchored || userPose == null)
+        if (!sessionActive || userPose == null)
         {
+            return;
+        }
+
+        if (groundAnchored)
+        {
+            if (routeRoot != null && routeRoot.activeSelf)
+            {
+                UpdateRouteTransform();
+            }
             return;
         }
 
@@ -178,18 +188,78 @@ public class ARGroundRouteController : MonoBehaviour
         bool navigating = navigation != null &&
             (navigation.state == EmergencyNavigationState.NavigatingToExit || navigation.state == EmergencyNavigationState.NavigatingToTool);
         if (!navigating || !groundAnchored || modalSuppressed || userPose == null ||
-            navigation.NextNode == null)
+            navigation.CurrentPath == null || navigation.CurrentPath.Count <= 1)
         {
             SetRouteVisible(false);
             return;
         }
 
         EnsureRouteVisual();
-        Vector2 delta = navigation.NextNode.mapPosition - userPose.CurrentMapPosition;
-        float targetMapBearing = Mathf.Atan2(delta.x, delta.y) * Mathf.Rad2Deg;
-        float relativeAngle = GroundRouteMeshBuilder.GetRelativeTurnDegrees(userPose.GetCurrentHeadingDegrees(), targetMapBearing);
+        UpdateRouteTransform();
+        List<Vector3> localPath = BuildLocalRoutePath();
+        if (localPath.Count <= 1)
+        {
+            SetRouteVisible(false);
+            return;
+        }
+
+        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(localPath, routeWidth));
+        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(localPath, routeWidth));
+        SetRouteVisible(true);
+    }
+
+    private List<Vector3> BuildLocalRoutePath()
+    {
+        List<Vector3> localPath = new List<Vector3> { Vector3.zero };
+        if (navigation == null || userPose == null || navigation.CurrentPath == null)
+        {
+            return localPath;
+        }
+
+        float heading = userPose.GetARRouteHeadingDegrees();
+        float mapScale = Mathf.Max(0.01f, userPose.mapUnitsPerMeter);
+        float usedLength = 0f;
+        Vector3 previous = Vector3.zero;
+        for (int i = 1; i < navigation.CurrentPath.Count && usedLength < routeLength; i++)
+        {
+            LabNode node = navigation.CurrentPath[i];
+            if (node == null)
+            {
+                continue;
+            }
+
+            Vector2 mapDelta = node.mapPosition - userPose.CurrentMapPosition;
+            Vector3 next = GroundRouteMeshBuilder.MapDeltaToRouteLocal(mapDelta, heading, mapScale);
+            float segmentLength = Vector3.Distance(previous, next);
+            if (segmentLength < 0.04f)
+            {
+                continue;
+            }
+
+            float remaining = routeLength - usedLength;
+            if (segmentLength > remaining)
+            {
+                next = Vector3.Lerp(previous, next, remaining / segmentLength);
+                localPath.Add(next);
+                break;
+            }
+
+            localPath.Add(next);
+            usedLength += segmentLength;
+            previous = next;
+        }
+
+        return localPath;
+    }
+
+    private void UpdateRouteTransform()
+    {
         if (arCamera == null) arCamera = Camera.main;
         Vector3 cameraForward = arCamera != null ? Vector3.ProjectOnPlane(arCamera.transform.forward, Vector3.up).normalized : Vector3.forward;
+        if (cameraForward.sqrMagnitude <= 0.001f)
+        {
+            cameraForward = Vector3.forward;
+        }
         Vector3 cameraPosition = arCamera != null ? arCamera.transform.position : anchorStage.transform.position;
         float groundHeight = anchorStage != null ? anchorStage.transform.position.y : cameraPosition.y - estimatedDeviceHeight;
         Vector3 routeOrigin = cameraPosition + cameraForward * routeStartDistance;
@@ -199,11 +269,6 @@ public class ARGroundRouteController : MonoBehaviour
         {
             routeRoot.transform.rotation = Quaternion.LookRotation(cameraForward, Vector3.up);
         }
-        float remainingDistanceMetres = delta.magnitude / Mathf.Max(0.01f, userPose.mapUnitsPerMeter);
-        float visualLength = Mathf.Clamp(remainingDistanceMetres, 1.5f, routeLength);
-        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(relativeAngle, visualLength, routeWidth, routeSegments));
-        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(relativeAngle, visualLength, routeWidth, routeSegments));
-        SetRouteVisible(true);
     }
 
     private void EnsureGroundPlaneRuntime()
