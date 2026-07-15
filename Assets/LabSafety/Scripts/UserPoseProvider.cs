@@ -13,10 +13,10 @@ public class UserPoseProvider : MonoBehaviour
     public bool useMobileGyroscope = true;
     public bool useMobileCompass = true;
     [Min(0f)] public float headingSmoothingSpeed = 14f;
-    [Min(0f)] public float compassCorrectionSpeed = 0.5f;
-    [Min(0f)] public float compassCorrectionDeadbandDegrees = 2.5f;
-    [Min(0.1f)] public float maxCompassCorrectionDegreesPerSecond = 3f;
-    [Min(1f)] public float maxAcceptedCompassAccuracy = 35f;
+    [Min(0f)] public float compassCorrectionSpeed = 0.35f;
+    [Min(0f)] public float compassCorrectionDeadbandDegrees = 4f;
+    [Min(0.1f)] public float maxCompassCorrectionDegreesPerSecond = 1.5f;
+    [Min(1f)] public float maxAcceptedCompassAccuracy = 25f;
 
     [Header("Runtime heading state")]
     public float rawDeviceYawDegrees;
@@ -350,9 +350,13 @@ public class UserPoseProvider : MonoBehaviour
             }
             else if (hasReferenceHeading)
             {
-                measuredHeading = referenceHeading;
+                measuredHeading = hasReferenceToCompassOffset
+                    ? Mathf.Repeat(referenceHeading + referenceToCompassOffset, 360f)
+                    : referenceHeading;
                 headingAccuracyDegrees = -1f;
-                headingSource = trackingCamera != null ? "AR Camera" : "Gyroscope";
+                headingSource = hasReferenceToCompassOffset
+                    ? (trackingCamera != null ? "AR Camera + Held Compass" : "Gyroscope + Held Compass")
+                    : (trackingCamera != null ? "AR Camera" : "Gyroscope");
                 hasHeading = true;
             }
         }

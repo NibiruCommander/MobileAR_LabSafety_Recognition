@@ -396,8 +396,8 @@
       "labelEN": "First Aid Beacon",
       "labelCN": "急救箱信标",
       "referenceRssiAtOneMeter": -64,
-      "pathLossExponent": 1.2,
-      "signalReliability": 0.55,
+      "pathLossExponent": 1.8,
+      "signalReliability": 0.3,
       "mapX": 18.4,
       "mapY": 12.1,
       "hasMapPosition": true

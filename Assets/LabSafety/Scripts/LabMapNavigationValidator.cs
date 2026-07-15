@@ -261,7 +261,7 @@ public static class LabMapNavigationValidator
                 new BeaconSignalReading { beaconId = bridge.mockBeaconIdPrefix + secondary.id, rssi = -72f, confidence = 0.65f }
             };
 
-            if (!bridge.TryBuildEstimateFromReadings(readings, out BeaconLocalizationEstimate estimate))
+            if (!TryBuildStableBeaconEstimate(bridge, readings, out BeaconLocalizationEstimate estimate))
             {
                 report.Fail("Beacon RSSI estimate could not be built from mock beacon readings.");
                 return;
@@ -270,7 +270,7 @@ public static class LabMapNavigationValidator
             Require(report, estimate.hasMapPosition, "Beacon RSSI estimate did not produce a map position.");
             Require(report, !string.IsNullOrWhiteSpace(estimate.strongestBeaconId), "Beacon RSSI estimate did not record the strongest beacon.");
             Require(report, estimate.confidence > 0.35f, $"Beacon RSSI estimate confidence is too low: {estimate.confidence:0.00}.");
-            if (!bridge.TryBuildEstimateFromReadings(new[]
+            if (!TryBuildStableBeaconEstimate(bridge, new[]
                 {
                     new BeaconSignalReading { uuid = mapBeaconUuid, major = 2001, minor = 1, rssi = -45f, confidence = 1f }
                 }, out BeaconLocalizationEstimate mapAnchorEstimate))
@@ -311,7 +311,7 @@ public static class LabMapNavigationValidator
             string ibeaconPayload = "{\"readings\":[" +
                 "{\"uuid\":\"" + ibeaconUuid + "\",\"major\":1001,\"minor\":1,\"rssi\":-49,\"confidence\":0.95}" +
                 "]}";
-            if (!bridge.ApplyBeaconJsonPayload(ibeaconPayload))
+            if (!ApplyStableBeaconJsonPayload(bridge, ibeaconPayload))
             {
                 report.Fail("Beacon JSON iBeacon uuid/major/minor payload could not be applied.");
                 return;
@@ -324,7 +324,7 @@ public static class LabMapNavigationValidator
                 "{\"beaconId\":\"Runtime-Beacon-A\",\"displayNameEN\":\"Runtime Exit Beacon\",\"displayNameCN\":\"运行时出口信标\",\"mapX\":" + primary.mapPosition.x.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
                 ",\"mapY\":" + primary.mapPosition.y.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + ",\"hasMapPosition\":true}" +
                 "],\"readings\":[{\"beaconId\":\"Runtime-Beacon-A\",\"rssi\":-44,\"confidence\":1.0}]}";
-            if (!bridge.ApplyBeaconJsonPayload(runtimeAnchorPayload))
+            if (!ApplyStableBeaconJsonPayload(bridge, runtimeAnchorPayload))
             {
                 report.Fail("Beacon JSON runtime anchor payload could not be applied.");
                 return;
@@ -365,7 +365,7 @@ public static class LabMapNavigationValidator
             Require(report, addedAnchors >= 1, "Map beacon anchor registration added no anchors when mock anchors were disabled.");
             Require(report, bridge.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == mapBeaconKey),
                 "Map beacon anchor did not register when mock anchors were disabled.");
-            if (!bridge.TryBuildEstimateFromReadings(new[]
+            if (!TryBuildStableBeaconEstimate(bridge, new[]
                 {
                     new BeaconSignalReading { uuid = mapBeaconUuid, major = 2001, minor = 1, rssi = -46f, confidence = 1f }
                 }, out BeaconLocalizationEstimate estimate))
@@ -404,7 +404,7 @@ public static class LabMapNavigationValidator
             Mathf.Abs(d2Anchor.pathLossExponent - 1.5f) < 0.01f,
             "EW80 D2 must use its measured -64 dBm / 1.50 calibration.");
         Require(report, d3Anchor != null && Mathf.Abs(d3Anchor.referenceRssiAtOneMeter + 64f) < 0.01f &&
-            Mathf.Abs(d3Anchor.pathLossExponent - 1.2f) < 0.01f && d3Anchor.signalReliability <= 0.55f,
+            Mathf.Abs(d3Anchor.pathLossExponent - 1.8f) < 0.01f && d3Anchor.signalReliability <= 0.3f,
             "EW80 D3 must use conservative weighting for its low-distance-separation calibration.");
         Require(report, fa39Anchor != null && Mathf.Abs(fa39Anchor.referenceRssiAtOneMeter + 69f) < 0.01f &&
             Mathf.Abs(fa39Anchor.pathLossExponent - 1.75f) < 0.01f,
@@ -424,7 +424,7 @@ public static class LabMapNavigationValidator
             BeaconLocalizationBridge mixedBridge = mixedObject.AddComponent<BeaconLocalizationBridge>();
             mixedBridge.autoRegisterMockNodeAnchors = false;
             mixedBridge.Initialize(null, mapData);
-            bool mixedApplied = mixedBridge.TryBuildEstimateFromReadings(new[]
+            bool mixedApplied = TryBuildStableBeaconEstimate(mixedBridge, new[]
             {
                 new BeaconSignalReading { uuid = uuid, major = 256, minor = 1024, rssi = -68f, confidence = 0.9f },
                 new BeaconSignalReading { uuid = uuid, major = 1800, minor = 1286, rssi = -70f, confidence = 0.9f }
@@ -436,7 +436,7 @@ public static class LabMapNavigationValidator
             BeaconLocalizationBridge farOnlyBridge = farOnlyObject.AddComponent<BeaconLocalizationBridge>();
             farOnlyBridge.autoRegisterMockNodeAnchors = false;
             farOnlyBridge.Initialize(null, mapData);
-            bool farOnlyApplied = farOnlyBridge.TryBuildEstimateFromReadings(new[]
+            bool farOnlyApplied = TryBuildStableBeaconEstimate(farOnlyBridge, new[]
             {
                 new BeaconSignalReading { uuid = uuid, major = 1800, minor = 1287, rssi = -70f, confidence = 0.5f }
             }, out _);
@@ -458,6 +458,36 @@ public static class LabMapNavigationValidator
                 UnityEngine.Object.DestroyImmediate(farOnlyObject);
             }
         }
+    }
+
+    private static bool TryBuildStableBeaconEstimate(
+        BeaconLocalizationBridge bridge,
+        IReadOnlyList<BeaconSignalReading> readings,
+        out BeaconLocalizationEstimate estimate)
+    {
+        estimate = default;
+        bool built = false;
+        for (int batch = 0; batch < 4; batch++)
+        {
+            if (bridge.TryBuildEstimateFromReadings(readings, out BeaconLocalizationEstimate current))
+            {
+                estimate = current;
+                built = true;
+            }
+        }
+
+        return built;
+    }
+
+    private static bool ApplyStableBeaconJsonPayload(BeaconLocalizationBridge bridge, string json)
+    {
+        bool applied = false;
+        for (int batch = 0; batch < 4; batch++)
+        {
+            applied |= bridge.ApplyBeaconJsonPayload(json);
+        }
+
+        return applied;
     }
 
     private static void ValidateBeaconAnchorJsonParsing(LabMapNavigationValidationReport report)
