@@ -4,12 +4,15 @@ import os
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from app.admission import Base
+from app.admission import Base, normalize_database_url
 
 config = context.config
 if config.config_file_name:
     fileConfig(config.config_file_name)
-config.set_main_option("sqlalchemy.url", os.getenv("LAB_SAFETY_DATABASE_URL", config.get_main_option("sqlalchemy.url")))
+config.set_main_option(
+    "sqlalchemy.url",
+    normalize_database_url(os.getenv("LAB_SAFETY_DATABASE_URL", config.get_main_option("sqlalchemy.url"))),
+)
 target_metadata = Base.metadata
 
 
