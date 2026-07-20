@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1/ai", tags=["ai"])
 
 OLLAMA_API_URL = os.getenv("LAB_SAFETY_OLLAMA_API_URL", "https://ollama.com/api/chat")
-OLLAMA_MODEL = os.getenv("LAB_SAFETY_OLLAMA_MODEL", "qwen3.5")
+OLLAMA_MODEL = os.getenv("LAB_SAFETY_OLLAMA_MODEL", "gemma4")
 OLLAMA_TIMEOUT_SECONDS = float(os.getenv("LAB_SAFETY_OLLAMA_TIMEOUT_SECONDS", "90"))
 MAX_CONTEXT_CHARS = 24_000
 

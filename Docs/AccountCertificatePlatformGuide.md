@@ -41,8 +41,11 @@ Backend/start_platform.sh
 - 账号同步、管理员和二维码使用公网 HTTPS，与 AI 和语音服务相互独立。
 - Unity Editor 继续使用 Mac 上的 `minicpm-v4.6:q4_0`，便于保持原模型开发测试。
 - iPhone 通过 Render 转发到 Ollama Cloud，不保存或接触 Ollama API Key，也不要求和 Mac 同网。
-- MiniCPM-V 4.6 当前没有 Ollama Cloud 同名版本。公网演示使用同属 Qwen 3.5 系列的云模型，
-  继续使用 App 提供的实验室资料、检索分块和安全提示词；在线 AI 不可用时自动使用内置资料。
+- MiniCPM-V 4.6 当前没有 Ollama Cloud 同名版本。为避免当前产生订阅费用，公网演示使用
+  Ollama Cloud 免费方案可调用的 Gemma 4；它继续使用 App 提供的实验室资料、检索分块和
+  安全提示词。在线 AI 不可用时自动使用内置资料。
+- 若以后要求公网版本与 MiniCPM 的 Qwen 3.5 底层系列更接近，可将云模型切换为 Qwen 3.5；
+  该模型当前需要 Ollama Pro，不能按免费方案调用。
 - iPhone 语音输入优先使用 Apple 本机语音识别，不上传到开发 Mac。
 - 本机语音识别不可用时立即提示改用键盘，不会阻止文字 AI、AR 或准入流程。
 - Whisper 是独立的语音识别模型，不是 MiniCPM。Unity Editor 仍可使用本地 Whisper 进行开发测试。
