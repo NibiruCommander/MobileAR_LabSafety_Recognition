@@ -373,6 +373,9 @@ def register(payload: RegisterRequest, request: Request, db: Db) -> AuthResponse
         password_hash=password_hasher.hash(payload.password),
     )
     db.add(user)
+    # PostgreSQL enforces the foreign keys used by progress and sessions during
+    # the same flush, so persist the user row before adding dependent records.
+    db.flush()
     db.add(ProgressState(user_id=user.id))
     token, expires_at = create_session(db, user)
     add_audit(db, "account.register", user.id, user.id, "Unverified pilot account")
