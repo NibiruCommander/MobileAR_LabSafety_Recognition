@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: lab-safety-platform-pilot-nibiru
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: Backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: LAB_SAFETY_DATABASE_URL
+        fromDatabase:
+          name: lab-safety-platform-pilot-db
+          property: connectionString
+      - key: LAB_SAFETY_PUBLIC_BASE_URL
+        fromService:
+          type: web
+          name: lab-safety-platform-pilot-nibiru
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: LAB_SAFETY_COOKIE_SECURE
+        value: "true"
+      - key: LAB_SAFETY_ENABLE_TRANSCRIPTION
+        value: "false"
+      - key: LAB_SAFETY_BOOTSTRAP_ADMIN_EMAIL
+        value: demo.admin@labsafety.local
+      - key: LAB_SAFETY_BOOTSTRAP_ADMIN_NAME
+        value: Lab Safety Pilot Administrator
+      - key: LAB_SAFETY_BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: lab-safety-platform-pilot-db
+    plan: free
+    region: singapore
+    databaseName: labsafety
+    user: labsafety

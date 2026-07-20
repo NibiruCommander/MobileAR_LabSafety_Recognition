@@ -1,6 +1,9 @@
-# Local AI Backend
+# Lab Safety Platform Backend
 
-This FastAPI service provides local speech-to-text for the Unity AI tutor. It uses `faster-whisper` on the Mac and does not require an OpenAI API key.
+This FastAPI service now has two independently deployable responsibilities:
+
+- Account, progress synchronization, server-issued certificates, public QR verification, and administrator records.
+- Optional local speech-to-text for the Unity AI tutor.
 
 ## Setup
 
@@ -11,7 +14,70 @@ PYTHON_BIN=/path/to/python3.12 Backend/setup_local.sh
 Backend/start_local.sh
 ```
 
-The service listens on `0.0.0.0:8000` so an iPhone on the same local network can reach it.
+`Backend/start_local.sh` keeps the existing speech service on port `8000`.
+Run the account and certificate platform separately on port `8001`:
+
+```bash
+Backend/start_platform.sh
+```
+
+The Unity account client uses `http://127.0.0.1:8001` in the Editor and
+`http://fansihandeMacBook-Air.local:8001` on the iPhone. Both devices must be
+on the same Wi-Fi for the local demo.
+
+## Account and certificate endpoints
+
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/logout`
+- `POST /api/v1/auth/change-password`
+- `GET /api/v1/me`
+- `GET/PUT /api/v1/progress`
+- `GET /api/v1/certificates/current`
+- `GET /verify/{publicToken}`
+- `GET /admin`
+
+Create or replace a local administrator interactively:
+
+```bash
+Backend/.venv/bin/python Backend/manage.py create-admin \
+  --email admin@example.com \
+  --name "Lab Administrator"
+```
+
+Pilot accounts are self-declared and are not school-verified identities.
+
+## Public deployment
+
+The repository-level `render.yaml` creates a core-only Render web service and
+PostgreSQL database in Singapore. It excludes Whisper/Ollama and configures the
+public HTTPS origin automatically. In Render, create a new Blueprint from this
+repository and provide a 12-128 character value when prompted for
+`LAB_SAFETY_BOOTSTRAP_ADMIN_PASSWORD`.
+
+The free Render database expires after 30 days and has no backups. Use it only
+for demonstrations with test identities. Upgrade the database before any real
+student or staff information is collected.
+
+For another hosting provider, configure:
+
+```bash
+LAB_SAFETY_DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DATABASE
+LAB_SAFETY_PUBLIC_BASE_URL=https://your-public-host.example
+LAB_SAFETY_COOKIE_SECURE=true
+LAB_SAFETY_ENABLE_TRANSCRIPTION=false
+LAB_SAFETY_BOOTSTRAP_ADMIN_EMAIL=admin@example.edu
+LAB_SAFETY_BOOTSTRAP_ADMIN_NAME="Lab Administrator"
+LAB_SAFETY_BOOTSTRAP_ADMIN_PASSWORD=replace-with-a-random-password
+```
+
+The Docker startup command runs database migrations before starting the web
+service. To run them manually:
+
+```bash
+cd Backend
+alembic upgrade head
+```
 
 ## Endpoints
 

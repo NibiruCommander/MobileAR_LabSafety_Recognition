@@ -3,27 +3,45 @@ from __future__ import annotations
 import os
 import tempfile
 import threading
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
+
+from app.admission import bootstrap_admin_from_environment, initialize_database, router as admission_router
 
 
 MAX_AUDIO_BYTES = 16 * 1024 * 1024
 WHISPER_MODEL = os.getenv("LAB_SAFETY_WHISPER_MODEL", "small")
 WHISPER_DEVICE = os.getenv("LAB_SAFETY_WHISPER_DEVICE", "cpu")
-WHISPER_COMPUTE_TYPE = os.getenv("LAB_SAFETY_WHISPER_COMPUTE_TYPE", "int8")
+WHISPER_COMPUTE_TYPE = os.getenv("LAB_SAFETY_WHISPER_COMPUTE_TYPE", "float32")
 WHISPER_HOTWORDS = os.getenv(
     "LAB_SAFETY_WHISPER_HOTWORDS",
     "砂带机 台钻 数控雕刻机 模切机 工业集尘器 激光刻印机 数控车床 加工中心 折弯机 剪板机 攻钻一体机 角磨机",
 )
-
-app = FastAPI(title="Lab Safety Local AI Backend", version="0.1.0")
+ENABLE_TRANSCRIPTION = os.getenv("LAB_SAFETY_ENABLE_TRANSCRIPTION", "true").lower() in {"1", "true", "yes"}
 
 _model = None
 _model_lock = threading.Lock()
 _inference_lock = threading.Lock()
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    initialize_database()
+    bootstrap_admin_from_environment()
+    if ENABLE_TRANSCRIPTION:
+        # Keep startup responsive while warming the model before the first phone recording.
+        threading.Thread(target=_get_model, name="whisper-preload", daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Lab Safety Platform Backend", version="1.0.0", lifespan=lifespan)
+app.include_router(admission_router)
+initialize_database()
 
 
 class HealthResponse(BaseModel):
@@ -36,6 +54,11 @@ class TranscriptionResponse(BaseModel):
     text: str
     language: str
     languageProbability: float
+
+
+@app.get("/", include_in_schema=False)
+def home() -> RedirectResponse:
+    return RedirectResponse(url="/admin", status_code=303)
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -71,6 +94,8 @@ async def _transcribe_audio(
     suffix: str,
     language: str | None,
 ) -> TranscriptionResponse:
+    if not ENABLE_TRANSCRIPTION:
+        raise HTTPException(status_code=503, detail="Speech transcription is disabled on this deployment.")
     if not audio:
         raise HTTPException(status_code=400, detail="No audio data was uploaded.")
     if len(audio) > MAX_AUDIO_BYTES:

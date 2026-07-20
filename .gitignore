@@ -39,6 +39,8 @@ Backend/.venv/
 Backend/models/
 Backend/__pycache__/
 Backend/app/__pycache__/
+Backend/.pytest_cache/
+Backend/data/
 
 # Unity generated solution metadata
 ExportedObj/
