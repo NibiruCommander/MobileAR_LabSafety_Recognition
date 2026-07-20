@@ -23,6 +23,12 @@ services:
         value: "true"
       - key: LAB_SAFETY_ENABLE_TRANSCRIPTION
         value: "false"
+      - key: LAB_SAFETY_OLLAMA_API_URL
+        value: https://ollama.com/api/chat
+      - key: LAB_SAFETY_OLLAMA_MODEL
+        value: qwen3.5
+      - key: OLLAMA_API_KEY
+        sync: false
       - key: LAB_SAFETY_BOOTSTRAP_ADMIN_EMAIL
         value: demo.admin@labsafety.local
       - key: LAB_SAFETY_BOOTSTRAP_ADMIN_NAME

@@ -1,9 +1,10 @@
 # Lab Safety Platform Backend
 
-This FastAPI service now has two independently deployable responsibilities:
+This FastAPI service now has three independently deployable responsibilities:
 
 - Account, progress synchronization, server-issued certificates, public QR verification, and administrator records.
 - Optional local speech-to-text for the Unity AI tutor.
+- A public Ollama Cloud gateway for iPhone AI Tutor requests. The Ollama API key stays on the server.
 
 ## Setup
 
@@ -49,11 +50,13 @@ Pilot accounts are self-declared and are not school-verified identities.
 
 ## Public deployment
 
-The repository-level `render.yaml` creates a core-only Render web service and
-PostgreSQL database in Singapore. It excludes Whisper/Ollama and configures the
-public HTTPS origin automatically. In Render, create a new Blueprint from this
+The repository-level `render.yaml` creates a lightweight Render web service and
+PostgreSQL database in Singapore. It excludes local Whisper/model weights, proxies
+AI requests to Ollama Cloud, and configures the public HTTPS origin automatically.
+In Render, create a new Blueprint from this
 repository and provide a 12-128 character value when prompted for
-`LAB_SAFETY_BOOTSTRAP_ADMIN_PASSWORD`.
+`LAB_SAFETY_BOOTSTRAP_ADMIN_PASSWORD`. Provide an Ollama Cloud API key as
+`OLLAMA_API_KEY`; never put that key in Unity, Git, or a QR code.
 
 The free Render database expires after 30 days and has no backups. Use it only
 for demonstrations with test identities. Upgrade the database before any real
@@ -66,6 +69,9 @@ LAB_SAFETY_DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/DATABASE
 LAB_SAFETY_PUBLIC_BASE_URL=https://your-public-host.example
 LAB_SAFETY_COOKIE_SECURE=true
 LAB_SAFETY_ENABLE_TRANSCRIPTION=false
+LAB_SAFETY_OLLAMA_API_URL=https://ollama.com/api/chat
+LAB_SAFETY_OLLAMA_MODEL=qwen3.5
+OLLAMA_API_KEY=replace-with-an-ollama-cloud-api-key
 LAB_SAFETY_BOOTSTRAP_ADMIN_EMAIL=admin@example.edu
 LAB_SAFETY_BOOTSTRAP_ADMIN_NAME="Lab Administrator"
 LAB_SAFETY_BOOTSTRAP_ADMIN_PASSWORD=replace-with-a-random-password
@@ -84,6 +90,8 @@ alembic upgrade head
 - `GET /health`
 - `POST /api/transcribe` with multipart field `file` and optional `language=zh|en`
 - `POST /api/transcribe-wav?language=zh|en` with a raw `audio/wav` request body (used by Unity)
+- `GET /api/v1/ai/status`
+- `POST /api/v1/ai/chat` with an `AiTutorRequest` JSON body
 
 The default model is `small` with an experiment-equipment hotword prompt. Use `base` only when lower memory use matters more than recognition accuracy:
 

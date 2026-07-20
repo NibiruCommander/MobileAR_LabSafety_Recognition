@@ -28,6 +28,7 @@ from app.admission import (
     utcnow,
 )
 from app.main import app
+from app.ai_gateway import chat_limiter
 
 
 @pytest.fixture(autouse=True)
@@ -36,6 +37,7 @@ def fresh_database():
     Base.metadata.create_all(engine)
     login_limiter.events.clear()
     register_limiter.events.clear()
+    chat_limiter.events.clear()
     yield
 
 
@@ -131,6 +133,51 @@ def test_root_redirects_to_admin(client: TestClient):
     response = client.get("/", follow_redirects=False)
     assert response.status_code == 303
     assert response.headers["location"] == "/admin"
+
+
+def test_cloud_ai_reports_missing_server_key(client: TestClient, monkeypatch):
+    monkeypatch.delenv("OLLAMA_API_KEY", raising=False)
+    status = client.get("/api/v1/ai/status")
+    assert status.status_code == 200
+    assert status.json()["provider"] == "ollama-cloud"
+    assert status.json()["configured"] is False
+
+    response = client.post("/api/v1/ai/chat", json={"question": "砂带机有什么风险？"})
+    assert response.status_code == 503
+    assert "configured" in response.json()["detail"]
+
+
+def test_cloud_ai_returns_grounded_answer_and_citations(client: TestClient, monkeypatch):
+    monkeypatch.setenv("OLLAMA_API_KEY", "test-only-key")
+
+    async def fake_ollama(messages):
+        assert "砂带机" in messages[0]["content"]
+        assert messages[1]["content"] == "最重要的风险是什么？"
+        return {"message": {"role": "assistant", "content": "最重要的是避免手部接触运动中的砂带。"}}
+
+    monkeypatch.setattr("app.ai_gateway._request_ollama", fake_ollama)
+    response = client.post(
+        "/api/v1/ai/chat",
+        json={
+            "activeEquipmentId": "beltsanding_001",
+            "activeEquipmentName": "砂带机",
+            "question": "最重要的风险是什么？",
+            "language": "zh-CN",
+            "retrievedChunks": [{
+                "chunkId": "beltsanding_001::risk",
+                "equipmentId": "beltsanding_001",
+                "equipmentName": "砂带机",
+                "section": "Main Risks",
+                "text": "运动中的砂带可能造成卷入和擦伤。",
+                "sourceDocuments": ["设备SOP/砂带机.pdf"],
+            }],
+        },
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert "避免手部" in body["answer"]
+    assert body["usedEquipmentIds"] == ["beltsanding_001"]
+    assert body["citations"][0]["sourceDocument"] == "设备SOP/砂带机.pdf"
 
 
 def test_registration_login_logout_and_password_hash(client: TestClient):
