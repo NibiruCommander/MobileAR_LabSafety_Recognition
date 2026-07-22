@@ -27,6 +27,7 @@ public static class LabMapNavigationValidator
         ValidateBeaconLocalization(mapData, report);
         ValidateMixedBeaconCalibration(mapData, report);
         ValidateFingerprintPositioning(report);
+        ValidateCalibrationStatistics(report);
         return report;
     }
 
@@ -585,6 +586,23 @@ public static class LabMapNavigationValidator
             standardDeviation = 3f,
             sampleCount = 30
         };
+    }
+
+    private static void ValidateCalibrationStatistics(LabMapNavigationValidationReport report)
+    {
+        BeaconCalibrationSignal signal = BeaconCalibrationRecorder.SummarizeSignal(
+            "test-beacon", "test-uuid", 1, 2, new[] { -58f, -60f, -62f, -60f });
+        Require(report, signal.sampleCount == 4 && Mathf.Abs(signal.meanRssi + 60f) < 0.01f,
+            "Automated BLE calibration did not calculate the expected RSSI mean.");
+        Require(report, Mathf.Abs(signal.medianRssi + 60f) < 0.01f &&
+            Mathf.Abs(signal.standardDeviation - 1.4142f) < 0.01f,
+            "Automated BLE calibration median or standard deviation is incorrect.");
+
+        BeaconCalibrationSignal missing = BeaconCalibrationRecorder.SummarizeSignal(
+            "missing-beacon", "test-uuid", 1, 3, new[] { -100f, -100f });
+        Require(report, missing.sampleCount == 0 && missing.rawRssi.Count == 2 && Mathf.Abs(missing.meanRssi + 100f) < 0.01f,
+            "Automated BLE calibration must preserve an undetected beacon as -100 dBm.");
+        report.Pass("Automated BLE calibration statistics are valid.", LabMapValidationCheckCategory.BeaconLocalization);
     }
 
     private static void ValidateBeaconAnchorJsonParsing(LabMapNavigationValidationReport report)

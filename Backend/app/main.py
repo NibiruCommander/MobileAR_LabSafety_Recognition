@@ -13,6 +13,7 @@ from pydantic import BaseModel
 
 from app.admission import bootstrap_admin_from_environment, initialize_database, router as admission_router
 from app.ai_gateway import ollama_cloud_configured, router as ai_router
+from app.localization import router as localization_router
 
 
 MAX_AUDIO_BYTES = 16 * 1024 * 1024
@@ -43,6 +44,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="Lab Safety Platform Backend", version="1.0.0", lifespan=lifespan)
 app.include_router(admission_router)
 app.include_router(ai_router)
+app.include_router(localization_router)
 initialize_database()
 
 

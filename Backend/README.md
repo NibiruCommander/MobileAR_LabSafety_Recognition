@@ -5,6 +5,7 @@ This FastAPI service now has three independently deployable responsibilities:
 - Account, progress synchronization, server-issued certificates, public QR verification, and administrator records.
 - Optional local speech-to-text for the Unity AI tutor.
 - A public Ollama Cloud gateway for iPhone AI Tutor requests. The Ollama API key stays on the server.
+- A local-only BLE calibration receiver that quality-gates field samples and imports accepted fingerprints into the Unity map JSON.
 
 ## Setup
 
@@ -21,6 +22,14 @@ Run the account and certificate platform separately on port `8001`:
 ```bash
 Backend/start_platform.sh
 ```
+
+Run the development-only BLE field calibration receiver on port `8002`:
+
+```bash
+Backend/start_calibration.sh
+```
+
+Unity can start this receiver without Terminal from `Lab Safety > Start BLE Calibration Receiver`.
 
 The Unity account client uses `http://127.0.0.1:8001` in the Editor and
 `http://fansihandeMacBook-Air.local:8001` on the iPhone. Both devices must be
@@ -90,6 +99,8 @@ alembic upgrade head
 - `GET /health`
 - `POST /api/transcribe` with multipart field `file` and optional `language=zh|en`
 - `POST /api/transcribe-wav?language=zh|en` with a raw `audio/wav` request body (used by Unity)
+- `POST /api/v1/localization/calibration-sessions` for development-build field samples
+- `GET /api/v1/localization/calibration-sessions` for received-session summaries
 - `GET /api/v1/ai/status`
 - `POST /api/v1/ai/chat` with an `AiTutorRequest` JSON body
 

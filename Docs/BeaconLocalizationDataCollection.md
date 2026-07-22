@@ -14,6 +14,23 @@ The six iBeacons provide coarse absolute position fixes. Vuforia Device Tracking
 - Record all six beacon values in every scan frame. Use `-100 dBm` for a beacon that was not detected in that frame; do not silently remove missing values.
 - Record the beacon installation height and the typical phone height once for the session.
 
+## Automated Field Workflow
+
+Manual spreadsheets are no longer required for normal collection:
+
+1. In Unity, select `Lab Safety > Start BLE Calibration Receiver`. This starts the isolated calibration service on port `8002`; the speech service remains on port `8000`. Keep the Mac and iPhone on the same Wi-Fi.
+2. Export the iOS app with `Development Build` enabled. Production builds intentionally hide calibration controls.
+3. Open Emergency Navigation and tap `定位采集`.
+4. Tap `在地图选择位置`, then tap the exact measured standing point on the expanded map.
+5. Tap `开始 30 秒采集` and stand still in normal navigation posture. The app records every iBeacon payload and all six anchors automatically.
+6. The phone calculates mean, median, standard deviation, sample count, frame coverage, heading, device model, and timestamps.
+7. Every session is saved under the phone's persistent data directory. Upload failures remain as `.pending.json` and retry when the calibration component starts again.
+8. The local FastAPI receiver stores the raw session under `Backend/data/beacon_calibration/`. A sample is imported into `beaconFingerprints` only when both the phone and Mac quality gates accept it.
+
+The quality gate currently requires at least 20 payload frames, at least 12 readings from each covered beacon, at least four covered beacons, and at least four beacons with RSSI standard deviation no greater than 10 dB. Rejected sessions remain available for diagnosis and never modify the positioning model.
+
+After an accepted upload, Unity detects the map JSON change automatically. Commit accepted fingerprints only after running map validation and reviewing the point coordinates.
+
 ## Minimum Reference Points
 
 Collect at least 15 walkable positions. Prioritize:

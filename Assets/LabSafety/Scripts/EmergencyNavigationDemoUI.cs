@@ -22,6 +22,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
     public BeaconLocalizationBridge beaconLocalizationBridge;
     public IosBeaconScannerController iosBeaconScannerController;
     public MacBeaconScannerController macBeaconScannerController;
+    public BeaconCalibrationRecorder beaconCalibrationRecorder;
+    public BeaconCalibrationPanelUI beaconCalibrationPanelUI;
     public GameObject navigationChromeRoot;
     public GameObject navigationActionsRoot;
     public Button escapeRouteButton;
@@ -151,6 +153,8 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         }
 
         groundRouteController?.EndSession();
+        beaconCalibrationRecorder?.CancelCollection();
+        beaconCalibrationPanelUI?.Hide();
         iosBeaconScannerController?.StopScanning();
         macBeaconScannerController?.StopScanning();
 
@@ -193,12 +197,16 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         beaconLocalizationBridge = beaconLocalizationBridge != null ? beaconLocalizationBridge : gameObject.GetComponent<BeaconLocalizationBridge>() ?? gameObject.AddComponent<BeaconLocalizationBridge>();
         iosBeaconScannerController = iosBeaconScannerController != null ? iosBeaconScannerController : gameObject.GetComponent<IosBeaconScannerController>() ?? gameObject.AddComponent<IosBeaconScannerController>();
         macBeaconScannerController = macBeaconScannerController != null ? macBeaconScannerController : gameObject.GetComponent<MacBeaconScannerController>() ?? gameObject.AddComponent<MacBeaconScannerController>();
+        beaconCalibrationRecorder = beaconCalibrationRecorder != null ? beaconCalibrationRecorder : gameObject.GetComponent<BeaconCalibrationRecorder>() ?? gameObject.AddComponent<BeaconCalibrationRecorder>();
+        beaconCalibrationPanelUI = beaconCalibrationPanelUI != null ? beaconCalibrationPanelUI : gameObject.GetComponent<BeaconCalibrationPanelUI>() ?? gameObject.AddComponent<BeaconCalibrationPanelUI>();
 
         userPoseProvider.Initialize(mapData);
         facilityManager.Initialize(mapData);
         beaconLocalizationBridge.Initialize(userPoseProvider, mapData);
         iosBeaconScannerController.Initialize(beaconLocalizationBridge);
         macBeaconScannerController.Initialize(beaconLocalizationBridge);
+        beaconCalibrationRecorder.Initialize(mapData, userPoseProvider, iosBeaconScannerController, macBeaconScannerController);
+        beaconCalibrationPanelUI.Initialize(beaconCalibrationRecorder, miniMapController);
         iosBeaconScannerController.StatusChanged -= HandleBeaconScannerStatusChanged;
         iosBeaconScannerController.StatusChanged += HandleBeaconScannerStatusChanged;
         iosBeaconScannerController.PayloadReceived -= HandleBeaconScannerPayloadReceived;
@@ -266,6 +274,7 @@ public class EmergencyNavigationDemoUI : MonoBehaviour
         // The compact map must remain readable above moving AR labels.
         miniMapController.miniMapRoot.transform.SetAsLastSibling();
         BuildLocationSelector(navigationChromeRoot.transform);
+        beaconCalibrationPanelUI.Build(navigationChromeRoot.transform);
         // Primary navigation actions must win raycasts when AR direction labels overlap them.
         navigationActionsRoot.transform.SetAsLastSibling();
         navigationManager.NavigationChanged += RefreshStatus;
