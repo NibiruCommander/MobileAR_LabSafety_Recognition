@@ -401,7 +401,7 @@
       "signalReliability": 0.3,
       "proximityReliability": 0.85,
       "mapX": 18.4,
-      "mapY": 12.1,
+      "mapY": 11.04,
       "hasMapPosition": true
     },
     {
@@ -449,6 +449,7 @@
       "pathLossExponent": 1.7,
       "signalReliability": 0.5,
       "proximityReliability": 0.8,
+      "verticalSeparationMeters": 1.25,
       "mapX": 8.0,
       "mapY": 4.95,
       "hasMapPosition": true
@@ -464,6 +465,7 @@
       "pathLossExponent": 1.7,
       "signalReliability": 0.5,
       "proximityReliability": 0.8,
+      "verticalSeparationMeters": 1.25,
       "mapX": 14.69,
       "mapY": 6.65,
       "hasMapPosition": true

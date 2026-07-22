@@ -417,6 +417,8 @@ public static class LabMapNavigationValidator
             Mathf.Abs(d3Anchor.pathLossExponent - 1.8f) < 0.01f && d3Anchor.signalReliability <= 0.3f &&
             d3Anchor.proximityReliability >= 0.8f,
             "EW80 D3 must use conservative weighting for its low-distance-separation calibration.");
+        Require(report, d3Anchor != null && Vector2.Distance(d3Anchor.mapPosition, new Vector2(18.4f, 11.04f)) < 0.01f,
+            "EW80 D3 must use its corrected installed map position (18.40, 11.04).");
         Require(report, fa39Anchor != null && Mathf.Abs(fa39Anchor.referenceRssiAtOneMeter + 69f) < 0.01f &&
             Mathf.Abs(fa39Anchor.pathLossExponent - 1.75f) < 0.01f,
             "RFstar FA39 must use its measured -69 dBm / 1.75 calibration.");
@@ -427,6 +429,10 @@ public static class LabMapNavigationValidator
             "Beacon 46 must use its installed map position (8.00, 4.95).");
         Require(report, beacon52Anchor != null && Vector2.Distance(beacon52Anchor.mapPosition, new Vector2(14.69f, 6.65f)) < 0.01f,
             "Beacon 52 must use its installed map position (14.69, 6.65).");
+        Require(report, beacon46Anchor != null && Mathf.Abs(beacon46Anchor.verticalSeparationMeters - 1.25f) < 0.01f,
+            "Beacon 46 must compensate for its elevated installation.");
+        Require(report, beacon52Anchor != null && Mathf.Abs(beacon52Anchor.verticalSeparationMeters - 1.25f) < 0.01f,
+            "Beacon 52 must compensate for its elevated installation.");
         if (d2Anchor == null || d3Anchor == null || fa39Anchor == null || fa49Anchor == null ||
             beacon46Anchor == null || beacon52Anchor == null)
         {
@@ -514,7 +520,7 @@ public static class LabMapNavigationValidator
             "\"mapSize\":{\"width\":20,\"height\":15.35}," +
             "\"beaconAnchors\":[" +
                 "{\"beaconId\":\"Beacon-Custom-A\",\"labelEN\":\"Exit 1 Beacon\",\"labelCN\":\"一号出口信标\",\"mapX\":6.1,\"mapY\":1.6,\"hasMapPosition\":true}," +
-                "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":1,\"labelEN\":\"Center Beacon\",\"labelCN\":\"中心区信标\",\"mapX\":9.8,\"mapY\":8.3,\"hasMapPosition\":true}," +
+                "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":1,\"labelEN\":\"Center Beacon\",\"labelCN\":\"中心区信标\",\"verticalSeparationMeters\":1.25,\"mapX\":9.8,\"mapY\":8.3,\"hasMapPosition\":true}," +
                 "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":2,\"nodeId\":\"mock_center_area\"}" +
             "]" +
         "}";
@@ -537,6 +543,8 @@ public static class LabMapNavigationValidator
         Require(report, ibeaconAnchor != null, "Beacon anchor JSON iBeacon uuid/major/minor key was not parsed.");
         Require(report, ibeaconAnchor != null && ibeaconAnchor.hasMapPosition && Vector2.Distance(ibeaconAnchor.mapPosition, new Vector2(9.8f, 8.3f)) < 0.01f,
             "Beacon anchor JSON iBeacon map position was not preserved.");
+        Require(report, ibeaconAnchor != null && Mathf.Abs(ibeaconAnchor.verticalSeparationMeters - 1.25f) < 0.01f,
+            "Beacon anchor JSON vertical separation was not preserved.");
         string nodeKey = (uuid + "-3001-2").ToLowerInvariant();
         Require(report, parsed.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == nodeKey && anchor.nodeId == "mock_center_area" && !anchor.hasMapPosition),
             "Beacon anchor JSON nodeId fallback anchor was not parsed.");
