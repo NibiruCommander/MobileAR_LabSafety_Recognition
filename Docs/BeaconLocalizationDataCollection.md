@@ -57,6 +57,23 @@ Every reference point should contain one signal object for each of the six beaco
 
 The 1 m calibration distance is the straight three-dimensional distance from the phone antenna to the beacon, not only floor distance. For elevated beacons, raise the phone to beacon height for the 1 m measurement. For operational 2 m and 4 m measurements at normal phone height, record both horizontal floor distance and vertical height difference.
 
+The current navigation profile assumes a typical receiver height of 1.30 m:
+
+| Beacon | Installation height | Vertical separation | RSSI at 1 m |
+| --- | ---: | ---: | ---: |
+| D2 | 1.60 m | 0.30 m | -64 dBm |
+| D3 | 2.35 m | 1.05 m | -61 dBm |
+| RFstar 39 | 1.85 m | 0.55 m | -69 dBm |
+| RFstar 49 | 1.45 m | 0.15 m | -64 dBm |
+| 46 | 2.64 m | 1.34 m | -64 dBm |
+| 52 | 2.64 m | 1.34 m | -66 dBm |
+
+The map stores `installationHeightMeters` and `receiverHeightMeters`. The loader derives the vertical separation, then the range model converts three-dimensional radio distance into horizontal floor distance:
+
+`spatialDistance = 10 ^ ((referenceRssi - measuredRssi) / (10 * pathLossExponent))`
+
+`horizontalDistance = sqrt(max(spatialDistance^2 - verticalSeparation^2, 0.2^2))`
+
 ## Visual Localization Upgrade
 
 The preferred final architecture is:

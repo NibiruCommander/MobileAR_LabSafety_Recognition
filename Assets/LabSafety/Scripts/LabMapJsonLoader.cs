@@ -144,6 +144,9 @@ public static class LabMapJsonLoader
             }
 
             bool hasMapPosition = item.hasMapPosition || item.x > 0f || item.y > 0f || item.mapX > 0f || item.mapY > 0f;
+            float verticalSeparation = item.installationHeightMeters > 0f && item.receiverHeightMeters > 0f
+                ? Mathf.Abs(item.installationHeightMeters - item.receiverHeightMeters)
+                : Mathf.Max(0f, item.verticalSeparationMeters);
             result.Add(new BeaconAnchorDefinition
             {
                 beaconId = beaconId,
@@ -154,7 +157,7 @@ public static class LabMapJsonLoader
                 pathLossExponent = item.pathLossExponent > 0f ? item.pathLossExponent : 2.2f,
                 signalReliability = item.signalReliability > 0f ? Mathf.Clamp01(item.signalReliability) : 1f,
                 proximityReliability = item.proximityReliability > 0f ? Mathf.Clamp01(item.proximityReliability) : 1f,
-                verticalSeparationMeters = Mathf.Max(0f, item.verticalSeparationMeters),
+                verticalSeparationMeters = verticalSeparation,
                 mapPosition = new Vector2(item.mapX != 0f ? item.mapX : item.x, item.mapY != 0f ? item.mapY : item.y),
                 hasMapPosition = hasMapPosition
             });
@@ -481,6 +484,8 @@ public static class LabMapJsonLoader
         public float pathLossExponent = 2.2f;
         public float signalReliability = 1f;
         public float proximityReliability = 1f;
+        public float installationHeightMeters;
+        public float receiverHeightMeters;
         public float verticalSeparationMeters;
         public float x;
         public float y;
