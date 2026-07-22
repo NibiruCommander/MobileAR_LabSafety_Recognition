@@ -437,6 +437,36 @@
       "mapX": 14.0,
       "mapY": 1.3,
       "hasMapPosition": true
+    },
+    {
+      "localName": "46",
+      "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+      "major": 10008,
+      "minor": 43504,
+      "labelEN": "Central Stair Beacon",
+      "labelCN": "中央楼梯信标",
+      "referenceRssiAtOneMeter": -64,
+      "pathLossExponent": 1.7,
+      "signalReliability": 0.5,
+      "proximityReliability": 0.8,
+      "mapX": 8.0,
+      "mapY": 4.95,
+      "hasMapPosition": true
+    },
+    {
+      "localName": "52",
+      "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+      "major": 10008,
+      "minor": 43160,
+      "labelEN": "Central Right Aisle Beacon",
+      "labelCN": "中部右侧通道信标",
+      "referenceRssiAtOneMeter": -64,
+      "pathLossExponent": 1.7,
+      "signalReliability": 0.5,
+      "proximityReliability": 0.8,
+      "mapX": 14.69,
+      "mapY": 6.65,
+      "hasMapPosition": true
     }
   ],
   "walkability": {

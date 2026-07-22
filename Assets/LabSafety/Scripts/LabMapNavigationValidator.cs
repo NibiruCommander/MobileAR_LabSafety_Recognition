@@ -46,6 +46,8 @@ public static class LabMapNavigationValidator
         string beaconTwoKey = "01122334-4556-6778-899a-abbccddeeff0-10008-35607";
         string beaconThreeKey = "01122334-4556-6778-899a-abbccddeeff0-1800-1286";
         string beaconFourKey = "01122334-4556-6778-899a-abbccddeeff0-1800-1287";
+        string beaconFiveKey = "01122334-4556-6778-899a-abbccddeeff0-10008-43504";
+        string beaconSixKey = "01122334-4556-6778-899a-abbccddeeff0-10008-43160";
 
         Require(report, exitCount >= 2, $"Expected at least 2 exits, found {exitCount}.");
         Require(report, extinguisherCount >= 2, $"Expected at least 2 fire extinguishers, found {extinguisherCount}.");
@@ -62,6 +64,10 @@ public static class LabMapNavigationValidator
             "Measured map is missing the RFstar_FA39 iBeacon anchor.");
         Require(report, mapData.beaconAnchors != null && mapData.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == beaconFourKey && anchor.hasMapPosition),
             "Measured map is missing the RFstar_FA49 iBeacon anchor.");
+        Require(report, mapData.beaconAnchors != null && mapData.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == beaconFiveKey && anchor.hasMapPosition),
+            "Measured map is missing the central stair iBeacon anchor 46.");
+        Require(report, mapData.beaconAnchors != null && mapData.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == beaconSixKey && anchor.hasMapPosition),
+            "Measured map is missing the central-right aisle iBeacon anchor 52.");
         if (mapData.beaconAnchors != null)
         {
             int uniqueBeaconCount = mapData.beaconAnchors
@@ -69,7 +75,7 @@ public static class LabMapNavigationValidator
                 .Select(anchor => anchor.beaconId)
                 .Distinct()
                 .Count();
-            Require(report, mapData.beaconAnchors.Count >= 4, $"Expected at least 4 measured beacon anchors, found {mapData.beaconAnchors.Count}.");
+            Require(report, mapData.beaconAnchors.Count >= 6, $"Expected at least 6 measured beacon anchors, found {mapData.beaconAnchors.Count}.");
             Require(report, uniqueBeaconCount == mapData.beaconAnchors.Count,
                 "Measured map beacon anchors must have unique uuid/major/minor identities.");
         }
@@ -396,10 +402,14 @@ public static class LabMapNavigationValidator
         string d3Key = (uuid + "-10008-35607").ToLowerInvariant();
         string fa39Key = (uuid + "-1800-1286").ToLowerInvariant();
         string fa49Key = (uuid + "-1800-1287").ToLowerInvariant();
+        string beacon46Key = (uuid + "-10008-43504").ToLowerInvariant();
+        string beacon52Key = (uuid + "-10008-43160").ToLowerInvariant();
         BeaconAnchorDefinition d2Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == d2Key);
         BeaconAnchorDefinition d3Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == d3Key);
         BeaconAnchorDefinition fa39Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == fa39Key);
         BeaconAnchorDefinition fa49Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == fa49Key);
+        BeaconAnchorDefinition beacon46Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == beacon46Key);
+        BeaconAnchorDefinition beacon52Anchor = mapData.beaconAnchors.FirstOrDefault(anchor => anchor != null && anchor.beaconId == beacon52Key);
         Require(report, d2Anchor != null && Mathf.Abs(d2Anchor.referenceRssiAtOneMeter + 64f) < 0.01f &&
             Mathf.Abs(d2Anchor.pathLossExponent - 1.5f) < 0.01f,
             "EW80 D2 must use its measured -64 dBm / 1.50 calibration.");
@@ -413,7 +423,12 @@ public static class LabMapNavigationValidator
         Require(report, fa49Anchor != null && Mathf.Abs(fa49Anchor.referenceRssiAtOneMeter + 64f) < 0.01f &&
             Mathf.Abs(fa49Anchor.pathLossExponent - 1.55f) < 0.01f,
             "RFstar FA49 must use its measured -64 dBm / 1.55 calibration.");
-        if (d2Anchor == null || d3Anchor == null || fa39Anchor == null || fa49Anchor == null)
+        Require(report, beacon46Anchor != null && Vector2.Distance(beacon46Anchor.mapPosition, new Vector2(8f, 4.95f)) < 0.01f,
+            "Beacon 46 must use its installed map position (8.00, 4.95).");
+        Require(report, beacon52Anchor != null && Vector2.Distance(beacon52Anchor.mapPosition, new Vector2(14.69f, 6.65f)) < 0.01f,
+            "Beacon 52 must use its installed map position (14.69, 6.65).");
+        if (d2Anchor == null || d3Anchor == null || fa39Anchor == null || fa49Anchor == null ||
+            beacon46Anchor == null || beacon52Anchor == null)
         {
             return;
         }

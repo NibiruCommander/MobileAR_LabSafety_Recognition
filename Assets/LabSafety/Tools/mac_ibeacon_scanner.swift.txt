@@ -81,6 +81,7 @@ private final class MacIBeaconScanner: NSObject, CBCentralManagerDelegate {
 
     private func parseIBeacon(manufacturerData: Data, rssi: Int, localName: String) -> BeaconReading? {
         let bytes = [UInt8](manufacturerData)
+        guard rssi < 0 && rssi >= -115 else { return nil }
         guard bytes.count >= 25 else { return nil }
         guard bytes[0] == 0x4c && bytes[1] == 0x00 else { return nil }
         guard bytes[2] == 0x02 && bytes[3] == 0x15 else { return nil }
