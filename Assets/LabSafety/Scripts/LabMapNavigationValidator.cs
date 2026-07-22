@@ -26,6 +26,7 @@ public static class LabMapNavigationValidator
         ValidateDynamicHazardRerouting(mapData, report);
         ValidateBeaconLocalization(mapData, report);
         ValidateMixedBeaconCalibration(mapData, report);
+        ValidateFingerprintPositioning(report);
         return report;
     }
 
@@ -512,6 +513,70 @@ public static class LabMapNavigationValidator
         return applied;
     }
 
+    private static void ValidateFingerprintPositioning(LabMapNavigationValidationReport report)
+    {
+        const string uuid = "FDA50693-A4E2-4FB1-AFCF-C6EB07647828";
+        List<BeaconFingerprintReferencePoint> points = new List<BeaconFingerprintReferencePoint>
+        {
+            FingerprintPoint("left", new Vector2(2f, 2f), uuid, -45f, -70f, -82f),
+            FingerprintPoint("center", new Vector2(10f, 8f), uuid, -65f, -48f, -68f),
+            FingerprintPoint("right", new Vector2(18f, 12f), uuid, -82f, -65f, -46f)
+        };
+        BeaconSignalReading[] readings =
+        {
+            new BeaconSignalReading { uuid = uuid, major = 4001, minor = 1, rssi = -59f, confidence = 1f },
+            new BeaconSignalReading { uuid = uuid, major = 4001, minor = 2, rssi = -42f, confidence = 1f },
+            new BeaconSignalReading { uuid = uuid, major = 4001, minor = 3, rssi = -62f, confidence = 1f }
+        };
+
+        bool estimated = BeaconFingerprintPositioning.TryEstimate(readings, points, 3, 3, 14f, out BeaconFingerprintEstimate result);
+        Require(report, estimated, "BLE fingerprint WKNN did not produce an estimate from three matching signals.");
+        Require(report, estimated && Vector2.Distance(result.mapPosition, new Vector2(10f, 8f)) < 0.75f,
+            $"BLE fingerprint WKNN did not select the center reference point: ({result.mapPosition.x:0.00}, {result.mapPosition.y:0.00}).");
+        Require(report, estimated && result.nearestReferencePointId == "center" && result.matchedBeaconCount == 3,
+            "BLE fingerprint WKNN did not preserve nearest-point diagnostics.");
+        Require(report, estimated && result.meanRssiErrorDb < 1f,
+            "Differential RSSI matching did not remove the simulated phone gain offset.");
+        Require(report, estimated && result.confidence >= 0.5f,
+            $"BLE fingerprint WKNN confidence was unexpectedly low: {result.confidence:0.00}.");
+        report.Pass("BLE differential WKNN fingerprint positioning is valid.", LabMapValidationCheckCategory.BeaconLocalization);
+    }
+
+    private static BeaconFingerprintReferencePoint FingerprintPoint(
+        string id,
+        Vector2 position,
+        string uuid,
+        float firstRssi,
+        float secondRssi,
+        float thirdRssi)
+    {
+        return new BeaconFingerprintReferencePoint
+        {
+            id = id,
+            mapPosition = position,
+            signals = new List<BeaconFingerprintSignal>
+            {
+                FingerprintSignal(uuid, 4001, 1, firstRssi),
+                FingerprintSignal(uuid, 4001, 2, secondRssi),
+                FingerprintSignal(uuid, 4001, 3, thirdRssi)
+            }
+        };
+    }
+
+    private static BeaconFingerprintSignal FingerprintSignal(string uuid, int major, int minor, float meanRssi)
+    {
+        return new BeaconFingerprintSignal
+        {
+            uuid = uuid,
+            major = major,
+            minor = minor,
+            meanRssi = meanRssi,
+            medianRssi = meanRssi,
+            standardDeviation = 3f,
+            sampleCount = 30
+        };
+    }
+
     private static void ValidateBeaconAnchorJsonParsing(LabMapNavigationValidationReport report)
     {
         const string uuid = "FDA50693-A4E2-4FB1-AFCF-C6EB07647827";
@@ -522,6 +587,11 @@ public static class LabMapNavigationValidator
                 "{\"beaconId\":\"Beacon-Custom-A\",\"labelEN\":\"Exit 1 Beacon\",\"labelCN\":\"一号出口信标\",\"mapX\":6.1,\"mapY\":1.6,\"hasMapPosition\":true}," +
                 "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":1,\"labelEN\":\"Center Beacon\",\"labelCN\":\"中心区信标\",\"verticalSeparationMeters\":1.25,\"mapX\":9.8,\"mapY\":8.3,\"hasMapPosition\":true}," +
                 "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":2,\"nodeId\":\"mock_center_area\"}" +
+            "]," +
+            "\"beaconFingerprints\":[" +
+                "{\"id\":\"fp-center\",\"displayName\":\"Center Reference\",\"mapX\":9.8,\"mapY\":8.3,\"signals\":[" +
+                    "{\"uuid\":\"" + uuid + "\",\"major\":3001,\"minor\":1,\"meanRssi\":-55,\"medianRssi\":-54,\"standardDeviation\":3.2,\"sampleCount\":30}" +
+                "]}" +
             "]" +
         "}";
         LabMapData parsed = LabMapJsonLoader.LoadFromJson(json, "Beacon Anchor Validation Map");
@@ -548,8 +618,16 @@ public static class LabMapNavigationValidator
         string nodeKey = (uuid + "-3001-2").ToLowerInvariant();
         Require(report, parsed.beaconAnchors.Any(anchor => anchor != null && anchor.beaconId == nodeKey && anchor.nodeId == "mock_center_area" && !anchor.hasMapPosition),
             "Beacon anchor JSON nodeId fallback anchor was not parsed.");
+        Require(report, parsed.beaconFingerprints != null && parsed.beaconFingerprints.Count == 1,
+            "Beacon fingerprint JSON reference point was not parsed.");
+        BeaconFingerprintReferencePoint fingerprint = parsed.beaconFingerprints != null
+            ? parsed.beaconFingerprints.FirstOrDefault()
+            : null;
+        Require(report, fingerprint != null && fingerprint.id == "fp-center" &&
+            Vector2.Distance(fingerprint.mapPosition, new Vector2(9.8f, 8.3f)) < 0.01f && fingerprint.signals.Count == 1,
+            "Beacon fingerprint JSON position or signal data was not preserved.");
 
-        report.Pass("Beacon anchor JSON parsing: custom id, iBeacon key, map position, and node fallback are valid.", LabMapValidationCheckCategory.BeaconLocalization);
+        report.Pass("Beacon anchor and fingerprint JSON parsing are valid.", LabMapValidationCheckCategory.BeaconLocalization);
     }
 
     private static void EnsureValidationMapBeaconAnchor(LabMapData mapData, string uuid, int major, int minor, Vector2 mapPosition)

@@ -97,6 +97,7 @@ public static class LabMapJsonLoader
         data.nodes = BuildNavigationNodes(root, data.mapSize);
         data.emergencyPoints = BuildEmergencyPoints(root, data.nodes);
         data.beaconAnchors = ConvertBeaconAnchors(root.beaconAnchors);
+        data.beaconFingerprints = ConvertBeaconFingerprints(root.beaconFingerprints);
         data.edges = new List<LabEdge>();
         return data;
     }
@@ -157,6 +158,49 @@ public static class LabMapJsonLoader
                 mapPosition = new Vector2(item.mapX != 0f ? item.mapX : item.x, item.mapY != 0f ? item.mapY : item.y),
                 hasMapPosition = hasMapPosition
             });
+        }
+
+        return result;
+    }
+
+    private static List<BeaconFingerprintReferencePoint> ConvertBeaconFingerprints(List<LabMapJsonBeaconFingerprint> source)
+    {
+        List<BeaconFingerprintReferencePoint> result = new List<BeaconFingerprintReferencePoint>();
+        if (source == null)
+        {
+            return result;
+        }
+
+        foreach (LabMapJsonBeaconFingerprint item in source.Where(item => item != null && item.signals != null))
+        {
+            List<BeaconFingerprintSignal> signals = new List<BeaconFingerprintSignal>();
+            foreach (LabMapJsonFingerprintSignal signal in item.signals.Where(signal => signal != null && signal.meanRssi < 0f))
+            {
+                signals.Add(new BeaconFingerprintSignal
+                {
+                    beaconId = BeaconFingerprintPositioning.BuildBeaconId(
+                        signal.beaconId, signal.uuid, signal.proximityUuid, signal.major, signal.minor),
+                    uuid = signal.uuid,
+                    proximityUuid = signal.proximityUuid,
+                    major = signal.major,
+                    minor = signal.minor,
+                    meanRssi = signal.meanRssi,
+                    medianRssi = signal.medianRssi < 0f ? signal.medianRssi : signal.meanRssi,
+                    standardDeviation = signal.standardDeviation > 0f ? signal.standardDeviation : 4f,
+                    sampleCount = Mathf.Max(0, signal.sampleCount)
+                });
+            }
+
+            if (signals.Count > 0)
+            {
+                result.Add(new BeaconFingerprintReferencePoint
+                {
+                    id = item.id,
+                    displayName = FirstNonEmpty(item.displayName, item.label),
+                    mapPosition = new Vector2(item.mapX != 0f ? item.mapX : item.x, item.mapY != 0f ? item.mapY : item.y),
+                    signals = signals
+                });
+            }
         }
 
         return result;
@@ -366,6 +410,7 @@ public static class LabMapJsonLoader
         public List<LabMapJsonObstacle> obstacles;
         public List<LabMapJsonSafetyFacility> safetyFacilities;
         public List<LabMapJsonBeaconAnchor> beaconAnchors;
+        public List<LabMapJsonBeaconFingerprint> beaconFingerprints;
     }
 
     [Serializable]
@@ -442,5 +487,32 @@ public static class LabMapJsonLoader
         public float mapX;
         public float mapY;
         public bool hasMapPosition;
+    }
+
+    [Serializable]
+    private class LabMapJsonBeaconFingerprint
+    {
+        public string id;
+        public string label;
+        public string displayName;
+        public float x;
+        public float y;
+        public float mapX;
+        public float mapY;
+        public List<LabMapJsonFingerprintSignal> signals;
+    }
+
+    [Serializable]
+    private class LabMapJsonFingerprintSignal
+    {
+        public string beaconId;
+        public string uuid;
+        public string proximityUuid;
+        public int major;
+        public int minor;
+        public float meanRssi;
+        public float medianRssi;
+        public float standardDeviation;
+        public int sampleCount;
     }
 }

@@ -172,6 +172,15 @@ public class UserPoseProvider : MonoBehaviour
         PoseChanged?.Invoke();
     }
 
+    public void SetTrackingCamera(Camera camera)
+    {
+        trackingCamera = camera;
+        if (isRelativePositionTracking && trackingCamera != null)
+        {
+            RebaseRelativeTracking();
+        }
+    }
+
     public void StopRelativePositionTracking()
     {
         isRelativePositionTracking = false;

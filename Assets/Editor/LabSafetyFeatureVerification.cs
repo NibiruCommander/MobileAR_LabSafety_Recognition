@@ -90,6 +90,8 @@ public static class LabSafetyFeatureVerification
 
             pose.SetDebugHeading(0f);
             pose.CalibrateHeadingToMapNorth();
+            pose.ApplyManualNodeSelection("entrance");
+            pose.SetTrackingCamera(trackingCamera);
             trackingCamera.transform.position = Vector3.zero;
             pose.BeginRelativePositionTracking();
             trackingCamera.transform.position = new Vector3(1f, 0f, 1f);

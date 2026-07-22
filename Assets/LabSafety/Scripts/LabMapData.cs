@@ -135,6 +135,7 @@ public class LabMapData : ScriptableObject
     public List<EmergencyPoint> emergencyPoints = new List<EmergencyPoint>();
     public List<MapObstacle> obstacles = new List<MapObstacle>();
     public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
+    public List<BeaconFingerprintReferencePoint> beaconFingerprints = new List<BeaconFingerprintReferencePoint>();
 
     private void OnEnable()
     {
@@ -206,6 +207,7 @@ public class LabMapData : ScriptableObject
         };
 
         beaconAnchors = new List<BeaconAnchorDefinition>();
+        beaconFingerprints = new List<BeaconFingerprintReferencePoint>();
     }
 
     private static LabNode Node(string id, string en, string cn, LabNodeType type, float x, float y)

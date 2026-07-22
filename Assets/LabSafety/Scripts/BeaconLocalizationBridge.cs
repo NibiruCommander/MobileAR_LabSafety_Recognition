@@ -21,6 +21,12 @@ public class BeaconLocalizationBridge : MonoBehaviour
     [Range(0f, 1f)] public float minimumCloseLockReliability = 0.68f;
     [Min(1.05f)] public float closeBeaconDistanceRatio = 1.35f;
     [Min(0.1f)] public float closeBeaconDistanceGapMeters = 0.45f;
+    [Header("RSSI fingerprint positioning")]
+    public bool useFingerprintPositioning = true;
+    [Range(1, 5)] public int fingerprintNeighborCount = 3;
+    [Range(2, 8)] public int minimumFingerprintBeaconMatches = 3;
+    [Min(3f)] public float maximumFingerprintRssiErrorDb = 14f;
+    [Range(0f, 1f)] public float minimumFingerprintConfidence = 0.28f;
     [Header("BLE + visual-inertial fusion")]
     [Min(0.1f)] public float maxBleCorrectionSpeedMetersPerSecond = 3f;
     [Min(0.5f)] public float largeCorrectionDistanceMeters = 2.2f;
@@ -28,6 +34,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
     [Min(2)] public int largeCorrectionRequiredSamples = 2;
     public List<BeaconAnchorDefinition> beaconAnchors = new List<BeaconAnchorDefinition>();
     public BeaconLocalizationEstimate lastEstimate;
+    public BeaconFingerprintEstimate lastFingerprintEstimate;
 
     public event Action<BeaconLocalizationEstimate> EstimateReceived;
     public event Action AnchorsChanged;
@@ -93,6 +100,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
         mapData = data != null ? data : mapData;
         smoothedReadings.Clear();
         lastEstimate = default;
+        lastFingerprintEstimate = default;
         lastEstimateRealtime = -1f;
         staleApplied = false;
         ResetPendingLargeCorrection();
@@ -475,6 +483,18 @@ public class BeaconLocalizationBridge : MonoBehaviour
         if (observations.Count > 0)
         {
             observations.Sort((left, right) => left.estimatedDistanceMeters.CompareTo(right.estimatedDistanceMeters));
+            BeaconFingerprintEstimate fingerprintEstimate = default;
+            bool fingerprintSolved = useFingerprintPositioning && mapData != null &&
+                BeaconFingerprintPositioning.TryEstimate(
+                    observations.Select(observation => observation.reading).ToList(),
+                    mapData.beaconFingerprints,
+                    fingerprintNeighborCount,
+                    minimumFingerprintBeaconMatches,
+                    maximumFingerprintRssiErrorDb,
+                    out fingerprintEstimate);
+            lastFingerprintEstimate = fingerprintSolved ? fingerprintEstimate : default;
+            bool hasFingerprintEstimate = fingerprintSolved &&
+                fingerprintEstimate.confidence >= minimumFingerprintConfidence;
             BeaconRangeObservation strongestObservation = observations[0];
             strongestReading = strongestObservation.reading;
             strongestAnchor = strongestObservation.anchor;
@@ -495,18 +515,38 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
             Vector2 solvedPosition;
             float fitQuality;
+            string estimateSource = "Beacon RSSI + Map";
             if (closeBeaconLock)
             {
                 solvedPosition = strongestObservation.anchorPosition;
                 fitQuality = 0.92f;
+                estimateSource = "Beacon Proximity Lock + Visual";
             }
             else
             {
                 List<BeaconRangeObservation> solverObservations = SelectSolverObservations(observations);
-                if (solverObservations.Count >= 2 &&
-                    TrySolveMapConstrainedPosition(solverObservations, relaxMovementPrior, out solvedPosition, out fitQuality))
+                Vector2 rangePosition = Vector2.zero;
+                float rangeFitQuality = 0f;
+                bool hasRangeEstimate = solverObservations.Count >= 2 &&
+                    TrySolveMapConstrainedPosition(solverObservations, relaxMovementPrior, out rangePosition, out rangeFitQuality);
+                if (hasFingerprintEstimate && hasRangeEstimate)
                 {
+                    float fingerprintWeight = Mathf.Lerp(0.58f, 0.84f, fingerprintEstimate.confidence);
+                    solvedPosition = Vector2.Lerp(rangePosition, fingerprintEstimate.mapPosition, fingerprintWeight);
+                    fitQuality = Mathf.Max(rangeFitQuality * (1f - fingerprintWeight * 0.35f), fingerprintEstimate.confidence);
                     solvedPosition = ConstrainToWalkable(solvedPosition);
+                    estimateSource = "Beacon Fingerprint + Range + Visual";
+                }
+                else if (hasFingerprintEstimate)
+                {
+                    solvedPosition = ConstrainToWalkable(fingerprintEstimate.mapPosition);
+                    fitQuality = Mathf.Max(0.35f, fingerprintEstimate.confidence);
+                    estimateSource = "Beacon Fingerprint + Visual";
+                }
+                else if (hasRangeEstimate)
+                {
+                    solvedPosition = ConstrainToWalkable(rangePosition);
+                    fitQuality = rangeFitQuality;
                 }
                 else if (TryGetPriorPosition(out solvedPosition))
                 {
@@ -564,7 +604,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
 
             estimate = new BeaconLocalizationEstimate
             {
-                source = "Beacon RSSI + Map",
+                source = estimateSource,
                 mapPosition = solvedPosition,
                 confidence = estimateConfidence,
                 hasMapPosition = true,
