@@ -10,6 +10,11 @@
 - Beacons per session: 6
 - Quality-gate result: 30 accepted, 0 rejected
 
+At every position, the first capture faced the laboratory's normal forward
+direction and the second capture faced Emergency Exit 1. The two captures are
+treated as alternate body-attenuation signatures for one coordinate, not as
+two independent position votes.
+
 The accepted aggregate fingerprints are stored in
 `Assets/LabSafety/Data/Resources/LabMaps/lab_001_main_lab_map_draft.json`.
 Raw frame captures remain local under `Backend/data/beacon_calibration/` and are

@@ -223,9 +223,15 @@ public class PathfindingService
         {
             points.Add(projectedTarget);
         }
-        points = SimplifyPolyline(points, cellSize * 0.75f);
+        List<Vector2> safeGridPoints = new List<Vector2>(points);
+        points = RemoveRedundantPolylinePoints(points);
         points = MakePolylineOrthogonal(points);
-        points = SimplifyPolyline(points, cellSize * 0.75f);
+        points = RemoveRedundantPolylinePoints(points);
+        if (!AreSegmentsWalkable(points))
+        {
+            // Keep the obstacle-safe A* turns when a display simplification cannot preserve clearance.
+            points = RemoveRedundantPolylinePoints(safeGridPoints);
+        }
 
         List<LabNode> nodes = new List<LabNode>();
         for (int i = 0; i < points.Count; i++)
@@ -612,34 +618,6 @@ public class PathfindingService
         return new Vector2(Mathf.Clamp(position.x, 0f, mapData.mapSize.x), Mathf.Clamp(position.y, 0f, mapData.mapSize.y));
     }
 
-    private static List<Vector2> SimplifyPolyline(List<Vector2> points, float tolerance)
-    {
-        if (points == null || points.Count <= 2)
-        {
-            return points ?? new List<Vector2>();
-        }
-
-        List<Vector2> simplified = new List<Vector2> { points[0] };
-        Vector2 previousDirection = (points[1] - points[0]).normalized;
-        for (int i = 1; i < points.Count - 1; i++)
-        {
-            Vector2 nextDirection = (points[i + 1] - points[i]).normalized;
-            if (Vector2.Distance(points[i], simplified[simplified.Count - 1]) >= tolerance &&
-                Mathf.Abs(Vector2.Dot(previousDirection, nextDirection)) < 0.985f)
-            {
-                simplified.Add(points[i]);
-            }
-
-            if (nextDirection.sqrMagnitude > 0.001f)
-            {
-                previousDirection = nextDirection;
-            }
-        }
-
-        simplified.Add(points[points.Count - 1]);
-        return simplified;
-    }
-
     private List<Vector2> MakePolylineOrthogonal(List<Vector2> points)
     {
         if (points == null || points.Count <= 2)
@@ -683,6 +661,24 @@ public class PathfindingService
         }
 
         return RemoveRedundantPolylinePoints(orthogonal);
+    }
+
+    private bool AreSegmentsWalkable(IReadOnlyList<Vector2> points)
+    {
+        if (points == null || points.Count == 0)
+        {
+            return false;
+        }
+
+        for (int i = 1; i < points.Count; i++)
+        {
+            if (!IsSegmentWalkable(points[i - 1], points[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private bool IsSegmentWalkable(Vector2 from, Vector2 to)
