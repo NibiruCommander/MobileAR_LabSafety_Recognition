@@ -85,6 +85,9 @@ public static class LabMapJsonLoader
         data.mapSize = new Vector2(
             root.mapSize != null && root.mapSize.width > 0f ? root.mapSize.width : 20f,
             root.mapSize != null && root.mapSize.height > 0f ? root.mapSize.height : 15.35f);
+        data.mapNorthYawOffsetDegrees = root.coordinateSystem != null
+            ? root.coordinateSystem.mapNorthYawOffsetDegrees
+            : 0f;
         if (root.walkability != null)
         {
             data.gridCellSize = root.walkability.gridCellSize > 0f ? root.walkability.gridCellSize : data.gridCellSize;
@@ -407,6 +410,7 @@ public static class LabMapJsonLoader
     private class LabMapJsonRoot
     {
         public string mapId;
+        public LabMapJsonCoordinateSystem coordinateSystem;
         public LabMapJsonMapSize mapSize;
         public LabMapJsonWalkability walkability;
         public List<LabMapJsonDoor> doors;
@@ -414,6 +418,12 @@ public static class LabMapJsonLoader
         public List<LabMapJsonSafetyFacility> safetyFacilities;
         public List<LabMapJsonBeaconAnchor> beaconAnchors;
         public List<LabMapJsonBeaconFingerprint> beaconFingerprints;
+    }
+
+    [Serializable]
+    private class LabMapJsonCoordinateSystem
+    {
+        public float mapNorthYawOffsetDegrees;
     }
 
     [Serializable]

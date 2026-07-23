@@ -52,6 +52,14 @@ weight and keeps geometric range as a weak supporting signal.
 - Maximum accepted differential RSSI error: 9 dB
 - Minimum fingerprint confidence: 0.30
 - Fingerprint fusion weight: 0.72-0.92, confidence dependent
+- Map-north yaw offset: 47.5 degrees, robust median of the paired field headings
+- Runtime BLE correction speed limit: 2.4 m/s
+
+The paired heading offsets had a standard deviation of about 12.4 degrees,
+which is consistent with local magnetic distortion around metal equipment.
+The global offset removes the systematic map rotation error; AR/VIO heading
+is then retained between BLE updates so local compass noise does not repeatedly
+rotate the tracking frame.
 
 These figures measure repeatability at collected points. Final accuracy must
 be measured at separate validation positions that were not used for

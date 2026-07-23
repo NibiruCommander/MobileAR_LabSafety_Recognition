@@ -63,6 +63,7 @@ public class UserPoseProvider : MonoBehaviour
     {
         MapData = mapData;
         EnableMobileHeadingSensors();
+        mapNorthYawOffset = mapData != null ? mapData.mapNorthYawOffsetDegrees : mapNorthYawOffset;
         headingOffsetDegrees = mapNorthYawOffset;
         if (CurrentNode == null && mapData != null && mapData.nodes.Count > 0)
         {
@@ -127,6 +128,8 @@ public class UserPoseProvider : MonoBehaviour
 
     public void ApplyBeaconEstimate(Vector2 mapPosition, float confidence, string source = "Beacon")
     {
+        bool hadLocalizedPosition = HasLocalizedPosition;
+        Vector2 previousPosition = CurrentMapPosition;
         localizationConfidence = Mathf.Clamp01(confidence);
         lastLocalizationSource = string.IsNullOrWhiteSpace(source) ? "Beacon" : source;
         CurrentMapPosition = MapData != null
@@ -134,7 +137,7 @@ public class UserPoseProvider : MonoBehaviour
             : mapPosition;
         HasLocalizedPosition = true;
         UpdateNearestNodeReference();
-        RebaseRelativeTracking();
+        ApplyAbsoluteTrackingCorrection(previousPosition, hadLocalizedPosition);
         LocationChanged?.Invoke();
         PoseChanged?.Invoke();
     }
@@ -275,7 +278,7 @@ public class UserPoseProvider : MonoBehaviour
 
     public float GetCurrentHeadingDegrees()
     {
-        return calibratedHeadingDegrees;
+        return GetARRouteHeadingDegrees();
     }
 
     public float GetARRouteHeadingDegrees()
@@ -548,6 +551,19 @@ public class UserPoseProvider : MonoBehaviour
             trackingOriginMapPosition = CurrentMapPosition;
             trackingWorldToMapYawOffsetDegrees = GetWorldToMapYawOffsetDegrees();
         }
+    }
+
+    private void ApplyAbsoluteTrackingCorrection(Vector2 previousPosition, bool hadLocalizedPosition)
+    {
+        if (!isRelativePositionTracking || !hadLocalizedPosition)
+        {
+            RebaseRelativeTracking();
+            return;
+        }
+
+        // Preserve the AR/VIO frame and shift only its map origin by the absolute BLE correction.
+        trackingOriginMapPosition += CurrentMapPosition - previousPosition;
+        lastNotifiedMapPosition = CurrentMapPosition;
     }
 
     private void TryAdvanceNearestNode()

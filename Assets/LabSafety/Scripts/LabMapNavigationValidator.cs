@@ -550,6 +550,17 @@ public static class LabMapNavigationValidator
             "Differential RSSI matching did not remove the simulated phone gain offset.");
         Require(report, estimated && result.confidence >= 0.5f,
             $"BLE fingerprint WKNN confidence was unexpectedly low: {result.confidence:0.00}.");
+
+        Vector2 filtered = BeaconLocalizationBridge.FilterPositionCorrection(
+            Vector2.zero,
+            new Vector2(8f, 0f),
+            0.5f,
+            1f,
+            0.5f,
+            2.4f,
+            out bool speedLimited);
+        Require(report, speedLimited && filtered.x > 0f && filtered.x <= 1.21f,
+            $"BLE continuity filter allowed an implausible position jump: {filtered.x:0.00} m.");
         report.Pass("BLE differential WKNN fingerprint positioning is valid.", LabMapValidationCheckCategory.BeaconLocalization);
     }
 

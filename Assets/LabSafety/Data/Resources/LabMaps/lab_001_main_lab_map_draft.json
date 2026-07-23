@@ -5,7 +5,9 @@
     "origin": "bottom-left corner of the hand-drawn map",
     "xAxis": "left to right",
     "yAxis": "bottom to top",
-    "unit": "meter"
+    "unit": "meter",
+    "mapNorthYawOffsetDegrees": 47.5,
+    "headingCalibrationMethod": "Robust median from 15 paired forward / exit-facing field captures"
   },
   "mapSize": {
     "width": 20,
