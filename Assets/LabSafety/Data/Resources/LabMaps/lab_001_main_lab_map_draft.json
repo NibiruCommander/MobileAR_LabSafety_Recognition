@@ -381,7 +381,7 @@
       "labelCN": "安全出口1左侧信标",
       "referenceRssiAtOneMeter": -64,
       "pathLossExponent": 1.5,
-      "signalReliability": 0.75,
+      "signalReliability": 0.65,
       "proximityReliability": 0.9,
       "installationHeightMeters": 1.6,
       "receiverHeightMeters": 1.3,
@@ -419,7 +419,7 @@
       "labelCN": "左上工位区信标",
       "referenceRssiAtOneMeter": -69,
       "pathLossExponent": 1.75,
-      "signalReliability": 0.7,
+      "signalReliability": 0.5,
       "proximityReliability": 0.85,
       "installationHeightMeters": 1.85,
       "receiverHeightMeters": 1.3,
@@ -438,7 +438,7 @@
       "labelCN": "安全出口2右下信标",
       "referenceRssiAtOneMeter": -64,
       "pathLossExponent": 1.55,
-      "signalReliability": 0.85,
+      "signalReliability": 0.45,
       "proximityReliability": 0.9,
       "installationHeightMeters": 1.45,
       "receiverHeightMeters": 1.3,
@@ -455,7 +455,7 @@
       "labelCN": "中央楼梯信标",
       "referenceRssiAtOneMeter": -64,
       "pathLossExponent": 1.7,
-      "signalReliability": 0.5,
+      "signalReliability": 0.2,
       "proximityReliability": 0.8,
       "installationHeightMeters": 2.64,
       "receiverHeightMeters": 1.3,
@@ -481,7 +481,2138 @@
       "hasMapPosition": true
     }
   ],
-  "beaconFingerprints": [],
+  "beaconFingerprints": [
+    {
+      "id": "fp_x1188_y0788_h137_20260723_065123",
+      "displayName": "Field sample (11.88, 7.88) heading 137",
+      "mapX": 11.875,
+      "mapY": 7.875,
+      "headingDegrees": 136.7,
+      "capturedAtUtc": "2026-07-23T06:51:23.1060640Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -74.632,
+          "medianRssi": -74.0,
+          "standardDeviation": 2.559,
+          "sampleCount": 19
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -76.885,
+          "medianRssi": -76.0,
+          "standardDeviation": 4.854,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -73.737,
+          "medianRssi": -75.0,
+          "standardDeviation": 2.953,
+          "sampleCount": 19
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -76.64,
+          "medianRssi": -75.0,
+          "standardDeviation": 4.223,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -76.455,
+          "medianRssi": -77.0,
+          "standardDeviation": 1.725,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -72.8,
+          "medianRssi": -73.0,
+          "standardDeviation": 2.874,
+          "sampleCount": 20
+        }
+      ]
+    },
+    {
+      "id": "fp_x1188_y0788_h321_20260723_065040",
+      "displayName": "Field sample (11.88, 7.88) heading 321",
+      "mapX": 11.875,
+      "mapY": 7.875,
+      "headingDegrees": 320.9,
+      "capturedAtUtc": "2026-07-23T06:50:40.7996770Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -75.0,
+          "medianRssi": -75.0,
+          "standardDeviation": 2.722,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -74.773,
+          "medianRssi": -75.0,
+          "standardDeviation": 2.235,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -75.304,
+          "medianRssi": -75.0,
+          "standardDeviation": 3.316,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -82.217,
+          "medianRssi": -82.0,
+          "standardDeviation": 2.587,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -75.269,
+          "medianRssi": -74.5,
+          "standardDeviation": 3.938,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -67.625,
+          "medianRssi": -67.5,
+          "standardDeviation": 3.45,
+          "sampleCount": 24
+        }
+      ]
+    },
+    {
+      "id": "fp_x1388_y0162_h123_20260723_070919",
+      "displayName": "Field sample (13.88, 1.63) heading 123",
+      "mapX": 13.875,
+      "mapY": 1.625,
+      "headingDegrees": 123.0,
+      "capturedAtUtc": "2026-07-23T07:09:19.1731200Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -85.737,
+          "medianRssi": -86.0,
+          "standardDeviation": 4.351,
+          "sampleCount": 19
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -82.304,
+          "medianRssi": -82.0,
+          "standardDeviation": 3.113,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -89.727,
+          "medianRssi": -89.0,
+          "standardDeviation": 2.24,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -53.917,
+          "medianRssi": -53.0,
+          "standardDeviation": 1.754,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -82.15,
+          "medianRssi": -83.0,
+          "standardDeviation": 3.336,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -76.333,
+          "medianRssi": -75.0,
+          "standardDeviation": 2.434,
+          "sampleCount": 27
+        }
+      ]
+    },
+    {
+      "id": "fp_x1388_y0162_h306_20260723_070842",
+      "displayName": "Field sample (13.88, 1.63) heading 306",
+      "mapX": 13.875,
+      "mapY": 1.625,
+      "headingDegrees": 306.0,
+      "capturedAtUtc": "2026-07-23T07:08:42.8686040Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -76.038,
+          "medianRssi": -75.0,
+          "standardDeviation": 4.372,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -78.957,
+          "medianRssi": -78.0,
+          "standardDeviation": 3.368,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -91.955,
+          "medianRssi": -91.5,
+          "standardDeviation": 2.345,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -62.875,
+          "medianRssi": -59.5,
+          "standardDeviation": 5.967,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -81.826,
+          "medianRssi": -80.0,
+          "standardDeviation": 4.135,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -78.32,
+          "medianRssi": -76.0,
+          "standardDeviation": 3.792,
+          "sampleCount": 25
+        }
+      ]
+    },
+    {
+      "id": "fp_x1812_y0938_h121_20260723_065317",
+      "displayName": "Field sample (18.13, 9.38) heading 121",
+      "mapX": 18.125,
+      "mapY": 9.375,
+      "headingDegrees": 120.9,
+      "capturedAtUtc": "2026-07-23T06:53:17.5308190Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -82.947,
+          "medianRssi": -82.0,
+          "standardDeviation": 4.828,
+          "sampleCount": 19
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -67.538,
+          "medianRssi": -68.0,
+          "standardDeviation": 2.08,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -77.0,
+          "medianRssi": -77.0,
+          "standardDeviation": 2.673,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -80.765,
+          "medianRssi": -80.0,
+          "standardDeviation": 2.556,
+          "sampleCount": 17
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -81.04,
+          "medianRssi": -81.0,
+          "standardDeviation": 2.358,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -73.917,
+          "medianRssi": -75.0,
+          "standardDeviation": 5.251,
+          "sampleCount": 24
+        }
+      ]
+    },
+    {
+      "id": "fp_x1812_y0938_h302_20260723_065238",
+      "displayName": "Field sample (18.13, 9.38) heading 302",
+      "mapX": 18.125,
+      "mapY": 9.375,
+      "headingDegrees": 302.1,
+      "capturedAtUtc": "2026-07-23T06:52:38.3555720Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -86.56,
+          "medianRssi": -86.0,
+          "standardDeviation": 3.477,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -79.44,
+          "medianRssi": -80.0,
+          "standardDeviation": 6.001,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -81.7,
+          "medianRssi": -80.5,
+          "standardDeviation": 3.303,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -80.0,
+          "medianRssi": -79.0,
+          "standardDeviation": 3.931,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -78.636,
+          "medianRssi": -79.0,
+          "standardDeviation": 2.478,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -73.773,
+          "medianRssi": -71.5,
+          "standardDeviation": 7.267,
+          "sampleCount": 22
+        }
+      ]
+    },
+    {
+      "id": "fp_x1812_y1162_h114_20260723_065458",
+      "displayName": "Field sample (18.13, 11.63) heading 114",
+      "mapX": 18.125,
+      "mapY": 11.625,
+      "headingDegrees": 114.4,
+      "capturedAtUtc": "2026-07-23T06:54:58.2555230Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -81.826,
+          "medianRssi": -82.0,
+          "standardDeviation": 2.729,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -63.55,
+          "medianRssi": -62.0,
+          "standardDeviation": 3.427,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -81.577,
+          "medianRssi": -81.0,
+          "standardDeviation": 2.29,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -85.077,
+          "medianRssi": -84.5,
+          "standardDeviation": 2.018,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -82.958,
+          "medianRssi": -81.0,
+          "standardDeviation": 4.791,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -75.885,
+          "medianRssi": -75.5,
+          "standardDeviation": 4.492,
+          "sampleCount": 26
+        }
+      ]
+    },
+    {
+      "id": "fp_x1812_y1162_h295_20260723_065422",
+      "displayName": "Field sample (18.13, 11.63) heading 295",
+      "mapX": 18.125,
+      "mapY": 11.625,
+      "headingDegrees": 295.1,
+      "capturedAtUtc": "2026-07-23T06:54:22.6793830Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -78.625,
+          "medianRssi": -79.0,
+          "standardDeviation": 3.039,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -61.6,
+          "medianRssi": -62.0,
+          "standardDeviation": 1.811,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -83.864,
+          "medianRssi": -83.0,
+          "standardDeviation": 3.481,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -86.739,
+          "medianRssi": -86.0,
+          "standardDeviation": 2.754,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -77.5,
+          "medianRssi": -76.0,
+          "standardDeviation": 3.626,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -76.478,
+          "medianRssi": -75.0,
+          "standardDeviation": 5.115,
+          "sampleCount": 23
+        }
+      ]
+    },
+    {
+      "id": "fp_x0012_y0138_h127_20260723_071458",
+      "displayName": "Field sample (0.13, 1.38) heading 127",
+      "mapX": 0.125,
+      "mapY": 1.375,
+      "headingDegrees": 127.1,
+      "capturedAtUtc": "2026-07-23T07:14:58.6505370Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -70.731,
+          "medianRssi": -70.0,
+          "standardDeviation": 2.489,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -85.619,
+          "medianRssi": -85.0,
+          "standardDeviation": 3.709,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -83.5,
+          "medianRssi": -83.0,
+          "standardDeviation": 2.784,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -90.391,
+          "medianRssi": -89.0,
+          "standardDeviation": 2.141,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -77.85,
+          "medianRssi": -77.0,
+          "standardDeviation": 2.393,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -85.6,
+          "medianRssi": -85.0,
+          "standardDeviation": 2.466,
+          "sampleCount": 25
+        }
+      ]
+    },
+    {
+      "id": "fp_x0012_y0138_h305_20260723_071425",
+      "displayName": "Field sample (0.13, 1.38) heading 305",
+      "mapX": 0.125,
+      "mapY": 1.375,
+      "headingDegrees": 304.8,
+      "capturedAtUtc": "2026-07-23T07:14:25.6765540Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -69.318,
+          "medianRssi": -69.0,
+          "standardDeviation": 3.322,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -82.593,
+          "medianRssi": -82.0,
+          "standardDeviation": 2.377,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -84.95,
+          "medianRssi": -84.0,
+          "standardDeviation": 4.489,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -84.8,
+          "medianRssi": -84.0,
+          "standardDeviation": 1.965,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -80.773,
+          "medianRssi": -81.0,
+          "standardDeviation": 5.072,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -84.52,
+          "medianRssi": -83.0,
+          "standardDeviation": 3.711,
+          "sampleCount": 25
+        }
+      ]
+    },
+    {
+      "id": "fp_x0038_y0938_h150_20260723_070005",
+      "displayName": "Field sample (0.38, 9.38) heading 150",
+      "mapX": 0.375,
+      "mapY": 9.375,
+      "headingDegrees": 149.7,
+      "capturedAtUtc": "2026-07-23T07:00:05.4475990Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -79.2,
+          "medianRssi": -79.0,
+          "standardDeviation": 3.919,
+          "sampleCount": 15
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -82.688,
+          "medianRssi": -83.5,
+          "standardDeviation": 3.386,
+          "sampleCount": 16
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -75.074,
+          "medianRssi": -76.0,
+          "standardDeviation": 4.959,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -85.833,
+          "medianRssi": -86.0,
+          "standardDeviation": 3.131,
+          "sampleCount": 18
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -72.739,
+          "medianRssi": -73.0,
+          "standardDeviation": 1.51,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -82.136,
+          "medianRssi": -81.0,
+          "standardDeviation": 4.957,
+          "sampleCount": 22
+        }
+      ]
+    },
+    {
+      "id": "fp_x0038_y0938_h328_20260723_065929",
+      "displayName": "Field sample (0.38, 9.38) heading 328",
+      "mapX": 0.375,
+      "mapY": 9.375,
+      "headingDegrees": 327.5,
+      "capturedAtUtc": "2026-07-23T06:59:29.8415670Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -70.792,
+          "medianRssi": -70.5,
+          "standardDeviation": 1.755,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -84.3,
+          "medianRssi": -84.0,
+          "standardDeviation": 3.393,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -74.167,
+          "medianRssi": -74.0,
+          "standardDeviation": 2.939,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -88.667,
+          "medianRssi": -89.0,
+          "standardDeviation": 3.651,
+          "sampleCount": 18
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -70.8,
+          "medianRssi": -70.0,
+          "standardDeviation": 3.826,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -79.5,
+          "medianRssi": -80.0,
+          "standardDeviation": 1.234,
+          "sampleCount": 22
+        }
+      ]
+    },
+    {
+      "id": "fp_x0288_y0588_h127_20260723_071337",
+      "displayName": "Field sample (2.88, 5.88) heading 127",
+      "mapX": 2.875,
+      "mapY": 5.875,
+      "headingDegrees": 127.1,
+      "capturedAtUtc": "2026-07-23T07:13:37.8323970Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -74.905,
+          "medianRssi": -74.0,
+          "standardDeviation": 2.926,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -80.682,
+          "medianRssi": -78.0,
+          "standardDeviation": 5.676,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -78.407,
+          "medianRssi": -78.0,
+          "standardDeviation": 2.725,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -84.739,
+          "medianRssi": -83.0,
+          "standardDeviation": 4.954,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -71.792,
+          "medianRssi": -71.0,
+          "standardDeviation": 2.857,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -86.231,
+          "medianRssi": -87.0,
+          "standardDeviation": 3.886,
+          "sampleCount": 26
+        }
+      ]
+    },
+    {
+      "id": "fp_x0288_y0588_h310_20260723_071304",
+      "displayName": "Field sample (2.88, 5.88) heading 310",
+      "mapX": 2.875,
+      "mapY": 5.875,
+      "headingDegrees": 310.1,
+      "capturedAtUtc": "2026-07-23T07:13:04.1905950Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -68.174,
+          "medianRssi": -69.0,
+          "standardDeviation": 2.944,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -76.522,
+          "medianRssi": -77.0,
+          "standardDeviation": 2.602,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -80.941,
+          "medianRssi": -81.0,
+          "standardDeviation": 5.795,
+          "sampleCount": 17
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -80.87,
+          "medianRssi": -82.0,
+          "standardDeviation": 3.768,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -70.0,
+          "medianRssi": -68.0,
+          "standardDeviation": 3.526,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -78.92,
+          "medianRssi": -78.0,
+          "standardDeviation": 3.566,
+          "sampleCount": 25
+        }
+      ]
+    },
+    {
+      "id": "fp_x0388_y1112_h144_20260723_065827",
+      "displayName": "Field sample (3.88, 11.13) heading 144",
+      "mapX": 3.875,
+      "mapY": 11.125,
+      "headingDegrees": 144.0,
+      "capturedAtUtc": "2026-07-23T06:58:27.3939300Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -70.4,
+          "medianRssi": -70.0,
+          "standardDeviation": 1.356,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -79.091,
+          "medianRssi": -78.0,
+          "standardDeviation": 5.616,
+          "sampleCount": 11
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -69.455,
+          "medianRssi": -69.5,
+          "standardDeviation": 4.218,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -88.0,
+          "medianRssi": -87.0,
+          "standardDeviation": 3.014,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -65.52,
+          "medianRssi": -65.0,
+          "standardDeviation": 2.532,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -77.348,
+          "medianRssi": -75.0,
+          "standardDeviation": 7.545,
+          "sampleCount": 23
+        }
+      ]
+    },
+    {
+      "id": "fp_x0388_y1112_h327_20260723_065752",
+      "displayName": "Field sample (3.88, 11.13) heading 327",
+      "mapX": 3.875,
+      "mapY": 11.125,
+      "headingDegrees": 326.8,
+      "capturedAtUtc": "2026-07-23T06:57:52.0185880Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -73.826,
+          "medianRssi": -72.0,
+          "standardDeviation": 6.69,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -75.333,
+          "medianRssi": -76.0,
+          "standardDeviation": 1.44,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -68.615,
+          "medianRssi": -68.5,
+          "standardDeviation": 1.361,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -85.889,
+          "medianRssi": -86.0,
+          "standardDeviation": 1.822,
+          "sampleCount": 18
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -64.56,
+          "medianRssi": -65.0,
+          "standardDeviation": 1.675,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -74.296,
+          "medianRssi": -75.0,
+          "standardDeviation": 3.895,
+          "sampleCount": 27
+        }
+      ]
+    },
+    {
+      "id": "fp_x0412_y0162_h132_20260723_070215",
+      "displayName": "Field sample (4.13, 1.63) heading 132",
+      "mapX": 4.125,
+      "mapY": 1.625,
+      "headingDegrees": 131.7,
+      "capturedAtUtc": "2026-07-23T07:02:15.3775440Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -53.5,
+          "medianRssi": -53.0,
+          "standardDeviation": 6.666,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -83.565,
+          "medianRssi": -82.0,
+          "standardDeviation": 3.424,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -80.478,
+          "medianRssi": -82.0,
+          "standardDeviation": 3.133,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -80.56,
+          "medianRssi": -80.0,
+          "standardDeviation": 3.151,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -77.381,
+          "medianRssi": -75.0,
+          "standardDeviation": 4.488,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -84.111,
+          "medianRssi": -83.0,
+          "standardDeviation": 3.998,
+          "sampleCount": 18
+        }
+      ]
+    },
+    {
+      "id": "fp_x0412_y0162_h313_20260723_070139",
+      "displayName": "Field sample (4.13, 1.63) heading 313",
+      "mapX": 4.125,
+      "mapY": 1.625,
+      "headingDegrees": 313.3,
+      "capturedAtUtc": "2026-07-23T07:01:39.6368450Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -64.407,
+          "medianRssi": -65.0,
+          "standardDeviation": 3.541,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -82.733,
+          "medianRssi": -83.0,
+          "standardDeviation": 4.851,
+          "sampleCount": 15
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -78.393,
+          "medianRssi": -78.0,
+          "standardDeviation": 3.437,
+          "sampleCount": 28
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -80.545,
+          "medianRssi": -79.0,
+          "standardDeviation": 3.75,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -77.0,
+          "medianRssi": -77.5,
+          "standardDeviation": 3.803,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -80.043,
+          "medianRssi": -80.0,
+          "standardDeviation": 3.196,
+          "sampleCount": 23
+        }
+      ]
+    },
+    {
+      "id": "fp_x0688_y1462_h131_20260723_071212",
+      "displayName": "Field sample (6.88, 14.63) heading 131",
+      "mapX": 6.875,
+      "mapY": 14.625,
+      "headingDegrees": 131.2,
+      "capturedAtUtc": "2026-07-23T07:12:12.4132960Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -81.273,
+          "medianRssi": -80.5,
+          "standardDeviation": 4.382,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -85.056,
+          "medianRssi": -88.0,
+          "standardDeviation": 5.38,
+          "sampleCount": 18
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -74.043,
+          "medianRssi": -73.0,
+          "standardDeviation": 3.557,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -89.4,
+          "medianRssi": -89.0,
+          "standardDeviation": 3.262,
+          "sampleCount": 10
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -71.682,
+          "medianRssi": -72.5,
+          "standardDeviation": 3.239,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -76.957,
+          "medianRssi": -76.0,
+          "standardDeviation": 4.563,
+          "sampleCount": 23
+        }
+      ]
+    },
+    {
+      "id": "fp_x0688_y1462_h311_20260723_071137",
+      "displayName": "Field sample (6.88, 14.63) heading 311",
+      "mapX": 6.875,
+      "mapY": 14.625,
+      "headingDegrees": 311.1,
+      "capturedAtUtc": "2026-07-23T07:11:37.5381880Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -78.696,
+          "medianRssi": -78.0,
+          "standardDeviation": 2.645,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -85.176,
+          "medianRssi": -87.0,
+          "standardDeviation": 4.768,
+          "sampleCount": 17
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -73.136,
+          "medianRssi": -71.5,
+          "standardDeviation": 2.616,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -90.4,
+          "medianRssi": -91.0,
+          "standardDeviation": 2.396,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -75.095,
+          "medianRssi": -75.0,
+          "standardDeviation": 3.598,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -80.48,
+          "medianRssi": -79.0,
+          "standardDeviation": 4.473,
+          "sampleCount": 25
+        }
+      ]
+    },
+    {
+      "id": "fp_x0762_y0362_h143_20260723_070721",
+      "displayName": "Field sample (7.63, 3.63) heading 143",
+      "mapX": 7.625,
+      "mapY": 3.625,
+      "headingDegrees": 142.9,
+      "capturedAtUtc": "2026-07-23T07:07:21.3804860Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -74.333,
+          "medianRssi": -74.0,
+          "standardDeviation": 5.167,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -82.0,
+          "medianRssi": -81.5,
+          "standardDeviation": 4.071,
+          "sampleCount": 28
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -79.962,
+          "medianRssi": -83.0,
+          "standardDeviation": 5.445,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -77.136,
+          "medianRssi": -76.5,
+          "standardDeviation": 6.937,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -75.318,
+          "medianRssi": -73.0,
+          "standardDeviation": 4.684,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -79.84,
+          "medianRssi": -79.0,
+          "standardDeviation": 2.203,
+          "sampleCount": 25
+        }
+      ]
+    },
+    {
+      "id": "fp_x0762_y0362_h330_20260723_070626",
+      "displayName": "Field sample (7.63, 3.63) heading 330",
+      "mapX": 7.625,
+      "mapY": 3.625,
+      "headingDegrees": 329.6,
+      "capturedAtUtc": "2026-07-23T07:06:26.1360080Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -68.727,
+          "medianRssi": -69.0,
+          "standardDeviation": 3.305,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -80.875,
+          "medianRssi": -81.0,
+          "standardDeviation": 1.986,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -75.917,
+          "medianRssi": -76.0,
+          "standardDeviation": 3.581,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -77.727,
+          "medianRssi": -77.0,
+          "standardDeviation": 5.856,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -75.143,
+          "medianRssi": -75.5,
+          "standardDeviation": 2.167,
+          "sampleCount": 14
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -81.667,
+          "medianRssi": -80.0,
+          "standardDeviation": 4.476,
+          "sampleCount": 21
+        }
+      ]
+    },
+    {
+      "id": "fp_x0888_y1112_h145_20260723_065631",
+      "displayName": "Field sample (8.88, 11.13) heading 145",
+      "mapX": 8.875,
+      "mapY": 11.125,
+      "headingDegrees": 144.7,
+      "capturedAtUtc": "2026-07-23T06:56:31.9091240Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -76.045,
+          "medianRssi": -75.5,
+          "standardDeviation": 3.431,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -80.08,
+          "medianRssi": -80.0,
+          "standardDeviation": 1.521,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -71.92,
+          "medianRssi": -72.0,
+          "standardDeviation": 1.809,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -84.571,
+          "medianRssi": -84.0,
+          "standardDeviation": 2.593,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -73.783,
+          "medianRssi": -73.0,
+          "standardDeviation": 4.303,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -79.273,
+          "medianRssi": -79.0,
+          "standardDeviation": 2.957,
+          "sampleCount": 22
+        }
+      ]
+    },
+    {
+      "id": "fp_x0888_y1112_h326_20260723_065557",
+      "displayName": "Field sample (8.88, 11.13) heading 326",
+      "mapX": 8.875,
+      "mapY": 11.125,
+      "headingDegrees": 325.5,
+      "capturedAtUtc": "2026-07-23T06:55:57.8345650Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -77.905,
+          "medianRssi": -76.0,
+          "standardDeviation": 3.804,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -78.87,
+          "medianRssi": -79.0,
+          "standardDeviation": 2.29,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -79.4,
+          "medianRssi": -79.0,
+          "standardDeviation": 4.01,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -88.059,
+          "medianRssi": -89.0,
+          "standardDeviation": 3.506,
+          "sampleCount": 17
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -73.714,
+          "medianRssi": -74.0,
+          "standardDeviation": 2.763,
+          "sampleCount": 21
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -74.704,
+          "medianRssi": -73.0,
+          "standardDeviation": 3.483,
+          "sampleCount": 27
+        }
+      ]
+    },
+    {
+      "id": "fp_x0938_y0788_h142_20260723_071048",
+      "displayName": "Field sample (9.38, 7.88) heading 142",
+      "mapX": 9.375,
+      "mapY": 7.875,
+      "headingDegrees": 142.2,
+      "capturedAtUtc": "2026-07-23T07:10:48.0281260Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -76.593,
+          "medianRssi": -75.0,
+          "standardDeviation": 3.142,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -74.957,
+          "medianRssi": -74.0,
+          "standardDeviation": 3.127,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -77.043,
+          "medianRssi": -76.0,
+          "standardDeviation": 3.483,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -83.3,
+          "medianRssi": -82.0,
+          "standardDeviation": 3.621,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -70.815,
+          "medianRssi": -69.0,
+          "standardDeviation": 4.699,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -76.217,
+          "medianRssi": -76.0,
+          "standardDeviation": 2.992,
+          "sampleCount": 23
+        }
+      ]
+    },
+    {
+      "id": "fp_x0938_y0788_h329_20260723_071014",
+      "displayName": "Field sample (9.38, 7.88) heading 329",
+      "mapX": 9.375,
+      "mapY": 7.875,
+      "headingDegrees": 329.0,
+      "capturedAtUtc": "2026-07-23T07:10:14.5888380Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -77.043,
+          "medianRssi": -76.0,
+          "standardDeviation": 2.422,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -75.0,
+          "medianRssi": -77.0,
+          "standardDeviation": 3.715,
+          "sampleCount": 30
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -79.957,
+          "medianRssi": -78.0,
+          "standardDeviation": 4.477,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -79.923,
+          "medianRssi": -82.0,
+          "standardDeviation": 3.234,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -75.5,
+          "medianRssi": -74.0,
+          "standardDeviation": 5.373,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -75.308,
+          "medianRssi": -76.0,
+          "standardDeviation": 2.162,
+          "sampleCount": 26
+        }
+      ]
+    },
+    {
+      "id": "fp_x1312_y1088_h142_20260723_075950",
+      "displayName": "Field sample (13.13, 10.88) heading 142",
+      "mapX": 13.125,
+      "mapY": 10.875,
+      "headingDegrees": 142.1,
+      "capturedAtUtc": "2026-07-23T07:59:50.7022950Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -78.235,
+          "medianRssi": -78.0,
+          "standardDeviation": 2.016,
+          "sampleCount": 17
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -75.444,
+          "medianRssi": -74.5,
+          "standardDeviation": 2.967,
+          "sampleCount": 18
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -80.4,
+          "medianRssi": -81.0,
+          "standardDeviation": 3.056,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -80.958,
+          "medianRssi": -79.0,
+          "standardDeviation": 4.228,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -76.0,
+          "medianRssi": -76.0,
+          "standardDeviation": 2.138,
+          "sampleCount": 28
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -77.471,
+          "medianRssi": -77.0,
+          "standardDeviation": 4.876,
+          "sampleCount": 17
+        }
+      ]
+    },
+    {
+      "id": "fp_x1312_y1088_h313_20260723_075916",
+      "displayName": "Field sample (13.13, 10.88) heading 313",
+      "mapX": 13.125,
+      "mapY": 10.875,
+      "headingDegrees": 313.2,
+      "capturedAtUtc": "2026-07-23T07:59:16.7948930Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -78.44,
+          "medianRssi": -78.0,
+          "standardDeviation": 3.579,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -70.517,
+          "medianRssi": -71.0,
+          "standardDeviation": 2.884,
+          "sampleCount": 29
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -82.792,
+          "medianRssi": -83.0,
+          "standardDeviation": 4.092,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -81.64,
+          "medianRssi": -80.0,
+          "standardDeviation": 4.117,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -73.308,
+          "medianRssi": -73.0,
+          "standardDeviation": 1.856,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -67.923,
+          "medianRssi": -67.0,
+          "standardDeviation": 5.03,
+          "sampleCount": 26
+        }
+      ]
+    },
+    {
+      "id": "fp_x1462_y1388_h105_20260723_080129",
+      "displayName": "Field sample (14.63, 13.88) heading 105",
+      "mapX": 14.625,
+      "mapY": 13.875,
+      "headingDegrees": 104.6,
+      "capturedAtUtc": "2026-07-23T08:01:29.7904410Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -82.955,
+          "medianRssi": -82.5,
+          "standardDeviation": 5.148,
+          "sampleCount": 22
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -71.269,
+          "medianRssi": -71.5,
+          "standardDeviation": 3.181,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -80.231,
+          "medianRssi": -78.5,
+          "standardDeviation": 4.458,
+          "sampleCount": 26
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -79.125,
+          "medianRssi": -79.0,
+          "standardDeviation": 2.185,
+          "sampleCount": 24
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -76.3,
+          "medianRssi": -76.0,
+          "standardDeviation": 3.676,
+          "sampleCount": 20
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -74.107,
+          "medianRssi": -73.0,
+          "standardDeviation": 5.334,
+          "sampleCount": 28
+        }
+      ]
+    },
+    {
+      "id": "fp_x1462_y1388_h289_20260723_080056",
+      "displayName": "Field sample (14.63, 13.88) heading 289",
+      "mapX": 14.625,
+      "mapY": 13.875,
+      "headingDegrees": 288.7,
+      "capturedAtUtc": "2026-07-23T08:00:56.7153760Z",
+      "deviceModel": "iPhone16,2",
+      "signals": [
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-256-1024",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 256,
+          "minor": 1024,
+          "meanRssi": -78.964,
+          "medianRssi": -78.0,
+          "standardDeviation": 3.812,
+          "sampleCount": 28
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-35607",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 35607,
+          "meanRssi": -79.815,
+          "medianRssi": -80.0,
+          "standardDeviation": 4.128,
+          "sampleCount": 27
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1286",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1286,
+          "meanRssi": -80.88,
+          "medianRssi": -80.0,
+          "standardDeviation": 3.491,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-1800-1287",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 1800,
+          "minor": 1287,
+          "meanRssi": -79.043,
+          "medianRssi": -79.0,
+          "standardDeviation": 1.16,
+          "sampleCount": 23
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43504",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43504,
+          "meanRssi": -74.56,
+          "medianRssi": -75.0,
+          "standardDeviation": 2.699,
+          "sampleCount": 25
+        },
+        {
+          "beaconId": "01122334-4556-6778-899a-abbccddeeff0-10008-43160",
+          "uuid": "01122334-4556-6778-899A-ABBCCDDEEFF0",
+          "major": 10008,
+          "minor": 43160,
+          "meanRssi": -74.391,
+          "medianRssi": -73.0,
+          "standardDeviation": 3.28,
+          "sampleCount": 23
+        }
+      ]
+    }
+  ],
   "walkability": {
     "mode": "free_space",
     "secondFloorEnabled": false,
@@ -496,5 +2627,9 @@
       "detail": "下边分段闭合为 20.00m，整段测量为 19.64m，相差 0.36m。当前地图采用 20.00m 作为模型宽度。",
       "suggestion": "正式地图可继续用 20.00m 保持几何闭合；若后续做高精定位标定，可整体按 19.64/20.00 缩放 x 坐标。"
     }
-  ]
+  ],
+  "beaconFingerprintMetadata": {
+    "lastImportedAtUtc": "2026-07-23T08:05:53.826388+00:00",
+    "referencePointCount": 30
+  }
 }

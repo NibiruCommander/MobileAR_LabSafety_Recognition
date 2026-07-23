@@ -5,6 +5,8 @@ using UnityEngine;
 
 public static class BeaconFingerprintPositioning
 {
+    private const float SameReferencePositionToleranceMeters = 0.05f;
+
     public static bool TryEstimate(
         IReadOnlyList<BeaconSignalReading> readings,
         IReadOnlyList<BeaconFingerprintReferencePoint> referencePoints,
@@ -45,6 +47,7 @@ public static class BeaconFingerprintPositioning
         }
 
         candidates.Sort((left, right) => left.errorDb.CompareTo(right.errorDb));
+        candidates = CollapseOrientationVariants(candidates);
         FingerprintCandidate best = candidates[0];
         if (best.errorDb > Mathf.Max(3f, maximumRssiErrorDb))
         {
@@ -96,6 +99,25 @@ public static class BeaconFingerprintPositioning
             nearestReferencePointId = best.point.id
         };
         return true;
+    }
+
+    private static List<FingerprintCandidate> CollapseOrientationVariants(
+        IReadOnlyList<FingerprintCandidate> sortedCandidates)
+    {
+        List<FingerprintCandidate> uniquePositions = new List<FingerprintCandidate>();
+        foreach (FingerprintCandidate candidate in sortedCandidates)
+        {
+            bool positionAlreadyRepresented = uniquePositions.Any(existing =>
+                Vector2.Distance(existing.point.mapPosition, candidate.point.mapPosition) <=
+                SameReferencePositionToleranceMeters);
+            if (!positionAlreadyRepresented)
+            {
+                // Candidates are sorted, so the first sample at a position is its best matching orientation.
+                uniquePositions.Add(candidate);
+            }
+        }
+
+        return uniquePositions;
     }
 
     private static Dictionary<string, float> BuildObservedSignals(IReadOnlyList<BeaconSignalReading> readings)

@@ -24,9 +24,9 @@ public class BeaconLocalizationBridge : MonoBehaviour
     [Header("RSSI fingerprint positioning")]
     public bool useFingerprintPositioning = true;
     [Range(1, 5)] public int fingerprintNeighborCount = 3;
-    [Range(2, 8)] public int minimumFingerprintBeaconMatches = 3;
-    [Min(3f)] public float maximumFingerprintRssiErrorDb = 14f;
-    [Range(0f, 1f)] public float minimumFingerprintConfidence = 0.28f;
+    [Range(2, 8)] public int minimumFingerprintBeaconMatches = 4;
+    [Min(3f)] public float maximumFingerprintRssiErrorDb = 9f;
+    [Range(0f, 1f)] public float minimumFingerprintConfidence = 0.3f;
     [Header("BLE + visual-inertial fusion")]
     [Min(0.1f)] public float maxBleCorrectionSpeedMetersPerSecond = 3f;
     [Min(0.5f)] public float largeCorrectionDistanceMeters = 2.2f;
@@ -531,7 +531,7 @@ public class BeaconLocalizationBridge : MonoBehaviour
                     TrySolveMapConstrainedPosition(solverObservations, relaxMovementPrior, out rangePosition, out rangeFitQuality);
                 if (hasFingerprintEstimate && hasRangeEstimate)
                 {
-                    float fingerprintWeight = Mathf.Lerp(0.58f, 0.84f, fingerprintEstimate.confidence);
+                    float fingerprintWeight = Mathf.Lerp(0.72f, 0.92f, fingerprintEstimate.confidence);
                     solvedPosition = Vector2.Lerp(rangePosition, fingerprintEstimate.mapPosition, fingerprintWeight);
                     fitQuality = Mathf.Max(rangeFitQuality * (1f - fingerprintWeight * 0.35f), fingerprintEstimate.confidence);
                     solvedPosition = ConstrainToWalkable(solvedPosition);
