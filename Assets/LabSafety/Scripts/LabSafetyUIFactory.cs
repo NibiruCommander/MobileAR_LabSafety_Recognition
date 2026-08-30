@@ -2,8 +2,29 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+public enum LabSafetyTextRole
+{
+    Display,
+    PageTitle,
+    CardTitle,
+    FeatureTitle,
+    ReadingBody,
+    Body,
+    Button,
+    Secondary,
+    Compact,
+    WorldLabel,
+    AIPageTitle,
+    AIBody,
+    AIButton,
+    AISecondary,
+    MapMicro
+}
+
 public static class LabSafetyUIFactory
 {
+    public static readonly Vector2 MobileReferenceResolution = new Vector2(1080f, 1920f);
+
     public const string BrandLogoResource = "Brand/HKUSTGZ_Logo";
     public const string HomeHeroResource = "Brand/HomeHero";
 
@@ -20,8 +41,25 @@ public static class LabSafetyUIFactory
     public static readonly Color PaleBlue = new Color(0.90f, 0.95f, 1f, 1f);
     public static readonly Color TextDark = new Color(0.07f, 0.09f, 0.13f, 1f);
     public static readonly Color TextMuted = new Color(0.44f, 0.48f, 0.54f, 1f);
+    public static readonly Color GlassPanel = new Color(0.05f, 0.09f, 0.15f, 0.66f);
+    public static readonly Color GlassButton = new Color(1f, 1f, 1f, 0.20f);
+    public static readonly Color GlassText = new Color(0.88f, 0.94f, 1f, 1f);
+    public static readonly Color DisabledSurface = new Color(0.84f, 0.87f, 0.92f, 0.96f);
 
     private static Sprite roundedSprite;
+
+    public static void ConfigureMobileCanvasScaler(CanvasScaler scaler)
+    {
+        if (scaler == null)
+        {
+            return;
+        }
+
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = MobileReferenceResolution;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 0.5f;
+    }
 
     public static GameObject Panel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
     {
@@ -37,6 +75,40 @@ public static class LabSafetyUIFactory
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
         return panel;
+    }
+
+    public static GameObject PanelWithAlignedShadow(
+        Transform parent,
+        string name,
+        Vector2 anchorMin,
+        Vector2 anchorMax,
+        Color surfaceColor,
+        Vector2 shadowOffset,
+        float shadowAlpha,
+        out RectTransform container)
+    {
+        GameObject containerObject = new GameObject(name + "Container", typeof(RectTransform));
+        containerObject.transform.SetParent(parent, false);
+        container = containerObject.GetComponent<RectTransform>();
+        container.anchorMin = anchorMin;
+        container.anchorMax = anchorMax;
+        container.offsetMin = Vector2.zero;
+        container.offsetMax = Vector2.zero;
+
+        GameObject farShadow = Panel(container, name + "FarShadow", Vector2.zero, Vector2.one, new Color(0.02f, 0.05f, 0.10f, shadowAlpha * 0.35f));
+        RectTransform farShadowRect = farShadow.GetComponent<RectTransform>();
+        Vector2 farOffset = shadowOffset * 1.45f;
+        farShadowRect.offsetMin = farOffset;
+        farShadowRect.offsetMax = farOffset;
+        farShadow.GetComponent<Image>().raycastTarget = false;
+
+        GameObject nearShadow = Panel(container, name + "NearShadow", Vector2.zero, Vector2.one, new Color(0.02f, 0.05f, 0.10f, shadowAlpha * 0.65f));
+        RectTransform nearShadowRect = nearShadow.GetComponent<RectTransform>();
+        nearShadowRect.offsetMin = shadowOffset;
+        nearShadowRect.offsetMax = shadowOffset;
+        nearShadow.GetComponent<Image>().raycastTarget = false;
+
+        return Panel(container, name, Vector2.zero, Vector2.one, surfaceColor);
     }
 
     public static TMP_Text Text(Transform parent, string name, int fontSize, Vector2 anchorMin, Vector2 anchorMax, TextAlignmentOptions alignment, Color color)
@@ -59,6 +131,13 @@ public static class LabSafetyUIFactory
         return text;
     }
 
+    public static TMP_Text Text(Transform parent, string name, LabSafetyTextRole role, Vector2 anchorMin, Vector2 anchorMax, TextAlignmentOptions alignment, Color color, bool autoSize = false)
+    {
+        TMP_Text text = Text(parent, name, Mathf.RoundToInt(GetFontSize(role)), anchorMin, anchorMax, alignment, color);
+        ApplyTypography(text, role, autoSize);
+        return text;
+    }
+
     public static Button Button(Transform parent, string name, string label, int fontSize, Vector2 anchorMin, Vector2 anchorMax, Color background, Color foreground)
     {
         GameObject root = Panel(parent, name, anchorMin, anchorMax, background);
@@ -75,9 +154,23 @@ public static class LabSafetyUIFactory
         return button;
     }
 
+    public static Button Button(Transform parent, string name, string label, LabSafetyTextRole role, Vector2 anchorMin, Vector2 anchorMax, Color background, Color foreground, bool autoSize = true)
+    {
+        Button button = Button(parent, name, label, Mathf.RoundToInt(GetFontSize(role)), anchorMin, anchorMax, background, foreground);
+        ApplyTypography(button.GetComponentInChildren<TMP_Text>(), role, autoSize);
+        return button;
+    }
+
     public static Button LocalizedButton(Transform parent, string name, string key, int fontSize, Vector2 anchorMin, Vector2 anchorMax, Color background, Color foreground)
     {
         Button button = Button(parent, name, LocalizationManager.T(key), fontSize, anchorMin, anchorMax, background, foreground);
+        LocalizedText.Bind(button.GetComponentInChildren<TMP_Text>(), key);
+        return button;
+    }
+
+    public static Button LocalizedButton(Transform parent, string name, string key, LabSafetyTextRole role, Vector2 anchorMin, Vector2 anchorMax, Color background, Color foreground, bool autoSize = true)
+    {
+        Button button = Button(parent, name, LocalizationManager.T(key), role, anchorMin, anchorMax, background, foreground, autoSize);
         LocalizedText.Bind(button.GetComponentInChildren<TMP_Text>(), key);
         return button;
     }
@@ -87,6 +180,90 @@ public static class LabSafetyUIFactory
         TMP_Text text = Text(parent, name, fontSize, anchorMin, anchorMax, alignment, color);
         LocalizedText.Bind(text, key);
         return text;
+    }
+
+    public static TMP_Text LocalizedTextElement(Transform parent, string name, string key, LabSafetyTextRole role, Vector2 anchorMin, Vector2 anchorMax, TextAlignmentOptions alignment, Color color, bool autoSize = false)
+    {
+        TMP_Text text = Text(parent, name, role, anchorMin, anchorMax, alignment, color, autoSize);
+        LocalizedText.Bind(text, key);
+        return text;
+    }
+
+    public static void ApplyTypography(TMP_Text text, LabSafetyTextRole role, bool autoSize = false)
+    {
+        if (text == null)
+        {
+            return;
+        }
+
+        LocalizationManager.ApplyCurrentFont(text);
+        float maximum = GetFontSize(role);
+        text.fontSize = maximum;
+        text.fontStyle = IsBoldRole(role) ? FontStyles.Bold : FontStyles.Normal;
+        text.enableAutoSizing = autoSize;
+        if (autoSize)
+        {
+            text.fontSizeMax = maximum;
+            text.fontSizeMin = GetMinimumFontSize(role);
+        }
+    }
+
+    public static float GetFontSize(LabSafetyTextRole role)
+    {
+        switch (role)
+        {
+            case LabSafetyTextRole.Display: return 56f;
+            case LabSafetyTextRole.PageTitle: return 48f;
+            case LabSafetyTextRole.CardTitle: return 40f;
+            case LabSafetyTextRole.FeatureTitle: return 42f;
+            case LabSafetyTextRole.ReadingBody: return 40f;
+            case LabSafetyTextRole.Body: return 36f;
+            case LabSafetyTextRole.Button: return 36f;
+            case LabSafetyTextRole.Secondary: return 30f;
+            case LabSafetyTextRole.Compact: return 26f;
+            case LabSafetyTextRole.WorldLabel: return 42f;
+            case LabSafetyTextRole.AIPageTitle: return 26f;
+            case LabSafetyTextRole.AIBody: return 18f;
+            case LabSafetyTextRole.AIButton: return 18f;
+            case LabSafetyTextRole.AISecondary: return 16f;
+            case LabSafetyTextRole.MapMicro: return 13f;
+            default: return 34f;
+        }
+    }
+
+    public static float GetMinimumFontSize(LabSafetyTextRole role)
+    {
+        switch (role)
+        {
+            case LabSafetyTextRole.Display: return 46f;
+            case LabSafetyTextRole.PageTitle: return 40f;
+            case LabSafetyTextRole.CardTitle: return 34f;
+            case LabSafetyTextRole.FeatureTitle: return 36f;
+            case LabSafetyTextRole.ReadingBody: return 34f;
+            case LabSafetyTextRole.Body:
+            case LabSafetyTextRole.Button: return 30f;
+            case LabSafetyTextRole.Secondary: return 27f;
+            case LabSafetyTextRole.Compact: return 24f;
+            case LabSafetyTextRole.WorldLabel: return 34f;
+            case LabSafetyTextRole.AIPageTitle: return 22f;
+            case LabSafetyTextRole.AIBody:
+            case LabSafetyTextRole.AIButton: return 16f;
+            case LabSafetyTextRole.AISecondary: return 14f;
+            case LabSafetyTextRole.MapMicro: return 11f;
+            default: return 28f;
+        }
+    }
+
+    private static bool IsBoldRole(LabSafetyTextRole role)
+    {
+        return role == LabSafetyTextRole.Display
+            || role == LabSafetyTextRole.PageTitle
+            || role == LabSafetyTextRole.CardTitle
+            || role == LabSafetyTextRole.FeatureTitle
+            || role == LabSafetyTextRole.Button
+            || role == LabSafetyTextRole.WorldLabel
+            || role == LabSafetyTextRole.AIPageTitle
+            || role == LabSafetyTextRole.AIButton;
     }
 
     public static Image Line(Transform parent, string name, Vector2 from, Vector2 to, float width, Color color)

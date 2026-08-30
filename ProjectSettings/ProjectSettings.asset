@@ -8,7 +8,7 @@ PlayerSettings:
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
-  defaultScreenOrientation: 4
+  defaultScreenOrientation: 1
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
@@ -59,10 +59,10 @@ PlayerSettings:
   androidShowActivityIndicatorOnLoading: -1
   iosUseCustomAppBackgroundBehavior: 0
   allowedAutorotateToPortrait: 1
-  allowedAutorotateToPortraitUpsideDown: 1
-  allowedAutorotateToLandscapeRight: 1
-  allowedAutorotateToLandscapeLeft: 1
-  useOSAutorotation: 1
+  allowedAutorotateToPortraitUpsideDown: 0
+  allowedAutorotateToLandscapeRight: 0
+  allowedAutorotateToLandscapeLeft: 0
+  useOSAutorotation: 0
   use32BitDisplayBuffer: 1
   preserveFramebufferAlpha: 1
   disableDepthAndStencilBuffers: 0
@@ -494,8 +494,10 @@ PlayerSettings:
   logObjCUncaughtExceptions: 1
   enableCrashReportAPI: 0
   cameraUsageDescription: This app needs camera access for AR laboratory safety training.
-  locationUsageDescription:
-  microphoneUsageDescription: Lab Safety uses the microphone for optional AI tutor voice questions and transcription.
+  locationUsageDescription: Lab Safety uses iBeacon ranging to estimate your position
+    for emergency navigation.
+  microphoneUsageDescription: Lab Safety uses the microphone for optional AI tutor
+    voice questions and transcription.
   bluetoothUsageDescription:
   macOSTargetOSVersion: 10.13.0
   switchNMETAOverride:

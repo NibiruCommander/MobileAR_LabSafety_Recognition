@@ -1,10 +1,8 @@
 # Raw Teacher Materials 2026-06-26
 
-This folder mirrors the complete files copied from:
-
-```text
-/Users/gabriella/Downloads/gpt
-```
+This folder records the teacher-provided material archive received on
+`2026-06-26`. Large raw files are excluded from Git unless they were selected
+as final project sources and tracked with Git LFS.
 
 The following incomplete Baidu Netdisk temporary files were intentionally not
 copied or committed:
@@ -23,4 +21,3 @@ Next processing step:
 - extract reviewed SOP content into `knowledge/chunks.md`
 - create draft quiz files marked as teacher review required
 - map selected recognition photos to Vuforia target names
-

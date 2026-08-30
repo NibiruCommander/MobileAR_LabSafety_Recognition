@@ -3,6 +3,12 @@ using UnityEngine;
 
 public static class GroundRouteMeshBuilder
 {
+    public static Vector3 MapDeltaToMapLocal(Vector2 mapDelta, float mapUnitsPerMeter)
+    {
+        float scale = Mathf.Max(0.01f, mapUnitsPerMeter);
+        return new Vector3(mapDelta.x / scale, 0f, mapDelta.y / scale);
+    }
+
     public static Vector3 MapDeltaToRouteLocal(Vector2 mapDelta, float headingDegrees, float mapUnitsPerMeter)
     {
         float radians = headingDegrees * Mathf.Deg2Rad;
@@ -128,7 +134,7 @@ public static class GroundRouteMeshBuilder
             }
 
             Vector3 right = Vector3.Cross(Vector3.up, directions[i]).normalized;
-            float halfWidth = width * Mathf.Lerp(0.42f, 0.5f, traversed / Mathf.Max(0.01f, totalLength));
+            float halfWidth = width * 0.5f;
             vertices.Add(path[i] - right * halfWidth);
             vertices.Add(path[i] + right * halfWidth);
             float v = traversed / Mathf.Max(0.01f, totalLength);
@@ -154,6 +160,69 @@ public static class GroundRouteMeshBuilder
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
         return mesh;
+    }
+
+    public static List<Vector3> RoundCorners(IReadOnlyList<Vector3> path, float radius, int cornerSegments)
+    {
+        List<Vector3> rounded = new List<Vector3>();
+        if (path == null || path.Count == 0)
+        {
+            return rounded;
+        }
+
+        rounded.Add(path[0]);
+        if (path.Count < 3 || radius <= 0.001f)
+        {
+            for (int i = 1; i < path.Count; i++) rounded.Add(path[i]);
+            return rounded;
+        }
+
+        cornerSegments = Mathf.Max(2, cornerSegments);
+        for (int i = 1; i < path.Count - 1; i++)
+        {
+            Vector3 corner = path[i];
+            Vector3 incoming = corner - path[i - 1];
+            Vector3 outgoing = path[i + 1] - corner;
+            float incomingLength = incoming.magnitude;
+            float outgoingLength = outgoing.magnitude;
+            if (incomingLength <= 0.001f || outgoingLength <= 0.001f)
+            {
+                continue;
+            }
+
+            Vector3 incomingDirection = incoming / incomingLength;
+            Vector3 outgoingDirection = outgoing / outgoingLength;
+            float turnAngle = Vector3.Angle(incomingDirection, outgoingDirection);
+            if (turnAngle < 3f || turnAngle > 177f)
+            {
+                rounded.Add(corner);
+                continue;
+            }
+
+            float cornerDistance = Mathf.Min(radius, Mathf.Min(incomingLength, outgoingLength) * 0.42f);
+            Vector3 entry = corner - incomingDirection * cornerDistance;
+            Vector3 exit = corner + outgoingDirection * cornerDistance;
+            if (Vector3.Distance(rounded[rounded.Count - 1], entry) > 0.001f)
+            {
+                rounded.Add(entry);
+            }
+
+            for (int segment = 1; segment <= cornerSegments; segment++)
+            {
+                float t = segment / (float)cornerSegments;
+                float inverse = 1f - t;
+                Vector3 point = inverse * inverse * entry +
+                    2f * inverse * t * corner +
+                    t * t * exit;
+                rounded.Add(point);
+            }
+        }
+
+        if (Vector3.Distance(rounded[rounded.Count - 1], path[path.Count - 1]) > 0.001f)
+        {
+            rounded.Add(path[path.Count - 1]);
+        }
+        return rounded;
     }
 
     public static Mesh BuildChevrons(IReadOnlyList<Vector3> path, float width, float spacing = 1.35f)

@@ -1,9 +1,0 @@
-{
-  "apiUrl": "https://api.openai.com/v1/chat/completions",
-  "audioUrl": "https://api.openai.com/v1/audio/transcriptions",
-  "apiKey": "",
-  "model": "gpt-4o-mini",
-  "transcriptionModel": "whisper-1",
-  "temperature": 0.35,
-  "maxTokens": 900
-}

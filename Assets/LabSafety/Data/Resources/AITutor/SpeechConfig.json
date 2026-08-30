@@ -3,6 +3,6 @@
   "preferOnDeviceRecognition": true,
   "allowRemoteDeviceFallback": false,
   "editorApiUrl": "http://127.0.0.1:8000/api/transcribe",
-  "deviceApiUrl": "http://fansihandeMacBook-Air.local:8000/api/transcribe",
+  "deviceApiUrl": "http://127.0.0.1:8000/api/transcribe",
   "requestTimeoutSeconds": 180
 }

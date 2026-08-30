@@ -235,6 +235,8 @@
     "bench_drill_001_left",
     "bench_drill_001_right",
     "bench_drill_001_up1",
-    "bench_drill_001_up2"
+    "bench_drill_001_up2",
+    "bench_drill_001_face",
+    "bench_drill_001_left2"
   ]
 }

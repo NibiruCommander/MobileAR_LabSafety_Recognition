@@ -18,16 +18,12 @@ public class FacilityInfoPanel : MonoBehaviour
         Outline outline = panelRoot.AddComponent<Outline>();
         outline.effectColor = new Color(1f, 1f, 1f, 0.18f);
         outline.effectDistance = new Vector2(2f, -2f);
-        titleText = LabSafetyUIFactory.Text(panelRoot.transform, "FacilityTitle", 34, new Vector2(0.06f, 0.76f), new Vector2(0.66f, 0.93f), TextAlignmentOptions.Left, Color.white);
-        titleText.fontStyle = FontStyles.Bold;
+        titleText = LabSafetyUIFactory.Text(panelRoot.transform, "FacilityTitle", LabSafetyTextRole.CardTitle, new Vector2(0.06f, 0.76f), new Vector2(0.66f, 0.93f), TextAlignmentOptions.Left, Color.white, true);
         GameObject categoryChip = LabSafetyUIFactory.Panel(panelRoot.transform, "FacilityCategoryChip", new Vector2(0.06f, 0.61f), new Vector2(0.36f, 0.73f), new Color(1f, 1f, 1f, 0.20f));
-        categoryText = LabSafetyUIFactory.Text(categoryChip.transform, "FacilityCategory", 22, new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, new Color(0.88f, 0.94f, 1f, 1f));
+        categoryText = LabSafetyUIFactory.Text(categoryChip.transform, "FacilityCategory", LabSafetyTextRole.Secondary, new Vector2(0.08f, 0.12f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, new Color(0.88f, 0.94f, 1f, 1f), true);
         categoryText.fontStyle = FontStyles.Bold;
-        TMP_Text verified = LabSafetyUIFactory.LocalizedTextElement(panelRoot.transform, "FacilityVerified", "facility.verifiedMapPoint", 21, new Vector2(0.40f, 0.61f), new Vector2(0.78f, 0.73f), TextAlignmentOptions.Left, new Color(0.78f, 0.86f, 0.98f, 1f));
-        verified.fontStyle = FontStyles.Bold;
-        verified.text = LocalizationManager.T("facility.verifiedMapPoint");
-        bodyText = LabSafetyUIFactory.Text(panelRoot.transform, "FacilityBody", 24, new Vector2(0.06f, 0.10f), new Vector2(0.94f, 0.56f), TextAlignmentOptions.TopLeft, new Color(0.88f, 0.94f, 1f, 1f));
-        Button close = LabSafetyUIFactory.LocalizedButton(panelRoot.transform, "CloseFacilityInfo", "common.close", 23, new Vector2(0.81f, 0.76f), new Vector2(0.95f, 0.93f), new Color(1f, 1f, 1f, 0.20f), Color.white);
+        bodyText = LabSafetyUIFactory.Text(panelRoot.transform, "FacilityBody", LabSafetyTextRole.Body, new Vector2(0.06f, 0.10f), new Vector2(0.94f, 0.58f), TextAlignmentOptions.TopLeft, new Color(0.88f, 0.94f, 1f, 1f), true);
+        Button close = LabSafetyUIFactory.LocalizedButton(panelRoot.transform, "CloseFacilityInfo", "common.close", LabSafetyTextRole.Button, new Vector2(0.81f, 0.76f), new Vector2(0.95f, 0.93f), LabSafetyUIFactory.GlassButton, Color.white);
         close.onClick.AddListener(Hide);
         panelRoot.SetActive(false);
     }
@@ -84,7 +80,6 @@ public class FacilityInfoPanel : MonoBehaviour
 
         bodyText.text =
             BuildField(LocalizationManager.T("common.location"), currentFacility.Location) + "\n" +
-            BuildField(LocalizationManager.T("common.description"), currentFacility.Description) + "\n" +
             BuildField(LocalizationManager.T("common.usageGuide"), currentFacility.UsageGuide);
     }
 

@@ -13,16 +13,17 @@ public class LabHomeDashboardUI : MonoBehaviour
     public EmergencyNavigationDemoUI emergencyNavigationUI;
     public GameObject panel;
     public TMP_Text labText;
+    public TMP_Text userLabel;
     public TMP_Text userText;
     public TMP_Text progressText;
     public Image progressFillImage;
     public GameObject progressBarRoot;
-    public TMP_Text tutorText;
     public TMP_Text languageButtonText;
     public CertificateButtonController certificateButtonController;
     public CertificatePanelUI certificatePanelUI;
     public AdminTrainingExportService adminExportService;
     public GeneralAdmissionExamUI generalAdmissionExamUI;
+    public Button accountButton;
     private RectTransform progressFillRect;
 
     private static readonly Color Navy = new Color(0.03f, 0.12f, 0.24f, 1f);
@@ -33,7 +34,6 @@ public class LabHomeDashboardUI : MonoBehaviour
     private static readonly Color PageBackground = new Color(0.95f, 0.96f, 0.985f, 1f);
     private static readonly Color TextDark = new Color(0.07f, 0.09f, 0.13f, 1f);
     private static readonly Color TextMuted = new Color(0.44f, 0.48f, 0.54f, 1f);
-    private static Sprite roundedSprite;
 
     public static LabHomeDashboardUI CreateDefaultDashboard()
     {
@@ -45,10 +45,7 @@ public class LabHomeDashboardUI : MonoBehaviour
         canvas.sortingOrder = 160;
 
         CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1440f, 2560f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
+        LabSafetyUIFactory.ConfigureMobileCanvasScaler(scaler);
 
         canvasObject.AddComponent<GraphicRaycaster>();
 
@@ -67,6 +64,8 @@ public class LabHomeDashboardUI : MonoBehaviour
         TrainingProgressManager.ProgressChanged += Refresh;
         AdmissionProgressManager.AdmissionProgressChanged += Refresh;
         LocalizationManager.LanguageChanged += Refresh;
+        AppSessionManager.SessionChanged += Refresh;
+        AppSessionManager.SyncStateChanged += Refresh;
         Refresh();
     }
 
@@ -75,6 +74,8 @@ public class LabHomeDashboardUI : MonoBehaviour
         TrainingProgressManager.ProgressChanged -= Refresh;
         AdmissionProgressManager.AdmissionProgressChanged -= Refresh;
         LocalizationManager.LanguageChanged -= Refresh;
+        AppSessionManager.SessionChanged -= Refresh;
+        AppSessionManager.SyncStateChanged -= Refresh;
     }
 
     private void Start()
@@ -129,6 +130,14 @@ public class LabHomeDashboardUI : MonoBehaviour
 
     private void OpenGeneralAdmissionExam()
     {
+        if (!AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.RequireLogin(LocalizationManager.IsChinese
+                ? "登录后才能参加正式准入考试。"
+                : "Log in to take the formal admission exam.");
+            return;
+        }
+
         EnsureReferences();
         EnsureUIBuilt();
         if (generalAdmissionExamUI == null)
@@ -137,18 +146,6 @@ public class LabHomeDashboardUI : MonoBehaviour
         }
 
         generalAdmissionExamUI.Show();
-    }
-
-    private void RefreshTutorPrompt()
-    {
-        if (tutorText == null)
-        {
-            return;
-        }
-
-        tutorText.text =
-            LocalizationManager.T("home.aiTutor") + "\n" +
-            LocalizationManager.Choose("Current mode: mock guidance. Select equipment in AR Training to ask context questions.", "当前为模拟指导模式。进入 AR 培训并选择设备后，可在详情中提问。");
     }
 
     public void Refresh()
@@ -167,15 +164,34 @@ public class LabHomeDashboardUI : MonoBehaviour
 
         if (userText != null)
         {
-            userText.text = $"{safetyContentManager.studentDisplayName}\n{safetyContentManager.studentIdentifier}";
+            AppSessionManager session = AppSessionManager.EnsureInstance();
+            userText.text = session.GetDisplayIdentity();
+            if (userLabel != null)
+            {
+                userLabel.text = session.IsAuthenticated
+                    ? LocalizationManager.T("home.user")
+                    : LocalizationManager.T("home.guestMode");
+            }
         }
 
         float admissionPercent = admissionProgressManager != null ? admissionProgressManager.GetAdmissionCompletionPercent() : 0f;
         if (progressText != null)
         {
-            progressText.text = LocalizationManager.IsChinese
-                ? $"实验室准入进度 {Mathf.RoundToInt(admissionPercent)}%\n通识考试最高 {admissionProgressManager.highestGeneralExamScore} 分 · 证书{(admissionProgressManager.CertificateEligible ? "可签发" : "未解锁")}"
-                : $"Admission progress {Mathf.RoundToInt(admissionPercent)}%\nBest exam {admissionProgressManager.highestGeneralExamScore} · Certificate {(admissionProgressManager.CertificateEligible ? "ready" : "locked")}";
+            AppSessionManager session = AppSessionManager.EnsureInstance();
+            bool certificateAvailable = session.HasActiveCertificate;
+            bool guest = !session.IsAuthenticated;
+            bool waitingForSync = session.IsAuthenticated && admissionProgressManager.CertificateEligible && !certificateAvailable;
+            progressText.text = certificateAvailable
+                ? LocalizationManager.Choose("Admission complete\nView certificate  ›", "准入已完成\n查看证书  ›")
+                : guest
+                    ? LocalizationManager.Choose("Admission locked\nLog in to begin", "准入进度已锁定\n登录后开始")
+                    : waitingForSync
+                        ? LocalizationManager.Choose("Admission complete\nWaiting for server issuance", "准入条件已完成\n等待联网签发")
+                : LocalizationManager.IsChinese
+                    ? $"准入进度 {Mathf.RoundToInt(admissionPercent)}%\n通识考试 {admissionProgressManager.highestGeneralExamScore} 分\n证书 未解锁"
+                    : $"Admission {Mathf.RoundToInt(admissionPercent)}%\nGeneral Exam {admissionProgressManager.highestGeneralExamScore}\nCertificate locked";
+            progressText.alignment = certificateAvailable ? TextAlignmentOptions.Center : TextAlignmentOptions.Left;
+            progressText.color = certificateAvailable ? Gold : TextDark;
         }
 
         if (progressFillImage != null && progressBarRoot != null && progressBarRoot.activeSelf)
@@ -184,7 +200,6 @@ public class LabHomeDashboardUI : MonoBehaviour
             LabSafetyUIAnimator.AnimateFill(this, progressFillRect, Mathf.Clamp01(admissionPercent / 100f), 0.28f);
         }
 
-        RefreshTutorPrompt();
         if (languageButtonText != null)
         {
             languageButtonText.text = LocalizationManager.IsChinese ? "EN" : "CN";
@@ -219,8 +234,15 @@ public class LabHomeDashboardUI : MonoBehaviour
     {
         panel = CreatePanel(canvasTransform, "HomeDashboardPanel", Vector2.zero, Vector2.one, PageBackground);
 
-        GameObject heroCard = CreatePanel(panel.transform, "BrandHeroCard", new Vector2(0.06f, 0.76f), new Vector2(0.94f, 0.94f), Navy);
-        AddSoftShadow(heroCard);
+        GameObject heroCard = LabSafetyUIFactory.PanelWithAlignedShadow(
+            panel.transform,
+            "BrandHeroCard",
+            new Vector2(0.06f, 0.76f),
+            new Vector2(0.94f, 0.94f),
+            Navy,
+            new Vector2(0f, -4f),
+            0.10f,
+            out RectTransform heroContainer);
         Mask heroMask = heroCard.AddComponent<Mask>();
         heroMask.showMaskGraphic = true;
         Sprite heroSprite = LabSafetyUIFactory.LoadBrandSprite(LabSafetyUIFactory.HomeHeroResource);
@@ -236,7 +258,7 @@ public class LabHomeDashboardUI : MonoBehaviour
         else
         {
             GameObject heroFallbackPanel = CreatePanel(heroCard.transform, "HeroFallbackPanel", new Vector2(0.62f, 0.14f), new Vector2(0.94f, 0.84f), new Color(0.90f, 0.95f, 1f, 0.12f));
-            TMP_Text heroFallback = CreateText(heroFallbackPanel.transform, "HeroFallback", 22, new Vector2(0.10f, 0.18f), new Vector2(0.90f, 0.82f), TextAlignmentOptions.Center, new Color(0.86f, 0.92f, 1f, 1f));
+            TMP_Text heroFallback = CreateText(heroFallbackPanel.transform, "HeroFallback", 28, new Vector2(0.10f, 0.18f), new Vector2(0.90f, 0.82f), TextAlignmentOptions.Center, new Color(0.86f, 0.92f, 1f, 1f));
             heroFallback.text = "HKUST(GZ)\nLab Safety";
         }
 
@@ -248,38 +270,46 @@ public class LabHomeDashboardUI : MonoBehaviour
         }
         else
         {
-            TMP_Text logoFallback = CreateText(logoBadge.transform, "LogoFallback", 18, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.92f), TextAlignmentOptions.Center, Navy);
+            TMP_Text logoFallback = CreateText(logoBadge.transform, "LogoFallback", 26, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.92f), TextAlignmentOptions.Center, Navy);
             logoFallback.text = "HKUST\n(GZ)";
         }
 
-        TMP_Text title = CreateText(heroCard.transform, "Title", 50, new Vector2(0.28f, 0.30f), new Vector2(0.94f, 0.82f), TextAlignmentOptions.MidlineLeft, Color.white);
+        TMP_Text title = LabSafetyUIFactory.Text(heroCard.transform, "Title", LabSafetyTextRole.Display, new Vector2(0.24f, 0.30f), new Vector2(0.96f, 0.82f), TextAlignmentOptions.Center, Color.white, true);
         title.fontStyle = FontStyles.Bold;
         title.enableWordWrapping = false;
         title.enableAutoSizing = true;
-        title.fontSizeMin = 32f;
-        title.fontSizeMax = 50f;
+        title.fontSizeMin = 46f;
+        title.fontSizeMax = 56f;
         LocalizedText.Bind(title, "app.title");
 
-        Button languageButton = CreateButton(panel.transform, "LanguageButton", "CN", 24, new Vector2(0.83f, 0.955f), new Vector2(0.94f, 0.99f), CardWhite, TechBlue);
+        Button languageButton = LabSafetyUIFactory.Button(heroCard.transform, "LanguageButton", "CN", LabSafetyTextRole.Secondary, new Vector2(0.82f, 0.07f), new Vector2(0.96f, 0.25f), CardWhite, TechBlue);
         languageButtonText = languageButton.GetComponentInChildren<TMP_Text>();
         languageButton.onClick.AddListener(() => LocalizationManager.EnsureInstance().ToggleLanguage());
 
         GameObject labCard = CreatePanel(panel.transform, "LabCard", new Vector2(0.06f, 0.63f), new Vector2(0.94f, 0.74f), CardWhite);
         AddSoftShadow(labCard);
-        LocalizedText.Bind(CreateText(labCard.transform, "LabLabel", 22, new Vector2(0.05f, 0.58f), new Vector2(0.44f, 0.88f), TextAlignmentOptions.Left, Gold), "home.currentLab");
-        labText = CreateText(labCard.transform, "LabName", 31, new Vector2(0.05f, 0.16f), new Vector2(0.66f, 0.58f), TextAlignmentOptions.Left, Navy);
-        Button labSelectButton = CreateButton(labCard.transform, "LabSelect", "Only One Lab", 22, new Vector2(0.68f, 0.25f), new Vector2(0.94f, 0.72f), DeepBlue, TechBlue);
-        LocalizedText.Bind(labSelectButton.GetComponentInChildren<TMP_Text>(), "home.onlyLab");
-        labSelectButton.interactable = false;
+        TMP_Text labLabel = LabSafetyUIFactory.Text(labCard.transform, "LabLabel", LabSafetyTextRole.Secondary, new Vector2(0.05f, 0.58f), new Vector2(0.44f, 0.88f), TextAlignmentOptions.Left, Gold);
+        labLabel.fontStyle = FontStyles.Bold;
+        LocalizedText.Bind(labLabel, "home.currentLab");
+        labText = LabSafetyUIFactory.Text(labCard.transform, "LabName", LabSafetyTextRole.CardTitle, new Vector2(0.05f, 0.16f), new Vector2(0.66f, 0.58f), TextAlignmentOptions.Left, Navy, true);
+        RectTransform labNameRect = labText.GetComponent<RectTransform>();
+        labNameRect.anchorMax = new Vector2(0.95f, 0.58f);
 
-        GameObject userCard = CreatePanel(panel.transform, "UserCard", new Vector2(0.06f, 0.50f), new Vector2(0.46f, 0.60f), CardWhite);
+        GameObject userCard = CreatePanel(panel.transform, "UserCard", new Vector2(0.06f, 0.45f), new Vector2(0.46f, 0.59f), CardWhite);
         AddSoftShadow(userCard);
-        LocalizedText.Bind(CreateText(userCard.transform, "UserLabel", 21, new Vector2(0.08f, 0.58f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Left, TechBlue), "home.mockUser");
-        userText = CreateText(userCard.transform, "UserText", 24, new Vector2(0.08f, 0.14f), new Vector2(0.92f, 0.58f), TextAlignmentOptions.Left, TextDark);
+        accountButton = userCard.AddComponent<Button>();
+        accountButton.targetGraphic = userCard.GetComponent<Image>();
+        accountButton.onClick.AddListener(() => AccountAccessUI.EnsureInstance().ShowAccount());
+        LabSafetyUIAnimator.AddPressFeedback(accountButton);
+        userLabel = LabSafetyUIFactory.Text(userCard.transform, "UserLabel", LabSafetyTextRole.Secondary, new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.90f), TextAlignmentOptions.Left, TechBlue);
+        userLabel.fontStyle = FontStyles.Bold;
+        userText = LabSafetyUIFactory.Text(userCard.transform, "UserText", LabSafetyTextRole.CardTitle, new Vector2(0.08f, 0.10f), new Vector2(0.92f, 0.64f), TextAlignmentOptions.Left, TextDark, true);
+        userText.fontStyle = FontStyles.Bold;
 
-        GameObject progressCard = CreatePanel(panel.transform, "ProgressCard", new Vector2(0.54f, 0.50f), new Vector2(0.94f, 0.60f), CardWhite);
+        GameObject progressCard = CreatePanel(panel.transform, "ProgressCard", new Vector2(0.54f, 0.45f), new Vector2(0.94f, 0.59f), CardWhite);
         AddSoftShadow(progressCard);
-        progressText = CreateText(progressCard.transform, "ProgressText", 22, new Vector2(0.07f, 0.38f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.Left, TextDark);
+        progressText = LabSafetyUIFactory.Text(progressCard.transform, "ProgressText", LabSafetyTextRole.CardTitle, new Vector2(0.07f, 0.08f), new Vector2(0.93f, 0.92f), TextAlignmentOptions.Left, TextDark, true);
+        progressText.fontStyle = FontStyles.Bold;
         GameObject progressBack = CreatePanel(progressCard.transform, "ProgressBack", new Vector2(0.07f, 0.14f), new Vector2(0.93f, 0.28f), new Color(0.86f, 0.90f, 0.95f, 1f));
         progressBarRoot = progressBack;
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressFill", Vector2.zero, new Vector2(0.01f, 1f), TechBlue);
@@ -287,26 +317,18 @@ public class LabHomeDashboardUI : MonoBehaviour
         progressFillRect = progressFill.GetComponent<RectTransform>();
         progressBack.SetActive(false);
 
-        Button arButton = CreateFeatureButton(panel.transform, "ARExperienceButton", LocalizationManager.T("home.enterARExperience"), "AR", new Vector2(0.06f, 0.355f), new Vector2(0.48f, 0.46f));
+        GameObject certificateHitArea = CreatePanel(progressCard.transform, "CertificateHitArea", Vector2.zero, Vector2.one, Color.clear);
+        Button certificateButton = certificateHitArea.AddComponent<Button>();
+        certificateButton.targetGraphic = null;
+        certificateButton.interactable = false;
+
+        Button arButton = CreateFeatureButton(panel.transform, "ARExperienceButton", LocalizationManager.T("home.enterARExperience"), new Vector2(0.06f, 0.27f), new Vector2(0.46f, 0.41f));
         LocalizedText.Bind(arButton.GetComponentInChildren<TMP_Text>(), "home.enterARExperience");
         arButton.onClick.AddListener(StartARExperience);
 
-        Button examButton = CreateFeatureButton(panel.transform, "GeneralAdmissionExamButton", LocalizationManager.T("home.generalSafetyExam"), "80", new Vector2(0.52f, 0.355f), new Vector2(0.94f, 0.46f));
+        Button examButton = CreateFeatureButton(panel.transform, "GeneralAdmissionExamButton", LocalizationManager.T("home.generalSafetyExam"), new Vector2(0.54f, 0.27f), new Vector2(0.94f, 0.41f));
         LocalizedText.Bind(examButton.GetComponentInChildren<TMP_Text>(), "home.generalSafetyExam");
         examButton.onClick.AddListener(OpenGeneralAdmissionExam);
-
-        GameObject tutorCard = CreatePanel(panel.transform, "TutorCard", new Vector2(0.06f, 0.07f), new Vector2(0.58f, 0.22f), CardWhite);
-        AddSoftShadow(tutorCard);
-        tutorText = CreateText(tutorCard.transform, "TutorText", 22, new Vector2(0.06f, 0.24f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.TopLeft, TextDark);
-        Button tutorButton = CreateButton(tutorCard.transform, "TutorPromptButton", "Tutor Hint", 20, new Vector2(0.62f, 0.08f), new Vector2(0.94f, 0.22f), DeepBlue, TechBlue);
-        LocalizedText.Bind(tutorButton.GetComponentInChildren<TMP_Text>(), "home.tutorHint");
-        tutorButton.onClick.AddListener(RefreshTutorPrompt);
-
-        GameObject certificateCard = CreatePanel(panel.transform, "CertificateCard", new Vector2(0.62f, 0.07f), new Vector2(0.94f, 0.22f), CardWhite);
-        AddSoftShadow(certificateCard);
-        TMP_Text certificateHint = CreateText(certificateCard.transform, "CertificateHint", 20, new Vector2(0.08f, 0.52f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, TextMuted);
-        LocalizedText.Bind(certificateHint, "certificate.locked");
-        Button certificateButton = CreateButton(certificateCard.transform, "CertificateButton", "View Certificate", 22, new Vector2(0.12f, 0.14f), new Vector2(0.88f, 0.45f), DeepBlue, TechBlue);
 
         certificatePanelUI = gameObject.GetComponent<CertificatePanelUI>() ?? gameObject.AddComponent<CertificatePanelUI>();
         certificatePanelUI.Build(panel.transform);
@@ -318,7 +340,7 @@ public class LabHomeDashboardUI : MonoBehaviour
         adminExportService.admissionProgressManager = admissionProgressManager;
 
         Refresh();
-        LabSafetyUIAnimator.SlideIn(this, heroCard.GetComponent<RectTransform>(), new Vector2(0f, -48f), 0.30f);
+        LabSafetyUIAnimator.SlideIn(this, heroContainer, new Vector2(0f, -48f), 0.30f);
         LabSafetyUIAnimator.SlideIn(this, labCard.GetComponent<RectTransform>(), new Vector2(0f, -36f), 0.34f);
         LabSafetyUIAnimator.SlideIn(this, arButton.GetComponent<RectTransform>(), new Vector2(0f, -32f), 0.38f);
         LabSafetyUIAnimator.SlideIn(this, examButton.GetComponent<RectTransform>(), new Vector2(0f, -32f), 0.40f);
@@ -336,71 +358,30 @@ public class LabHomeDashboardUI : MonoBehaviour
 
     private static GameObject CreatePanel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
     {
-        GameObject panelObject = new GameObject(name);
-        panelObject.transform.SetParent(parent, false);
-
-        Image image = panelObject.AddComponent<Image>();
-        image.color = color;
-        image.sprite = CreateRoundedSprite();
-        image.type = Image.Type.Sliced;
-
-        RectTransform rect = panelObject.GetComponent<RectTransform>();
-        rect.anchorMin = anchorMin;
-        rect.anchorMax = anchorMax;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-
-        return panelObject;
+        return LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, color);
     }
 
     private static Button CreateButton(Transform parent, string name, string label, int fontSize, Vector2 anchorMin, Vector2 anchorMax, Color backgroundColor, Color textColor)
     {
-        GameObject buttonObject = CreatePanel(parent, name, anchorMin, anchorMax, backgroundColor);
-        Button button = buttonObject.AddComponent<Button>();
-        button.targetGraphic = buttonObject.GetComponent<Image>();
-        ColorBlock colors = button.colors;
-        colors.normalColor = backgroundColor;
-        colors.highlightedColor = Color.Lerp(backgroundColor, Color.white, 0.08f);
-        colors.pressedColor = Color.Lerp(backgroundColor, Color.black, 0.08f);
-        colors.selectedColor = backgroundColor;
-        colors.disabledColor = new Color(0.84f, 0.86f, 0.90f, 0.75f);
-        button.colors = colors;
-        LabSafetyUIAnimator.AddPressFeedback(button);
-
-        TMP_Text text = CreateText(buttonObject.transform, name + "Text", fontSize, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, textColor);
-        text.text = label;
-        text.fontStyle = FontStyles.Bold;
-        text.raycastTarget = false;
-
-        RectTransform textRect = text.GetComponent<RectTransform>();
-        textRect.offsetMin = new Vector2(12f, 6f);
-        textRect.offsetMax = new Vector2(-12f, -6f);
-
-        return button;
+        return LabSafetyUIFactory.Button(parent, name, label, fontSize, anchorMin, anchorMax, backgroundColor, textColor);
     }
 
-    private static Button CreateFeatureButton(Transform parent, string name, string label, string badge, Vector2 anchorMin, Vector2 anchorMax)
+    private static Button CreateFeatureButton(Transform parent, string name, string label, Vector2 anchorMin, Vector2 anchorMax)
     {
-        Button button = CreateButton(parent, name, label, 27, anchorMin, anchorMax, CardWhite, TechBlue);
+        Button button = LabSafetyUIFactory.Button(parent, name, label, LabSafetyTextRole.FeatureTitle, anchorMin, anchorMax, CardWhite, TechBlue, true);
         AddSoftShadow(button.gameObject);
 
         TMP_Text title = button.GetComponentInChildren<TMP_Text>();
         if (title != null)
         {
-            title.alignment = TextAlignmentOptions.Left;
-            title.fontSize = 27;
+            title.alignment = TextAlignmentOptions.Center;
+            LabSafetyUIFactory.ApplyTypography(title, LabSafetyTextRole.PageTitle, true);
             RectTransform titleRect = title.GetComponent<RectTransform>();
-            titleRect.anchorMin = new Vector2(0.30f, 0.20f);
+            titleRect.anchorMin = new Vector2(0.08f, 0.20f);
             titleRect.anchorMax = new Vector2(0.94f, 0.82f);
             titleRect.offsetMin = Vector2.zero;
             titleRect.offsetMax = Vector2.zero;
         }
-
-        GameObject badgePanel = CreatePanel(button.transform, name + "Badge", new Vector2(0.06f, 0.22f), new Vector2(0.23f, 0.78f), DeepBlue);
-        badgePanel.GetComponent<Image>().raycastTarget = false;
-        TMP_Text badgeText = CreateText(badgePanel.transform, name + "BadgeText", 22, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, TechBlue);
-        badgeText.text = badge;
-        badgeText.fontStyle = FontStyles.Bold;
 
         GameObject goldRule = CreatePanel(button.transform, name + "GoldRule", new Vector2(0f, 0f), new Vector2(1f, 0.045f), Gold);
         goldRule.GetComponent<Image>().raycastTarget = false;
@@ -409,81 +390,14 @@ public class LabHomeDashboardUI : MonoBehaviour
 
     private static void AddSoftShadow(GameObject target)
     {
-        if (target == null || target.GetComponent<Shadow>() != null)
-        {
-            return;
-        }
-
-        Shadow shadow = target.AddComponent<Shadow>();
-        shadow.effectColor = new Color(0f, 0f, 0f, 0.12f);
-        shadow.effectDistance = new Vector2(0f, -8f);
-        shadow.useGraphicAlpha = true;
+        LabSafetyUIFactory.AddSoftShadow(target, new Vector2(0f, -8f), 0.12f);
     }
 
     private static TMP_Text CreateText(Transform parent, string name, int fontSize, Vector2 anchorMin, Vector2 anchorMax, TextAlignmentOptions alignment, Color color)
     {
-        GameObject textObject = new GameObject(name);
-        textObject.transform.SetParent(parent, false);
-
-        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-        LocalizationManager.ApplyCurrentFont(text);
-        text.fontSize = fontSize;
+        TMP_Text text = LabSafetyUIFactory.Text(parent, name, fontSize, anchorMin, anchorMax, alignment, color);
         text.fontStyle = FontStyles.Bold;
-        text.color = color;
-        text.alignment = alignment;
-        text.enableWordWrapping = true;
-        text.overflowMode = TextOverflowModes.Ellipsis;
-        text.raycastTarget = false;
-
-        RectTransform rect = textObject.GetComponent<RectTransform>();
-        rect.anchorMin = anchorMin;
-        rect.anchorMax = anchorMax;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-
         return text;
-    }
-
-    private static Sprite CreateRoundedSprite()
-    {
-        if (roundedSprite != null)
-        {
-            return roundedSprite;
-        }
-
-        const int size = 64;
-        const int radius = 14;
-        Texture2D texture = new Texture2D(size, size, TextureFormat.ARGB32, false);
-
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
-            {
-                bool inside =
-                    IsInsideRoundedCorner(x, y, radius, radius, radius) &&
-                    IsInsideRoundedCorner(size - 1 - x, y, radius, radius, radius) &&
-                    IsInsideRoundedCorner(x, size - 1 - y, radius, radius, radius) &&
-                    IsInsideRoundedCorner(size - 1 - x, size - 1 - y, radius, radius, radius);
-
-                texture.SetPixel(x, y, inside ? Color.white : Color.clear);
-            }
-        }
-
-        texture.Apply();
-        roundedSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
-        return roundedSprite;
-    }
-
-    private static bool IsInsideRoundedCorner(int x, int y, int radius, int centerX, int centerY)
-    {
-        if (x >= radius || y >= radius)
-        {
-            return true;
-        }
-
-        int dx = x - centerX;
-        int dy = y - centerY;
-        return dx * dx + dy * dy <= radius * radius;
     }
 
     private static void EnsureEventSystem()

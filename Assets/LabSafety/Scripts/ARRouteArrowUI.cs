@@ -59,7 +59,7 @@ public class ARRouteArrowUI : MonoBehaviour
         routeRect.offsetMin = Vector2.zero;
         routeRect.offsetMax = Vector2.zero;
 
-        instructionText = LabSafetyUIFactory.Text(root.transform, "Instruction", 20, new Vector2(0.18f, 0.82f), new Vector2(0.82f, 0.98f), TextAlignmentOptions.Center, Color.white);
+        instructionText = LabSafetyUIFactory.Text(root.transform, "Instruction", LabSafetyTextRole.Body, new Vector2(0.12f, 0.80f), new Vector2(0.88f, 0.98f), TextAlignmentOptions.Center, Color.white, true);
         instructionText.outlineColor = new Color(0f, 0f, 0f, 0.95f);
         instructionText.outlineWidth = 0.22f;
         Refresh();
@@ -95,9 +95,7 @@ public class ARRouteArrowUI : MonoBehaviour
 
         routeGraphic.turnAmount = GroundRouteMeshBuilder.GetVisualTurnAmount(relativeAngle);
         routeGraphic.SetVerticesDirty();
-        instructionText.text =
-            $"{LocalizationManager.T("navigation.nextStep")}: {LocalizationManager.T(directionKey)} · {angle} · {nextDistance}\n" +
-            LocalizationManager.T("navigation.fallback");
+        instructionText.text = $"{LocalizationManager.T(directionKey)} · {angle} · {nextDistance}";
     }
 
     private static string GetDirectionLocalizationKey(float relativeAngle)

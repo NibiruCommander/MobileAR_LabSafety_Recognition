@@ -30,10 +30,7 @@ public class LabTrainingProgressHUD : MonoBehaviour
         canvas.sortingOrder = 120;
 
         CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1440f, 2560f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
+        LabSafetyUIFactory.ConfigureMobileCanvasScaler(scaler);
 
         canvasObject.AddComponent<GraphicRaycaster>();
 
@@ -172,7 +169,7 @@ public class LabTrainingProgressHUD : MonoBehaviour
         homeColors.pressedColor = new Color(0.90f, 0.95f, 1f, 1f);
         homeColors.selectedColor = LabSafetyUIFactory.CardWhite;
         homeButton.colors = homeColors;
-        homeButtonText = LabSafetyUIFactory.LocalizedTextElement(homeButtonObject.transform, "HomeButtonText", "common.home", 28, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, LabSafetyUIFactory.TechBlue);
+        homeButtonText = LabSafetyUIFactory.LocalizedTextElement(homeButtonObject.transform, "HomeButtonText", "common.home", LabSafetyTextRole.Button, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, LabSafetyUIFactory.TechBlue, true);
         homeButtonText.fontStyle = FontStyles.Bold;
         homeButtonText.rectTransform.offsetMin = new Vector2(6f, 4f);
         homeButtonText.rectTransform.offsetMax = new Vector2(-6f, -4f);
@@ -181,9 +178,9 @@ public class LabTrainingProgressHUD : MonoBehaviour
         GameObject root = LabSafetyUIFactory.Panel(canvasTransform, "ProgressHUDPanel", new Vector2(0.62f, 0.90f), new Vector2(0.97f, 0.985f), LabSafetyUIFactory.CardWhite);
         LabSafetyUIFactory.AddSoftShadow(root, new Vector2(0f, -6f), 0.12f);
 
-        titleText = CreateText(root.transform, "Title", 29, new Vector2(0.06f, 0.52f), new Vector2(0.62f, 0.92f), TextAnchor.MiddleLeft, LabSafetyUIFactory.TextDark);
+        titleText = CreateText(root.transform, "Title", 34, new Vector2(0.06f, 0.52f), new Vector2(0.62f, 0.92f), TextAnchor.MiddleLeft, LabSafetyUIFactory.TextDark);
         titleText.fontStyle = FontStyle.Bold;
-        progressText = CreateText(root.transform, "Progress", 30, new Vector2(0.64f, 0.52f), new Vector2(0.94f, 0.92f), TextAnchor.MiddleRight, LabSafetyUIFactory.Gold);
+        progressText = CreateText(root.transform, "Progress", 34, new Vector2(0.64f, 0.52f), new Vector2(0.94f, 0.92f), TextAnchor.MiddleRight, LabSafetyUIFactory.Gold);
         progressText.fontStyle = FontStyle.Bold;
 
         GameObject barBack = LabSafetyUIFactory.Panel(root.transform, "BarBack", new Vector2(0.06f, 0.18f), new Vector2(0.94f, 0.36f), new Color(0.86f, 0.90f, 0.95f, 1f));
@@ -203,12 +200,12 @@ public class LabTrainingProgressHUD : MonoBehaviour
         completionTitleText = CreateText(completionPopup.transform, "CompleteTitle", 46, new Vector2(0.08f, 0.62f), new Vector2(0.92f, 0.86f), TextAnchor.MiddleCenter, LabSafetyUIFactory.Gold);
         completionTitleText.text = LocalizationManager.IsChinese ? "恭喜完成！" : "Congratulations!";
 
-        completionBodyText = CreateText(completionPopup.transform, "CompleteBody", 30, new Vector2(0.10f, 0.34f), new Vector2(0.90f, 0.60f), TextAnchor.MiddleCenter, LabSafetyUIFactory.TextDark);
+        completionBodyText = CreateText(completionPopup.transform, "CompleteBody", 34, new Vector2(0.10f, 0.34f), new Vector2(0.90f, 0.60f), TextAnchor.MiddleCenter, LabSafetyUIFactory.TextDark);
         completionBodyText.text = LocalizationManager.IsChinese
             ? "全部实验室安全培训目标已完成。\n现在可以继续下一阶段培训。"
             : "All lab safety training targets are complete.\nYou can now continue to the next training step.";
 
-        Button okButton = LabSafetyUIFactory.Button(completionPopup.transform, "CompleteOKButton", LocalizationManager.IsChinese ? "确定" : "OK", 30, new Vector2(0.34f, 0.12f), new Vector2(0.66f, 0.26f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
+        Button okButton = LabSafetyUIFactory.Button(completionPopup.transform, "CompleteOKButton", LocalizationManager.IsChinese ? "确定" : "OK", LabSafetyTextRole.Button, new Vector2(0.34f, 0.12f), new Vector2(0.66f, 0.26f), LabSafetyUIFactory.Gold, LabSafetyUIFactory.TextDark);
         completionOkText = okButton.GetComponentInChildren<Text>();
         completionOkTmpText = okButton.GetComponentInChildren<TMP_Text>();
         okButton.onClick.AddListener(CloseCompletionPopup);

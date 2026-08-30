@@ -37,8 +37,8 @@ curl http://127.0.0.1:11434/api/chat \
 
 1. Put the Mac and iPhone on the same personal hotspot or local WiFi.
 2. Find the Mac address with `ipconfig getifaddr en0`.
-3. Set `deviceApiUrl` in `OllamaConfig.json`, for example `http://192.168.10.64:11434/api/chat`.
-4. Confirm the address from the Mac with `curl http://192.168.10.64:11434/api/version`.
+3. Set `deviceApiUrl` in `OllamaConfig.json`, for example `http://192.168.1.10:11434/api/chat`.
+4. Confirm the address from the Mac with `curl http://192.168.1.10:11434/api/version`.
 5. Rebuild the iOS app after changing a committed Resources configuration file.
 6. Accept the iOS local-network permission prompt when the app first contacts Ollama.
 

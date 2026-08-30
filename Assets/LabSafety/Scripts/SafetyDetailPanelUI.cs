@@ -31,8 +31,6 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private static readonly Color QuizOptionIdle = new Color(1f, 1f, 1f, 0.98f);
     private static readonly Color QuizOptionSelected = new Color(0.78f, 0.88f, 1f, 0.96f);
     private static readonly Color ChipBlue = new Color(0.88f, 0.94f, 1f, 0.94f);
-    private static Sprite roundedSprite;
-
     private enum QuizOptionVisualState
     {
         Idle,
@@ -105,10 +103,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
         canvas.sortingOrder = 200;
 
         CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1440f, 2560f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
+        LabSafetyUIFactory.ConfigureMobileCanvasScaler(scaler);
 
         canvasObject.AddComponent<GraphicRaycaster>();
 
@@ -146,6 +141,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     public void Hide()
     {
+        sourceLibraryPanel?.Hide();
         if (panel != null)
         {
             panel.SetActive(false);
@@ -161,6 +157,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     public void HideForModeChange()
     {
+        sourceLibraryPanel?.Hide();
         if (panel != null)
         {
             panel.SetActive(false);
@@ -256,14 +253,8 @@ public class SafetyDetailPanelUI : MonoBehaviour
             canvas.sortingOrder = 200;
         }
 
-        if (GetComponent<CanvasScaler>() == null)
-        {
-            CanvasScaler scaler = gameObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1440f, 2560f);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
-        }
+        CanvasScaler scaler = GetComponent<CanvasScaler>() ?? gameObject.AddComponent<CanvasScaler>();
+        LabSafetyUIFactory.ConfigureMobileCanvasScaler(scaler);
 
         if (GetComponent<GraphicRaycaster>() == null)
         {
@@ -275,12 +266,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private void BuildFirstLevelPage()
     {
-        titleText = CreateText(firstLevelPage.transform, "DeviceTitle", 52, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.97f), TextAlignmentOptions.Left, TextDark);
-        titleText.fontStyle = FontStyles.Bold;
-        subtitleText = CreateText(firstLevelPage.transform, "DeviceSubtitle", 38, new Vector2(0.06f, 0.81f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, TextMuted);
-        subtitleText.fontStyle = FontStyles.Bold;
-        progressText = CreateText(firstLevelPage.transform, "ProgressText", 36, new Vector2(0.06f, 0.755f), new Vector2(0.94f, 0.81f), TextAlignmentOptions.Left, TextDark);
-        progressText.fontStyle = FontStyles.Bold;
+        titleText = LabSafetyUIFactory.Text(firstLevelPage.transform, "DeviceTitle", LabSafetyTextRole.Display, new Vector2(0.06f, 0.88f), new Vector2(0.94f, 0.97f), TextAlignmentOptions.Left, TextDark, true);
+        subtitleText = LabSafetyUIFactory.Text(firstLevelPage.transform, "DeviceSubtitle", LabSafetyTextRole.CardTitle, new Vector2(0.06f, 0.81f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, TextMuted, true);
+        progressText = LabSafetyUIFactory.Text(firstLevelPage.transform, "ProgressText", LabSafetyTextRole.Body, new Vector2(0.06f, 0.755f), new Vector2(0.94f, 0.81f), TextAlignmentOptions.Left, TextDark, true);
 
         GameObject progressBack = CreatePanel(firstLevelPage.transform, "ProgressBarBack", new Vector2(0.06f, 0.715f), new Vector2(0.94f, 0.742f), new Color(1f, 1f, 1f, 0.56f));
         GameObject progressFill = CreatePanel(progressBack.transform, "ProgressBarFill", Vector2.zero, new Vector2(0.01f, 1f), TechBlue);
@@ -294,23 +282,22 @@ public class SafetyDetailPanelUI : MonoBehaviour
         CreateModuleButton(ModuleType.Quiz, "module.quiz", new Vector2(0.54f, 0.45f), new Vector2(0.94f, 0.52f), () => OpenModule(ModuleType.Quiz));
         CreateModuleButton(ModuleType.Sources, "module.sources", new Vector2(0.06f, 0.36f), new Vector2(0.94f, 0.43f), () => OpenModule(ModuleType.Sources));
 
-        closeButton = CreateButton(firstLevelPage.transform, "CloseButton", "Back to Scan", 32, new Vector2(0.30f, 0.08f), new Vector2(0.70f, 0.15f), CardWhite, ContentInk);
+        closeButton = LabSafetyUIFactory.Button(firstLevelPage.transform, "CloseButton", "Back to Scan", LabSafetyTextRole.Button, new Vector2(0.30f, 0.08f), new Vector2(0.70f, 0.15f), CardWhite, ContentInk);
         LocalizedText.Bind(closeButton.GetComponentInChildren<TMP_Text>(), "training.scanBack");
         closeButton.onClick.AddListener(Hide);
     }
 
     private void BuildSecondLevelPage()
     {
-        Button backButton = CreateButton(secondLevelPage.transform, "BackButton", "Back", 30, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), CardWhite, ContentInk);
+        Button backButton = LabSafetyUIFactory.Button(secondLevelPage.transform, "BackButton", "Back", LabSafetyTextRole.Button, new Vector2(0.06f, 0.91f), new Vector2(0.24f, 0.97f), CardWhite, ContentInk);
         LocalizedText.Bind(backButton.GetComponentInChildren<TMP_Text>(), "common.back");
         backButton.onClick.AddListener(HandleBackButton);
 
-        Button secondCloseButton = CreateButton(secondLevelPage.transform, "SecondCloseButton", "Close", 30, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, ContentInk);
+        Button secondCloseButton = LabSafetyUIFactory.Button(secondLevelPage.transform, "SecondCloseButton", "Close", LabSafetyTextRole.Button, new Vector2(0.76f, 0.91f), new Vector2(0.94f, 0.97f), CardWhite, ContentInk);
         LocalizedText.Bind(secondCloseButton.GetComponentInChildren<TMP_Text>(), "common.close");
         secondCloseButton.onClick.AddListener(HandleSecondCloseButton);
 
-        secondTitleText = CreateText(secondLevelPage.transform, "SecondTitle", 46, new Vector2(0.26f, 0.90f), new Vector2(0.74f, 0.98f), TextAlignmentOptions.Center, TextDark);
-        secondTitleText.fontStyle = FontStyles.Bold;
+        secondTitleText = LabSafetyUIFactory.Text(secondLevelPage.transform, "SecondTitle", LabSafetyTextRole.PageTitle, new Vector2(0.26f, 0.90f), new Vector2(0.74f, 0.98f), TextAlignmentOptions.Center, TextDark, true);
 
         moduleContentRoot = CreatePanel(secondLevelPage.transform, "ModuleContentCard", new Vector2(0.06f, 0.13f), new Vector2(0.94f, 0.86f), ContentCard);
         AddSoftShadow(moduleContentRoot);
@@ -347,19 +334,17 @@ public class SafetyDetailPanelUI : MonoBehaviour
         moduleScrollContentRect.sizeDelta = new Vector2(0f, 700f);
         moduleScrollContentRect.anchoredPosition = Vector2.zero;
 
-        moduleContentText = CreateText(content.transform, "ModuleContentText", 35, new Vector2(0.02f, 1f), new Vector2(0.98f, 1f), TextAlignmentOptions.TopLeft, ContentInk);
-        moduleContentText.fontStyle = FontStyles.Bold;
-        moduleContentText.lineSpacing = 4f;
+        moduleContentText = LabSafetyUIFactory.Text(content.transform, "ModuleContentText", LabSafetyTextRole.ReadingBody, new Vector2(0.02f, 1f), new Vector2(0.98f, 1f), TextAlignmentOptions.TopLeft, ContentInk);
+        moduleContentText.lineSpacing = 8f;
         RectTransform moduleTextRect = moduleContentText.GetComponent<RectTransform>();
         moduleTextRect.pivot = new Vector2(0.5f, 1f);
         moduleTextRect.anchoredPosition = new Vector2(0f, -24f);
         moduleTextRect.sizeDelta = new Vector2(0f, 650f);
 
-        moduleScrollHintText = CreateText(moduleContentRoot.transform, "ModuleScrollHint", 34, new Vector2(0.06f, 0.15f), new Vector2(0.94f, 0.23f), TextAlignmentOptions.Center, ContentInk);
-        moduleScrollHintText.fontStyle = FontStyles.Bold;
-        moduleScrollHintText.text = "Scroll to the bottom to unlock completion.";
+        moduleScrollHintText = LabSafetyUIFactory.Text(moduleContentRoot.transform, "ModuleScrollHint", LabSafetyTextRole.Secondary, new Vector2(0.06f, 0.15f), new Vector2(0.94f, 0.23f), TextAlignmentOptions.Center, ContentMuted, true);
+        moduleScrollHintText.text = "Scroll to the bottom to complete.";
 
-        moduleCompleteButton = CreateButton(moduleContentRoot.transform, "ModuleCompleteButton", "Complete This Item", 32, new Vector2(0.18f, 0.04f), new Vector2(0.82f, 0.13f), Disabled, ContentInk);
+        moduleCompleteButton = LabSafetyUIFactory.Button(moduleContentRoot.transform, "ModuleCompleteButton", "Complete This Item", LabSafetyTextRole.Button, new Vector2(0.18f, 0.04f), new Vector2(0.82f, 0.13f), Disabled, ContentInk);
         AddSoftShadow(moduleCompleteButton.gameObject);
         moduleCompleteButton.onClick.AddListener(CompleteCurrentModule);
 
@@ -384,14 +369,12 @@ public class SafetyDetailPanelUI : MonoBehaviour
         confirmOutline.effectColor = new Color(0.55f, 0.66f, 0.82f, 0.28f);
         confirmOutline.effectDistance = new Vector2(2f, -2f);
 
-        quizRulesText = CreateText(quizRulesRoot.transform, "QuizRulesText", 36, new Vector2(0.07f, 0.34f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.TopLeft, ContentInk);
-        quizRulesText.fontStyle = FontStyles.Bold;
-        Button startQuizButton = CreateButton(quizRulesRoot.transform, "StartQuizButton", "I Understand - Start Quiz", 32, new Vector2(0.16f, 0.17f), new Vector2(0.84f, 0.29f), TechBlue, Color.white);
+        quizRulesText = LabSafetyUIFactory.Text(quizRulesRoot.transform, "QuizRulesText", LabSafetyTextRole.ReadingBody, new Vector2(0.07f, 0.34f), new Vector2(0.93f, 0.88f), TextAlignmentOptions.TopLeft, ContentInk);
+        Button startQuizButton = LabSafetyUIFactory.Button(quizRulesRoot.transform, "StartQuizButton", "I Understand - Start Quiz", LabSafetyTextRole.Button, new Vector2(0.16f, 0.17f), new Vector2(0.84f, 0.29f), TechBlue, Color.white);
         LocalizedText.Bind(startQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.start");
         startQuizButton.onClick.AddListener(BeginQuiz);
 
-        quizQuestionText = CreateText(quizQuestionsRoot.transform, "QuizQuestion", 36, new Vector2(0.06f, 0.76f), new Vector2(0.94f, 0.94f), TextAlignmentOptions.TopLeft, ContentInk);
-        quizQuestionText.fontStyle = FontStyles.Bold;
+        quizQuestionText = LabSafetyUIFactory.Text(quizQuestionsRoot.transform, "QuizQuestion", LabSafetyTextRole.ReadingBody, new Vector2(0.06f, 0.76f), new Vector2(0.94f, 0.94f), TextAlignmentOptions.TopLeft, ContentInk, true);
 
         for (int i = 0; i < 4; i++)
         {
@@ -400,7 +383,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
                 quizQuestionsRoot.transform,
                 "QuizOption" + i,
                 "Option",
-                32,
+                36,
                 new Vector2(0.06f, 0.57f - i * 0.12f),
                 new Vector2(0.94f, 0.685f - i * 0.12f),
                 QuizOptionIdle,
@@ -420,33 +403,33 @@ public class SafetyDetailPanelUI : MonoBehaviour
             quizOptionTexts.Add(optionText);
         }
 
-        quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 34, new Vector2(0.06f, 0.04f), new Vector2(0.58f, 0.25f), TextAlignmentOptions.TopLeft, ContentInk);
+        quizFeedbackText = CreateText(quizQuestionsRoot.transform, "QuizFeedback", 36, new Vector2(0.06f, 0.04f), new Vector2(0.58f, 0.25f), TextAlignmentOptions.TopLeft, ContentInk);
         quizFeedbackText.fontStyle = FontStyles.Bold;
 
-        quizSubmitButton = CreateButton(quizQuestionsRoot.transform, "QuizSubmit", "Submit", 31, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.12f), TechBlue, Color.white);
+        quizSubmitButton = LabSafetyUIFactory.Button(quizQuestionsRoot.transform, "QuizSubmit", "Submit", LabSafetyTextRole.Button, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.12f), TechBlue, Color.white);
         LocalizedText.Bind(quizSubmitButton.GetComponentInChildren<TMP_Text>(), "quiz.submit");
         quizSubmitButton.onClick.AddListener(SubmitQuizAnswer);
 
-        quizNextButton = CreateButton(quizQuestionsRoot.transform, "QuizNext", "Next Question", 31, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.12f), TechBlue, Color.white);
+        quizNextButton = LabSafetyUIFactory.Button(quizQuestionsRoot.transform, "QuizNext", "Next Question", LabSafetyTextRole.Button, new Vector2(0.62f, 0.04f), new Vector2(0.94f, 0.12f), TechBlue, Color.white);
         LocalizedText.Bind(quizNextButton.GetComponentInChildren<TMP_Text>(), "quiz.next");
         quizNextButton.onClick.AddListener(GoToNextQuizQuestion);
 
-        quizCompleteText = CreateText(quizCompleteRoot.transform, "QuizCompleteText", 39, new Vector2(0.07f, 0.32f), new Vector2(0.93f, 0.78f), TextAlignmentOptions.Center, ContentInk);
+        quizCompleteText = CreateText(quizCompleteRoot.transform, "QuizCompleteText", 42, new Vector2(0.07f, 0.32f), new Vector2(0.93f, 0.78f), TextAlignmentOptions.Center, ContentInk);
         quizCompleteText.fontStyle = FontStyles.Bold;
-        Button retryQuizButton = CreateButton(quizCompleteRoot.transform, "RetryQuizButton", "Retry Quiz", 32, new Vector2(0.18f, 0.16f), new Vector2(0.46f, 0.28f), TechBlue, Color.white);
+        Button retryQuizButton = LabSafetyUIFactory.Button(quizCompleteRoot.transform, "RetryQuizButton", "Retry Quiz", LabSafetyTextRole.Button, new Vector2(0.18f, 0.16f), new Vector2(0.46f, 0.28f), TechBlue, Color.white);
         LocalizedText.Bind(retryQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.retry");
         retryQuizButton.onClick.AddListener(BeginQuiz);
-        Button doneQuizButton = CreateButton(quizCompleteRoot.transform, "DoneQuizButton", "Back to Modules", 32, new Vector2(0.54f, 0.16f), new Vector2(0.86f, 0.28f), TechBlue, Color.white);
+        Button doneQuizButton = LabSafetyUIFactory.Button(quizCompleteRoot.transform, "DoneQuizButton", "Back to Modules", LabSafetyTextRole.Button, new Vector2(0.54f, 0.16f), new Vector2(0.86f, 0.28f), TechBlue, Color.white);
         LocalizedText.Bind(doneQuizButton.GetComponentInChildren<TMP_Text>(), "quiz.backModules");
         doneQuizButton.onClick.AddListener(ShowFirstLevelPage);
 
         TMP_Text confirmText = CreateText(quizLeaveConfirmRoot.transform, "QuizLeaveConfirmText", 32, new Vector2(0.08f, 0.38f), new Vector2(0.92f, 0.84f), TextAlignmentOptions.Center, ContentInk);
         confirmText.fontStyle = FontStyles.Bold;
         confirmText.text = LocalizationManager.Choose("Quiz incomplete.\nLeaving will restart this quiz.", "考核未完成。\n离开后下次重新开始。");
-        Button leaveButton = CreateButton(quizLeaveConfirmRoot.transform, "LeaveQuizButton", "Leave", 30, new Vector2(0.12f, 0.12f), new Vector2(0.42f, 0.30f), Error, Color.white);
+        Button leaveButton = LabSafetyUIFactory.Button(quizLeaveConfirmRoot.transform, "LeaveQuizButton", "Leave", LabSafetyTextRole.Button, new Vector2(0.12f, 0.12f), new Vector2(0.42f, 0.30f), Error, Color.white);
         LocalizedText.Bind(leaveButton.GetComponentInChildren<TMP_Text>(), "quiz.leave");
         leaveButton.onClick.AddListener(ConfirmLeaveQuiz);
-        Button continueButton = CreateButton(quizLeaveConfirmRoot.transform, "ContinueQuizButton", "Continue", 30, new Vector2(0.58f, 0.12f), new Vector2(0.88f, 0.30f), new Color(0.88f, 0.94f, 1f, 0.92f), TechBlue);
+        Button continueButton = LabSafetyUIFactory.Button(quizLeaveConfirmRoot.transform, "ContinueQuizButton", "Continue", LabSafetyTextRole.Button, new Vector2(0.58f, 0.12f), new Vector2(0.88f, 0.30f), new Color(0.88f, 0.94f, 1f, 0.92f), TechBlue);
         LocalizedText.Bind(continueButton.GetComponentInChildren<TMP_Text>(), "quiz.continue");
         continueButton.onClick.AddListener(() => quizLeaveConfirmRoot.SetActive(false));
     }
@@ -454,7 +437,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
     private void CreateModuleButton(ModuleType moduleType, string localizationKey, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Events.UnityAction action)
     {
         string label = LocalizationManager.T(localizationKey);
-        Button button = CreateButton(firstLevelPage.transform, moduleType + "Button", label, 34, anchorMin, anchorMax, CardWhite, ContentInk);
+        Button button = LabSafetyUIFactory.Button(firstLevelPage.transform, moduleType + "Button", label, LabSafetyTextRole.Button, anchorMin, anchorMax, CardWhite, ContentInk);
         AddSoftShadow(button.gameObject);
         button.onClick.AddListener(action);
         moduleButtonBindings.Add(new ModuleButtonBinding
@@ -468,6 +451,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private void ShowFirstLevelPage()
     {
+        sourceLibraryPanel?.Hide();
         firstLevelPage.SetActive(true);
         secondLevelPage.SetActive(false);
 
@@ -493,7 +477,9 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         if (moduleType == ModuleType.Sources)
         {
-            sourceLibraryPanel?.Show(currentEquipment);
+            firstLevelPage.SetActive(false);
+            secondLevelPage.SetActive(false);
+            sourceLibraryPanel?.Show(currentEquipment, ShowFirstLevelPage);
             return;
         }
 
@@ -1114,6 +1100,14 @@ public class SafetyDetailPanelUI : MonoBehaviour
             return;
         }
 
+        if (!AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.RequireLogin(LocalizationManager.IsChinese
+                ? "登录后才能保存本模块的完成状态。"
+                : "Log in to save completion for this module.");
+            return;
+        }
+
         bool completed = progressManager.IsLearningItemCompleted(currentEquipment.Id, GetProgressItemId(currentModuleType));
         if (!completed && !moduleScrolledToBottom)
         {
@@ -1137,6 +1131,18 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         bool completed = progressManager.IsLearningItemCompleted(currentEquipment.Id, GetProgressItemId(currentModuleType));
         TMP_Text buttonText = moduleCompleteButton.GetComponentInChildren<TMP_Text>();
+        if (!AppSessionManager.CanRecordProgress())
+        {
+            if (buttonText != null)
+            {
+                buttonText.text = LocalizationManager.IsChinese ? "登录后保存进度" : "Log in to save progress";
+                buttonText.color = ContentInk;
+            }
+            moduleCompleteButton.interactable = true;
+            SetButtonColor(moduleCompleteButton, Disabled);
+            if (moduleScrollHintText != null) moduleScrollHintText.gameObject.SetActive(false);
+            return;
+        }
         if (buttonText != null)
         {
             buttonText.text = completed ? LocalizationManager.T("module.complete") : moduleScrolledToBottom ? LocalizationManager.T("module.complete") : LocalizationManager.T("module.scrollFirst");
@@ -1148,10 +1154,12 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
         if (moduleScrollHintText != null)
         {
+            bool showHint = !completed && !moduleScrolledToBottom;
+            moduleScrollHintText.gameObject.SetActive(showHint);
             moduleScrollHintText.text = LocalizationManager.IsChinese
-                ? completed ? "本学习项已完成。" : moduleScrolledToBottom ? "已到达底部，点击完成以保存。" : "滑动到内容底部即可完成本项。"
-                : completed ? "This learning item has been completed." : moduleScrolledToBottom ? "You reached the bottom. Tap Complete to save this learning item." : "Scroll to the bottom to unlock completion.";
-            moduleScrollHintText.color = completed ? SuccessText : moduleScrolledToBottom ? ContentInk : ContentMuted;
+                ? "滑到底部后可完成"
+                : "Scroll to the bottom to complete";
+            moduleScrollHintText.color = ContentMuted;
         }
     }
 
@@ -1218,70 +1226,17 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private static GameObject CreatePanel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
     {
-        GameObject panelObject = new GameObject(name);
-        panelObject.transform.SetParent(parent, false);
-
-        Image image = panelObject.AddComponent<Image>();
-        image.color = color;
-        image.sprite = CreateRoundedSprite();
-        image.type = Image.Type.Sliced;
-
-        RectTransform rect = panelObject.GetComponent<RectTransform>();
-        rect.anchorMin = anchorMin;
-        rect.anchorMax = anchorMax;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-
-        return panelObject;
+        return LabSafetyUIFactory.Panel(parent, name, anchorMin, anchorMax, color);
     }
 
     private static Button CreateButton(Transform parent, string name, string label, int fontSize, Vector2 anchorMin, Vector2 anchorMax, Color backgroundColor, Color textColor)
     {
-        GameObject buttonObject = CreatePanel(parent, name, anchorMin, anchorMax, backgroundColor);
-        Button button = buttonObject.AddComponent<Button>();
-        button.targetGraphic = buttonObject.GetComponent<Image>();
-        ColorBlock colors = button.colors;
-        colors.normalColor = backgroundColor;
-        colors.highlightedColor = Color.Lerp(backgroundColor, Color.white, 0.08f);
-        colors.pressedColor = Color.Lerp(backgroundColor, Color.black, 0.08f);
-        colors.selectedColor = backgroundColor;
-        colors.disabledColor = new Color(0.78f, 0.80f, 0.84f, 0.75f);
-        button.colors = colors;
-        LabSafetyUIAnimator.AddPressFeedback(button);
-
-        TMP_Text text = CreateText(buttonObject.transform, name + "Text", fontSize, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, textColor);
-        text.text = label;
-        text.fontStyle = FontStyles.Bold;
-        text.raycastTarget = false;
-
-        RectTransform textRect = text.GetComponent<RectTransform>();
-        textRect.offsetMin = new Vector2(6f, 3f);
-        textRect.offsetMax = new Vector2(-6f, -3f);
-
-        return button;
+        return LabSafetyUIFactory.Button(parent, name, label, fontSize, anchorMin, anchorMax, backgroundColor, textColor);
     }
 
     private static TMP_Text CreateText(Transform parent, string name, int fontSize, Vector2 anchorMin, Vector2 anchorMax, TextAlignmentOptions alignment, Color color)
     {
-        GameObject textObject = new GameObject(name);
-        textObject.transform.SetParent(parent, false);
-
-        TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-        LocalizationManager.ApplyCurrentFont(text);
-        text.fontSize = fontSize;
-        text.color = color;
-        text.alignment = alignment;
-        text.enableWordWrapping = true;
-        text.overflowMode = TextOverflowModes.Ellipsis;
-        text.raycastTarget = false;
-
-        RectTransform rect = textObject.GetComponent<RectTransform>();
-        rect.anchorMin = anchorMin;
-        rect.anchorMax = anchorMax;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-
-        return text;
+        return LabSafetyUIFactory.Text(parent, name, fontSize, anchorMin, anchorMax, alignment, color);
     }
 
     private static string FormatQuizOptionLabel(int optionIndex, string optionText)
@@ -1349,57 +1304,7 @@ public class SafetyDetailPanelUI : MonoBehaviour
 
     private static void AddSoftShadow(GameObject target)
     {
-        if (target == null || target.GetComponent<Shadow>() != null)
-        {
-            return;
-        }
-
-        Shadow shadow = target.AddComponent<Shadow>();
-        shadow.effectColor = new Color(0f, 0f, 0f, 0.12f);
-        shadow.effectDistance = new Vector2(0f, -7f);
-        shadow.useGraphicAlpha = true;
-    }
-
-    private static Sprite CreateRoundedSprite()
-    {
-        if (roundedSprite != null)
-        {
-            return roundedSprite;
-        }
-
-        const int size = 64;
-        const int radius = 14;
-        Texture2D texture = new Texture2D(size, size, TextureFormat.ARGB32, false);
-
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
-            {
-                bool inside =
-                    IsInsideRoundedCorner(x, y, radius, radius, radius) &&
-                    IsInsideRoundedCorner(size - 1 - x, y, radius, radius, radius) &&
-                    IsInsideRoundedCorner(x, size - 1 - y, radius, radius, radius) &&
-                    IsInsideRoundedCorner(size - 1 - x, size - 1 - y, radius, radius, radius);
-
-                texture.SetPixel(x, y, inside ? Color.white : Color.clear);
-            }
-        }
-
-        texture.Apply();
-        roundedSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
-        return roundedSprite;
-    }
-
-    private static bool IsInsideRoundedCorner(int x, int y, int radius, int centerX, int centerY)
-    {
-        if (x >= radius || y >= radius)
-        {
-            return true;
-        }
-
-        int dx = x - centerX;
-        int dy = y - centerY;
-        return dx * dx + dy * dy <= radius * radius;
+        LabSafetyUIFactory.AddSoftShadow(target, new Vector2(0f, -7f), 0.12f);
     }
 
     private static void EnsureEventSystem()

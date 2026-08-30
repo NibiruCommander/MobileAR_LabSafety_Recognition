@@ -266,6 +266,8 @@
     "press_brake_001_back",
     "press_brake_001_face",
     "press_brake_001_front",
-    "press_brake_001_up"
+    "press_brake_001_up",
+    "press_brake_001_left",
+    "press_brake_001_right"
   ]
 }

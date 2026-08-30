@@ -38,6 +38,16 @@
       "databaseName": "Lab001_CoreTargets",
       "targetName": "beltsanding_001_up",
       "equipmentView": "up"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "beltsanding_001_face2",
+      "equipmentView": "face2"
+    },
+    {
+      "databaseName": "Lab001_CoreTargets",
+      "targetName": "beltsanding_001_face3",
+      "equipmentView": "face3"
     }
   ],
   "sections": {
@@ -64,7 +74,9 @@
     "images/recognition/beltsanding_001_face.jpg",
     "images/recognition/beltsanding_001_left.jpg",
     "images/recognition/beltsanding_001_right.jpg",
-    "images/recognition/beltsanding_001_up.jpg"
+    "images/recognition/beltsanding_001_up.jpg",
+    "images/recognition/beltsanding_001_face2.jpg",
+    "images/recognition/beltsanding_001_face3.jpg"
   ],
   "status": "draft_teacher_review_required",
   "learningModules": [

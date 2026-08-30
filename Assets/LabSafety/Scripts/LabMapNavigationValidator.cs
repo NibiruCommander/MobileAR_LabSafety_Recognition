@@ -28,7 +28,33 @@ public static class LabMapNavigationValidator
         ValidateMixedBeaconCalibration(mapData, report);
         ValidateFingerprintPositioning(report);
         ValidateCalibrationStatistics(report);
+        ValidateGroundRouteGeometry(report);
         return report;
+    }
+
+    private static void ValidateGroundRouteGeometry(LabMapNavigationValidationReport report)
+    {
+        Vector3 mapLocal = GroundRouteMeshBuilder.MapDeltaToMapLocal(new Vector2(2f, 4f), 2f);
+        Require(report, Vector3.Distance(mapLocal, new Vector3(1f, 0f, 2f)) < 0.001f,
+            "Ground route map coordinates must not rotate with the camera heading.");
+
+        List<Vector3> rightAnglePath = new List<Vector3>
+        {
+            Vector3.zero,
+            new Vector3(0f, 0f, 2f),
+            new Vector3(2f, 0f, 2f)
+        };
+        List<Vector3> rounded = GroundRouteMeshBuilder.RoundCorners(rightAnglePath, 0.35f, 5);
+        Require(report, rounded.Count > rightAnglePath.Count,
+            "Ground route right-angle corners must be expanded into a rounded curve.");
+        Require(report, Vector3.Distance(rounded[0], rightAnglePath[0]) < 0.001f &&
+            Vector3.Distance(rounded[rounded.Count - 1], rightAnglePath[rightAnglePath.Count - 1]) < 0.001f,
+            "Ground route rounding must preserve route endpoints.");
+
+        Mesh ribbon = GroundRouteMeshBuilder.BuildRibbon(rounded, 0.56f);
+        Require(report, ribbon.vertexCount == rounded.Count * 2,
+            "Ground route ribbon must keep a stable world-space width along the rounded path.");
+        UnityEngine.Object.DestroyImmediate(ribbon);
     }
 
     private static void ValidateMapContent(LabMapData mapData, LabMapNavigationValidationReport report)
@@ -561,6 +587,24 @@ public static class LabMapNavigationValidator
             out bool speedLimited);
         Require(report, speedLimited && filtered.x > 0f && filtered.x <= 1.21f,
             $"BLE continuity filter allowed an implausible position jump: {filtered.x:0.00} m.");
+
+        List<Vector2> stationaryCandidates = new List<Vector2>
+        {
+            new Vector2(8.0f, 5.0f),
+            new Vector2(8.2f, 4.9f),
+            new Vector2(7.9f, 5.1f),
+            new Vector2(15.5f, 12.0f),
+            new Vector2(8.1f, 5.0f)
+        };
+        bool consensusSolved = BeaconLocalizationBridge.TryCalculateRobustPositionConsensus(
+            stationaryCandidates,
+            2.4f,
+            out Vector2 consensus,
+            out float consensusSpread);
+        Require(report, consensusSolved && Vector2.Distance(consensus, new Vector2(8.1f, 5f)) < 0.2f,
+            $"BLE temporal consensus did not reject a stationary outlier: ({consensus.x:0.00}, {consensus.y:0.00}).");
+        Require(report, consensusSolved && consensusSpread < 0.3f,
+            $"BLE temporal consensus reported an unexpected stationary spread: {consensusSpread:0.00} m.");
         report.Pass("BLE differential WKNN fingerprint positioning is valid.", LabMapValidationCheckCategory.BeaconLocalization);
     }
 

@@ -243,6 +243,7 @@ public class RecognitionManager : MonoBehaviour
             SetRecognitionPaused(false);
             SetTargetInfoCardsSuppressed(false);
             ShowARExperienceToolbar(LabSafetyAppMode.ARTraining);
+            ShowAITutorLauncherIfAvailable(false);
         }
         else
         {
@@ -330,6 +331,7 @@ public class RecognitionManager : MonoBehaviour
             return;
         }
 
+        bool enteredFromAnotherMode = currentMode != LabSafetyAppMode.ARTraining;
         EnsureReferences();
         CloseARModePanels(true);
         currentMode = LabSafetyAppMode.ARTraining;
@@ -344,7 +346,7 @@ public class RecognitionManager : MonoBehaviour
         SetRecognitionPaused(false);
         SetTargetInfoCardsSuppressed(false);
         ShowARExperienceToolbar(LabSafetyAppMode.ARTraining);
-        ShowAITutorLauncherIfAvailable();
+        ShowAITutorLauncherIfAvailable(enteredFromAnotherMode);
         if (labTrainingProgressHUD != null)
         {
             labTrainingProgressHUD.Refresh();
@@ -390,6 +392,14 @@ public class RecognitionManager : MonoBehaviour
 
     public void EnterAdmissionRouteMode()
     {
+        if (!AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.RequireLogin(LocalizationManager.IsChinese
+                ? "登录后才能进行准入设施打卡。"
+                : "Log in to complete admission facility check-ins.");
+            return;
+        }
+
         if (SceneManager.GetActiveScene().name != LabSafetySceneFlow.ARSceneName)
         {
             LabSafetySceneFlow.LoadAdmissionRoute();
@@ -471,7 +481,7 @@ public class RecognitionManager : MonoBehaviour
                 SetRecognitionPaused(true);
                 SetTargetInfoCardsSuppressed(true);
                 detailPanelUI.ResumeAfterOverlay();
-                ShowAITutorLauncherIfAvailable();
+                ShowAITutorLauncherIfAvailable(false);
                 return;
             }
 
@@ -491,13 +501,7 @@ public class RecognitionManager : MonoBehaviour
 
     public bool ReportAdmissionCheckpointDetected(string pointId)
     {
-        bool changed = AdmissionProgressManager.EnsureInstance().ReportAdmissionCheckpointDetected(pointId);
-        if (admissionRoutePanelUI != null)
-        {
-            admissionRoutePanelUI.ReportDetectedPoint(pointId);
-        }
-
-        return changed;
+        return AdmissionProgressManager.EnsureInstance().ReportAdmissionCheckpointDetected(pointId);
     }
 
     private void SetTrainingHudVisible(bool visible)
@@ -559,7 +563,7 @@ public class RecognitionManager : MonoBehaviour
         }
     }
 
-    private void ShowAITutorLauncherIfAvailable()
+    private void ShowAITutorLauncherIfAvailable(bool showGuidance = false)
     {
         if (currentMode != LabSafetyAppMode.ARTraining)
         {
@@ -572,7 +576,7 @@ public class RecognitionManager : MonoBehaviour
             aiTutorPanelUI = AITutorPanelUI.CreateDefault();
         }
 
-        aiTutorPanelUI.ShowLauncher(this);
+        aiTutorPanelUI.ShowLauncher(this, showGuidance);
     }
 
     private void HideAITutorForModeChange()

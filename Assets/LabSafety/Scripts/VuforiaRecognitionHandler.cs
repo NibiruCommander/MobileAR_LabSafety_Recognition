@@ -7,13 +7,18 @@ public class VuforiaRecognitionHandler : MonoBehaviour
     public string targetNameOverride;
     public RecognitionManager recognitionManager;
     public ARTargetInfoCard targetInfoCard;
+    public bool admissionCheckpointOnly;
     public float lostDebounceSeconds = 0.6f;
+    public bool enableConfiguredVisualLocalization = true;
+    [Min(0.1f)] public float visualLocalizationIntervalSeconds = 0.5f;
 
     private ObserverBehaviour observerBehaviour;
+    private UserPoseProvider userPoseProvider;
     private bool isCurrentlyVisible;
     private bool wasRecognitionPaused;
     private bool pendingLoss;
     private float loseAtTime;
+    private float nextVisualLocalizationRealtime;
     private EquipmentData currentDeviceInfo;
 
     private void Awake()
@@ -27,6 +32,8 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         {
             targetInfoCard = GetComponent<ARTargetInfoCard>();
         }
+
+        userPoseProvider = FindObjectOfType<UserPoseProvider>();
     }
 
     private void OnEnable()
@@ -74,6 +81,7 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         }
 
         RefreshTargetInfoCardVisibility();
+        TryApplyConfiguredVisualLocalization();
 
         if (wasRecognitionPaused && canHandleRecognition && observerBehaviour.TargetStatus.Status == Status.TRACKED)
         {
@@ -119,8 +127,21 @@ public class VuforiaRecognitionHandler : MonoBehaviour
             return;
         }
 
+        if (admissionCheckpointOnly && recognitionManager.currentMode != LabSafetyAppMode.AdmissionRoute)
+        {
+            return;
+        }
+
         pendingLoss = false;
         isCurrentlyVisible = true;
+
+        if (admissionCheckpointOnly)
+        {
+            currentDeviceInfo = null;
+            recognitionManager.ReportAdmissionCheckpointDetected(GetSourceTargetId());
+            HideInfoCard();
+            return;
+        }
 
         string targetName = GetTargetName();
         EquipmentData deviceInfo = recognitionManager.GetEquipmentByTargetName(targetName);
@@ -145,6 +166,8 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         {
             HideInfoCard();
         }
+
+        TryApplyConfiguredVisualLocalization(true);
     }
 
     public void HandleTargetLost()
@@ -244,6 +267,62 @@ public class VuforiaRecognitionHandler : MonoBehaviour
         if (targetInfoCard != null)
         {
             targetInfoCard.Hide();
+        }
+    }
+
+    private void TryApplyConfiguredVisualLocalization(bool force = false)
+    {
+        if (!enableConfiguredVisualLocalization || observerBehaviour == null ||
+            observerBehaviour.TargetStatus.Status != Status.TRACKED ||
+            recognitionManager == null ||
+            recognitionManager.currentMode != LabSafetyAppMode.EmergencyNavigation)
+        {
+            return;
+        }
+
+        float now = Time.realtimeSinceStartup;
+        if (!force && now < nextVisualLocalizationRealtime)
+        {
+            return;
+        }
+        nextVisualLocalizationRealtime = now + Mathf.Max(0.1f, visualLocalizationIntervalSeconds);
+
+        VisualLocalizationAnchorDefinition definition =
+            VisualLocalizationAnchorRegistry.Find(GetTargetName());
+        if (definition == null)
+        {
+            return;
+        }
+
+        if (userPoseProvider == null)
+        {
+            userPoseProvider = FindObjectOfType<UserPoseProvider>();
+        }
+        Camera camera = Camera.main;
+        if (userPoseProvider == null || camera == null)
+        {
+            return;
+        }
+
+        if (VisualLocalizationAnchorSolver.TrySolve(
+            transform,
+            camera.transform,
+            definition,
+            out Vector2 mapPosition,
+            out float mapHeadingDegrees,
+            out float targetDistanceMeters))
+        {
+            float distanceQuality = 1f - Mathf.InverseLerp(
+                definition.maximumDetectionDistanceMeters * 0.5f,
+                definition.maximumDetectionDistanceMeters,
+                targetDistanceMeters);
+            float confidence = Mathf.Clamp01(
+                definition.confidence * Mathf.Lerp(0.65f, 1f, distanceQuality));
+            userPoseProvider.ApplyVisualAnchorEstimate(
+                mapPosition,
+                mapHeadingDegrees,
+                confidence,
+                "Vuforia Anchor " + definition.targetName);
         }
     }
 }

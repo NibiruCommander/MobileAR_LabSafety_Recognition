@@ -9,8 +9,8 @@ public class SafetyContentManager : MonoBehaviour
     public bool loadCatalogOnAwake = true;
     public bool preferCatalogOverSerializedData = true;
     public string laboratoryId = "lab_safety_demo";
-    public string laboratoryName = "Demo Lab Safety Training";
-    public string studentDisplayName = "Demo Student";
+    public string laboratoryName = "Lab 001 Main Lab";
+    public string studentDisplayName = "Guest";
     public string studentIdentifier = "Not linked to real login";
     public List<EquipmentData> equipments = new List<EquipmentData>();
 
@@ -115,7 +115,7 @@ public class SafetyContentManager : MonoBehaviour
             precautionsCN = "避免眩光和反射，尽量让瓶身标签正对摄像头。",
             emergencyAction = "Move the bottle back into view if tracking is lost.",
             emergencyResponse = "Move the bottle back into view if tracking is lost.",
-            emergencyResponseCN = "演示中跟踪丢失时将标签重新移入画面；真实试剂泄漏应遵守实验室泄漏处置流程。",
+            emergencyResponseCN = "识别跟踪丢失时将标签重新移入画面；真实试剂泄漏应遵守实验室泄漏处置流程。",
             trainingTip = "Labels with text, logos, and varied colors track better than plain surfaces.",
             trainingTipCN = "包含文字、图案和颜色变化的标签通常比纯色表面更容易稳定跟踪。",
             assessmentPlaceholder = "Which bottle area should be used for stable recognition?",

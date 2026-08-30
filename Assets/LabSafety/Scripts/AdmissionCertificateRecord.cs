@@ -49,7 +49,29 @@ public class AdmissionCertificateRecord
         record.totalRequiredCount = progressManager.GetOverallRequiredCount(contentManager.equipments);
         record.completionPercent = progressManager.GetProgressPercent(contentManager.equipments);
         record.issuedAtLocal = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-        if (admissionProgressManager != null)
+        AdmissionProgressSnapshot certificateSnapshot = admissionProgressManager?.GetIssuedCertificateSnapshot();
+        if (certificateSnapshot != null)
+        {
+            List<string> checkedPoints = certificateSnapshot.checkedPointIds ?? new List<string>();
+            record.generalExamScore = certificateSnapshot.highestGeneralExamScore;
+            record.generalExamPassed = record.generalExamScore >= AdmissionProgressManager.DefaultPassingScore;
+            record.firstAidChecked = checkedPoints.Contains(AdmissionProgressManager.FirstAidCheckpoint);
+            record.extinguisher1Checked = checkedPoints.Contains(AdmissionProgressManager.FireExtinguisherOneCheckpoint);
+            record.extinguisher2Checked = checkedPoints.Contains(AdmissionProgressManager.FireExtinguisherTwoCheckpoint);
+            record.safetyExit1Checked = checkedPoints.Contains(AdmissionProgressManager.SafetyExitOne);
+            record.safetyExit2Checked = checkedPoints.Contains(AdmissionProgressManager.SafetyExitTwo);
+            record.exitRouteCompleted = record.safetyExit1Checked && record.safetyExit2Checked;
+            record.exitRouteTargetId = certificateSnapshot.exitRouteTargetId;
+            record.admissionCertificateEligible = record.generalExamPassed
+                && record.firstAidChecked
+                && record.extinguisher1Checked
+                && record.extinguisher2Checked
+                && record.exitRouteCompleted;
+            record.issuedAtLocal = !string.IsNullOrWhiteSpace(certificateSnapshot.certificateIssuedAt)
+                ? certificateSnapshot.certificateIssuedAt
+                : certificateSnapshot.exitRouteCompletedAt;
+        }
+        else if (admissionProgressManager != null)
         {
             record.generalExamScore = admissionProgressManager.highestGeneralExamScore;
             record.generalExamPassed = admissionProgressManager.GeneralExamPassed;
@@ -83,6 +105,7 @@ public class AdmissionCertificateRecord
     public string ToVerificationPayload()
     {
         StringBuilder builder = new StringBuilder();
+        builder.Append("SMARTLAB-CERTIFICATE;version=1;");
         builder.Append("certificateId=").Append(certificateId).Append(';');
         builder.Append("lab=").Append(laboratoryId).Append(';');
         builder.Append("student=").Append(studentIdentifier).Append(';');

@@ -45,13 +45,14 @@ public class VuforiaDatabaseTargetLoader : MonoBehaviour
                 EquipmentData equipment = safetyContentManager != null
                     ? safetyContentManager.GetEquipmentByTargetName(targetName)
                     : null;
+                string admissionCheckpointId = AdmissionProgressManager.NormalizePointId(targetName);
 
-                if (equipment == null || ExistingTargetExists(targetName))
+                if ((equipment == null && string.IsNullOrWhiteSpace(admissionCheckpointId)) || ExistingTargetExists(targetName))
                 {
                     continue;
                 }
 
-                CreateTarget(databasePath, targetName, equipment);
+                CreateTarget(databasePath, targetName, equipment, admissionCheckpointId);
             }
         }
     }
@@ -68,7 +69,7 @@ public class VuforiaDatabaseTargetLoader : MonoBehaviour
         CreateMappedTargets();
     }
 
-    private void CreateTarget(string databasePath, string targetName, EquipmentData equipment)
+    private void CreateTarget(string databasePath, string targetName, EquipmentData equipment, string admissionCheckpointId)
     {
         string key = $"{databasePath}|{targetName}";
         if (createdTargetKeys.Contains(key))
@@ -101,16 +102,21 @@ public class VuforiaDatabaseTargetLoader : MonoBehaviour
             handler = imageTarget.gameObject.AddComponent<VuforiaRecognitionHandler>();
         }
 
-        ARTargetInfoCard infoCard = imageTarget.GetComponent<ARTargetInfoCard>();
-        if (infoCard == null)
+        ARTargetInfoCard infoCard = null;
+        if (equipment != null)
         {
-            infoCard = imageTarget.gameObject.AddComponent<ARTargetInfoCard>();
+            infoCard = imageTarget.GetComponent<ARTargetInfoCard>();
+            if (infoCard == null)
+            {
+                infoCard = imageTarget.gameObject.AddComponent<ARTargetInfoCard>();
+            }
         }
 
-        handler.deviceId = equipment.Id;
+        handler.deviceId = equipment != null ? equipment.Id : admissionCheckpointId;
         handler.targetNameOverride = targetName;
         handler.recognitionManager = recognitionManager;
         handler.targetInfoCard = infoCard;
+        handler.admissionCheckpointOnly = equipment == null && !string.IsNullOrWhiteSpace(admissionCheckpointId);
 
         createdTargetKeys.Add(key);
     }

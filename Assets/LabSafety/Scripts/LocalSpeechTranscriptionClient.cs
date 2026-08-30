@@ -9,7 +9,7 @@ public sealed class LocalSpeechTranscriptionClient : MonoBehaviour
 {
     private const string ConfigResource = "AITutor/SpeechConfig";
     private const string DefaultEditorApiUrl = "http://127.0.0.1:8000/api/transcribe";
-    private const string DefaultDeviceApiUrl = "http://fansihandeMacBook-Air.local:8000/api/transcribe";
+    private const string DefaultDeviceApiUrl = "http://127.0.0.1:8000/api/transcribe";
 
     [SerializeField] private bool enabledClient = true;
     [SerializeField] private bool preferOnDeviceRecognition = true;

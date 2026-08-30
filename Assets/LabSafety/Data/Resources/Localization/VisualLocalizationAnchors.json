@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "coordinateConvention": "mapFacingDegrees is the map bearing of target local +Z after targetLocalForwardSign.",
+  "anchors": []
+}

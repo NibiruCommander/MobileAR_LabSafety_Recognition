@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QCARConfig>
   <Tracking>
+    <ImageTarget name="beltsanding_001_face3" size="0.300000 0.224956" />
+    <ImageTarget name="beltsanding_001_face2" size="0.200000 0.266719" />
+    <ImageTarget name="bench_drill_001_face" size="0.100000 0.343906" />
+    <ImageTarget name="bench_drill_001_left2" size="0.720000 0.960188" />
+    <ImageTarget name="press_brake_001_left" size="0.480000 0.214678" />
+    <ImageTarget name="press_brake_001_right" size="0.450000 0.195918" />
+    <ImageTarget name="tapping_drilling_machine_001_right2" size="0.100000 0.361797" />
+    <ImageTarget name="tapping_drilling_machine_001_right" size="0.350000 0.667461" />
+    <ImageTarget name="first_aid_kit_001_side" size="0.300000 0.169453" />
+    <ImageTarget name="first_aid_kit_001_front" size="0.300000 0.400078" />
+    <ImageTarget name="fire_extinguisher_002_front" size="0.400000 0.533437" />
+    <ImageTarget name="fire_extinguisher_001_front" size="0.130000 0.173367" />
     <ImageTarget name="dust_collector_001_right" size="0.400000 0.954687" />
     <ImageTarget name="dust_collector_001_left" size="0.400000 1.107792" />
     <ImageTarget name="dust_collector_001_front" size="0.400000 0.533437" />

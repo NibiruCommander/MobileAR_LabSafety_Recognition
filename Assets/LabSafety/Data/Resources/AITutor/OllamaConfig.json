@@ -2,7 +2,7 @@
   "enabled": true,
   "enabledOnDevice": false,
   "editorApiUrl": "http://127.0.0.1:11434/api/chat",
-  "deviceApiUrl": "http://fansihandeMacBook-Air.local:11434/api/chat",
+  "deviceApiUrl": "http://127.0.0.1:11434/api/chat",
   "model": "minicpm-v4.6:q4_0",
   "temperature": 0.25,
   "maxTokens": 700,

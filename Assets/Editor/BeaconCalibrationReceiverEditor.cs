@@ -6,18 +6,35 @@ using System.Net.Sockets;
 using UnityEditor;
 using UnityEngine;
 
+[InitializeOnLoad]
 public static class BeaconCalibrationReceiverEditor
 {
     private const int Port = 8002;
     private const string PidRelativePath = "Library/LabSafety/beacon_calibration_receiver.pid";
     private const string LogRelativePath = "Library/LabSafety/beacon_calibration_receiver.log";
+    private const string KeepRunningSessionKey = "LabSafety.BleCalibrationReceiver.KeepRunning";
+    private static double nextHealthCheckTime;
+
+    static BeaconCalibrationReceiverEditor()
+    {
+        EditorApplication.update += MonitorReceiver;
+    }
 
     [MenuItem("Lab Safety/Start BLE Calibration Receiver")]
     public static void StartReceiver()
     {
+        SessionState.SetBool(KeepRunningSessionKey, true);
+        StartReceiverInternal(true);
+    }
+
+    private static void StartReceiverInternal(bool showDialog)
+    {
         if (IsPortOpen())
         {
-            ShowConnectionDetails("The local service is already running.");
+            if (showDialog)
+            {
+                ShowConnectionDetails("The local service is already running.");
+            }
             return;
         }
 
@@ -32,21 +49,25 @@ public static class BeaconCalibrationReceiverEditor
         string pidPath = Path.Combine(projectRoot, PidRelativePath);
         string logPath = Path.Combine(projectRoot, LogRelativePath);
         Directory.CreateDirectory(Path.GetDirectoryName(pidPath));
-        ProcessStartInfo startInfo = new ProcessStartInfo
-        {
-            FileName = "/bin/zsh",
-            Arguments = "-lc " + Quote($"exec {Quote(scriptPath)} >> {Quote(logPath)} 2>&1"),
-            WorkingDirectory = projectRoot,
-            UseShellExecute = false,
-            CreateNoWindow = true
-        };
-
         try
         {
+            ProcessStartInfo startInfo = new ProcessStartInfo
+            {
+                FileName = "/bin/zsh",
+                Arguments = "-lc " + Quote($"exec {Quote(scriptPath)} >> {Quote(logPath)} 2>&1"),
+                WorkingDirectory = projectRoot,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+
             Process process = Process.Start(startInfo);
             File.WriteAllText(pidPath, process.Id.ToString());
-            EditorApplication.delayCall += () => ShowConnectionDetails(
-                "The receiver was started. Keep Unity and the Mac on while collecting.");
+            nextHealthCheckTime = EditorApplication.timeSinceStartup + 5d;
+            if (showDialog)
+            {
+                EditorApplication.delayCall += () => ShowConnectionDetails(
+                    "The receiver was started and Unity will restart it if it exits. Keep Unity and the Mac awake while collecting.");
+            }
         }
         catch (Exception exception)
         {
@@ -57,19 +78,17 @@ public static class BeaconCalibrationReceiverEditor
     [MenuItem("Lab Safety/Stop BLE Calibration Receiver")]
     public static void StopReceiver()
     {
+        SessionState.SetBool(KeepRunningSessionKey, false);
         string projectRoot = Directory.GetParent(Application.dataPath)?.FullName;
         string pidPath = Path.Combine(projectRoot ?? string.Empty, PidRelativePath);
-        if (!File.Exists(pidPath) || !int.TryParse(File.ReadAllText(pidPath), out int pid))
-        {
-            EditorUtility.DisplayDialog("BLE Calibration Receiver", "No Unity-started receiver process was found.", "OK");
-            return;
-        }
-
         try
         {
-            Process process = Process.GetProcessById(pid);
-            process.Kill();
-            process.WaitForExit(2000);
+            if (File.Exists(pidPath) && int.TryParse(File.ReadAllText(pidPath), out int pid))
+            {
+                Process process = Process.GetProcessById(pid);
+                process.Kill();
+                process.WaitForExit(2000);
+            }
         }
         catch (Exception)
         {
@@ -88,6 +107,24 @@ public static class BeaconCalibrationReceiverEditor
     {
         string projectRoot = Directory.GetParent(Application.dataPath)?.FullName;
         string dataPath = Path.Combine(projectRoot ?? string.Empty, "Backend/data/beacon_calibration");
+        Directory.CreateDirectory(dataPath);
+        EditorUtility.RevealInFinder(dataPath);
+    }
+
+    [MenuItem("Lab Safety/Open Localization Diagnostic Data Folder")]
+    public static void OpenDiagnosticDataFolder()
+    {
+        string projectRoot = Directory.GetParent(Application.dataPath)?.FullName;
+        string dataPath = Path.Combine(projectRoot ?? string.Empty, "Backend/data/localization_diagnostics");
+        Directory.CreateDirectory(dataPath);
+        EditorUtility.RevealInFinder(dataPath);
+    }
+
+    [MenuItem("Lab Safety/Open Localization Validation Reports")]
+    public static void OpenValidationReportFolder()
+    {
+        string projectRoot = Directory.GetParent(Application.dataPath)?.FullName;
+        string dataPath = Path.Combine(projectRoot ?? string.Empty, "Backend/data/localization_validation");
         Directory.CreateDirectory(dataPath);
         EditorUtility.RevealInFinder(dataPath);
     }
@@ -123,5 +160,20 @@ public static class BeaconCalibrationReceiverEditor
     private static string Quote(string value)
     {
         return "'" + (value ?? string.Empty).Replace("'", "'\\''") + "'";
+    }
+
+    private static void MonitorReceiver()
+    {
+        if (!SessionState.GetBool(KeepRunningSessionKey, true) ||
+            EditorApplication.timeSinceStartup < nextHealthCheckTime)
+        {
+            return;
+        }
+
+        nextHealthCheckTime = EditorApplication.timeSinceStartup + 5d;
+        if (!IsPortOpen())
+        {
+            StartReceiverInternal(false);
+        }
     }
 }

@@ -1,7 +1,9 @@
 # AI and RAG Integration Assets
 
 This folder contains the prompt and retrieval contract for the AR lab safety tutor.
-It is designed for the later OpenAI/API integration layer, not for direct Unity import yet.
+Unity uses the generated knowledge resource with the local Ollama or FastAPI
+gateway provider and falls back to embedded safety content when neither service
+is available.
 
 ## Current Content State
 

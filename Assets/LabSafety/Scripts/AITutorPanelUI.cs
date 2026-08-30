@@ -10,8 +10,11 @@ using UnityEngine.UI;
 public class AITutorPanelUI : MonoBehaviour
 {
     private const int MaxRecordingSeconds = 30;
-    private const int RecordingFrequency = 16000;
+    private const int RecordingFrequency = 48000;
+    private const int GuestRequestLimit = 10;
+    private const float GuestRequestWindowSeconds = 15f * 60f;
     private static Sprite messageBubbleSprite;
+    private static readonly Queue<float> GuestRequestTimes = new Queue<float>();
     private static readonly Color TutorGold = new Color(0.86f, 0.66f, 0.23f, 1f);
     private static readonly Color GlassPanel = new Color(0.05f, 0.09f, 0.15f, 0.66f);
     private static readonly Color GlassRow = new Color(1f, 1f, 1f, 0.14f);
@@ -22,6 +25,7 @@ public class AITutorPanelUI : MonoBehaviour
     public LocalSpeechTranscriptionClient speechClient;
     public GameObject panelRoot;
     public GameObject launcherRoot;
+    public GameObject launcherHintRoot;
     public TMP_InputField inputField;
     public Button sendButton;
 
@@ -33,6 +37,8 @@ public class AITutorPanelUI : MonoBehaviour
     private TMP_Text sendLabel;
     private TMP_Text voiceLabel;
     private TMP_Text inputPlaceholder;
+    private TMP_Text launcherHintText;
+    private readonly RectTransform[] launcherHintDotRects = new RectTransform[3];
     private Button voiceButton;
     private GameObject textInputRoot;
     private GameObject voiceHoldRoot;
@@ -59,8 +65,11 @@ public class AITutorPanelUI : MonoBehaviour
     private Coroutine activeTutorRequest;
     private Coroutine activeSpeechRequest;
     private Coroutine microphonePermissionRequest;
+    private Coroutine launcherHintRoutine;
     private int tutorRequestVersion;
     private Rect lastSafeArea;
+    private bool launcherRaisedForDetail;
+    private bool launcherPlacementInitialized;
 
     public static AITutorPanelUI CreateDefault()
     {
@@ -88,6 +97,7 @@ public class AITutorPanelUI : MonoBehaviour
     private void Update()
     {
         ApplySafeArea();
+        UpdateLauncherPlacement();
         UpdateVoiceRecordingTimer();
     }
 
@@ -108,6 +118,7 @@ public class AITutorPanelUI : MonoBehaviour
         {
             launcherRoot.SetActive(false);
         }
+        HideLauncherHint();
 
         panelRoot.transform.SetAsLastSibling();
         ApplySafeArea(true);
@@ -141,7 +152,7 @@ public class AITutorPanelUI : MonoBehaviour
         recognitionManager?.OnAITutorPanelClosed();
     }
 
-    public void ShowLauncher(RecognitionManager manager)
+    public void ShowLauncher(RecognitionManager manager, bool showGuidance = false)
     {
         recognitionManager = manager != null ? manager : recognitionManager;
         if (panelRoot == null || launcherRoot == null)
@@ -155,6 +166,10 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         launcherRoot.SetActive(true);
+        if (showGuidance)
+        {
+            ShowLauncherHint();
+        }
         launcherRoot.transform.SetAsLastSibling();
         ApplySafeArea(true);
     }
@@ -174,6 +189,12 @@ public class AITutorPanelUI : MonoBehaviour
         {
             launcherRoot.SetActive(false);
         }
+        HideLauncherHint();
+    }
+
+    public void HideLauncherGuidance()
+    {
+        HideLauncherHint();
     }
 
     private void Build(Transform parent)
@@ -231,18 +252,16 @@ public class AITutorPanelUI : MonoBehaviour
         headerOutline.effectDistance = new Vector2(1.5f, -1.5f);
 
         GameObject aiBadge = LabSafetyUIFactory.Panel(header.transform, "AITutorAIBadge", new Vector2(0.04f, 0.18f), new Vector2(0.15f, 0.82f), new Color(0.78f, 0.61f, 0.30f, 0.96f));
-        TMP_Text aiText = LabSafetyUIFactory.Text(aiBadge.transform, "AITutorAIBadgeText", 16, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, new Color(0.03f, 0.10f, 0.18f, 1f));
-        aiText.fontStyle = FontStyles.Bold;
+        TMP_Text aiText = LabSafetyUIFactory.Text(aiBadge.transform, "AITutorAIBadgeText", LabSafetyTextRole.AIButton, Vector2.zero, Vector2.one, TextAlignmentOptions.Center, new Color(0.03f, 0.10f, 0.18f, 1f));
         aiText.text = "AI";
 
-        TMP_Text title = LabSafetyUIFactory.Text(header.transform, "AITutorTitle", 20, new Vector2(0.19f, 0.47f), new Vector2(0.77f, 0.88f), TextAlignmentOptions.Left, Color.white);
-        title.fontStyle = FontStyles.Bold;
+        TMP_Text title = LabSafetyUIFactory.Text(header.transform, "AITutorTitle", LabSafetyTextRole.AIPageTitle, new Vector2(0.19f, 0.47f), new Vector2(0.79f, 0.90f), TextAlignmentOptions.Left, Color.white, true);
         title.text = "HKUST AI Tutor";
 
-        deviceLabel = LabSafetyUIFactory.Text(header.transform, "AITutorDevice", 13, new Vector2(0.19f, 0.12f), new Vector2(0.77f, 0.48f), TextAlignmentOptions.Left, new Color(0.86f, 0.91f, 0.98f, 0.94f));
+        deviceLabel = LabSafetyUIFactory.Text(header.transform, "AITutorDevice", LabSafetyTextRole.AISecondary, new Vector2(0.19f, 0.10f), new Vector2(0.79f, 0.48f), TextAlignmentOptions.Left, new Color(0.86f, 0.91f, 0.98f, 0.94f), true);
         deviceLabel.overflowMode = TextOverflowModes.Ellipsis;
 
-        Button close = LabSafetyUIFactory.Button(header.transform, "CloseAITutor", "X", 16, new Vector2(0.86f, 0.18f), new Vector2(0.96f, 0.82f), new Color(0.05f, 0.09f, 0.18f, 0.94f), TutorGold);
+        Button close = LabSafetyUIFactory.Button(header.transform, "CloseAITutor", "X", LabSafetyTextRole.AIButton, new Vector2(0.86f, 0.18f), new Vector2(0.96f, 0.82f), new Color(0.05f, 0.09f, 0.18f, 0.94f), TutorGold);
         close.onClick.AddListener(Hide);
     }
 
@@ -307,20 +326,19 @@ public class AITutorPanelUI : MonoBehaviour
         inputField.lineType = TMP_InputField.LineType.MultiLineNewline;
         inputField.targetGraphic = textInputRoot.GetComponent<Image>();
 
-        TMP_Text inputText = LabSafetyUIFactory.Text(textInputRoot.transform, "Text", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
+        TMP_Text inputText = LabSafetyUIFactory.Text(textInputRoot.transform, "Text", LabSafetyTextRole.AIBody, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextDark);
         inputText.overflowMode = TextOverflowModes.ScrollRect;
-        inputPlaceholder = LabSafetyUIFactory.Text(textInputRoot.transform, "Placeholder", 13, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
+        inputPlaceholder = LabSafetyUIFactory.Text(textInputRoot.transform, "Placeholder", LabSafetyTextRole.AISecondary, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f), TextAlignmentOptions.Left, LabSafetyUIFactory.TextMuted);
         inputPlaceholder.text = LocalizationManager.IsChinese ? "向导师提问..." : "Ask the tutor...";
         inputField.textComponent = inputText;
         inputField.placeholder = inputPlaceholder;
 
-        sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", 13, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), TutorGold, LabSafetyUIFactory.TextDark);
+        sendButton = LabSafetyUIFactory.Button(composer.transform, "AITutorSend", LocalizationManager.IsChinese ? "发送" : "Send", LabSafetyTextRole.AIButton, new Vector2(0.80f, 0.18f), new Vector2(0.97f, 0.82f), TutorGold, LabSafetyUIFactory.TextDark);
         sendLabel = sendButton.GetComponentInChildren<TMP_Text>();
         sendButton.onClick.AddListener(SendQuestion);
 
         voiceHoldRoot = LabSafetyUIFactory.Panel(composer.transform, "AITutorHoldToTalk", new Vector2(0.18f, 0.18f), new Vector2(0.97f, 0.82f), new Color(0.94f, 0.97f, 1f, 0.92f));
-        voiceHoldLabel = LabSafetyUIFactory.Text(voiceHoldRoot.transform, "AITutorHoldToTalkLabel", 14, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark);
-        voiceHoldLabel.fontStyle = FontStyles.Bold;
+        voiceHoldLabel = LabSafetyUIFactory.Text(voiceHoldRoot.transform, "AITutorHoldToTalkLabel", LabSafetyTextRole.AIButton, new Vector2(0.05f, 0.10f), new Vector2(0.95f, 0.90f), TextAlignmentOptions.Center, LabSafetyUIFactory.TextDark, true);
         AITutorHoldToTalkGesture gesture = voiceHoldRoot.AddComponent<AITutorHoldToTalkGesture>();
         gesture.PointerPressed = HandleVoicePressStarted;
         gesture.PointerDragged = HandleVoicePressDragged;
@@ -328,8 +346,8 @@ public class AITutorPanelUI : MonoBehaviour
         gesture.PointerCancelled = HandleVoiceGestureCancelled;
 
         voiceGestureHint = LabSafetyUIFactory.Panel(phoneFrame, "AITutorVoiceGestureHint", new Vector2(0.12f, 0.18f), new Vector2(0.88f, 0.285f), new Color(0.04f, 0.08f, 0.14f, 0.90f));
-        cancelGestureLabel = LabSafetyUIFactory.Text(voiceGestureHint.transform, "CancelVoiceHint", 13, new Vector2(0.04f, 0.12f), new Vector2(0.48f, 0.88f), TextAlignmentOptions.Center, Color.white);
-        convertGestureLabel = LabSafetyUIFactory.Text(voiceGestureHint.transform, "ConvertVoiceHint", 13, new Vector2(0.52f, 0.12f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.Center, Color.white);
+        cancelGestureLabel = LabSafetyUIFactory.Text(voiceGestureHint.transform, "CancelVoiceHint", LabSafetyTextRole.AISecondary, new Vector2(0.04f, 0.12f), new Vector2(0.48f, 0.88f), TextAlignmentOptions.Center, Color.white, true);
+        convertGestureLabel = LabSafetyUIFactory.Text(voiceGestureHint.transform, "ConvertVoiceHint", LabSafetyTextRole.AISecondary, new Vector2(0.52f, 0.12f), new Vector2(0.96f, 0.88f), TextAlignmentOptions.Center, Color.white, true);
         cancelGestureLabel.text = LocalizationManager.IsChinese ? "← 左上滑取消" : "← Slide up-left to cancel";
         convertGestureLabel.text = LocalizationManager.IsChinese ? "右上滑转文字 →" : "Slide up-right to convert →";
         CanvasGroup hintGroup = voiceGestureHint.AddComponent<CanvasGroup>();
@@ -347,8 +365,8 @@ public class AITutorPanelUI : MonoBehaviour
         launcherRoot = new GameObject("AITutorFloatingLauncher", typeof(RectTransform));
         launcherRoot.transform.SetParent(safeRoot, false);
         RectTransform launcherRect = launcherRoot.GetComponent<RectTransform>();
-        launcherRect.anchorMin = new Vector2(0.80f, 0.70f);
-        launcherRect.anchorMax = new Vector2(0.97f, 0.90f);
+        launcherRect.anchorMin = new Vector2(0.73f, 0.74f);
+        launcherRect.anchorMax = new Vector2(0.99f, 0.99f);
         launcherRect.offsetMin = Vector2.zero;
         launcherRect.offsetMax = Vector2.zero;
 
@@ -357,6 +375,11 @@ public class AITutorPanelUI : MonoBehaviour
         image.preserveAspect = true;
         image.color = image.sprite == null ? Color.clear : Color.white;
         image.raycastTarget = true;
+        // Ignore the transparent area around the bird so nearby detail buttons remain clickable.
+        if (image.sprite != null)
+        {
+            image.alphaHitTestMinimumThreshold = 0.12f;
+        }
 
         Button button = launcherRoot.AddComponent<Button>();
         button.targetGraphic = image;
@@ -366,7 +389,167 @@ public class AITutorPanelUI : MonoBehaviour
         Shadow shadow = launcherRoot.AddComponent<Shadow>();
         shadow.effectColor = new Color(0f, 0f, 0f, 0.22f);
         shadow.effectDistance = new Vector2(0f, -5f);
+
+        BuildLauncherHint();
         launcherRoot.SetActive(false);
+    }
+
+    private void BuildLauncherHint()
+    {
+        Color bubbleColor = new Color(0.96f, 0.98f, 1f, 0.96f);
+        Color borderColor = new Color(0.10f, 0.18f, 0.29f, 0.54f);
+        launcherHintRoot = new GameObject("AITutorLauncherHint", typeof(RectTransform), typeof(CanvasRenderer));
+        launcherHintRoot.transform.SetParent(safeRoot, false);
+        RectTransform hintRect = launcherHintRoot.GetComponent<RectTransform>();
+        hintRect.anchorMin = new Vector2(0.31f, 0.90f);
+        hintRect.anchorMax = new Vector2(0.72f, 0.96f);
+        hintRect.offsetMin = Vector2.zero;
+        hintRect.offsetMax = Vector2.zero;
+
+        SmoothSpeechBubbleGraphic bubbleGraphic = launcherHintRoot.AddComponent<SmoothSpeechBubbleGraphic>();
+        bubbleGraphic.fillColor = bubbleColor;
+        bubbleGraphic.borderColor = borderColor;
+        bubbleGraphic.borderWidth = 1.25f;
+        bubbleGraphic.cornerRadius = 24f;
+        bubbleGraphic.tailWidth = 23f;
+        bubbleGraphic.tailHeight = 16f;
+        bubbleGraphic.edgeFeather = 1.1f;
+        bubbleGraphic.raycastTarget = true;
+
+        launcherHintText = LabSafetyUIFactory.Text(launcherHintRoot.transform, "AITutorLauncherHintText", LabSafetyTextRole.AIButton, new Vector2(0.04f, 0.12f), new Vector2(0.73f, 0.88f), TextAlignmentOptions.Right, LabSafetyUIFactory.Navy, true);
+        launcherHintText.fontSize = 18f;
+        launcherHintText.fontSizeMin = 16f;
+        launcherHintText.fontSizeMax = 19f;
+        launcherHintText.fontStyle = FontStyles.Bold;
+        launcherHintText.enableWordWrapping = false;
+
+        for (int i = 0; i < launcherHintDotRects.Length; i++)
+        {
+            float xMin = 0.72f + i * 0.085f;
+            TMP_Text dot = LabSafetyUIFactory.Text(launcherHintRoot.transform, "AITutorLauncherHintDot" + i, LabSafetyTextRole.AIButton, new Vector2(xMin, 0.18f), new Vector2(xMin + 0.085f, 0.82f), TextAlignmentOptions.Center, LabSafetyUIFactory.Navy, true);
+            dot.fontSize = 16f;
+            dot.fontSizeMin = 14f;
+            dot.fontSizeMax = 16f;
+            dot.fontStyle = FontStyles.Bold;
+            dot.enableWordWrapping = false;
+            dot.overflowMode = TextOverflowModes.Overflow;
+            dot.text = LocalizationManager.IsChinese ? ".." : ".";
+            launcherHintDotRects[i] = dot.GetComponent<RectTransform>();
+            dot.gameObject.SetActive(false);
+        }
+
+        CanvasGroup group = launcherHintRoot.AddComponent<CanvasGroup>();
+        group.alpha = 0f;
+        group.interactable = true;
+        group.blocksRaycasts = true;
+
+        Button hintButton = launcherHintRoot.AddComponent<Button>();
+        hintButton.targetGraphic = bubbleGraphic;
+        hintButton.onClick.AddListener(() => recognitionManager?.ToggleAITutorPanel());
+        LabSafetyUIAnimator.AddPressFeedback(hintButton);
+        launcherHintRoot.SetActive(false);
+    }
+
+    private void ShowLauncherHint()
+    {
+        HideLauncherHint();
+        if (launcherHintRoot == null || launcherHintText == null)
+        {
+            return;
+        }
+
+        launcherHintRoot.SetActive(true);
+        launcherHintRoot.transform.SetAsLastSibling();
+        launcherHintRoutine = StartCoroutine(AnimateLauncherHint());
+    }
+
+    private void HideLauncherHint()
+    {
+        if (launcherHintRoutine != null)
+        {
+            StopCoroutine(launcherHintRoutine);
+            launcherHintRoutine = null;
+        }
+
+        if (launcherHintRoot != null)
+        {
+            launcherHintRoot.SetActive(false);
+        }
+
+        SetLauncherHintDotsVisible(false);
+    }
+
+    private IEnumerator AnimateLauncherHint()
+    {
+        const float displaySeconds = 10f;
+        const float fadeSeconds = 0.28f;
+        string message = LocalizationManager.IsChinese ? "点击向我提问" : "Tap to ask me";
+        CanvasGroup group = launcherHintRoot.GetComponent<CanvasGroup>();
+        RectTransform rect = launcherHintRoot.GetComponent<RectTransform>();
+        float elapsed = 0f;
+
+        group.alpha = 0f;
+        rect.localScale = Vector3.one * 0.92f;
+        while (elapsed < fadeSeconds)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeSeconds);
+            group.alpha = t;
+            rect.localScale = Vector3.one * Mathf.Lerp(0.92f, 1f, t);
+            yield return null;
+        }
+
+        launcherHintText.text = string.Empty;
+        for (int i = 0; i < message.Length; i++)
+        {
+            launcherHintText.text = message.Substring(0, i + 1);
+            yield return new WaitForSecondsRealtime(0.09f);
+            elapsed += 0.09f;
+        }
+
+        SetLauncherHintDotsVisible(true);
+        float waveTime = 0f;
+        while (elapsed < displaySeconds - fadeSeconds)
+        {
+            float delta = Time.unscaledDeltaTime;
+            elapsed += delta;
+            waveTime += delta;
+            for (int i = 0; i < launcherHintDotRects.Length; i++)
+            {
+                RectTransform dotRect = launcherHintDotRects[i];
+                if (dotRect != null)
+                {
+                    dotRect.anchoredPosition = new Vector2(0f, Mathf.Sin(waveTime * 6f - i * 1.05f) * 4.5f);
+                }
+            }
+            yield return null;
+        }
+
+        float fadeElapsed = 0f;
+        while (fadeElapsed < fadeSeconds)
+        {
+            fadeElapsed += Time.unscaledDeltaTime;
+            group.alpha = 1f - Mathf.Clamp01(fadeElapsed / fadeSeconds);
+            yield return null;
+        }
+
+        launcherHintRoot.SetActive(false);
+        launcherHintRoutine = null;
+    }
+
+    private void SetLauncherHintDotsVisible(bool visible)
+    {
+        for (int i = 0; i < launcherHintDotRects.Length; i++)
+        {
+            RectTransform dotRect = launcherHintDotRects[i];
+            if (dotRect == null)
+            {
+                continue;
+            }
+
+            dotRect.anchoredPosition = Vector2.zero;
+            dotRect.gameObject.SetActive(visible);
+        }
     }
 
     private void BuildMicrophoneIcon(Transform parent)
@@ -446,6 +629,16 @@ public class AITutorPanelUI : MonoBehaviour
         {
             return;
         }
+        if (!TryConsumeGuestRequest())
+        {
+            AddBubble(
+                LocalizationManager.IsChinese ? "导师" : "Tutor",
+                LocalizationManager.IsChinese
+                    ? "游客提问较频繁，请稍后再试。登录账号不会受到游客额度限制。"
+                    : "The guest request limit has been reached. Please try later or log in.",
+                false);
+            return;
+        }
 
         CancelActiveRequests();
         inputField.text = string.Empty;
@@ -460,6 +653,27 @@ public class AITutorPanelUI : MonoBehaviour
 
         int requestVersion = ++tutorRequestVersion;
         activeTutorRequest = StartCoroutine(RunTutorRequest(requestVersion, equipment, question, available, mode));
+    }
+
+    private static bool TryConsumeGuestRequest()
+    {
+        if (AppSessionManager.EnsureInstance().IsAuthenticated)
+        {
+            return true;
+        }
+
+        float now = Time.realtimeSinceStartup;
+        while (GuestRequestTimes.Count > 0 && now - GuestRequestTimes.Peek() >= GuestRequestWindowSeconds)
+        {
+            GuestRequestTimes.Dequeue();
+        }
+        if (GuestRequestTimes.Count >= GuestRequestLimit)
+        {
+            return false;
+        }
+
+        GuestRequestTimes.Enqueue(now);
+        return true;
     }
 
     private IEnumerator RunTutorRequest(
@@ -578,8 +792,6 @@ public class AITutorPanelUI : MonoBehaviour
         HandleVoicePressDragged(delta);
         voicePressActive = false;
         if (voiceGestureHint != null) voiceGestureHint.SetActive(false);
-        Debug.Log($"AI tutor voice released: action={voiceReleaseAction}, delta={delta}");
-
         if (!isRecording)
         {
             ResetVoiceHoldPresentation();
@@ -689,7 +901,6 @@ public class AITutorPanelUI : MonoBehaviour
         isRecording = true;
         recordingStartedAt = Time.unscaledTime;
         SetVoiceRecordingVisual(true);
-        Debug.Log("AI tutor recording with microphone: " + recordingDevice);
     }
 
     private void StopVoiceRecording(bool autoSend)
@@ -718,12 +929,6 @@ public class AITutorPanelUI : MonoBehaviour
         }
 
         byte[] wavBytes = EncodeWav(recordingClip, position, out float rmsLevel, out float peakLevel);
-        Debug.Log($"AI tutor voice captured: seconds={recordedSeconds:0.00}, samples={position}, wavBytes={wavBytes.Length}, rms={rmsLevel:0.000000}, peak={peakLevel:0.000000}, autoSend={autoSend}");
-#if UNITY_EDITOR
-        string debugRecordingPath = Path.Combine(Application.temporaryCachePath, "AITutorLastRecording.wav");
-        File.WriteAllBytes(debugRecordingPath, wavBytes);
-        Debug.Log("AI tutor debug recording saved: " + debugRecordingPath);
-#endif
         recordingClip = null;
         recordingDevice = null;
         if (rmsLevel < 0.0008f || peakLevel < 0.005f)
@@ -750,7 +955,6 @@ public class AITutorPanelUI : MonoBehaviour
 
         string transcript = string.Empty;
         string error = string.Empty;
-        Debug.Log($"AI tutor transcription request started: wavBytes={wavBytes.Length}");
         yield return speechClient.TranscribeAudio(
             wavBytes,
             value => transcript = value,
@@ -760,9 +964,6 @@ public class AITutorPanelUI : MonoBehaviour
         SetVoiceTranscribingPresentation(false);
         SetWaiting(false);
         activeSpeechRequest = null;
-        Debug.Log(string.IsNullOrWhiteSpace(error)
-            ? $"AI tutor transcription completed: {transcript}"
-            : $"AI tutor transcription failed: {error}");
 
         if (!string.IsNullOrWhiteSpace(error))
         {
@@ -934,7 +1135,7 @@ public class AITutorPanelUI : MonoBehaviour
         bubbleLayout.childForceExpandWidth = true;
         bubbleLayout.childForceExpandHeight = false;
 
-        TMP_Text body = CreateBubbleText(bubble.transform, "Message", message, 14, new Color(0.08f, 0.12f, 0.18f, 1f), FontStyles.Normal);
+        TMP_Text body = CreateBubbleText(bubble.transform, "Message", message, 18, new Color(0.08f, 0.12f, 0.18f, 1f), FontStyles.Normal);
         body.name = mine ? "UserMessage" : "TutorMessage";
 
         float bubbleWidth = CalculateBubbleWidth(body, message);
@@ -1162,14 +1363,50 @@ public class AITutorPanelUI : MonoBehaviour
         float scaleFactor = GetComponentInParent<Canvas>() != null ? GetComponentInParent<Canvas>().scaleFactor : 1f;
         bubbleMaxWidth = Mathf.Clamp((frameWidth / Mathf.Max(0.1f, scaleFactor)) * 0.90f, 260f, landscape ? 440f : 340f);
 
-        if (launcherRoot != null)
+        if (launcherHintRoot != null)
         {
-            RectTransform launcherRect = launcherRoot.GetComponent<RectTransform>();
-            launcherRect.anchorMin = landscape ? new Vector2(0.86f, 0.80f) : new Vector2(0.78f, 0.82f);
-            launcherRect.anchorMax = landscape ? new Vector2(0.97f, 0.99f) : new Vector2(0.97f, 0.995f);
-            launcherRect.offsetMin = Vector2.zero;
-            launcherRect.offsetMax = Vector2.zero;
+            RectTransform hintRect = launcherHintRoot.GetComponent<RectTransform>();
+            hintRect.anchorMin = landscape ? new Vector2(0.57f, 0.87f) : new Vector2(0.31f, 0.90f);
+            hintRect.anchorMax = landscape ? new Vector2(0.84f, 0.97f) : new Vector2(0.72f, 0.96f);
+            hintRect.offsetMin = Vector2.zero;
+            hintRect.offsetMax = Vector2.zero;
         }
+
+        UpdateLauncherPlacement(true);
+    }
+
+    private void UpdateLauncherPlacement(bool force = false)
+    {
+        if (launcherRoot == null)
+        {
+            return;
+        }
+
+        bool shouldRaise = recognitionManager != null
+            && recognitionManager.detailPanelUI != null
+            && recognitionManager.detailPanelUI.IsVisible();
+        if (!force && launcherPlacementInitialized && shouldRaise == launcherRaisedForDetail)
+        {
+            return;
+        }
+
+        launcherRaisedForDetail = shouldRaise;
+        launcherPlacementInitialized = true;
+        bool landscape = Screen.width >= Screen.height;
+        RectTransform launcherRect = launcherRoot.GetComponent<RectTransform>();
+        if (landscape)
+        {
+            launcherRect.anchorMin = shouldRaise ? new Vector2(0.84f, 0.80f) : new Vector2(0.84f, 0.73f);
+            launcherRect.anchorMax = shouldRaise ? new Vector2(0.99f, 1.05f) : new Vector2(0.99f, 0.99f);
+        }
+        else
+        {
+            launcherRect.anchorMin = shouldRaise ? new Vector2(0.73f, 0.82f) : new Vector2(0.73f, 0.74f);
+            launcherRect.anchorMax = shouldRaise ? new Vector2(0.99f, 1.07f) : new Vector2(0.99f, 0.99f);
+        }
+
+        launcherRect.offsetMin = Vector2.zero;
+        launcherRect.offsetMax = Vector2.zero;
     }
 
     private static byte[] EncodeWav(AudioClip clip, int sampleCount, out float rmsLevel, out float peakLevel)
@@ -1326,6 +1563,155 @@ public class AITutorPanelUI : MonoBehaviour
         Send,
         Cancel,
         ConvertToText
+    }
+}
+
+public sealed class SmoothSpeechBubbleGraphic : MaskableGraphic
+{
+    public Color fillColor = new Color(0.96f, 0.98f, 1f, 0.96f);
+    public Color borderColor = new Color(0.10f, 0.18f, 0.29f, 0.54f);
+    public float cornerRadius = 24f;
+    public float borderWidth = 1.25f;
+    public float tailWidth = 23f;
+    public float tailHeight = 16f;
+    public float edgeFeather = 1.1f;
+
+    private const int CornerSegments = 18;
+
+    protected override void OnPopulateMesh(VertexHelper vertexHelper)
+    {
+        vertexHelper.Clear();
+        Rect outerRect = rectTransform.rect;
+        float outerRadius = Mathf.Min(cornerRadius, Mathf.Min(outerRect.width, outerRect.height) * 0.5f);
+
+        AddTail(vertexHelper, outerRect, outerRadius, tailWidth, tailHeight, borderColor, edgeFeather);
+        AddRoundedRect(vertexHelper, outerRect, outerRadius, borderColor, edgeFeather);
+
+        float inset = Mathf.Clamp(borderWidth, 0f, Mathf.Min(outerRect.width, outerRect.height) * 0.2f);
+        Rect innerRect = new Rect(
+            outerRect.xMin + inset,
+            outerRect.yMin + inset,
+            Mathf.Max(0f, outerRect.width - inset * 2f),
+            Mathf.Max(0f, outerRect.height - inset * 2f));
+        float innerRadius = Mathf.Max(0f, outerRadius - inset);
+        AddRoundedRect(vertexHelper, innerRect, innerRadius, fillColor, 0f);
+        AddTail(
+            vertexHelper,
+            innerRect,
+            innerRadius,
+            Mathf.Max(4f, tailWidth - inset * 2f),
+            Mathf.Max(4f, tailHeight - inset * 1.5f),
+            fillColor,
+            0f,
+            inset * 1.2f);
+    }
+
+    private static void AddRoundedRect(VertexHelper helper, Rect rect, float radius, Color tint, float feather)
+    {
+        List<Vector2> perimeter = BuildRoundedPerimeter(rect, radius);
+        int centerIndex = helper.currentVertCount;
+        AddVertex(helper, rect.center, tint);
+        int innerStart = helper.currentVertCount;
+        for (int i = 0; i < perimeter.Count; i++)
+        {
+            AddVertex(helper, perimeter[i], tint);
+        }
+
+        for (int i = 0; i < perimeter.Count; i++)
+        {
+            int next = (i + 1) % perimeter.Count;
+            helper.AddTriangle(centerIndex, innerStart + i, innerStart + next);
+        }
+
+        if (feather <= 0f)
+        {
+            return;
+        }
+
+        Rect expanded = new Rect(rect.xMin - feather, rect.yMin - feather, rect.width + feather * 2f, rect.height + feather * 2f);
+        List<Vector2> outerPerimeter = BuildRoundedPerimeter(expanded, radius + feather);
+        Color transparent = tint;
+        transparent.a = 0f;
+        int outerStart = helper.currentVertCount;
+        for (int i = 0; i < outerPerimeter.Count; i++)
+        {
+            AddVertex(helper, outerPerimeter[i], transparent);
+        }
+
+        for (int i = 0; i < perimeter.Count; i++)
+        {
+            int next = (i + 1) % perimeter.Count;
+            helper.AddTriangle(innerStart + i, outerStart + i, innerStart + next);
+            helper.AddTriangle(innerStart + next, outerStart + i, outerStart + next);
+        }
+    }
+
+    private static List<Vector2> BuildRoundedPerimeter(Rect rect, float radius)
+    {
+        List<Vector2> points = new List<Vector2>(CornerSegments * 4 + 4);
+        AddArc(points, new Vector2(rect.xMax - radius, rect.yMin + radius), radius, -90f, 0f);
+        AddArc(points, new Vector2(rect.xMax - radius, rect.yMax - radius), radius, 0f, 90f);
+        AddArc(points, new Vector2(rect.xMin + radius, rect.yMax - radius), radius, 90f, 180f);
+        AddArc(points, new Vector2(rect.xMin + radius, rect.yMin + radius), radius, 180f, 270f);
+        return points;
+    }
+
+    private static void AddArc(List<Vector2> points, Vector2 center, float radius, float startDegrees, float endDegrees)
+    {
+        for (int i = 0; i <= CornerSegments; i++)
+        {
+            float angle = Mathf.Lerp(startDegrees, endDegrees, i / (float)CornerSegments) * Mathf.Deg2Rad;
+            points.Add(center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius);
+        }
+    }
+
+    private static void AddTail(VertexHelper helper, Rect rect, float radius, float width, float height, Color tint, float feather, float connectionOverlap = 0f)
+    {
+        float baseRightX = rect.xMax - Mathf.Max(radius * 0.35f, width * 0.25f);
+        float baseY = rect.yMin + 0.5f + connectionOverlap;
+        Vector2 baseRight = new Vector2(baseRightX, baseY);
+        Vector2 baseLeft = new Vector2(baseRightX - width, baseY);
+        Vector2 tip = new Vector2(rect.xMax + width * 0.14f, rect.yMin - height);
+        AddTriangleWithFringe(helper, baseLeft, baseRight, tip, tint, feather);
+    }
+
+    private static void AddTriangleWithFringe(VertexHelper helper, Vector2 a, Vector2 b, Vector2 c, Color tint, float feather)
+    {
+        int innerStart = helper.currentVertCount;
+        AddVertex(helper, a, tint);
+        AddVertex(helper, b, tint);
+        AddVertex(helper, c, tint);
+        helper.AddTriangle(innerStart, innerStart + 1, innerStart + 2);
+
+        if (feather <= 0f)
+        {
+            return;
+        }
+
+        Vector2 center = (a + b + c) / 3f;
+        Vector2 outerA = a + (a - center).normalized * feather;
+        Vector2 outerB = b + (b - center).normalized * feather;
+        Vector2 outerC = c + (c - center).normalized * feather;
+        Color transparent = tint;
+        transparent.a = 0f;
+        int outerStart = helper.currentVertCount;
+        AddVertex(helper, outerA, transparent);
+        AddVertex(helper, outerB, transparent);
+        AddVertex(helper, outerC, transparent);
+        helper.AddTriangle(innerStart, outerStart, innerStart + 1);
+        helper.AddTriangle(innerStart + 1, outerStart, outerStart + 1);
+        helper.AddTriangle(innerStart + 1, outerStart + 1, innerStart + 2);
+        helper.AddTriangle(innerStart + 2, outerStart + 1, outerStart + 2);
+        helper.AddTriangle(innerStart + 2, outerStart + 2, innerStart);
+        helper.AddTriangle(innerStart, outerStart + 2, outerStart);
+    }
+
+    private static void AddVertex(VertexHelper helper, Vector2 position, Color tint)
+    {
+        UIVertex vertex = UIVertex.simpleVert;
+        vertex.position = position;
+        vertex.color = tint;
+        helper.AddVert(vertex);
     }
 }
 

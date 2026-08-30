@@ -13,6 +13,7 @@ public class AdmissionProgressManager : MonoBehaviour
     public const string SafetyExitTwo = "safety_exit_2";
 
     private const string PlayerPrefsKey = "LabSafety.AdmissionProgress";
+    private const string IssuedCertificatePlayerPrefsKey = "LabSafety.IssuedAdmissionCertificate";
 
     public static event Action AdmissionProgressChanged;
 
@@ -22,6 +23,7 @@ public class AdmissionProgressManager : MonoBehaviour
     public bool exitRouteCompleted;
     public string exitRouteTargetId;
     public string exitRouteCompletedAt;
+    public AdmissionProgressSnapshot issuedCertificateSnapshot;
 
     private static AdmissionProgressManager instance;
 
@@ -73,9 +75,23 @@ public class AdmissionProgressManager : MonoBehaviour
     public bool FacilityCheckpointsComplete => RequiredFacilityCheckpoints.All(IsCheckpointCompleted);
     public bool ExitCheckpointsComplete => RequiredExitCheckpoints.All(IsCheckpointCompleted);
     public bool CertificateEligible => GeneralExamPassed && FacilityCheckpointsComplete && ExitCheckpointsComplete;
+    public bool CertificateAvailable => AppSessionManager.ActiveCertificateAvailable;
+
+    public AdmissionProgressSnapshot GetIssuedCertificateSnapshot()
+    {
+        return null;
+    }
 
     public void RecordGeneralExamScore(int score)
     {
+        if (!AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.RequireLogin(LocalizationManager.IsChinese
+                ? "登录后才能参加正式准入考试。"
+                : "Log in to take the formal admission exam.");
+            return;
+        }
+
         score = Mathf.Clamp(score, 0, 100);
         if (score <= highestGeneralExamScore && !(score >= DefaultPassingScore && string.IsNullOrWhiteSpace(generalExamPassedAt)))
         {
@@ -93,6 +109,11 @@ public class AdmissionProgressManager : MonoBehaviour
 
     public bool ReportAdmissionCheckpointDetected(string pointId)
     {
+        if (!AppSessionManager.CanRecordProgress())
+        {
+            return false;
+        }
+
         string normalized = NormalizePointId(pointId);
         if (string.IsNullOrWhiteSpace(normalized))
         {
@@ -171,6 +192,39 @@ public class AdmissionProgressManager : MonoBehaviour
         AdmissionProgressChanged?.Invoke();
     }
 
+    [ContextMenu("Clear Issued Admission Certificate")]
+    public void ClearIssuedCertificate()
+    {
+        issuedCertificateSnapshot = null;
+        PlayerPrefs.DeleteKey(IssuedCertificatePlayerPrefsKey);
+        PlayerPrefs.Save();
+        AdmissionProgressChanged?.Invoke();
+    }
+
+    public void ReplaceProgress(AdmissionProgressSnapshot snapshot, bool persist = true)
+    {
+        snapshot = snapshot ?? new AdmissionProgressSnapshot();
+        NormalizeSnapshot(snapshot);
+        highestGeneralExamScore = snapshot.highestGeneralExamScore;
+        generalExamPassedAt = snapshot.generalExamPassedAt ?? string.Empty;
+        checkedPointIds = new List<string>(snapshot.checkedPointIds ?? new List<string>());
+        exitRouteCompleted = snapshot.exitRouteCompleted;
+        exitRouteTargetId = snapshot.exitRouteTargetId ?? string.Empty;
+        exitRouteCompletedAt = snapshot.exitRouteCompletedAt ?? string.Empty;
+        issuedCertificateSnapshot = null;
+        RefreshExitCheckpointCompatibilityFields();
+        AdmissionProgressChanged?.Invoke();
+        if (persist && AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.EnsureInstance().NotifyProgressChanged();
+        }
+    }
+
+    public void NotifyStateChanged()
+    {
+        AdmissionProgressChanged?.Invoke();
+    }
+
     private void SaveAndNotify()
     {
         Save();
@@ -179,15 +233,13 @@ public class AdmissionProgressManager : MonoBehaviour
 
     private void Save()
     {
-        AdmissionProgressSnapshot snapshot = new AdmissionProgressSnapshot
+        if (AppSessionManager.CanRecordProgress())
         {
-            highestGeneralExamScore = highestGeneralExamScore,
-            generalExamPassedAt = generalExamPassedAt,
-            checkedPointIds = checkedPointIds,
-            exitRouteCompleted = exitRouteCompleted,
-            exitRouteTargetId = exitRouteTargetId,
-            exitRouteCompletedAt = exitRouteCompletedAt
-        };
+            AppSessionManager.EnsureInstance().NotifyProgressChanged();
+            return;
+        }
+
+        AdmissionProgressSnapshot snapshot = CreateCurrentSnapshot(string.Empty);
         PlayerPrefs.SetString(PlayerPrefsKey, JsonUtility.ToJson(snapshot));
         PlayerPrefs.Save();
     }
@@ -195,28 +247,75 @@ public class AdmissionProgressManager : MonoBehaviour
     private void Load()
     {
         string json = PlayerPrefs.GetString(PlayerPrefsKey, string.Empty);
-        if (string.IsNullOrWhiteSpace(json))
+        if (!string.IsNullOrWhiteSpace(json))
         {
-            return;
+            AdmissionProgressSnapshot snapshot = JsonUtility.FromJson<AdmissionProgressSnapshot>(json);
+            if (snapshot != null)
+            {
+                NormalizeSnapshot(snapshot);
+                highestGeneralExamScore = snapshot.highestGeneralExamScore;
+                generalExamPassedAt = snapshot.generalExamPassedAt;
+                checkedPointIds = snapshot.checkedPointIds;
+                exitRouteCompleted = snapshot.exitRouteCompleted;
+                exitRouteTargetId = snapshot.exitRouteTargetId;
+                exitRouteCompletedAt = snapshot.exitRouteCompletedAt;
+                RefreshExitCheckpointCompatibilityFields();
+            }
         }
 
-        AdmissionProgressSnapshot snapshot = JsonUtility.FromJson<AdmissionProgressSnapshot>(json);
+        string certificateJson = PlayerPrefs.GetString(IssuedCertificatePlayerPrefsKey, string.Empty);
+        if (!string.IsNullOrWhiteSpace(certificateJson))
+        {
+            issuedCertificateSnapshot = JsonUtility.FromJson<AdmissionProgressSnapshot>(certificateJson);
+            NormalizeSnapshot(issuedCertificateSnapshot);
+        }
+
+        issuedCertificateSnapshot = null;
+    }
+
+    private AdmissionProgressSnapshot CreateCurrentSnapshot(string certificateIssuedAt)
+    {
+        return new AdmissionProgressSnapshot
+        {
+            highestGeneralExamScore = highestGeneralExamScore,
+            generalExamPassedAt = generalExamPassedAt,
+            checkedPointIds = new List<string>(checkedPointIds),
+            exitRouteCompleted = exitRouteCompleted,
+            exitRouteTargetId = exitRouteTargetId,
+            exitRouteCompletedAt = exitRouteCompletedAt,
+            certificateIssuedAt = certificateIssuedAt
+        };
+    }
+
+    private void IssueCertificateSnapshotIfEligible(bool replaceExisting = true)
+    {
+        // Certificates are issued only by the backend after synchronized progress is validated.
+        issuedCertificateSnapshot = null;
+    }
+
+    private static void NormalizeSnapshot(AdmissionProgressSnapshot snapshot)
+    {
         if (snapshot == null)
         {
             return;
         }
 
-        highestGeneralExamScore = snapshot.highestGeneralExamScore;
-        generalExamPassedAt = snapshot.generalExamPassedAt;
-        checkedPointIds = (snapshot.checkedPointIds ?? new List<string>())
+        snapshot.checkedPointIds = (snapshot.checkedPointIds ?? new List<string>())
             .Select(NormalizePointId)
             .Where(id => RequiredFacilityCheckpoints.Contains(id) || RequiredExitCheckpoints.Contains(id))
             .Distinct()
             .ToList();
-        exitRouteCompleted = snapshot.exitRouteCompleted;
-        exitRouteTargetId = snapshot.exitRouteTargetId;
-        exitRouteCompletedAt = snapshot.exitRouteCompletedAt;
-        RefreshExitCheckpointCompatibilityFields();
+    }
+
+    private static bool IsCertificateSnapshotEligible(AdmissionProgressSnapshot snapshot)
+    {
+        if (snapshot == null || snapshot.highestGeneralExamScore < DefaultPassingScore || snapshot.checkedPointIds == null)
+        {
+            return false;
+        }
+
+        return RequiredFacilityCheckpoints.All(snapshot.checkedPointIds.Contains)
+            && RequiredExitCheckpoints.All(snapshot.checkedPointIds.Contains);
     }
 
     public static string NormalizePointId(string raw)
@@ -270,4 +369,5 @@ public class AdmissionProgressSnapshot
     public bool exitRouteCompleted;
     public string exitRouteTargetId;
     public string exitRouteCompletedAt;
+    public string certificateIssuedAt;
 }

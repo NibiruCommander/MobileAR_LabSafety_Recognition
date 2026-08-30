@@ -177,7 +177,8 @@ public static class LabMapJsonLoader
             return result;
         }
 
-        foreach (LabMapJsonBeaconFingerprint item in source.Where(item => item != null && item.signals != null))
+        foreach (LabMapJsonBeaconFingerprint item in source.Where(
+            item => IsTrainingFingerprint(item) && item.signals != null))
         {
             List<BeaconFingerprintSignal> signals = new List<BeaconFingerprintSignal>();
             foreach (LabMapJsonFingerprintSignal signal in item.signals.Where(signal => signal != null && signal.meanRssi < 0f))
@@ -210,6 +211,21 @@ public static class LabMapJsonLoader
         }
 
         return result;
+    }
+
+    private static bool IsTrainingFingerprint(LabMapJsonBeaconFingerprint item)
+    {
+        if (item == null ||
+            (!string.IsNullOrWhiteSpace(item.id) &&
+             item.id.StartsWith("validation_", StringComparison.OrdinalIgnoreCase)) ||
+            !string.IsNullOrWhiteSpace(item.sourceValidationSessionId) ||
+            item.mustNotBeUsedForTraining)
+        {
+            return false;
+        }
+
+        return string.IsNullOrWhiteSpace(item.datasetRole) ||
+            string.Equals(item.datasetRole, "training", StringComparison.OrdinalIgnoreCase);
     }
 
     private static List<LabNode> BuildNavigationNodes(LabMapJsonRoot root, Vector2 mapSize)
@@ -514,6 +530,9 @@ public static class LabMapJsonLoader
         public float y;
         public float mapX;
         public float mapY;
+        public string datasetRole;
+        public string sourceValidationSessionId;
+        public bool mustNotBeUsedForTraining;
         public List<LabMapJsonFingerprintSignal> signals;
     }
 

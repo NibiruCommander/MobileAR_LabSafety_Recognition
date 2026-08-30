@@ -9,6 +9,7 @@ from pathlib import Path
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import RedirectResponse
+from opencc import OpenCC
 from pydantic import BaseModel
 
 from app.admission import bootstrap_admin_from_environment, initialize_database, router as admission_router
@@ -29,6 +30,7 @@ ENABLE_TRANSCRIPTION = os.getenv("LAB_SAFETY_ENABLE_TRANSCRIPTION", "true").lowe
 _model = None
 _model_lock = threading.Lock()
 _inference_lock = threading.Lock()
+_simplified_chinese = OpenCC("t2s")
 
 
 @asynccontextmanager
@@ -156,17 +158,19 @@ def _transcribe_file(path: str, language: str | None) -> tuple[str, str, float]:
         segments, info = model.transcribe(
             path,
             language=normalized_language,
-            beam_size=1,
+            beam_size=5,
             best_of=1,
             temperature=0.0,
             vad_filter=True,
             vad_parameters={"min_silence_duration_ms": 300},
             condition_on_previous_text=False,
             without_timestamps=True,
-            max_new_tokens=64,
+            max_new_tokens=96,
             hallucination_silence_threshold=1.0,
-            initial_prompt=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
-            hotwords=WHISPER_HOTWORDS if normalized_language in {None, "zh"} else None,
+            initial_prompt="以下是普通话简体中文对话。" if normalized_language == "zh" else None,
+            hotwords=WHISPER_HOTWORDS if normalized_language == "zh" else None,
         )
         text = "".join(segment.text for segment in segments).strip()
+        if normalized_language == "zh" or info.language == "zh":
+            text = _simplified_chinese.convert(text)
     return text, info.language or "", float(info.language_probability or 0.0)

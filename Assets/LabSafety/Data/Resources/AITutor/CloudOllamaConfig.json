@@ -1,7 +1,7 @@
 {
-  "enabled": true,
+  "enabled": false,
   "enabledInEditor": false,
-  "editorApiUrl": "https://lab-safety-platform-pilot-nibiru.onrender.com/api/v1/ai/chat",
-  "deviceApiUrl": "https://lab-safety-platform-pilot-nibiru.onrender.com/api/v1/ai/chat",
+  "editorApiUrl": "https://labsafety.example.edu/api/v1/ai/chat",
+  "deviceApiUrl": "https://labsafety.example.edu/api/v1/ai/chat",
   "requestTimeoutSeconds": 100
 }

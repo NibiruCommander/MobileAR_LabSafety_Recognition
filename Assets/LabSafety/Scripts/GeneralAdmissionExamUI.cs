@@ -39,12 +39,16 @@ public class GeneralAdmissionExamUI : MonoBehaviour
     private bool examFinished;
 
     private static readonly Color GlassPage = new Color(0.97f, 0.985f, 1f, 0.96f);
-    private static readonly Color GlassPanel = new Color(1f, 1f, 1f, 0.56f);
     private static readonly Color Ink = new Color(0.07f, 0.10f, 0.16f, 1f);
     private static readonly Color Muted = new Color(0.38f, 0.43f, 0.52f, 1f);
     private static readonly Color Accent = new Color(0.10f, 0.42f, 0.86f, 1f);
     private static readonly Color AccentSoft = new Color(0.88f, 0.94f, 1f, 0.92f);
-    private static readonly Color SelectedOption = new Color(0.78f, 0.88f, 1f, 0.96f);
+    private static readonly Color OptionIdle = new Color(0.90f, 0.94f, 0.99f, 1f);
+    private static readonly Color OptionBorder = new Color(0.28f, 0.50f, 0.78f, 0.38f);
+    private static readonly Color OptionCorrect = new Color(0.80f, 0.93f, 0.89f, 1f);
+    private static readonly Color OptionCorrectInk = new Color(0.03f, 0.34f, 0.27f, 1f);
+    private static readonly Color OptionWrong = new Color(0.98f, 0.86f, 0.87f, 1f);
+    private static readonly Color OptionWrongInk = new Color(0.58f, 0.10f, 0.15f, 1f);
     private static readonly Color ExitDanger = new Color(0.86f, 0.24f, 0.30f, 1f);
 
     public static GeneralAdmissionExamUI CreateDefault(Transform parent)
@@ -59,6 +63,14 @@ public class GeneralAdmissionExamUI : MonoBehaviour
 
     public void Show()
     {
+        if (!AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.RequireLogin(LocalizationManager.IsChinese
+                ? "登录后才能参加正式准入考试。"
+                : "Log in to take the formal admission exam.");
+            return;
+        }
+
         examBank = GeneralAdmissionExamBank.LoadDefault();
         admissionProgressManager = AdmissionProgressManager.EnsureInstance();
         currentQuestionIndex = 0;
@@ -76,6 +88,7 @@ public class GeneralAdmissionExamUI : MonoBehaviour
 
         panelRoot.SetActive(true);
         panelRoot.transform.SetAsLastSibling();
+        SetButtonText(closeButton, LocalizationManager.IsChinese ? "关闭" : "Close");
         ShowIntro();
     }
 
@@ -113,44 +126,63 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         pageOutline.effectColor = new Color(1f, 1f, 1f, 0.58f);
         pageOutline.effectDistance = new Vector2(2f, -2f);
 
-        titleText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamTitle", 40, new Vector2(0.12f, 0.86f), new Vector2(0.76f, 0.95f), TextAlignmentOptions.Left, Ink);
-        titleText.fontStyle = FontStyles.Bold;
-        closeButton = LabSafetyUIFactory.Button(pageRoot.transform, "CloseExamButton", LocalizationManager.IsChinese ? "关闭" : "Close", 23, new Vector2(0.80f, 0.88f), new Vector2(0.92f, 0.95f), AccentSoft, Accent);
+        titleText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamTitle", LabSafetyTextRole.PageTitle, new Vector2(0.08f, 0.86f), new Vector2(0.72f, 0.95f), TextAlignmentOptions.Left, Ink, true);
+        titleText.enableWordWrapping = false;
+        titleText.overflowMode = TextOverflowModes.Ellipsis;
+        titleText.fontSizeMin = 34f;
+        titleText.fontSizeMax = 48f;
+
+        closeButton = LabSafetyUIFactory.Button(pageRoot.transform, "CloseExamButton", LocalizationManager.IsChinese ? "关闭" : "Close", LabSafetyTextRole.Button, new Vector2(0.73f, 0.875f), new Vector2(0.93f, 0.945f), AccentSoft, Accent);
+        TMP_Text closeLabel = closeButton.GetComponentInChildren<TMP_Text>();
+        if (closeLabel != null)
+        {
+            closeLabel.enableWordWrapping = false;
+            closeLabel.overflowMode = TextOverflowModes.Ellipsis;
+            closeLabel.fontSizeMin = 26f;
+            closeLabel.fontSizeMax = 34f;
+        }
         closeButton.onClick.AddListener(Hide);
 
-        progressText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamProgress", 28, new Vector2(0.12f, 0.79f), new Vector2(0.88f, 0.84f), TextAlignmentOptions.Center, Muted);
-        questionText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamQuestion", 32, new Vector2(0.14f, 0.62f), new Vector2(0.86f, 0.77f), TextAlignmentOptions.TopLeft, Ink);
+        progressText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamProgress", 28, new Vector2(0.12f, 0.785f), new Vector2(0.88f, 0.835f), TextAlignmentOptions.Center, Muted);
+        questionText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamQuestion", 36, new Vector2(0.12f, 0.63f), new Vector2(0.88f, 0.745f), TextAlignmentOptions.TopLeft, Ink);
         questionText.fontStyle = FontStyles.Bold;
         questionText.enableWordWrapping = true;
         questionText.enableAutoSizing = true;
-        questionText.fontSizeMin = 28f;
-        questionText.fontSizeMax = 32f;
+        questionText.fontSizeMin = 30f;
+        questionText.fontSizeMax = 36f;
 
         for (int i = 0; i < 4; i++)
         {
             int captured = i;
-            Button option = LabSafetyUIFactory.Button(pageRoot.transform, "ExamOption" + i, string.Empty, 27, new Vector2(0.15f, 0.525f - i * 0.085f), new Vector2(0.85f, 0.595f - i * 0.085f), GlassPanel, Ink);
+            Button option = LabSafetyUIFactory.Button(pageRoot.transform, "ExamOption" + i, string.Empty, LabSafetyTextRole.Button, new Vector2(0.12f, 0.50f - i * 0.09f), new Vector2(0.88f, 0.58f - i * 0.09f), OptionIdle, Ink, true);
+            Outline optionOutline = option.gameObject.AddComponent<Outline>();
+            optionOutline.effectColor = OptionBorder;
+            optionOutline.effectDistance = new Vector2(1.25f, -1.25f);
             TMP_Text optionLabel = option.GetComponentInChildren<TMP_Text>();
             if (optionLabel != null)
             {
+                optionLabel.alignment = TextAlignmentOptions.Left;
                 optionLabel.enableWordWrapping = true;
                 optionLabel.enableAutoSizing = true;
-                optionLabel.fontSizeMin = 22f;
-                optionLabel.fontSizeMax = 27f;
+                optionLabel.fontSizeMin = 28f;
+                optionLabel.fontSizeMax = 34f;
+                optionLabel.overflowMode = TextOverflowModes.Ellipsis;
+                optionLabel.rectTransform.offsetMin = new Vector2(18f, 10f);
+                optionLabel.rectTransform.offsetMax = new Vector2(-18f, -10f);
             }
             option.onClick.AddListener(() => SelectOption(captured));
             optionButtons.Add(option);
         }
 
-        resultText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamResult", 28, new Vector2(0.14f, 0.15f), new Vector2(0.86f, 0.255f), TextAlignmentOptions.TopLeft, Ink);
+        resultText = LabSafetyUIFactory.Text(pageRoot.transform, "ExamResult", 32, new Vector2(0.14f, 0.15f), new Vector2(0.86f, 0.255f), TextAlignmentOptions.TopLeft, Ink);
         resultText.enableWordWrapping = true;
         resultText.enableAutoSizing = true;
-        resultText.fontSizeMin = 24f;
-        resultText.fontSizeMax = 28f;
+        resultText.fontSizeMin = 26f;
+        resultText.fontSizeMax = 32f;
 
-        submitButton = LabSafetyUIFactory.Button(pageRoot.transform, "SubmitExamAnswer", LocalizationManager.IsChinese ? "提交" : "Submit", 27, new Vector2(0.24f, 0.055f), new Vector2(0.47f, 0.13f), Accent, Color.white);
+        submitButton = LabSafetyUIFactory.Button(pageRoot.transform, "SubmitExamAnswer", LocalizationManager.IsChinese ? "提交" : "Submit", LabSafetyTextRole.Button, new Vector2(0.24f, 0.055f), new Vector2(0.47f, 0.13f), Accent, Color.white);
         submitButton.onClick.AddListener(SubmitCurrent);
-        nextButton = LabSafetyUIFactory.Button(pageRoot.transform, "NextExamQuestion", LocalizationManager.IsChinese ? "下一题" : "Next", 27, new Vector2(0.53f, 0.055f), new Vector2(0.76f, 0.13f), AccentSoft, Accent);
+        nextButton = LabSafetyUIFactory.Button(pageRoot.transform, "NextExamQuestion", LocalizationManager.IsChinese ? "下一题" : "Next", LabSafetyTextRole.Button, new Vector2(0.53f, 0.055f), new Vector2(0.76f, 0.13f), AccentSoft, Accent);
         nextButton.onClick.AddListener(HandlePrimaryNext);
 
         BuildExitConfirm();
@@ -167,17 +199,17 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         TMP_Text title = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmTitle", 36, new Vector2(0.08f, 0.68f), new Vector2(0.92f, 0.88f), TextAlignmentOptions.Center, Ink);
         title.fontStyle = FontStyles.Bold;
         title.text = LocalizationManager.IsChinese ? "确认退出考试？" : "Exit this exam?";
-        TMP_Text body = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmBody", 27, new Vector2(0.10f, 0.40f), new Vector2(0.90f, 0.64f), TextAlignmentOptions.Center, Muted);
+        TMP_Text body = LabSafetyUIFactory.Text(confirmRoot.transform, "ConfirmBody", 32, new Vector2(0.10f, 0.40f), new Vector2(0.90f, 0.64f), TextAlignmentOptions.Center, Muted);
         body.text = LocalizationManager.IsChinese
             ? "本次未完成答题不会保留，历史最高分不会丢失。"
             : "This unfinished attempt will not be saved. Your previous best score stays.";
-        Button cancel = LabSafetyUIFactory.Button(confirmRoot.transform, "CancelExitExam", LocalizationManager.IsChinese ? "继续答题" : "Continue", 26, new Vector2(0.12f, 0.14f), new Vector2(0.44f, 0.30f), AccentSoft, Accent);
+        Button cancel = LabSafetyUIFactory.Button(confirmRoot.transform, "CancelExitExam", LocalizationManager.IsChinese ? "继续答题" : "Continue", LabSafetyTextRole.Button, new Vector2(0.12f, 0.14f), new Vector2(0.44f, 0.30f), AccentSoft, Accent);
         cancel.onClick.AddListener(() =>
         {
             confirmRoot.SetActive(false);
             currentScreen = ExamScreen.Question;
         });
-        Button exit = LabSafetyUIFactory.Button(confirmRoot.transform, "ConfirmExitExam", LocalizationManager.IsChinese ? "退出" : "Exit", 26, new Vector2(0.56f, 0.14f), new Vector2(0.88f, 0.30f), ExitDanger, Color.white);
+        Button exit = LabSafetyUIFactory.Button(confirmRoot.transform, "ConfirmExitExam", LocalizationManager.IsChinese ? "退出" : "Exit", LabSafetyTextRole.Button, new Vector2(0.56f, 0.14f), new Vector2(0.88f, 0.30f), ExitDanger, Color.white);
         exit.onClick.AddListener(ForceHide);
         confirmRoot.SetActive(false);
     }
@@ -246,10 +278,11 @@ public class GeneralAdmissionExamUI : MonoBehaviour
             TMP_Text label = option.GetComponentInChildren<TMP_Text>();
             if (label != null)
             {
-                label.text = hasOption ? options[i] : string.Empty;
+                label.text = hasOption ? $"{(char)('A' + i)}.  {options[i]}" : string.Empty;
             }
-            SetButtonColor(option, GlassPanel);
+            SetOptionVisual(option, OptionIdle, Ink, OptionBorder);
         }
+        LayoutOptionButtons(options);
 
         SetBottomActions(true, true);
         submitButton.interactable = false;
@@ -269,7 +302,12 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         selectedOptionIndex = optionIndex;
         for (int i = 0; i < optionButtons.Count; i++)
         {
-            SetButtonColor(optionButtons[i], i == selectedOptionIndex ? SelectedOption : GlassPanel);
+            bool selected = i == selectedOptionIndex;
+            SetOptionVisual(
+                optionButtons[i],
+                selected ? Accent : OptionIdle,
+                selected ? Color.white : Ink,
+                selected ? Accent : OptionBorder);
         }
 
         submitButton.interactable = true;
@@ -294,11 +332,15 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         {
             if (i == question.correctOptionIndex)
             {
-                SetButtonColor(optionButtons[i], LabSafetyUIFactory.Green);
+                SetOptionVisual(optionButtons[i], OptionCorrect, OptionCorrectInk, OptionCorrectInk);
             }
             else if (i == selectedOptionIndex)
             {
-                SetButtonColor(optionButtons[i], LabSafetyUIFactory.Red);
+                SetOptionVisual(optionButtons[i], OptionWrong, OptionWrongInk, OptionWrongInk);
+            }
+            else
+            {
+                SetOptionVisual(optionButtons[i], OptionIdle, Ink, OptionBorder);
             }
             optionButtons[i].interactable = false;
         }
@@ -370,17 +412,17 @@ public class GeneralAdmissionExamUI : MonoBehaviour
 
     private void ApplyIntroLayout()
     {
-        SetAnchors(questionText, new Vector2(0.15f, 0.68f), new Vector2(0.85f, 0.77f));
+        SetAnchors(questionText, new Vector2(0.14f, 0.67f), new Vector2(0.86f, 0.74f));
         questionText.alignment = TextAlignmentOptions.Center;
-        SetAnchors(resultText, new Vector2(0.17f, 0.28f), new Vector2(0.83f, 0.64f));
+        SetAnchors(resultText, new Vector2(0.15f, 0.31f), new Vector2(0.85f, 0.63f));
         resultText.alignment = TextAlignmentOptions.TopLeft;
     }
 
     private void ApplyQuestionLayout()
     {
-        SetAnchors(questionText, new Vector2(0.14f, 0.62f), new Vector2(0.86f, 0.77f));
+        SetAnchors(questionText, new Vector2(0.12f, 0.63f), new Vector2(0.88f, 0.745f));
         questionText.alignment = TextAlignmentOptions.TopLeft;
-        SetAnchors(resultText, new Vector2(0.14f, 0.15f), new Vector2(0.86f, 0.255f));
+        SetAnchors(resultText, new Vector2(0.12f, 0.145f), new Vector2(0.88f, 0.22f));
         resultText.alignment = TextAlignmentOptions.TopLeft;
     }
 
@@ -407,6 +449,39 @@ public class GeneralAdmissionExamUI : MonoBehaviour
         if (showNext)
         {
             SetAnchors(nextButton, new Vector2(0.34f, 0.055f), new Vector2(0.66f, 0.13f));
+        }
+    }
+
+    private void LayoutOptionButtons(IReadOnlyList<string> options)
+    {
+        int optionCount = options == null ? 0 : Mathf.Min(options.Count, optionButtons.Count);
+        if (optionCount == 0)
+        {
+            return;
+        }
+
+        const float top = 0.61f;
+        const float bottom = 0.235f;
+        const float gap = 0.014f;
+        float charactersPerLine = LocalizationManager.IsChinese ? 16f : 31f;
+        int maximumEstimatedLines = 1;
+
+        for (int i = 0; i < optionCount; i++)
+        {
+            string option = options[i] ?? string.Empty;
+            int estimatedLines = Mathf.Clamp(Mathf.CeilToInt((option.Length + 4) / charactersPerLine), 1, 3);
+            maximumEstimatedLines = Mathf.Max(maximumEstimatedLines, estimatedLines);
+        }
+
+        float availableHeight = top - bottom;
+        float desiredHeight = 0.078f + (maximumEstimatedLines - 1) * 0.017f;
+        float maximumSharedHeight = (availableHeight - gap * Mathf.Max(0, optionCount - 1)) / optionCount;
+        float sharedHeight = Mathf.Min(desiredHeight, maximumSharedHeight);
+        float cursor = top;
+        for (int i = 0; i < optionCount; i++)
+        {
+            SetAnchors(optionButtons[i], new Vector2(0.12f, cursor - sharedHeight), new Vector2(0.88f, cursor));
+            cursor -= sharedHeight + gap;
         }
     }
 
@@ -496,6 +571,30 @@ public class GeneralAdmissionExamUI : MonoBehaviour
             image.color = color;
         }
         LabSafetyUIFactory.ApplyButtonColors(button, color);
+        ColorBlock colors = button.colors;
+        colors.disabledColor = color;
+        button.colors = colors;
+    }
+
+    private static void SetOptionVisual(Button button, Color background, Color foreground, Color border)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        SetButtonColor(button, background);
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>();
+        if (label != null)
+        {
+            label.color = foreground;
+        }
+
+        Outline outline = button.GetComponent<Outline>();
+        if (outline != null)
+        {
+            outline.effectColor = border;
+        }
     }
 
     private static void EnsureEventSystem()

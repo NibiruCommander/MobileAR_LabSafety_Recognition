@@ -38,6 +38,8 @@ public class CertificateButtonController : MonoBehaviour
         TrainingProgressManager.ProgressChanged += Refresh;
         AdmissionProgressManager.AdmissionProgressChanged += Refresh;
         LocalizationManager.LanguageChanged += Refresh;
+        AppSessionManager.SessionChanged += Refresh;
+        AppSessionManager.SyncStateChanged += Refresh;
         Refresh();
     }
 
@@ -46,6 +48,8 @@ public class CertificateButtonController : MonoBehaviour
         TrainingProgressManager.ProgressChanged -= Refresh;
         AdmissionProgressManager.AdmissionProgressChanged -= Refresh;
         LocalizationManager.LanguageChanged -= Refresh;
+        AppSessionManager.SessionChanged -= Refresh;
+        AppSessionManager.SyncStateChanged -= Refresh;
     }
 
     public void Refresh()
@@ -55,7 +59,7 @@ public class CertificateButtonController : MonoBehaviour
             return;
         }
 
-        bool unlocked = admissionProgressManager.CertificateEligible;
+        bool unlocked = AppSessionManager.EnsureInstance().HasActiveCertificate;
         certificateButton.interactable = unlocked;
         Image image = certificateButton.targetGraphic as Image;
         if (image != null)

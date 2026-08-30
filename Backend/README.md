@@ -31,9 +31,9 @@ Backend/start_calibration.sh
 
 Unity can start this receiver without Terminal from `Lab Safety > Start BLE Calibration Receiver`.
 
-The Unity account client uses `http://127.0.0.1:8001` in the Editor and
-`http://fansihandeMacBook-Air.local:8001` on the iPhone. Both devices must be
-on the same Wi-Fi for the local demo.
+The Unity account client uses `http://127.0.0.1:8001` in the Editor. For an
+iPhone local-network build, set `deviceBaseUrl` to the development computer's
+LAN address and keep both devices on the same network.
 
 ## Account and certificate endpoints
 
@@ -59,7 +59,7 @@ Pilot accounts are self-declared and are not school-verified identities.
 
 ## Public deployment
 
-The repository-level `render.yaml` creates a lightweight Render web service and
+The repository-level `render.yaml` defines a lightweight Render web service and
 PostgreSQL database in Singapore. It excludes local Whisper/model weights, proxies
 AI requests to Ollama Cloud, and configures the public HTTPS origin automatically.
 In Render, create a new Blueprint from this
@@ -104,7 +104,9 @@ alembic upgrade head
 - `GET /api/v1/ai/status`
 - `POST /api/v1/ai/chat` with an `AiTutorRequest` JSON body
 
-The default model is `small` with an experiment-equipment hotword prompt. Use `base` only when lower memory use matters more than recognition accuracy:
+The default model is `small`. Chinese requests use a neutral Mandarin prompt and
+the returned transcript is normalized to Simplified Chinese. Use `base` only when
+lower memory use matters more than recognition accuracy:
 
 ```bash
 LAB_SAFETY_WHISPER_MODEL=base Backend/start_local.sh

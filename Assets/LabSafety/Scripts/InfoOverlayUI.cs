@@ -17,8 +17,7 @@ public class InfoOverlayUI : MonoBehaviour
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 100;
         CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1080f, 1920f);
+        LabSafetyUIFactory.ConfigureMobileCanvasScaler(scaler);
         canvasObject.AddComponent<GraphicRaycaster>();
 
         InfoOverlayUI overlay = canvasObject.AddComponent<InfoOverlayUI>();

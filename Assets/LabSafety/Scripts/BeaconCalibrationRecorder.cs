@@ -17,7 +17,7 @@ public class BeaconCalibrationRecorder : MonoBehaviour
     [Min(1f)] public float maximumStableStandardDeviationDb = 10f;
     public bool autoUpload = true;
     public string editorUploadUrl = "http://127.0.0.1:8002/api/v1/localization/calibration-sessions";
-    public string deviceUploadUrl = "http://fansihandeMacBook-Air.local:8002/api/v1/localization/calibration-sessions";
+    public string deviceUploadUrl = "http://127.0.0.1:8002/api/v1/localization/calibration-sessions";
     [Min(5)] public int uploadTimeoutSeconds = 20;
 
     public bool IsCollecting { get; private set; }

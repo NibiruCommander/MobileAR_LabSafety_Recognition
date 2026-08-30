@@ -6,3 +6,4 @@ alembic>=1.14,<2
 argon2-cffi>=23.1,<26
 psycopg[binary]>=3.2,<4
 httpx>=0.28,<1
+opencc-python-reimplemented==0.1.7

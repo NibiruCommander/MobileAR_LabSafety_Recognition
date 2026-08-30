@@ -42,15 +42,16 @@ public class LocalizationManager : MonoBehaviour
         { "common.category", E("Category", "类别") },
         { "home.currentLab", E("Current Laboratory", "当前实验室") },
         { "home.onlyLab", E("Only One Lab", "当前仅一个实验室") },
-        { "home.mockUser", E("Mock User", "模拟用户") },
+        { "home.user", E("User", "用户") },
+        { "home.guestMode", E("Guest Mode", "游客模式") },
         { "home.arTraining", E("Enter AR Training", "进入 AR 培训") },
         { "home.emergency", E("Emergency AR Navigation", "应急 AR 导航") },
         { "home.aiTutor", E("AI Safety Q&A", "AI 安全问答") },
-        { "home.tutorHint", E("Question Hint", "问题提示") },
+        { "home.tutorHint", E("Examples", "问题示例") },
         { "home.progress", E("Training Progress", "培训进度") },
         { "home.certificate", E("View Certificate", "查看证书") },
-        { "home.enterARExperience", E("Enter AR Experience", "进入 AR 体验") },
-        { "home.generalSafetyExam", E("General Safety Exam", "通识安全考试") },
+        { "home.enterARExperience", E("AR Experience", "AR 体验") },
+        { "home.generalSafetyExam", E("General Exam", "通识考试") },
         { "training.title", E("Lab Training", "实验室培训") },
         { "training.riskLevel", E("Risk Level", "风险等级") },
         { "training.scanBack", E("Back to Scan", "返回扫描") },
@@ -82,14 +83,14 @@ public class LocalizationManager : MonoBehaviour
         { "quiz.selectFirst", E("Please select an answer first.", "请先选择一个答案。") },
         { "quiz.noQuiz", E("No quiz available for this equipment yet.", "该设备暂未配置考核题目。") },
         { "navigation.title", E("Emergency Navigation", "应急导航") },
-        { "navigation.escape", E("Start Escape Route", "开始逃生导航") },
+        { "navigation.escape", E("Escape", "逃生") },
         { "navigation.tool", E("Navigate to Emergency Facility", "导航至应急设施") },
-        { "navigation.extinguisherRoute", E("Fire Extinguisher", "导航至灭火器") },
-        { "navigation.emergencyKitRoute", E("First Aid Kit", "导航至急救箱") },
-        { "navigation.stopEscape", E("Stop Escape Route", "停止逃生导航") },
-        { "navigation.stopExtinguisher", E("Stop Extinguisher Route", "停止灭火器导航") },
-        { "navigation.stopEmergencyKit", E("Stop First Aid Route", "停止急救箱导航") },
-        { "navigation.ready", E("Navigation ready. Select a route or tap the map.", "导航已就绪，请选择路线或点击地图。") },
+        { "navigation.extinguisherRoute", E("Fire\nExtinguisher", "灭火器") },
+        { "navigation.emergencyKitRoute", E("First Aid", "急救箱") },
+        { "navigation.stopEscape", E("Stop Escape", "停止逃生") },
+        { "navigation.stopExtinguisher", E("Stop\nExtinguisher", "停止灭火") },
+        { "navigation.stopEmergencyKit", E("Stop First Aid", "停止急救") },
+        { "navigation.ready", E("Select a destination", "请选择导航目标") },
         { "navigation.waitingLocalization", E("Waiting for BLE or map localization.", "等待蓝牙或地图定位。") },
         { "navigation.noRoute", E("No safe route available.", "当前无安全路线。") },
         { "navigation.routeUpdated", E("Safe route updated.", "安全路线已更新。") },
@@ -111,10 +112,10 @@ public class LocalizationManager : MonoBehaviour
         { "navigation.calibrated", E("Direction calibrated.", "朝向已校准。") },
         { "navigation.detectingGround", E("Move phone to detect floor.", "请移动手机以检测地面。") },
         { "navigation.groundReady", E("Ground route ready.", "地面路径已就绪。") },
-        { "navigation.fallback", E("Using visual guidance while continuing to search for the floor.", "正在使用视觉指引，并继续搜索地面。") },
+        { "navigation.fallback", E("Visual guidance · Detecting floor", "视觉指引中 · 正在识别地面") },
         { "navigation.nextStep", E("Next step", "下一步") },
         { "navigation.nextWaypoint", E("Next waypoint", "下一节点") },
-        { "navigation.mockLocation", E("Manual Position", "手动当前位置") },
+        { "navigation.mockLocation", E("Test Position", "测试定位") },
         { "navigation.noMockLocation", E("No manual position", "暂无手动位置") },
         { "map.title", E("Lab Map", "实验室地图") },
         { "map.expand", E("Open Map", "展开地图") },
@@ -166,7 +167,11 @@ public class LocalizationManager : MonoBehaviour
         { "certificate.title", E("Training Completion Certificate", "培训完成证书") },
         { "certificate.completion", E("Completion: 100%", "完成度：100%") },
         { "certificate.placeholder", E("QR Code Placeholder\nNot scannable", "二维码占位图\n不可扫描") },
-        { "certificate.locked", E("Complete all required training to unlock the certificate.", "完成全部必修培训后可查看证书。") }
+        { "certificate.qrGenerating", E("Generating QR code...", "正在生成二维码…") },
+        { "certificate.qrError", E("QR code generation failed.", "二维码生成失败。") },
+        { "certificate.qrScan", E("Scan to verify this certificate record.", "扫描二维码核验证书记录。") },
+        { "certificate.qrLocal", E("Local verification record · Online verification is not connected.", "本地核验记录 · 尚未连接在线核验平台。") },
+        { "certificate.locked", E("Complete required training to unlock.", "完成必修培训后解锁") }
     };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -303,7 +308,7 @@ public class LocalizationManager : MonoBehaviour
     {
         if (chineseTmpFont == null)
         {
-            chineseTmpFont = CreateTmpFontAsset(GetChineseFontNames(), "LabSafety Songti TMP");
+            chineseTmpFont = CreateTmpFontAsset(GetChineseFontNames(), "LabSafety Songti TMP", true);
         }
 
         return chineseTmpFont;
@@ -313,7 +318,7 @@ public class LocalizationManager : MonoBehaviour
     {
         if (englishTmpFont == null)
         {
-            englishTmpFont = CreateTmpFontAsset(GetEnglishFontNames(), "LabSafety English TMP");
+            englishTmpFont = CreateTmpFontAsset(GetEnglishFontNames(), "LabSafety English TMP", false);
         }
 
         return englishTmpFont;
@@ -323,7 +328,12 @@ public class LocalizationManager : MonoBehaviour
     {
         if (chineseUiFont == null)
         {
-            chineseUiFont = LoadBundledChineseFont();
+            chineseUiFont = LoadBundledSongtiFont();
+            if (chineseUiFont == null)
+            {
+                chineseUiFont = LoadSongtiFontFromFile();
+            }
+
             if (chineseUiFont == null)
             {
                 chineseUiFont = Font.CreateDynamicFontFromOSFont(GetChineseFontNames(), 32);
@@ -343,12 +353,12 @@ public class LocalizationManager : MonoBehaviour
         return englishUiFont;
     }
 
-    private static TMP_FontAsset CreateTmpFontAsset(string[] fontNames, string assetName)
+    private static TMP_FontAsset CreateTmpFontAsset(string[] fontNames, string assetName, bool useSongti)
     {
-        Font font = IsChinese ? LoadBundledChineseFont() : null;
-        if (font == null && IsChinese)
+        Font font = useSongti ? LoadBundledSongtiFont() : null;
+        if (font == null && useSongti)
         {
-            font = LoadChineseFontFromFile();
+            font = LoadSongtiFontFromFile();
         }
 
         if (font == null)
@@ -387,7 +397,7 @@ public class LocalizationManager : MonoBehaviour
 
     private static string[] GetChineseFontNames()
     {
-        return new[] { "Songti SC", "STSong", "SimSun", "NSimSun", "Songti TC", "Hiragino Sans GB", "PingFang SC" };
+        return new[] { "Songti SC", "STSong", "SimSun", "NSimSun", "Songti TC" };
     }
 
     private static string[] GetEnglishFontNames()
@@ -402,19 +412,21 @@ public class LocalizationManager : MonoBehaviour
             return;
         }
 
-        cjkFallbackFont = CreateTmpFontAsset(GetChineseFontNames(), "LabSafety CJK Fallback");
+        cjkFallbackFont = CreateTmpFontAsset(GetChineseFontNames(), "LabSafety Songti Fallback", true);
         if (TMP_Settings.fallbackFontAssets != null && !TMP_Settings.fallbackFontAssets.Contains(cjkFallbackFont))
         {
             TMP_Settings.fallbackFontAssets.Add(cjkFallbackFont);
         }
     }
 
-    private static Font LoadChineseFontFromFile()
+    private static Font LoadSongtiFontFromFile()
     {
         string[] paths =
         {
             "/System/Library/Fonts/Supplemental/Songti.ttc",
-            "/System/Library/Fonts/Hiragino Sans GB.ttc"
+            "/System/Library/Fonts/STSong.ttf",
+            "C:/Windows/Fonts/simsun.ttc",
+            "C:/Windows/Fonts/nsimsun.ttf"
         };
 
         foreach (string path in paths)
@@ -434,15 +446,9 @@ public class LocalizationManager : MonoBehaviour
         return null;
     }
 
-    private static Font LoadBundledChineseFont()
+    private static Font LoadBundledSongtiFont()
     {
-        Font serifFont = Resources.Load<Font>("Fonts/NotoSerifCJKsc-Regular");
-        if (serifFont != null)
-        {
-            return serifFont;
-        }
-
-        return Resources.Load<Font>("Fonts/NotoSansSC-Variable");
+        return Resources.Load<Font>("Fonts/NotoSerifCJKsc-Regular");
     }
 
     private static LocalizedEntry E(string english, string chinese)

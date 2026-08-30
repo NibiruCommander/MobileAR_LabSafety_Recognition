@@ -26,10 +26,7 @@ QCAR/
 *.opendb
 *.VC.db
 
-# Local AI secrets. Keep the committed OpenAIConfig.json as an empty template only.
-Assets/LabSafety/Data/Resources/AITutor/OpenAIConfig.local.json
-Assets/LabSafety/Data/Resources/AITutor/OpenAIConfig.local.json.meta
-openai_config.local.json
+# Local AI overrides and secrets
 Assets/LabSafety/Data/Resources/AITutor/OllamaConfig.local.json
 Assets/LabSafety/Data/Resources/AITutor/OllamaConfig.local.json.meta
 ollama_config.local.json
@@ -51,6 +48,7 @@ ExportedObj/
 # Local script caches
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Unity crash and memory captures
 sysinfo.txt
@@ -65,6 +63,8 @@ Recordings/
 !LabSafetyContent/vuforia/databases/**/downloads/*.unitypackage
 *.downloading
 *.baiduyun.p.downloading
+/tmp/
+/output/
 
 # Local document/archive byproducts
 *.zip

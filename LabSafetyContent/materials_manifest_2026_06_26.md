@@ -1,6 +1,6 @@
 # Teacher Material Manifest - 2026-06-26
 
-Source folder: `/Users/gabriella/Downloads/gpt`
+Source: teacher-provided local material archive received on `2026-06-26`.
 
 Copied local inbox folder:
 

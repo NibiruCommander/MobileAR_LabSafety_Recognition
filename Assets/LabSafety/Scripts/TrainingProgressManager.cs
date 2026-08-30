@@ -85,6 +85,14 @@ public class TrainingProgressManager : MonoBehaviour
 
     public void MarkLearningItemCompleted(string equipmentId, string itemId)
     {
+        if (!AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.RequireLogin(LocalizationManager.IsChinese
+                ? "登录后才能保存设备学习进度。"
+                : "Log in to save equipment training progress.");
+            return;
+        }
+
         if (string.IsNullOrWhiteSpace(equipmentId) || string.IsNullOrWhiteSpace(itemId))
         {
             return;
@@ -217,6 +225,20 @@ public class TrainingProgressManager : MonoBehaviour
         PlayerPrefs.DeleteKey(PlayerPrefsKey);
         PlayerPrefs.Save();
         ProgressChanged?.Invoke();
+        if (AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.EnsureInstance().NotifyProgressChanged();
+        }
+    }
+
+    public void ReplaceProgressRecords(List<EquipmentProgressRecord> records, bool persist = true)
+    {
+        progressRecords = records ?? new List<EquipmentProgressRecord>();
+        ProgressChanged?.Invoke();
+        if (persist && AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.EnsureInstance().NotifyProgressChanged();
+        }
     }
 
     private EquipmentProgressRecord GetOrCreateRecord(string equipmentId)
@@ -253,6 +275,12 @@ public class TrainingProgressManager : MonoBehaviour
 
     private void SaveProgress()
     {
+        if (AppSessionManager.CanRecordProgress())
+        {
+            AppSessionManager.EnsureInstance().NotifyProgressChanged();
+            return;
+        }
+
         if (!persistToPlayerPrefs)
         {
             return;

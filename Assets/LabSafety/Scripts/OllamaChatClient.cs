@@ -9,7 +9,7 @@ using UnityEngine.Networking;
 public sealed class OllamaChatClient : MonoBehaviour, IExternalAITutorProvider
 {
     private const string DefaultEditorApiUrl = "http://127.0.0.1:11434/api/chat";
-    private const string DefaultDeviceApiUrl = "http://fansihandeMacBook-Air.local:11434/api/chat";
+    private const string DefaultDeviceApiUrl = "http://127.0.0.1:11434/api/chat";
     private const string DefaultModel = "minicpm-v4.6:q4_0";
     private const string CommittedConfigResource = "AITutor/OllamaConfig";
     private const string LocalConfigResource = "AITutor/OllamaConfig.local";

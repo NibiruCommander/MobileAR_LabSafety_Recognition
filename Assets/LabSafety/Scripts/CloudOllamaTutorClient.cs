@@ -7,7 +7,7 @@ using UnityEngine.Networking;
 public sealed class CloudOllamaTutorClient : MonoBehaviour, IExternalAITutorProvider
 {
     private const string ConfigResource = "AITutor/CloudOllamaConfig";
-    private const string DefaultApiUrl = "https://lab-safety-platform-pilot-nibiru.onrender.com/api/v1/ai/chat";
+    private const string DefaultApiUrl = "https://labsafety.example.edu/api/v1/ai/chat";
 
     [SerializeField] private bool enabledClient = true;
     [SerializeField] private bool enabledInEditor;

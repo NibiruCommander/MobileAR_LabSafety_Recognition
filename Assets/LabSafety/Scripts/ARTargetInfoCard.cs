@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -8,14 +9,14 @@ public class ARTargetInfoCard : MonoBehaviour
 
     public Vector3 localOffset = new Vector3(0f, 0.075f, 0.045f);
     public float cardScale = 0.00041f;
-    public Vector2 cardSize = new Vector2(620f, 166f);
-    public int labelFontSize = 32;
+    public Vector2 cardSize = new Vector2(620f, 180f);
+    public int labelFontSize = 42;
     public bool faceCamera = true;
 
     private GameObject cardRoot;
     private Canvas cardCanvas;
     private Image panelImage;
-    private Text labelText;
+    private TMP_Text labelText;
     private Button button;
     private EquipmentData currentDeviceInfo;
     private RecognitionManager recognitionManager;
@@ -108,8 +109,8 @@ public class ARTargetInfoCard : MonoBehaviour
             if (completed)
             {
                 labelText.text = LocalizationManager.IsChinese
-                    ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度：100%  |  风险：{riskLevel}"
-                    : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress: 100%  |  Risk: {riskLevel}";
+                    ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度 100% · 风险 {riskLevel}"
+                    : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress 100% · Risk {riskLevel}";
                 labelText.color = new Color(0.66f, 1f, 0.90f, 1f);
                 if (panelImage != null)
                 {
@@ -119,8 +120,8 @@ public class ARTargetInfoCard : MonoBehaviour
             else
             {
                 labelText.text = LocalizationManager.IsChinese
-                    ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度：{progressPercent}%  |  风险：{riskLevel}"
-                    : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress: {progressPercent}%  |  Risk: {riskLevel}";
+                    ? $"{currentDeviceInfo.LocalizedDisplayName}\n进度 {progressPercent}% · 风险 {riskLevel}"
+                    : $"{currentDeviceInfo.LocalizedDisplayName}\nProgress {progressPercent}% · Risk {riskLevel}";
                 labelText.color = Color.white;
                 if (panelImage != null)
                 {
@@ -209,16 +210,15 @@ public class ARTargetInfoCard : MonoBehaviour
 
         GameObject textObject = new GameObject("Label Text");
         textObject.transform.SetParent(buttonObject.transform, false);
-        labelText = textObject.AddComponent<Text>();
-        LocalizationManager.ApplyCurrentFont(labelText);
-
+        labelText = textObject.AddComponent<TextMeshProUGUI>();
+        LabSafetyUIFactory.ApplyTypography(labelText, LabSafetyTextRole.WorldLabel);
         labelText.fontSize = labelFontSize;
-        labelText.fontStyle = FontStyle.Bold;
-        labelText.lineSpacing = 0.95f;
+        labelText.fontStyle = FontStyles.Bold;
+        labelText.lineSpacing = 2f;
         labelText.color = Color.white;
-        labelText.alignment = TextAnchor.MiddleCenter;
-        labelText.horizontalOverflow = HorizontalWrapMode.Wrap;
-        labelText.verticalOverflow = VerticalWrapMode.Truncate;
+        labelText.alignment = TextAlignmentOptions.Center;
+        labelText.enableWordWrapping = false;
+        labelText.overflowMode = TextOverflowModes.Ellipsis;
         labelText.raycastTarget = false;
 
         RectTransform textRect = textObject.GetComponent<RectTransform>();
@@ -302,10 +302,12 @@ public class ARTargetInfoCard : MonoBehaviour
 
         if (labelText != null)
         {
-            LocalizationManager.ApplyCurrentFont(labelText);
+            LabSafetyUIFactory.ApplyTypography(labelText, LabSafetyTextRole.WorldLabel);
             labelText.fontSize = labelFontSize;
-            labelText.fontStyle = FontStyle.Bold;
-            labelText.lineSpacing = 0.95f;
+            labelText.fontStyle = FontStyles.Bold;
+            labelText.lineSpacing = 2f;
+            labelText.enableWordWrapping = false;
+            labelText.overflowMode = TextOverflowModes.Ellipsis;
         }
 
         cardRoot.transform.localPosition = localOffset;

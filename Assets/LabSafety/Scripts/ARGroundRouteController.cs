@@ -16,9 +16,11 @@ public class ARGroundRouteController : MonoBehaviour
     public float fallbackActivationDelay = 6f;
     public float estimatedDeviceHeight = 1.4f;
     public float routeLength = 8f;
-    public float routeWidth = 0.62f;
+    public float routeWidth = 0.56f;
     public float routeHeightOffset = 0.015f;
-    public float routeStartDistance = 0.6f;
+    public float routeStartDistance = 0.45f;
+    [Min(0f)] public float routeCornerRadius = 0.34f;
+    [Range(2, 10)] public int routeCornerSegments = 5;
     public int routeSegments = 18;
     public ARGroundRouteState state = ARGroundRouteState.WaitingForCalibration;
 
@@ -203,23 +205,26 @@ public class ARGroundRouteController : MonoBehaviour
             return;
         }
 
-        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(localPath, routeWidth));
-        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(localPath, routeWidth));
+        List<Vector3> roundedPath = GroundRouteMeshBuilder.RoundCorners(localPath, routeCornerRadius, routeCornerSegments);
+        ReplaceMesh(ribbonFilter, GroundRouteMeshBuilder.BuildRibbon(roundedPath, routeWidth));
+        ReplaceMesh(chevronFilter, GroundRouteMeshBuilder.BuildChevrons(roundedPath, routeWidth));
         SetRouteVisible(true);
     }
 
     private List<Vector3> BuildLocalRoutePath()
     {
-        List<Vector3> localPath = new List<Vector3> { Vector3.zero };
+        float heading = userPose != null ? userPose.GetARRouteHeadingDegrees() : 0f;
+        float headingRadians = heading * Mathf.Deg2Rad;
+        Vector3 start = new Vector3(Mathf.Sin(headingRadians), 0f, Mathf.Cos(headingRadians)) * routeStartDistance;
+        List<Vector3> localPath = new List<Vector3> { start };
         if (navigation == null || userPose == null || navigation.CurrentPath == null)
         {
             return localPath;
         }
 
-        float heading = userPose.GetARRouteHeadingDegrees();
         float mapScale = Mathf.Max(0.01f, userPose.mapUnitsPerMeter);
         float usedLength = 0f;
-        Vector3 previous = Vector3.zero;
+        Vector3 previous = start;
         for (int i = 1; i < navigation.CurrentPath.Count && usedLength < routeLength; i++)
         {
             LabNode node = navigation.CurrentPath[i];
@@ -229,7 +234,7 @@ public class ARGroundRouteController : MonoBehaviour
             }
 
             Vector2 mapDelta = node.mapPosition - userPose.CurrentMapPosition;
-            Vector3 next = GroundRouteMeshBuilder.MapDeltaToRouteLocal(mapDelta, heading, mapScale);
+            Vector3 next = GroundRouteMeshBuilder.MapDeltaToMapLocal(mapDelta, mapScale);
             float segmentLength = Vector3.Distance(previous, next);
             if (segmentLength < 0.04f)
             {
@@ -255,20 +260,13 @@ public class ARGroundRouteController : MonoBehaviour
     private void UpdateRouteTransform()
     {
         if (arCamera == null) arCamera = Camera.main;
-        Vector3 cameraForward = arCamera != null ? Vector3.ProjectOnPlane(arCamera.transform.forward, Vector3.up).normalized : Vector3.forward;
-        if (cameraForward.sqrMagnitude <= 0.001f)
-        {
-            cameraForward = Vector3.forward;
-        }
         Vector3 cameraPosition = arCamera != null ? arCamera.transform.position : anchorStage.transform.position;
         float groundHeight = anchorStage != null ? anchorStage.transform.position.y : cameraPosition.y - estimatedDeviceHeight;
-        Vector3 routeOrigin = cameraPosition + cameraForward * routeStartDistance;
+        Vector3 routeOrigin = cameraPosition;
         routeOrigin.y = groundHeight + routeHeightOffset;
         routeRoot.transform.position = routeOrigin;
-        if (cameraForward.sqrMagnitude > 0.001f)
-        {
-            routeRoot.transform.rotation = Quaternion.LookRotation(cameraForward, Vector3.up);
-        }
+        float mapToWorldYaw = userPose != null ? -userPose.GetWorldToMapYawOffsetDegrees() : 0f;
+        routeRoot.transform.rotation = Quaternion.Euler(0f, mapToWorldYaw, 0f);
     }
 
     private void EnsureGroundPlaneRuntime()

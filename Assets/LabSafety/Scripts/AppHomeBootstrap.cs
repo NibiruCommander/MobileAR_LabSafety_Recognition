@@ -13,11 +13,20 @@ public class AppHomeBootstrap : MonoBehaviour
         }
 
         TrainingProgressManager.EnsureInstance();
+        AdmissionProgressManager.EnsureInstance();
+        AppSessionManager.EnsureInstance();
 
         if (FindObjectOfType<LabHomeDashboardUI>() == null)
         {
             LabHomeDashboardUI.CreateDefaultDashboard();
         }
+
+        AccountAccessUI.EnsureInstance();
+    }
+
+    private void Start()
+    {
+        AccountAccessUI.EnsureInstance().ShowStartupIfNeeded();
     }
 
     private static void EnsureHomeCamera()

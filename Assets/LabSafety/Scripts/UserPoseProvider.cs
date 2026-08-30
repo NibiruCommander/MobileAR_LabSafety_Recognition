@@ -17,6 +17,11 @@ public class UserPoseProvider : MonoBehaviour
     [Min(0f)] public float compassCorrectionDeadbandDegrees = 4f;
     [Min(0.1f)] public float maxCompassCorrectionDegreesPerSecond = 1.5f;
     [Min(1f)] public float maxAcceptedCompassAccuracy = 25f;
+    public bool holdVisualHeadingAfterMapCalibration = true;
+    public bool autoLockVisualHeadingFromCompass = true;
+    [Range(3, 20)] public int autoLockRequiredSamples = 6;
+    [Min(1f)] public float autoLockMaximumAccuracyDegrees = 18f;
+    [Min(1f)] public float autoLockMaximumSpreadDegrees = 6f;
 
     [Header("Runtime heading state")]
     public float rawDeviceYawDegrees;
@@ -25,6 +30,16 @@ public class UserPoseProvider : MonoBehaviour
     public bool isHeadingCalibrated;
     public string headingSource = "Camera";
     public float headingAccuracyDegrees = -1f;
+    public bool HasGyroscopeHeadingSample { get; private set; }
+    public float RawGyroscopeHeadingDegrees { get; private set; }
+    public bool HasCameraHeadingSample { get; private set; }
+    public float RawCameraHeadingDegrees { get; private set; }
+    public bool HasCompassHeadingSample { get; private set; }
+    public float RawCompassHeadingDegrees { get; private set; }
+    public float ReferenceToCompassOffsetDegrees => hasReferenceToCompassOffset
+        ? referenceToCompassOffset
+        : 0f;
+    public float TrackingWorldToMapYawOffsetDegrees => trackingWorldToMapYawOffsetDegrees;
     public string lastLocalizationSource = "Manual";
     [Range(0f, 1f)] public float localizationConfidence = 1f;
     public bool HasLocalizedPosition { get; private set; }
@@ -33,6 +48,12 @@ public class UserPoseProvider : MonoBehaviour
     public bool isRelativePositionTracking;
     [Min(0.01f)] public float mapUnitsPerMeter = 1f;
     [Min(0.1f)] public float nodeArrivalRadius = 0.7f;
+    [Min(0.02f)] public float visualStationarySpeedThreshold = 0.12f;
+    [Min(0.2f)] public float visualStationaryHoldSeconds = 0.65f;
+
+    public float VisualMotionSpeedMetersPerSecond { get; private set; }
+    public bool IsVisualPositionStationary =>
+        isRelativePositionTracking && visualStationaryDuration >= visualStationaryHoldSeconds;
 
     public event Action PoseChanged;
     public event Action LocationChanged;
@@ -58,6 +79,15 @@ public class UserPoseProvider : MonoBehaviour
     private float externalHeadingDegrees;
     private float externalHeadingAccuracy = -1f;
     private float externalHeadingRealtime = -1f;
+    private bool mapHeadingReferenceLocked;
+    private int headingLockStableSamples;
+    private float headingLockCandidateOffset;
+    private float headingLockAccuracyDegrees = -1f;
+    private Vector3 lastVisualMotionWorldPosition;
+    private float lastVisualMotionRealtime = -1f;
+    private float visualStationaryDuration;
+
+    public bool IsMapHeadingReferenceLocked => mapHeadingReferenceLocked;
 
     public void Initialize(LabMapData mapData)
     {
@@ -89,6 +119,7 @@ public class UserPoseProvider : MonoBehaviour
     private void Update()
     {
         RefreshHeading(false);
+        RefreshVisualMotionState();
         RefreshRelativePosition();
     }
 
@@ -142,6 +173,46 @@ public class UserPoseProvider : MonoBehaviour
         PoseChanged?.Invoke();
     }
 
+    public void ApplyVisualAnchorEstimate(
+        Vector2 mapPosition,
+        float mapHeadingDegrees,
+        float confidence,
+        string source = "Visual Anchor")
+    {
+        ApplyBeaconEstimate(mapPosition, confidence, source);
+
+        mapHeadingDegrees = Mathf.Repeat(mapHeadingDegrees, 360f);
+        headingOffsetDegrees = Mathf.DeltaAngle(rawDeviceYawDegrees, mapHeadingDegrees);
+        calibratedHeadingDegrees = mapHeadingDegrees;
+        isHeadingCalibrated = true;
+        mapHeadingReferenceLocked = true;
+        headingLockAccuracyDegrees = Mathf.Lerp(18f, 3f, Mathf.Clamp01(confidence));
+        lastNotifiedHeading = calibratedHeadingDegrees;
+
+        EnsureTrackingCamera();
+        if (isRelativePositionTracking && trackingCamera != null)
+        {
+            Vector3 cameraForward = Vector3.ProjectOnPlane(
+                trackingCamera.transform.forward,
+                Vector3.up);
+            if (cameraForward.sqrMagnitude > 0.001f)
+            {
+                float cameraWorldHeading = Mathf.Repeat(
+                    Mathf.Atan2(cameraForward.x, cameraForward.z) * Mathf.Rad2Deg,
+                    360f);
+                trackingOriginWorldPosition = trackingCamera.transform.position;
+                trackingOriginMapPosition = CurrentMapPosition;
+                trackingWorldToMapYawOffsetDegrees = Mathf.DeltaAngle(
+                    cameraWorldHeading,
+                    mapHeadingDegrees);
+                ResetVisualMotionState();
+            }
+        }
+
+        HeadingCalibrationChanged?.Invoke();
+        PoseChanged?.Invoke();
+    }
+
     public void MarkLocalizationConfidence(string source, float confidence)
     {
         if (!string.IsNullOrWhiteSpace(source))
@@ -167,11 +238,13 @@ public class UserPoseProvider : MonoBehaviour
             return;
         }
 
+        RefreshHeading(false);
         trackingOriginWorldPosition = trackingCamera.transform.position;
         trackingOriginMapPosition = CurrentMapPosition;
         trackingWorldToMapYawOffsetDegrees = GetWorldToMapYawOffsetDegrees();
         lastNotifiedMapPosition = CurrentMapPosition;
         isRelativePositionTracking = true;
+        ResetVisualMotionState();
         PoseChanged?.Invoke();
     }
 
@@ -187,6 +260,9 @@ public class UserPoseProvider : MonoBehaviour
     public void StopRelativePositionTracking()
     {
         isRelativePositionTracking = false;
+        VisualMotionSpeedMetersPerSecond = 0f;
+        visualStationaryDuration = 0f;
+        lastVisualMotionRealtime = -1f;
     }
 
     public void RefreshRelativePosition()
@@ -261,6 +337,8 @@ public class UserPoseProvider : MonoBehaviour
         headingOffsetDegrees = Mathf.DeltaAngle(rawDeviceYawDegrees, mapBearing);
         calibratedHeadingDegrees = Mathf.Repeat(rawDeviceYawDegrees + headingOffsetDegrees, 360f);
         isHeadingCalibrated = true;
+        mapHeadingReferenceLocked = holdVisualHeadingAfterMapCalibration && hasReferenceToCompassOffset;
+        headingLockAccuracyDegrees = mapHeadingReferenceLocked ? headingAccuracyDegrees : -1f;
         lastNotifiedHeading = calibratedHeadingDegrees;
         HeadingCalibrationChanged?.Invoke();
         PoseChanged?.Invoke();
@@ -269,6 +347,9 @@ public class UserPoseProvider : MonoBehaviour
     public void ResetHeadingCalibration()
     {
         isHeadingCalibrated = false;
+        mapHeadingReferenceLocked = false;
+        headingLockStableSamples = 0;
+        headingLockAccuracyDegrees = -1f;
         headingOffsetDegrees = mapNorthYawOffset;
         calibratedHeadingDegrees = Mathf.Repeat(rawDeviceYawDegrees + headingOffsetDegrees, 360f);
         lastNotifiedHeading = float.NaN;
@@ -283,18 +364,29 @@ public class UserPoseProvider : MonoBehaviour
 
     public float GetARRouteHeadingDegrees()
     {
-        if (TryGetTrackingCameraHeading(out float cameraHeading) && hasReferenceToCompassOffset)
-        {
-            return Mathf.Repeat(cameraHeading + referenceToCompassOffset + headingOffsetDegrees, 360f);
-        }
-
         return calibratedHeadingDegrees;
     }
 
     public float GetWorldToMapYawOffsetDegrees()
     {
+        if (TryGetTrackingCameraHeading(out float cameraWorldHeading))
+        {
+            return CalculateWorldToMapYawOffsetDegrees(
+                cameraWorldHeading,
+                calibratedHeadingDegrees);
+        }
+
         float compassOffset = hasReferenceToCompassOffset ? referenceToCompassOffset : 0f;
         return Mathf.DeltaAngle(0f, compassOffset + headingOffsetDegrees);
+    }
+
+    public static float CalculateWorldToMapYawOffsetDegrees(
+        float cameraWorldHeadingDegrees,
+        float mapHeadingDegrees)
+    {
+        return Mathf.DeltaAngle(
+            Mathf.Repeat(cameraWorldHeadingDegrees, 360f),
+            Mathf.Repeat(mapHeadingDegrees, 360f));
     }
 
     public float GetMapNorthWorldYawDegrees()
@@ -308,23 +400,37 @@ public class UserPoseProvider : MonoBehaviour
         bool hasHeading = false;
         if (!useDebugHeading)
         {
-            bool hasCameraHeading = TryGetTrackingCameraHeading(out float referenceHeading);
-            bool hasReferenceHeading = hasCameraHeading || TryGetMobileGyroscopeHeading(out referenceHeading);
+            bool hasGyroscopeHeading = TryGetMobileGyroscopeHeading(out float gyroscopeHeading);
+            bool hasCameraHeading = TryGetTrackingCameraHeading(out float cameraHeading);
+            HasGyroscopeHeadingSample = hasGyroscopeHeading;
+            RawGyroscopeHeadingDegrees = hasGyroscopeHeading ? gyroscopeHeading : 0f;
+            HasCameraHeadingSample = hasCameraHeading;
+            RawCameraHeadingDegrees = hasCameraHeading ? cameraHeading : 0f;
+            bool preferVisualHeading = isRelativePositionTracking && hasCameraHeading;
+            bool hasReferenceHeading = hasGyroscopeHeading || hasCameraHeading;
+            float referenceHeading = preferVisualHeading
+                ? cameraHeading
+                : (hasGyroscopeHeading ? gyroscopeHeading : cameraHeading);
+            string referenceInputSource = preferVisualHeading
+                ? "AR Camera"
+                : (hasGyroscopeHeading ? "Gyroscope" : "AR Camera");
             bool hasExternalCompass = TryGetFreshExternalHeading(out float compassHeading, out float compassAccuracy, out double compassSampleTime);
             bool hasCompassHeading = hasExternalCompass ||
                 TryGetMobileCompassHeading(out compassHeading, out compassAccuracy, out compassSampleTime);
+            HasCompassHeadingSample = hasCompassHeading;
+            RawCompassHeadingDegrees = hasCompassHeading ? compassHeading : 0f;
 
             if (hasReferenceHeading && hasCompassHeading)
             {
                 float targetOffset = Mathf.DeltaAngle(referenceHeading, compassHeading);
                 string compassInputSource = hasExternalCompass ? "iOS CoreLocation" : "Compass";
                 bool inputChanged = !string.Equals(lastCompassInputSource, compassInputSource, StringComparison.Ordinal);
-                if (!hasReferenceToCompassOffset || force || inputChanged)
+                if (!hasReferenceToCompassOffset || (!mapHeadingReferenceLocked && (force || inputChanged)))
                 {
                     referenceToCompassOffset = targetOffset;
                     hasReferenceToCompassOffset = true;
                 }
-                else if (compassSampleTime > lastProcessedCompassSampleTime + 0.0001d)
+                else if (!mapHeadingReferenceLocked && compassSampleTime > lastProcessedCompassSampleTime + 0.0001d)
                 {
                     float quality = compassAccuracy < 0f
                         ? 0.35f
@@ -345,12 +451,15 @@ public class UserPoseProvider : MonoBehaviour
                     }
                 }
 
+                TryAutoLockHeadingReference(targetOffset, compassAccuracy, compassSampleTime);
                 lastProcessedCompassSampleTime = compassSampleTime;
                 lastCompassInputSource = compassInputSource;
 
                 measuredHeading = Mathf.Repeat(referenceHeading + referenceToCompassOffset, 360f);
-                headingAccuracyDegrees = compassAccuracy;
-                headingSource = hasCameraHeading ? compassInputSource + " + AR" : compassInputSource + " + Gyroscope";
+                headingAccuracyDegrees = mapHeadingReferenceLocked ? headingLockAccuracyDegrees : compassAccuracy;
+                headingSource = mapHeadingReferenceLocked
+                    ? "Map North Lock + " + referenceInputSource
+                    : compassInputSource + " + " + referenceInputSource;
                 hasHeading = true;
             }
             else if (hasCompassHeading)
@@ -367,8 +476,8 @@ public class UserPoseProvider : MonoBehaviour
                     : referenceHeading;
                 headingAccuracyDegrees = -1f;
                 headingSource = hasReferenceToCompassOffset
-                    ? (trackingCamera != null ? "AR Camera + Held Compass" : "Gyroscope + Held Compass")
-                    : (trackingCamera != null ? "AR Camera" : "Gyroscope");
+                    ? referenceInputSource + " + Held Compass"
+                    : referenceInputSource;
                 hasHeading = true;
             }
         }
@@ -409,6 +518,48 @@ public class UserPoseProvider : MonoBehaviour
             lastNotifiedHeading = calibratedHeadingDegrees;
             PoseChanged?.Invoke();
         }
+    }
+
+    private void TryAutoLockHeadingReference(float targetOffset, float compassAccuracy, double compassSampleTime)
+    {
+        if (!autoLockVisualHeadingFromCompass || mapHeadingReferenceLocked ||
+            compassSampleTime <= lastProcessedCompassSampleTime + 0.0001d ||
+            compassAccuracy < 0f || compassAccuracy > autoLockMaximumAccuracyDegrees)
+        {
+            return;
+        }
+
+        if (headingLockStableSamples == 0)
+        {
+            headingLockCandidateOffset = targetOffset;
+            headingLockStableSamples = 1;
+            return;
+        }
+
+        float candidateError = Mathf.Abs(Mathf.DeltaAngle(headingLockCandidateOffset, targetOffset));
+        if (candidateError > autoLockMaximumSpreadDegrees)
+        {
+            headingLockCandidateOffset = targetOffset;
+            headingLockStableSamples = 1;
+            return;
+        }
+
+        headingLockStableSamples++;
+        headingLockCandidateOffset = Mathf.LerpAngle(
+            headingLockCandidateOffset,
+            targetOffset,
+            1f / headingLockStableSamples);
+        if (headingLockStableSamples < Mathf.Max(3, autoLockRequiredSamples))
+        {
+            return;
+        }
+
+        referenceToCompassOffset = Mathf.DeltaAngle(0f, headingLockCandidateOffset);
+        hasReferenceToCompassOffset = true;
+        mapHeadingReferenceLocked = true;
+        headingLockAccuracyDegrees = compassAccuracy;
+        isHeadingCalibrated = true;
+        HeadingCalibrationChanged?.Invoke();
     }
 
     private void EnableMobileHeadingSensors()
@@ -536,6 +687,71 @@ public class UserPoseProvider : MonoBehaviour
         }
     }
 
+    private void ResetVisualMotionState()
+    {
+        EnsureTrackingCamera();
+        if (trackingCamera == null)
+        {
+            lastVisualMotionRealtime = -1f;
+            return;
+        }
+
+        lastVisualMotionWorldPosition = trackingCamera.transform.position;
+        lastVisualMotionRealtime = Time.realtimeSinceStartup;
+        VisualMotionSpeedMetersPerSecond = 0f;
+        visualStationaryDuration = 0f;
+    }
+
+    private void RefreshVisualMotionState()
+    {
+        if (!isRelativePositionTracking)
+        {
+            return;
+        }
+
+        EnsureTrackingCamera();
+        if (trackingCamera == null)
+        {
+            return;
+        }
+
+        float now = Time.realtimeSinceStartup;
+        if (lastVisualMotionRealtime < 0f)
+        {
+            ResetVisualMotionState();
+            return;
+        }
+
+        float elapsed = now - lastVisualMotionRealtime;
+        if (elapsed < 0.04f)
+        {
+            return;
+        }
+
+        Vector3 delta = trackingCamera.transform.position - lastVisualMotionWorldPosition;
+        float horizontalDistance = new Vector2(delta.x, delta.z).magnitude;
+        float instantaneousSpeed = horizontalDistance / Mathf.Max(0.001f, elapsed);
+        // Tracking relocalization can produce one-frame jumps. Treat those as motion, but do not
+        // let them pollute the smoothed speed for several seconds.
+        instantaneousSpeed = Mathf.Min(instantaneousSpeed, 2.5f);
+        float blend = 1f - Mathf.Exp(-5f * elapsed);
+        VisualMotionSpeedMetersPerSecond = Mathf.Lerp(
+            VisualMotionSpeedMetersPerSecond,
+            instantaneousSpeed,
+            blend);
+        if (VisualMotionSpeedMetersPerSecond <= visualStationarySpeedThreshold)
+        {
+            visualStationaryDuration += elapsed;
+        }
+        else
+        {
+            visualStationaryDuration = 0f;
+        }
+
+        lastVisualMotionWorldPosition = trackingCamera.transform.position;
+        lastVisualMotionRealtime = now;
+    }
+
     private void RebaseRelativeTracking()
     {
         lastNotifiedMapPosition = CurrentMapPosition;
@@ -550,6 +766,7 @@ public class UserPoseProvider : MonoBehaviour
             trackingOriginWorldPosition = trackingCamera.transform.position;
             trackingOriginMapPosition = CurrentMapPosition;
             trackingWorldToMapYawOffsetDegrees = GetWorldToMapYawOffsetDegrees();
+            ResetVisualMotionState();
         }
     }
 

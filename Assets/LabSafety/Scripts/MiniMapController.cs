@@ -20,12 +20,14 @@ public class MiniMapController : MonoBehaviour
     public IReadOnlyList<HazardPoint> DynamicHazards => dynamicHazards;
 
     private readonly List<HazardPoint> dynamicHazards = new List<HazardPoint>();
+    private readonly Dictionary<string, FacilityDrawerBinding> facilityDrawerBindings = new Dictionary<string, FacilityDrawerBinding>();
     private LabMapData mapData;
     private UserPoseProvider userPose;
     private NavigationManager navigation;
     private FacilityManager facilityManager;
     private bool markHazardMode;
     private bool setPositionMode;
+    private Action<Vector2> groundTruthPickerCallback;
     private TMP_Text expandedHint;
     private TMP_Text expandedLanguageButtonText;
     private GameObject drawerRoot;
@@ -148,7 +150,7 @@ public class MiniMapController : MonoBehaviour
         {
             ConfigureExpandedSurfaceLayout();
             RenderSurface(expandedSurface, true);
-            RefreshPersistentActions();
+            RefreshFacilityDrawerVisuals();
         }
     }
 
@@ -222,6 +224,7 @@ public class MiniMapController : MonoBehaviour
     private GameObject CreatePersistentActionSection(Transform parent, string name, string titleKey, out RectTransform content)
     {
         GameObject section = LabSafetyUIFactory.Panel(parent, name, Vector2.zero, Vector2.one, new Color(1f, 1f, 1f, 0.12f));
+        section.AddComponent<RectMask2D>();
         TMP_Text title = LabSafetyUIFactory.LocalizedTextElement(section.transform, name + "Title", titleKey, 30, new Vector2(0.04f, 0.80f), new Vector2(0.96f, 0.97f), TextAlignmentOptions.Left, Color.white);
         title.fontStyle = FontStyles.Bold;
 
@@ -246,6 +249,7 @@ public class MiniMapController : MonoBehaviour
         expandedMapRoot.transform.SetAsLastSibling();
         markHazardMode = false;
         setPositionMode = false;
+        groundTruthPickerCallback = null;
         selectedMapFacility = null;
         drawerRoot.SetActive(true);
         RefreshPersistentActions();
@@ -265,10 +269,23 @@ public class MiniMapController : MonoBehaviour
         BeginSetPosition();
     }
 
+    public void OpenGroundTruthPicker(Action<Vector2> onSelected)
+    {
+        if (expandedMapRoot == null || onSelected == null)
+        {
+            return;
+        }
+
+        OpenExpandedMap();
+        groundTruthPickerCallback = onSelected;
+        BeginSetPosition();
+    }
+
     public void CloseExpandedMap()
     {
         markHazardMode = false;
         setPositionMode = false;
+        groundTruthPickerCallback = null;
         selectedMapFacility = null;
         if (drawerRoot != null)
         {
@@ -317,6 +334,15 @@ public class MiniMapController : MonoBehaviour
                 SetExpandedHint("map.tapFacility");
             }
 
+            Action<Vector2> callback = groundTruthPickerCallback;
+            groundTruthPickerCallback = null;
+            if (callback != null)
+            {
+                callback(finalPosition);
+                CloseExpandedMap();
+                return;
+            }
+
             userPose?.ApplyBeaconEstimate(finalPosition, 1f, "Manual Map Selection");
             Refresh();
             return;
@@ -339,6 +365,7 @@ public class MiniMapController : MonoBehaviour
             });
             SetExpandedHintText(LocalizationManager.T("map.hazardAdded") + ": " + (LocalizationManager.IsChinese ? hazardNameCN : hazardNameEN));
             HazardsChanged?.Invoke(dynamicHazards);
+            RefreshPersistentActions();
             Refresh();
             return;
         }
@@ -347,7 +374,7 @@ public class MiniMapController : MonoBehaviour
         {
             selectedMapFacility = tappedFacility;
             SetExpandedHintText(tappedFacility.DisplayName);
-            RefreshPersistentActions();
+            RefreshFacilityDrawerVisuals();
             Refresh();
         }
     }
@@ -362,10 +389,12 @@ public class MiniMapController : MonoBehaviour
         ConfigurePersistentActionsLayout();
 
         drawerRoot.transform.SetAsLastSibling();
+        facilityDrawerBindings.Clear();
         ClearGridContent(facilitiesGridContent);
         ClearGridContent(toolsGridContent);
         BuildFacilitiesGrid();
         BuildToolsGrid();
+        RefreshFacilityDrawerVisuals();
 
         Canvas.ForceUpdateCanvases();
         LayoutRebuilder.ForceRebuildLayoutImmediate(facilitiesGridContent);
@@ -383,7 +412,14 @@ public class MiniMapController : MonoBehaviour
         {
             GameObject child = content.GetChild(i).gameObject;
             child.SetActive(false);
-            Destroy(child);
+            if (Application.isPlaying)
+            {
+                Destroy(child);
+            }
+            else
+            {
+                DestroyImmediate(child);
+            }
         }
     }
 
@@ -398,7 +434,7 @@ public class MiniMapController : MonoBehaviour
 
         bool portrait = overlayRect.rect.height > overlayRect.rect.width * 1.05f;
         drawerRect.anchorMin = new Vector2(0.05f, 0.14f);
-        drawerRect.anchorMax = new Vector2(0.95f, portrait ? 0.42f : 0.34f);
+        drawerRect.anchorMax = new Vector2(0.95f, portrait ? 0.50f : 0.34f);
         drawerRect.offsetMin = Vector2.zero;
         drawerRect.offsetMax = Vector2.zero;
 
@@ -409,10 +445,10 @@ public class MiniMapController : MonoBehaviour
             return;
         }
 
-        facilitiesRect.anchorMin = portrait ? new Vector2(0.02f, 0.47f) : new Vector2(0.02f, 0.04f);
+        facilitiesRect.anchorMin = portrait ? new Vector2(0.02f, 0.43f) : new Vector2(0.02f, 0.04f);
         facilitiesRect.anchorMax = portrait ? new Vector2(0.98f, 0.98f) : new Vector2(0.66f, 0.96f);
         toolsRect.anchorMin = portrait ? new Vector2(0.02f, 0.02f) : new Vector2(0.68f, 0.04f);
-        toolsRect.anchorMax = portrait ? new Vector2(0.98f, 0.44f) : new Vector2(0.98f, 0.96f);
+        toolsRect.anchorMax = portrait ? new Vector2(0.98f, 0.40f) : new Vector2(0.98f, 0.96f);
         facilitiesRect.offsetMin = facilitiesRect.offsetMax = Vector2.zero;
         toolsRect.offsetMin = toolsRect.offsetMax = Vector2.zero;
     }
@@ -430,7 +466,7 @@ public class MiniMapController : MonoBehaviour
         const float right = 0.97f;
         const float top = 0.89f;
         bool portrait = overlayRect.rect.height > overlayRect.rect.width * 1.05f;
-        float bottom = portrait ? 0.40f : 0.33f;
+        float bottom = portrait ? 0.52f : 0.33f;
         float availableWidth = overlayRect.rect.width * (right - left);
         float availableHeight = overlayRect.rect.height * (top - bottom);
         float mapAspect = mapData.mapSize.x / mapData.mapSize.y;
@@ -468,6 +504,7 @@ public class MiniMapController : MonoBehaviour
         }
 
         int columns = GetDrawerGridColumnCount();
+        float rowHeight = columns == 2 ? 76f : 88f;
         GameObject gridRow = null;
         int column = 0;
         int rowIndex = 0;
@@ -481,7 +518,7 @@ public class MiniMapController : MonoBehaviour
 
             if (column == 0)
             {
-                gridRow = CreateDrawerGridRow(facilitiesGridContent, "FacilityGridRow_" + rowIndex++, 88f);
+                gridRow = CreateDrawerGridRow(facilitiesGridContent, "FacilityGridRow_" + rowIndex++, rowHeight);
             }
 
             bool active = navigation != null && navigation.CurrentTarget != null && navigation.CurrentTarget.id == facility.id;
@@ -491,6 +528,12 @@ public class MiniMapController : MonoBehaviour
             Color background = active ? facility.MarkerColor : selected ? new Color(0.36f, 0.58f, 0.84f, 0.64f) : new Color(1f, 1f, 1f, 0.16f);
             Button button = AddDrawerGridButton(gridRow.transform, "FacilityDrawer_" + facility.id, label, background, active || selected ? Color.white : new Color(0.90f, 0.95f, 1f, 1f));
             button.interactable = item.reachable;
+            facilityDrawerBindings[facility.id] = new FacilityDrawerBinding
+            {
+                facility = facility,
+                button = button,
+                label = button.GetComponentInChildren<TMP_Text>()
+            };
             string facilityId = facility.id;
             string displayName = facility.DisplayName;
             if (item.reachable)
@@ -500,7 +543,7 @@ public class MiniMapController : MonoBehaviour
                     navigation?.StartRouteToPoint(facilityId);
                     SetExpandedHintText(LocalizationManager.T("navigation.routeUpdated") + " " + displayName);
                     selectedMapFacility = facility;
-                    RefreshPersistentActions();
+                    RefreshFacilityDrawerVisuals();
                     Refresh();
                 });
             }
@@ -524,7 +567,8 @@ public class MiniMapController : MonoBehaviour
     private void BuildToolsGrid()
     {
         int columns = GetDrawerGridColumnCount();
-        GameObject firstRow = CreateDrawerGridRow(toolsGridContent, "ToolsGridRow_0", 82f);
+        float rowHeight = columns == 2 ? 72f : 82f;
+        GameObject firstRow = CreateDrawerGridRow(toolsGridContent, "ToolsGridRow_0", rowHeight);
         AddDrawerGridButton(firstRow.transform, "DrawerMarkHazard", LocalizationManager.T("map.markHazard"), markHazardMode ? LabSafetyUIFactory.Red : new Color(1f, 1f, 1f, 0.16f), Color.white)
             .onClick.AddListener(BeginMarkHazard);
         AddDrawerGridButton(firstRow.transform, "DrawerSetPosition", LocalizationManager.T("map.setPosition"), setPositionMode ? LabSafetyUIFactory.TechBlue : new Color(1f, 1f, 1f, 0.16f), Color.white)
@@ -537,7 +581,7 @@ public class MiniMapController : MonoBehaviour
             return;
         }
 
-        GameObject secondRow = CreateDrawerGridRow(toolsGridContent, "ToolsGridRow_1", 82f);
+        GameObject secondRow = CreateDrawerGridRow(toolsGridContent, "ToolsGridRow_1", rowHeight);
         AddDrawerGridButton(secondRow.transform, "DrawerClearHazards", LocalizationManager.T("map.clearHazards"), new Color(1f, 1f, 1f, 0.16f), Color.white)
             .onClick.AddListener(ClearHazards);
         AddDrawerGridSpacer(secondRow.transform, "ToolsGridSpacer");
@@ -547,6 +591,44 @@ public class MiniMapController : MonoBehaviour
     {
         RectTransform overlayRect = expandedMapRoot != null ? expandedMapRoot.GetComponent<RectTransform>() : null;
         return overlayRect != null && overlayRect.rect.height > overlayRect.rect.width * 1.05f ? 2 : 3;
+    }
+
+    private void RefreshFacilityDrawerVisuals()
+    {
+        foreach (FacilityDrawerBinding binding in facilityDrawerBindings.Values)
+        {
+            if (binding == null || binding.facility == null || binding.button == null)
+            {
+                continue;
+            }
+
+            bool reachable = TryGetFacilityRouteDistance(binding.facility, out float distance);
+            bool active = navigation != null && navigation.CurrentTarget != null && navigation.CurrentTarget.id == binding.facility.id;
+            bool selected = selectedMapFacility != null && selectedMapFacility.id == binding.facility.id;
+            string distanceLabel = reachable ? $"{distance:0.0} m" : LocalizationManager.T("map.unreachable");
+            if (binding.label != null)
+            {
+                binding.label.text = $"{binding.facility.MapIconLabel}  {binding.facility.DisplayName}\n{distanceLabel}";
+                binding.label.color = active || selected ? Color.white : new Color(0.90f, 0.95f, 1f, 1f);
+            }
+
+            Color background = active
+                ? binding.facility.MarkerColor
+                : selected
+                    ? new Color(0.36f, 0.58f, 0.84f, 0.64f)
+                    : new Color(1f, 1f, 1f, 0.16f);
+            Image image = binding.button.targetGraphic as Image;
+            if (image != null)
+            {
+                image.color = background;
+            }
+
+            LabSafetyUIFactory.ApplyButtonColors(binding.button, background);
+            ColorBlock colors = binding.button.colors;
+            colors.disabledColor = new Color(background.r, background.g, background.b, Mathf.Max(0.26f, background.a));
+            binding.button.colors = colors;
+            binding.button.interactable = reachable;
+        }
     }
 
     private GameObject CreateDrawerGridRow(Transform content, string name, float height)
@@ -571,6 +653,7 @@ public class MiniMapController : MonoBehaviour
         GameObject cell = LabSafetyUIFactory.Panel(parent, name, Vector2.zero, Vector2.one, background);
         LayoutElement element = cell.AddComponent<LayoutElement>();
         element.minWidth = 0f;
+        element.preferredWidth = 1f;
         element.flexibleWidth = 1f;
         Button button = cell.AddComponent<Button>();
         button.targetGraphic = cell.GetComponent<Image>();
@@ -600,6 +683,7 @@ public class MiniMapController : MonoBehaviour
         spacer.transform.SetParent(parent, false);
         LayoutElement element = spacer.AddComponent<LayoutElement>();
         element.minWidth = 0f;
+        element.preferredWidth = 1f;
         element.flexibleWidth = 1f;
     }
 
@@ -706,7 +790,15 @@ public class MiniMapController : MonoBehaviour
 
         for (int i = surface.childCount - 1; i >= 0; i--)
         {
-            Destroy(surface.GetChild(i).gameObject);
+            GameObject child = surface.GetChild(i).gameObject;
+            if (Application.isPlaying)
+            {
+                Destroy(child);
+            }
+            else
+            {
+                DestroyImmediate(child);
+            }
         }
 
         CreateMapViewportBackdrop(surface);
@@ -1395,6 +1487,13 @@ public class MiniMapController : MonoBehaviour
         public FacilityData facility;
         public bool reachable;
         public float distance;
+    }
+
+    private sealed class FacilityDrawerBinding
+    {
+        public FacilityData facility;
+        public Button button;
+        public TMP_Text label;
     }
 
     private void CreateHazardSummary(RectTransform surface)

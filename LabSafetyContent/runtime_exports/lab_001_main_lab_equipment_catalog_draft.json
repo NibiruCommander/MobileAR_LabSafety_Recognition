@@ -522,7 +522,9 @@
         "beltsanding_001_left",
         "beltsanding_001_back",
         "beltsanding_001_right",
-        "beltsanding_001_up"
+        "beltsanding_001_up",
+        "beltsanding_001_face2",
+        "beltsanding_001_face3"
       ],
       "quizQuestions": [
         {
@@ -841,7 +843,9 @@
         "bench_drill_001_left",
         "bench_drill_001_right",
         "bench_drill_001_up1",
-        "bench_drill_001_up2"
+        "bench_drill_001_up2",
+        "bench_drill_001_face",
+        "bench_drill_001_left2"
       ],
       "quizQuestions": [
         {
@@ -3391,7 +3395,9 @@
         "press_brake_001_back",
         "press_brake_001_face",
         "press_brake_001_front",
-        "press_brake_001_up"
+        "press_brake_001_up",
+        "press_brake_001_left",
+        "press_brake_001_right"
       ],
       "quizQuestions": [
         {
@@ -4028,7 +4034,9 @@
         "tapping_drilling_machine_001_left",
         "tapping_drilling_machine_001_up",
         "tapping_drilling_machine_001_up2",
-        "tapping_drilling_machine_001_up3"
+        "tapping_drilling_machine_001_up3",
+        "tapping_drilling_machine_001_right",
+        "tapping_drilling_machine_001_right2"
       ],
       "quizQuestions": [
         {
