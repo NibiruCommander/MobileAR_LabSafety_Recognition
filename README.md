@@ -1,6 +1,6 @@
 # AR + AI Lab Safety Training
 
-一款基于 Unity 和 Vuforia 的 iOS 实验室安全培训原型。用手机扫描设备和安全设施，查看操作规程与风险提示，参加通识考试，并在 AR 中练习寻找应急设施。
+用 iPhone 扫描实验室设备，就能看到操作规程和风险提示。也可以参加安全考试，跟着 AR 路线找急救箱、灭火器和安全出口。
 
 An iOS prototype for lab safety training with image-target recognition, equipment guidance, an AI tutor, and AR wayfinding.
 
@@ -10,7 +10,7 @@ An iOS prototype for lab safety training with image-target recognition, equipmen
 
 [下载 49 秒静音演示 MP4](https://github.com/NibiruCommander/MobileAR_LabSafety_Recognition/releases/download/demo/mobile-ar-lab-safety-demo.mp4)
 
-视频展示应用入口、通识考试、设备识别、AI 提问、AR 路线和准入检查进度。账号、测试记录和准入规则属于原型演示。实际实验室操作与准入以校方要求为准。
+视频从通识考试开始，接着演示设备识别、向 AI 助教提问、AR 导航和准入进度。
 
 ## 功能
 
@@ -30,16 +30,13 @@ cd MobileAR_LabSafety_Recognition
 git lfs pull
 ```
 
-1. 从 [Vuforia 官方下载中心](https://developer.vuforia.com/downloads/sdk) 获取 Unity 版 `11.4.4`。将安装器导入一个临时 Unity 工程，安装结束后把生成的 `com.ptc.vuforia.engine-11.4.4.tgz` 复制到本仓库的 `Packages/`，以匹配现有 manifest。
-2. 将 `Docs/VuforiaConfiguration.asset.example` 复制为 `Assets/Resources/VuforiaConfiguration.asset`，再用 Unity Hub 打开仓库根目录。在 Vuforia Configuration 中接受适用条款并填入自己的 App License Key。
-3. 在 Build Settings 中确认场景顺序为 `Assets/Scenes/AppHome.unity`、`Assets/Scenes/SampleScene.unity`。运行 `AppHome` 可查看入口和游客流程。AR 跟踪、BLE 定位和系统语音需要在 iPhone 上验证。
+1. 从 [Vuforia 官方下载中心](https://developer.vuforia.com/downloads/sdk) 获取 Unity 版 `11.4.4`。将安装器导入一个临时 Unity 工程，安装结束后把生成的 `com.ptc.vuforia.engine-11.4.4.tgz` 复制到本仓库的 `Packages/`。
+2. 将 `Docs/VuforiaConfiguration.asset.example` 复制为 `Assets/Resources/VuforiaConfiguration.asset`，再用 Unity Hub 打开仓库根目录。在 Vuforia Configuration 中填入自己的 App License Key。
+3. 在 Build Settings 中确认场景顺序为 `Assets/Scenes/AppHome.unity`、`Assets/Scenes/SampleScene.unity`。在编辑器中打开 `AppHome` 可以试用游客入口。用 iPhone 体验 AR、BLE 定位和系统语音。
 
 ## 本地服务
 
-后端支持 Python `3.10–3.12`。
-
-
-安装核心后端和测试依赖：
+后端支持 Python `3.10–3.12`。先安装依赖，再启动账号服务。
 
 ```bash
 python3.12 -m venv Backend/.venv
@@ -84,7 +81,7 @@ Backend/start_calibration.sh
 | `Assets/LabSafety/Data/Resources/AITutor/SpeechConfig.json` | 语音识别 | iPhone 优先使用系统本机识别 |
 | `Assets/LabSafety/Data/Resources/AITutor/CloudOllamaConfig.json` | 公网 AI 网关 | 关闭 |
 
-iPhone 不能通过 `127.0.0.1` 访问开发电脑。真机使用局域网服务时，将相应 `deviceBaseUrl` 或 `deviceApiUrl` 改为开发电脑的局域网地址；使用公网服务时改为固定 HTTPS 地址。不得将数据库密码、管理员密码或 Ollama API Key 写入 Unity 配置或提交到 Git。
+iPhone 不能通过 `127.0.0.1` 访问开发电脑。真机使用局域网服务时，将相应 `deviceBaseUrl` 或 `deviceApiUrl` 改为开发电脑的局域网地址；使用公网服务时改为固定 HTTPS 地址。数据库密码和 Ollama API Key 通过后端环境变量配置。
 
 本地 Ollama：
 
@@ -115,8 +112,6 @@ Unity Editor 菜单验证：
 - `Lab Safety > Verify Account and Certificate Core`
 - `Lab Safety > Validate UI Typography`
 
-真机交接至少验证：启动、游客模式、账号登录、AR 识别、AI 文字问答、语音输入、应急导航、离线进度恢复、联网同步、二维码核验。
-
 ## 目录
 
 - `Assets/LabSafety/`：Unity 业务代码、配置和运行时数据
@@ -127,8 +122,6 @@ Unity Editor 菜单验证：
 - `Docs/`：定位实验方法和阶段验证记录
 - `render.yaml`：Render 部署模板
 
-## 部署边界
+## Render 部署
 
-`render.yaml` 可创建 FastAPI 服务和 PostgreSQL 数据库。仓库不包含可持续使用的公网实例、数据库数据、管理员凭据或 Ollama Cloud Key。正式部署需要新建数据库和域名，并配置 `Backend/deploy.env.example` 中的环境变量。
-
-正式试点前必须确认学校统一身份认证、隐私政策、管理员权限、准入规则、证书有效期、数据保留周期和安全内容审核责任。
+用 `render.yaml` 创建 FastAPI 服务和 PostgreSQL 数据库，按 `Backend/deploy.env.example` 配置环境变量。部署后将 Unity 的账号服务地址指向自己的 HTTPS 地址。
