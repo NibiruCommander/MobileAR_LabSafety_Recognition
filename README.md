@@ -10,8 +10,6 @@ An iOS prototype for lab safety training with image-target recognition, equipmen
 
 [下载 49 秒静音演示 MP4](https://github.com/NibiruCommander/MobileAR_LabSafety_Recognition/releases/download/demo/mobile-ar-lab-safety-demo.mp4)
 
-视频从通识考试开始，接着演示设备识别、向 AI 助教提问、AR 导航和准入进度。
-
 ## 功能
 
 - **设备培训** · Vuforia 图像识别、设备 SOP、风险提示、应急处置与设备测验。
