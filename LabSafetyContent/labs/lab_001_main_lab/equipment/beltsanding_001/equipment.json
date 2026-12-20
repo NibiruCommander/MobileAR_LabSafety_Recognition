@@ -65,8 +65,7 @@
     "usageGuideCN": "学习砂带机的安全使用流程。"
   },
   "sourceDocuments": [
-    "设备SOP/砂带机/砂带机SOP.pdf",
-    "设备SOP/砂带机/Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4"
+    "设备SOP/砂带机/砂带机SOP.pdf"
   ],
   "galleryImages": [],
   "recognitionImages": [
@@ -257,15 +256,6 @@
         "SourceAssets/beltsanding_001/sop_1/page_001"
       ],
       "assetType": "pdfPages"
-    },
-    {
-      "assetId": "y2mate_is_unboxing_and_using_my_new_luxter_disc_and_belt_san_2",
-      "title": "Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4",
-      "titleCN": "Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4",
-      "filePath": "LabSafetySources/beltsanding_001/y2mate_is_unboxing_and_using_my_new_luxter_disc_and_belt_sander_2ibnbxvnlxm_1080.mp4",
-      "pageRange": "",
-      "pageImageResources": [],
-      "assetType": "video"
     }
   ]
 }

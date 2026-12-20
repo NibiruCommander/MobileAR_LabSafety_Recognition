@@ -90,3 +90,12 @@ Desktop.ini
 DerivedData/
 *.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/
+
+# Locally installed Vuforia SDK and licensed settings
+/Packages/com.ptc.vuforia.engine-*.tgz
+/Assets/Resources/VuforiaConfiguration.asset
+/Assets/Resources/VuforiaConfiguration.asset.meta
+
+# Local copy of excluded third-party equipment footage
+/Assets/StreamingAssets/LabSafetySources/beltsanding_001/y2mate*.mp4
+/Assets/StreamingAssets/LabSafetySources/beltsanding_001/y2mate*.mp4.meta

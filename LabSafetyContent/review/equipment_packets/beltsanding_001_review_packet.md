@@ -13,7 +13,6 @@
 ## Source Documents
 
 - `设备SOP/砂带机/砂带机SOP.pdf`
-- `设备SOP/砂带机/Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4`
 
 ## Extracted SOP Content for Review
 

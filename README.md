@@ -1,41 +1,43 @@
-# AR + AI 实验室安全培训
+# AR + AI Lab Safety Training
 
-Unity iOS 原型，面向实验室设备识别、安全培训、应急导航和准入管理。当前实验室数据为 `lab_001_main_lab`，账号身份和准入规则仍属于测试环境，不代表学校正式认证。
+一款基于 Unity 和 Vuforia 的 iOS 实验室安全培训原型。用手机扫描设备和安全设施，查看操作规程与风险提示，参加通识考试，并在 AR 中练习寻找应急设施。
+
+An iOS prototype for lab safety training with image-target recognition, equipment guidance, an AI tutor, and AR wayfinding.
+
+## 演示 · Demo
+
+[![iPhone 识别加工中心后显示设备培训面板](Docs/demo-preview.jpg)](https://github.com/NibiruCommander/MobileAR_LabSafety_Recognition/releases/tag/demo)
+
+[下载 49 秒静音演示 MP4](https://github.com/NibiruCommander/MobileAR_LabSafety_Recognition/releases/download/demo/mobile-ar-lab-safety-demo.mp4)
+
+视频展示应用入口、通识考试、设备识别、AI 提问、AR 路线和准入检查进度。账号、测试记录和准入规则属于原型演示。实际实验室操作与准入以校方要求为准。
 
 ## 功能
 
-- Vuforia 设备与安全设施图像识别
-- 设备 SOP、风险、应急处置、问答和培训进度
-- BLE 指纹、视觉锚点和地图路径导航
-- Ollama `minicpm-v4.6:q4_0` AI Tutor，服务不可用时回退到内置安全资料
-- iOS 本机语音识别，可选 Faster Whisper 服务
-- 游客、注册、登录、离线缓存、进度同步和账号切换
-- 服务器签发准入证书、二维码核验、管理员查询和 CSV 导出
+- **设备培训** · Vuforia 图像识别、设备 SOP、风险提示、应急处置与设备测验。
+- **应急导览** · 结合 BLE 指纹、视觉锚点与地图，显示前往安全设施的路线。
+- **AI 助教** · 支持本地 Ollama 与内置资料回退。iPhone 优先使用系统语音识别，也可配置 Faster Whisper 服务。
+- **账号与准入** · 游客模式、离线进度、联网同步、证书与二维码核验。管理端支持查询和 CSV 导出。
 
-## 环境
+## 快速开始
 
-- Unity `2022.3.34f1`
-- Vuforia Engine `11.4.4`
-- Git LFS
-- iOS 构建：macOS、Xcode、Apple Developer 签名
-- 后端：Python `3.10-3.12`
-- 本地 AI：Ollama 与 `minicpm-v4.6:q4_0`
-
-## 获取工程
+需要 Unity Hub、Unity `2022.3.34f1`、Vuforia Engine `11.4.4` 和 Git LFS。构建 iOS 时还需要 macOS、Unity iOS Build Support、Xcode 和 Apple 开发签名。
 
 ```bash
 git lfs install
-git clone git@github.com:NibiruCommander/MobileAR_LabSafety_Recognition.git
+git clone https://github.com/NibiruCommander/MobileAR_LabSafety_Recognition.git
 cd MobileAR_LabSafety_Recognition
 git lfs pull
 ```
 
-用 Unity Hub 打开仓库根目录。Build Settings 中保留以下场景顺序：
-
-1. `Assets/Scenes/AppHome.unity`
-2. `Assets/Scenes/SampleScene.unity`
+1. 从 [Vuforia 官方下载中心](https://developer.vuforia.com/downloads/sdk) 获取 Unity 版 `11.4.4`。将安装器导入一个临时 Unity 工程，安装结束后把生成的 `com.ptc.vuforia.engine-11.4.4.tgz` 复制到本仓库的 `Packages/`，以匹配现有 manifest。
+2. 将 `Docs/VuforiaConfiguration.asset.example` 复制为 `Assets/Resources/VuforiaConfiguration.asset`，再用 Unity Hub 打开仓库根目录。在 Vuforia Configuration 中接受适用条款并填入自己的 App License Key。
+3. 在 Build Settings 中确认场景顺序为 `Assets/Scenes/AppHome.unity`、`Assets/Scenes/SampleScene.unity`。运行 `AppHome` 可查看入口和游客流程。AR 跟踪、BLE 定位和系统语音需要在 iPhone 上验证。
 
 ## 本地服务
+
+后端支持 Python `3.10–3.12`。
+
 
 安装核心后端和测试依赖：
 

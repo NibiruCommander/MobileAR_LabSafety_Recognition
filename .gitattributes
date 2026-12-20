@@ -32,3 +32,6 @@
 *.XLSX filter=lfs diff=lfs merge=lfs -text
 *.unitypackage filter=lfs diff=lfs merge=lfs -text
 Assets/LabSafety/Resources/Fonts/*.ttf filter=lfs diff=lfs merge=lfs -text
+
+# Small README poster is a regular Git blob.
+Docs/demo-preview.jpg -filter -diff -merge -text

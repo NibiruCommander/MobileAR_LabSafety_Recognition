@@ -8,7 +8,6 @@ The following incomplete Baidu Netdisk temporary files were intentionally not
 copied or committed:
 
 ```text
-设备SOP/砂带机/Y2Mate.is - Unboxing and using My new Luxter Disc and Belt Sander-2iBNBxVNlxM-1080p-1654340522440.mp4.baiduyun.p.downloading
 设备SOP/角磨机/角磨机的基础知识、砂轮、安全使用方法和应用.mp4.baiduyun.p.downloading
 ```
 
